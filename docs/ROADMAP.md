@@ -1,5 +1,16 @@
 # MoHoLocal Product Roadmap
 
+## November 29 — afternoon pet contact and events COMPLETE / LIVE
+
+Added Oodles of Doodles Pet Styling & Nutrition as a Manteca-based business contact. Its operator-authored public page advertises home-based grooming and occasional pet sitting; identity, published base, phone and service wording checked. Travel/in-home visits, dog walking, boarding and availability remain unconfirmed. service_areas is deliberately empty: no new city-verified sitter/walker coverage claimed. Manteca Directory Newest, Activity approval card and detail/contact accepted; excluded from city-specific sitting shortlist and coverage-based Discover checks as intended.
+
+Published four exact events: Mountain House Adult Painting Dec17 (18+); Tracy Grand Grinch screening Dec12 (free,11AM, first-come limited seats); Lathrop Preschool Storytime Dec15; Manteca Young Scientists Dec16 (6–12, registration required; exact opening window unconfirmed). All4city Events/Activity, individual details/source links and anonymousHTTP200 read-back accepted. Source/check scope and private business publication history retained. Data only; no application build or deployment.
+
+Doggy Duty Lathrop HELD: own contact page says not accepting bookings/planned Spring2024 launch; no operating status inferred from hours. Fairy Tail/Home Alone Pets secondary leads lack current first-party coverage. Mountain House Family Bingo candidate HELD after source redirect omitted occurrence date/time; no cancellation inferred. Independent Lathrop/Manteca sitter/walker supply gap remains OPEN; this contact does not close it. [Evidence](research/pet-contact-events-2026-11-29.md).
+
+Next: materially new explicit pet coverage evidence, approaching registration/event checks and Dec1 scheduled freshness. FB unpublished; photo/location/date/reuse tasks OPEN with labeledsatellite retained; no messages/imports/photos/spending/accounts/access changes. Pet reporting LIVE. Earlier providers/events are not counted again.
+
+
 ## November 29 — provider and event coverage COMPLETE / LIVE
 
 Published Rooter Pro Plumbing as one business with explicit Mountain House, Tracy, Lathrop and Manteca coverage; checked public phones and plumbing/drain/sewer/leak/water-heater services. Published4new exact library events: MountainHouse Ice Age movie Dec14, Tracy Furs/Scales/Tails Dec2, Lathrop Legos Dec5, Manteca AnimeYourWay Dec8 (free11+,50participants,registration opensDec1). Unknown cost/room/attendance/availability left unconfirmed where unstated. No duplicate branches or recurrence extrapolation.
