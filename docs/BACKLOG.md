@@ -1,5 +1,14 @@
 # MoHoLocal active execution queue
 
+## November 29 — provider and event coverage COMPLETE / LIVE
+
+Published Rooter Pro Plumbing as one business with explicit Mountain House, Tracy, Lathrop and Manteca coverage; checked public phones and plumbing/drain/sewer/leak/water-heater services. Published4new exact library events: MountainHouse Ice Age movie Dec14, Tracy Furs/Scales/Tails Dec2, Lathrop Legos Dec5, Manteca AnimeYourWay Dec8 (free11+,50participants,registration opensDec1). Unknown cost/room/attendance/availability left unconfirmed where unstated. No duplicate branches or recurrence extrapolation.
+
+AnonymousHTTP200 confirms1business/1check/4events. Provider appears all4city DirectoryNewest/Discover/Activity; detail tel/source/scope/date accepted. All4event citycalendars/Activity and individualdetails/sourcehrefs accepted. Private business publication history retained. Data-only publication, no app build or deployment. [Evidence](research/services-events-2026-11-29.md).
+
+Knights contact follow-up CLOSED without mutation: exact MountainHouse servicepage normalbrowser confirms existing2092689300 and17612MurphyPkwy,Lathrop; Manteca embedded map/generalpage do not justify overwrite. No fake recheck activity generated. Pet-provider bounded discovery yielded existingiThink/marketplace/secondary leads, zero newly qualifiedsitters/walkers; held explicitcoverage gaps remain OPEN. Next: materially new petoperator evidence and Dec1 registration/freshness checks. Photos OPEN, labeledsatellite retained, FB unpublished, no outreach/imports/spending/accounts/access expansion; petreporting LIVE. December1 scheduled refresh not consumed.
+
+
 ## November 28 — pet-service coverage and four-city events COMPLETE / LIVE
 
 Added advertised pet boarding to existing iThink Pet’s four-city service discovery, with care location, animal eligibility, transport, full quote and availability explicitly requiring provider confirmation. Original approval preserved; actual November28 source check and private before/after history retained. This is one service addition to an existing business, not a new sitter/walker. All4boarding shortlists and listing Activity, public detail/text contact and anonymous read-back accepted.
