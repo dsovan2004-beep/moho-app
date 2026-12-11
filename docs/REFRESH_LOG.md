@@ -1,5 +1,14 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 11 follow-up — West High contact corrected LIVE
+
+West High School Tracy had an incorrect phone, street address and old website. Corrected against its [official contact page](https://westhigh.tracy.k12.ca.us/about-us/contact-us): (209) 830-3370, 1775 W. Lowell Avenue, Tracy. One guarded correction, one actual listing check and one private before/after audit; original creation and approval timestamps retained. Production browser confirmed phone/tel link, address, official URL and first position in Tracy listing-check Activity. This is a correction, not a new business or opening.
+
+Activity investigation remains OPEN: direct non-browser probes returned HTTP403 for four city feeds and detail, whereas normal browser loaded corrected detail and Tracy feed with no captured warning/error. These are distinct observations, not a diagnosed root cause. Code review identifies all-or-nothing multiquery error handling; no speculative app change, build or deployment. Private probe evidence: .private-refresh/2026-12-11-west-activity-readback.json. Existing legacy photos were not rights-verified by this contact correction.
+
+Next: individually verify East Union/Sierra contacts and ambiguous River Islands record; obtain actual failing Activity request/server evidence before changing loading behavior; continue source-qualified provider/event additions across all four cities, especially Lathrop/Manteca sitters/walkers. No new providers/events added in this follow-up. FB remains unpublished, photo tasks OPEN with labeled satellite retained, pet reporting LIVE. No messages, imports, permission requests or access expansion. This increment does not close the full scheduled refresh.
+
+
 ## December 11 morning — four legacy school contacts corrected LIVE
 
 Corrected phones/addresses/websites and scoped descriptions for MantecaUnified,TracyUnified,LathropHigh,MossdaleElementary against current officialsources. Mossdale phone/fax conflict resolved using current schooldirectory and corroborating sources. Originalapproval/creation preserved;4actualwebsitechecks/privatebeforeafteraudits, no newlistings. AnonymousHTTP2004/4 and productiondetail/tellinks, LathropEducationdiscovery/applicableActivity accepted. Feedlabels corrections WEBSITE CHECKED, not newopenings.
