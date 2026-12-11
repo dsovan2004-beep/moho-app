@@ -29,3 +29,7 @@ Facebook visibility is separate: Google SEO does not publish into groups. Shared
 ## Pre-release acceptance
 
 Final233 regression tests, TypeScript and OpenNext build pass. Local finalActivityMountainHouse loads new provider/event with no visibleerror; /api/spotlight returns spotlight:null for empty config and newestMantecaHomeServices retains organicGarcia with0sponsoredcards. Earlier11SEOmetadata/redirectcases accepted. First attempted localGarcia lookup used A–Zfirst20 and timedout because record was beyond page1; actual organic results loaded, Newest lookup accepted, not a data-loss claim. No fixture paid ad/customer seeded in production. Native production acceptance remains pending.
+
+## Production release acceptance
+
+Native Cloudflare build c9763b76-e5f6-4090-802f-260aba306814 succeeded December 11 at 18:07:59 UTC (10:07:59 AM Pacific). Public build-info.json matches source 4dfcc0845aacf1c6af33721e0f4eab3e5d401fbe. Production checks accepted: four city landings remain indexable/self-canonical; Brentwood city, San Jose category and an outside-only Brentwood business are noindex/follow; checked Stockton provider PerFix remains indexable; Manteca Home Services self-canonical; both retired San Jose campaigns reach the Restaurants directory. Empty sponsorship API returns null; four-city Newest samples have no fabricated paid cards. Mountain House and all four Activity feeds loaded successfully in this sample. No claim that the intermittent Activity root cause is diagnosed, Google has recrawled, rankings improved or a sponsor paid.

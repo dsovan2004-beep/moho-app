@@ -1,5 +1,14 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 11 follow-through — local SEO release accepted; 2 more providers / 4 events LIVE
+
+Native build c9763b76 succeeded; public source 4dfcc0845aacf1c6af33721e0f4eab3e5d401fbe confirmed. Eleven production SEO route cases, empty sponsorship API, four-city organic Newest/Activity and all six newly published detail pages accepted. Previous release: 233 regressions, TypeScript and OpenNext passed. Google recrawl/rankings OPEN; Activity root cause remains unknown despite successful current samples.
+
+Published HandsOnPanda with explicit all-four-city service coverage and Yearn 2 Learn Academy as Lathrop-center only. Four exact 2027 occurrences: MH Family Story Time Jan5, Tracy Makerspace Jan5, Manteca Teen Craft Lab Jan6, Lathrop AMC8 Session1 Jan26. Two actual checks/private audits, anonymous2business/2checks/4events HTTP200 with exact fields/date/coverage match. [Full evidence and sources](research/local-third-batch-2026-12-11.md). iThinkPet/209Handyman deduplicated; no new sitter/walker count or source-photo reuse. Data-only additions, no new build required.
+
+Sponsorship enquiry and inactive disclosure/eligibility/expiry controls deployed. Sales/fulfillment kit prepared; NOT ready to collect money until established merchant collection/refund path, final commercial terms and genuine buyer/payment evidence. No fake sponsor, public purchase link, revenue, outreach, new account or access. Next priorities: merchant-dependent sales completion when a secure established path is available; primary-source provider gaps, particularly Lathrop/Manteca sitters/walkers; source-confirmed nearer-term events and stale records. Stop repeated no-change SEO checks until recrawl evidence. FB unpublished; photo tasks OPEN with labeled satellite retained; pet reporting LIVE. No full scheduled refresh completion claim.
+
+
 ## December 11 — local Google SEO, sponsorship delivery preparation and 3 providers / 4 events
 
 Current Search Console evidence confirms real Google clicks including local-intent queries; detailed metrics private. Sitemap Success/lastreadDec10; indexing snapshotDec6 includes historical URLs, not all exclusions are defects. [Local SEO evidence and changes](marketing/google-local-focus-2026-12-11.md): align business/city/category indexing with4cities or explicit checked local coverage, retain qualified outside-city providers, selfcanonicals on categories, retire2SanJosecampaigns. Google recrawl/ranking outcome OPEN.
