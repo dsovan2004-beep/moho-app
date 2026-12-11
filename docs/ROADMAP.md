@@ -1,5 +1,14 @@
 # MoHoLocal Product Roadmap
 
+## December 10 evening — four-city pet-related service and events LIVE
+
+Published one distinct website-checked provider, Loomis Pet Waste Management, explicitly serving all four cities for pet-waste cleanup; no sitting/walking claim. Published four exact events: MH Antarctica book club Dec21; Tracy Family Game Day Dec17; Lathrop Preschool Storytime Dec22; Manteca teen Magic the Gathering Dec22. Contacts/services/cities, exact occurrences and venue details individually checked; unknowns retained, duplicates guarded and private business history saved.
+
+AnonymousHTTP200 confirms1business/1check/4events. All4city DirectoryNewest/Discover/listingActivity and Events/eventActivity, provider contact/scope and all event details/source links accepted in production. Data only, no application build/deployment. [Sources, holds, IDs and evidence](research/coverage-events-2026-12-10.md).
+
+Lathrop/Manteca sitter/walker gap remains OPEN: secondary duplicates, marketplace/minor profiles and unverified coverage not published. Next: materially new primary coverage and broader service gaps, upcoming events/closures; avoid repeating unchanged held searches. FB unpublished; photo tasks OPEN, satellite retained; pet reporting LIVE. Breakfast correction separate, not counted again.
+
+
 ## December 10 — event accuracy correction LIVE
 
 Corrected Mountain House breakfast venue to Town Hall and held the unsupported 10:30AM seating; official City page now lists one9–10AM seating December12. Not a cancellation claim. Private before snapshot, guarded transaction, anonymousHTTP200 and production detail/calendar/Activity checks accepted. No new provider/event counted, no app build/deployment. Unchanged approaching Manteca/Tracy/Lathrop sources checked without fabricated fresh feed activity. [Evidence and next priorities](research/freshness-2026-12-10.md).
