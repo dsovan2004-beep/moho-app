@@ -268,13 +268,13 @@ function NavContent() {
 
   // Active-state helpers — one tab active at a time
   const isDirectory = pathname === '/directory'
-    || /^\/[a-z-]+$/.test(pathname) && !['ask','discover','classes','events','community','activity','lost-and-found','new-resident','submit-business','login','register','profile','admin','best','directory','messages','my-pet-reports','privacy','terms','my-requests'].includes(pathname.slice(1))
+    || /^\/[a-z-]+$/.test(pathname) && !['ask','discover','classes','events','community','activity','lost-and-found','new-resident','for-business','submit-business','login','register','profile','admin','best','directory','messages','my-pet-reports','privacy','terms','my-requests'].includes(pathname.slice(1))
     || /^\/[a-z-]+\/[a-z-]+/.test(pathname) && !pathname.startsWith('/best') && !pathname.startsWith('/community')
   const isExplore   = pathname === '/discover' || pathname === '/classes' || pathname.startsWith('/best')
   const isEvents    = pathname === '/events'
   const isCommunity = pathname === '/community' || pathname === '/activity'
     || pathname.startsWith('/lost-and-found') || pathname === '/messages' || pathname === '/new-resident'
-  const isForBiz    = pathname === '/submit-business'
+  const isForBiz    = pathname === '/for-business' || pathname === '/submit-business'
   const isAsk       = pathname === '/ask'
 
   const navActive   = { backgroundColor: 'rgba(255,255,255,0.2)', color: 'white' }
@@ -502,7 +502,7 @@ function NavContent() {
 
               {/* For Business */}
               <Link
-                href="/submit-business"
+                href="/for-business"
                 className="text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
                 style={navStyle(isForBiz)}
               >
@@ -700,6 +700,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <h3 className="text-xs font-bold uppercase tracking-widest text-slate-300 mb-4">Business Owners</h3>
                 <ul className="space-y-2.5">
                   {[
+                    { label: 'Business & Sponsorship Enquiries', href: '/for-business' },
                     { label: 'List Your Business', href: '/submit-business' },
                     { label: 'Find Your Listing to Claim', href: '/directory' },
                     { label: 'Contact Us',         href: `mailto:${OPERATOR_CONTACT}?subject=MoHoLocal` },

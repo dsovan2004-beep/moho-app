@@ -1,5 +1,14 @@
 # MoHoLocal Product Roadmap
 
+## December 11 — 4 new providers + 4 events LIVE; revenue work elevated
+
+Published PerFix appliance repair, On-Site Mobile RV Repair, Mountain House Tool Rental and MD Home Services after individual primary-source and duplicate checks. First three explicitly cover all four cities; MD only Mountain House/Tracy. Four events: Tracy Tech Teardown Dec15, Mountain House Stay & Play Dec17, Manteca Toddler Storytime Dec17, Lathrop LEGO Club Jan2,2027. No recurrence guessed. Four actual checks/private publication audits. AnonymousAPI 4businesses/4checks/4events HTTP200 and exact fields match; production four-city Newest/Activity plus all8detail/contact/source links accepted. Data-only, no build/deployment.
+
+Sampa held for phone-link/location conflicts; Reynolds deduplicated; inaccessible/secondary-only sitters remain held. No new sitters/walkers claimed. Activity: all24 underlying anonymous query samples and four mixed production feeds passed, fresh entries visible; intermittent root cause still OPEN, no speculative fix. [Sources, exact coverage, held decisions and acceptance](research/coverage-revenue-2026-12-11.md).
+
+Founder revenue direction now P1: [concrete internal first-offer/readiness plan](marketing/first-revenue-offer-2026-12-11.md). Proposed $29 one-time/30-day city-service sponsorship, explicitly labeled and separate from verification; not a public price or activated product. No checkout integration found; last30days optional outcome aggregate has no recorded rows, not evidence of zero visitors. Next implementation: honest opt-in business-interest flow, then placement/measurement and willingness-to-pay validation before billing. No promised leads, fabricated prospects or revenue. Continue coverage in batches; avoid returning to low-value refinement loops. FB unpublished; photo tasks OPEN, satellite retained; pet reporting LIVE. No outreach or access expansion. Full scheduled refresh not marked complete by this increment. Revenue implementation: /for-business enquiry page, header/footer/sitemap integration prepared; free listing/claim paths retained. No automatic sends, paid price or billing. All222 regressions, TypeScript, isolated OpenNext rerun and local390px/48px contact/navigation checks pass; native production acceptance pending.
+
+
 ## December 11 follow-up — West High contact corrected LIVE
 
 West High School Tracy had an incorrect phone, street address and old website. Corrected against its [official contact page](https://westhigh.tracy.k12.ca.us/about-us/contact-us): (209) 830-3370, 1775 W. Lowell Avenue, Tracy. One guarded correction, one actual listing check and one private before/after audit; original creation and approval timestamps retained. Production browser confirmed phone/tel link, address, official URL and first position in Tracy listing-check Activity. This is a correction, not a new business or opening.
