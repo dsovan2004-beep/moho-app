@@ -60,3 +60,5 @@ For the first genuine inbound enquiry, the authorized operator can record the ex
 ## December 11 afternoon — preflight before selling a window
 
 Run `npm run sponsorship:check` before reserving or releasing a configuration; native `release:check` now includes it. It rejects invalid campaigns, duplicate IDs and overlapping future dates for the same exact city/category/service slot. End-exclusive adjacent periods are allowed. This is delivery inventory validation only: it cannot establish ownership, consent, final terms or payment. Empty current config returns zero, not sold or reserved inventory. All campaigns still require the established private order/payment/editorial evidence. No merchant integration or pricing activation added. Local tests and build pass; native production acceptance pending in this increment.
+
+Afternoon final acceptance: native build5b9e5fc3 succeeded and exact public source451ebdfd7809bcb919fcbc31a6f4987aa595b61b verified. Enquiry remains live, purchase unavailable, zero actual campaigns; native release check includes inventory validation. Payment/merchant/terms gates remain OPEN.

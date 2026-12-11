@@ -33,3 +33,13 @@ Sponsorship preflight validates all configured windows, including future overlap
 All237 tests, TypeScript and OpenNext build PASS. Local browser markup and empty sponsorship accepted. Native release/production acceptance PENDING at this revision. No schema/RLS/auth changes.
 
 Facebook unpublished; no messages, outreach, imports or permission requests. Photo tasks OPEN, labeled satellite retained; pet reporting LIVE. This scoped increment does not mark a complete scheduled refresh period.
+
+## Production editorial acceptance
+
+All six public detail pages accepted: both phone/tel routes, descriptions, source/check dates and exact four-city coverage; four event Pacific start/end dates, city, venue and organizer hrefs. All four Newest and Activity views show both newly approved regional providers, with no visible Activity error in this sample. No physical calls, owner availability, event attendance or photo rights claimed. Application native build5b9e5fc3 and ingestion buildd33f70ba are in progress; no release-success claim yet.
+
+Google's [current LocalBusiness guidance](https://developers.google.com/search/docs/appearance/structured-data/local-business), read December11, distinguishes structured content from search appearance and requires actual address data for its LocalBusiness rich-result eligibility. Missing street/office data is not invented to pass a rich-results test. This release adds factual schema.org service coverage; it does not establish eligibility for all Google enhancements, a map listing, Google Business Profile ownership or guaranteed geographic ranking. Search Console processing was not re-polled on the same day without new evidence.
+
+## Final release acceptance
+
+Native moho-web build 5b9e5fc3-23f0-4075-8c6b-cd30f5f1c032 succeeded December11 at21:36:56UTC (1:36:56PM Pacific); moho-ingestion build d33f70ba-48e8-467f-965a-0e2e0da44805 also succeeded at21:35:34UTC. Production build-info.json equals exact app source451ebdfd7809bcb919fcbc31a6f4987aa595b61b. Normal-browser production schema accepted: HandsOnPanda four exact local areas/no invented address; UltimatePools Modesto street/locality plus four checked areas; Y2L onlyLathrop with real center address. All three retain selfcanonicals and no noindex exclusion. Public sponsorship endpoint returns null; /for-business has correct canonical/enquiry and explicit not-yet-purchasable copy. Native release preflight and local release:check pass with zero campaigns. No sale, payment, ranking uplift or Google recrawl claimed.
