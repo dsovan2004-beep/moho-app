@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "precf:build": "node scripts/write-build-info.mjs",
-    "release:check": "node scripts/check-release-source.mjs"
+    "release:check": "node scripts/check-release-source.mjs && npm run sponsorship:check",
+    "sponsorship:check": "tsx scripts/check-sponsorships.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",

@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import React from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {activeSpotlight,SPOTLIGHTS,spotlightBusinessEligible,validSpotlight,type Spotlight,type SpotlightBusiness} from '../lib/sponsorships'
+import {spotlightConfigErrors,activeSpotlight,SPOTLIGHTS,spotlightBusinessEligible,validSpotlight,type Spotlight,type SpotlightBusiness} from '../lib/sponsorships'
 import {SpotlightCard} from '../app/components/SponsoredSpotlight'
 import {GET} from '../app/api/spotlight/route'
 
@@ -42,4 +42,14 @@ test('empty delivery endpoint returns no invented sponsor or customer data and i
     assert.equal(response.headers.get('cache-control'),'no-store')
     assert.deepEqual(await response.json(),{spotlight:null})
   }
+})
+
+test('preflight rejects future inventory collisions and duplicate IDs before delivery',()=>{
+ assert.deepEqual(spotlightConfigErrors([]),[])
+ assert.deepEqual(spotlightConfigErrors([campaign]),[])
+ assert.match(spotlightConfigErrors([campaign,{...campaign,id:'future-overlap',startsAt:'2027-01-01T18:00:00Z',endsAt:'2027-01-15T18:00:00Z'}]).join(' '),/Overlapping/)
+ assert.match(spotlightConfigErrors([campaign,campaign]).join(' '),/Duplicate/)
+ assert.match(spotlightConfigErrors([{...campaign,paymentConfirmed:false}]).join(' '),/Invalid/)
+ assert.deepEqual(spotlightConfigErrors([campaign,{...campaign,id:'adjacent',startsAt:campaign.endsAt,endsAt:'2027-02-09T18:00:00Z'}]),[])
+ assert.deepEqual(spotlightConfigErrors([campaign,{...campaign,id:'different-city',city:'Tracy'}]),[])
 })

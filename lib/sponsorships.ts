@@ -47,3 +47,22 @@ export function spotlightBusinessEligible(s:Spotlight,b:SpotlightBusiness) {
   const service=s.serviceKey?serviceForCategory(s.serviceKey,s.category):undefined
   return checks.some(c=>c.service_areas?.includes(s.city)&&(!service||c.service_tags?.includes(service.tag)))
 }
+
+// Audit all booked windows, including future ones, before a release can sell
+// conflicting inventory. Adjacent end-exclusive windows are allowed.
+export function spotlightConfigErrors(rows:readonly Spotlight[]):string[] {
+  const errors:string[]=[]
+  const ids=new Set<string>()
+  for(const s of rows) {
+    if(!validSpotlight(s))errors.push(`Invalid campaign: ${s.id}`)
+    if(ids.has(s.id))errors.push(`Duplicate campaign ID: ${s.id}`)
+    ids.add(s.id)
+  }
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++) {
+    const a=rows[i],b=rows[j]
+    if(a.city===b.city&&a.category===b.category&&(a.serviceKey??'')===(b.serviceKey??'')
+      &&Date.parse(a.startsAt)<Date.parse(b.endsAt)&&Date.parse(b.startsAt)<Date.parse(a.endsAt))
+      errors.push(`Overlapping placement: ${a.id} / ${b.id}`)
+  }
+  return errors
+}

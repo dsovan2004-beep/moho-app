@@ -1,5 +1,14 @@
 # MoHoLocal — SPRINTS.md
 
+## December 11 afternoon — checked service coverage markup, sponsorship preflight and 2 providers / 4 events
+
+Published The Pool Table Pros (billiard-table services, not swimming pools) and Ultimate Pools by Fetter (construction/design, not routine cleaning), each explicitly covering all four cities. Four exact 2027 events: MH JuniorRangersJan6, TracyPomPomJan6, MantecaClassicMovieJan9, LathropAMC8Session2Jan26. Two checks/private audits, anonymous2business/2checks/4events HTTP200 and exact fields/coverage/dates match. [Sources and acceptance](research/local-afternoon-batch-2026-12-11.md). No new sitters/walkers, bulk seeds, ratings or image reuse.
+
+SEO implementation adds exact checked four-city areaServed and omits fictitious empty addresses; office location never establishes travel. Sponsorship preflight rejects future conflicting windows, duplicate IDs and invalid configs in release:check. Empty config, no paid delivery or revenue. Merchant collection/refund path, final terms and genuine buyer/payment remain OPEN. All237 regressions, TypeScript, OpenNext and local normal-browser schema/empty-ad checks PASS; native production acceptance PENDING. Google recrawl/ranking and Activity root cause remain OPEN; avoid repeated unchanged Search Console polling.
+
+Next: finish native/public release acceptance; continue primary-source underserved providers and nearer-term local events, especially Lathrop/Manteca sitting/walking. Facebook unpublished; photos OPEN with labeled satellite retained; pet reporting LIVE. No outreach, new accounts/access or payments. No full scheduled refresh completion claim.
+
+
 ## December 11 follow-through — local SEO release accepted; 2 more providers / 4 events LIVE
 
 Native build c9763b76 succeeded; public source 4dfcc0845aacf1c6af33721e0f4eab3e5d401fbe confirmed. Eleven production SEO route cases, empty sponsorship API, four-city organic Newest/Activity and all six newly published detail pages accepted. Previous release: 233 regressions, TypeScript and OpenNext passed. Google recrawl/rankings OPEN; Activity root cause remains unknown despite successful current samples.

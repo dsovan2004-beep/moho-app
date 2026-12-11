@@ -1,5 +1,6 @@
 import BusinessSummary from '@/app/components/BusinessSummary'
 import {businessMapQuery} from '@/lib/business-map'
+import {buildBusinessJsonLd} from '@/lib/business-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
 import ListingEvidence from '@/app/components/ListingEvidence'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
@@ -22,40 +23,6 @@ import type { Metadata } from 'next'
 interface PageProps {
   params: Promise<{ id: string }>
   searchParams: Promise<{ city?: string; service?: string; returnTo?: string | string[] }>
-}
-
-// ── JSON-LD builder ──────────────────────────────────────────────────────────
-function buildJsonLd(biz: Business) {
-  const isRestaurant = biz.category?.toLowerCase().includes('restaurant')
-  const schema: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': isRestaurant ? 'Restaurant' : 'LocalBusiness',
-    name: biz.name,
-    ...(biz.description && { description: biz.description }),
-    ...(biz.image_url && { image: biz.image_url }),
-    ...(biz.phone && { telephone: biz.phone }),
-    ...(biz.website && { url: biz.website }),
-    address: {
-      '@type': 'PostalAddress',
-      ...(biz.address && { streetAddress: biz.address }),
-      ...(biz.city !== 'Service area only' && {addressLocality: biz.city}),
-      addressRegion: 'CA',
-      addressCountry: 'US',
-    },
-  }
-  if (biz.rating && biz.review_count && biz.review_count > 0) {
-    schema.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: biz.rating.toFixed(1),
-      reviewCount: biz.review_count,
-      bestRating: '5',
-      worstRating: '1',
-    }
-  }
-  if (biz.category) {
-    schema.additionalType = biz.category
-  }
-  return schema
 }
 
 // ── Metadata ─────────────────────────────────────────────────────────────────
@@ -301,7 +268,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const hasContact = !!(phoneHref || websiteHref || biz.contact_email)
   const hoursList = biz.hours ? parseHours(biz.hours) : []
 
-  const jsonLd = buildJsonLd(biz)
+  const jsonLd = buildBusinessJsonLd(biz)
   // Gallery images are now filtered at query level:
   // getBusinessImages() only returns verified=true + source in (google_places, owner_upload, admin_verified)
   const verifiedImages = images
