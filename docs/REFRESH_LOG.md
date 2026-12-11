@@ -1,5 +1,14 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 11 morning — four legacy school contacts corrected LIVE
+
+Corrected phones/addresses/websites and scoped descriptions for MantecaUnified,TracyUnified,LathropHigh,MossdaleElementary against current officialsources. Mossdale phone/fax conflict resolved using current schooldirectory and corroborating sources. Originalapproval/creation preserved;4actualwebsitechecks/privatebeforeafteraudits, no newlistings. AnonymousHTTP2004/4 and productiondetail/tellinks, LathropEducationdiscovery/applicableActivity accepted. Feedlabels corrections WEBSITE CHECKED, not newopenings.
+
+Four explicit555placeholderrecords already pending/unpublished; zeroapprovedmatches, so no removal claimed. Otherpatternedrecords need individualaudit, not blanketdeletion. TodayManteca11AMcraft/Tracy7PMconcert sources unchanged; no newevent/checkfeedfabrication. All4cityActivityloads passedthissample; intermittentissue remains OPEN. [Evidence and precise scope](research/school-contact-audit-2026-12-11.md).
+
+NextP1: broaderlegacycontactaudit with reversiblecorrections/holds; Activityfailurelogs/rootcause; then sourcequalifiedcoveragegaps. FBunpublished; phototasksOPEN(satelliteretained), existinglegacyphotorightsnotvalidated; petreportingLIVE. Dataonly, no appbuild/deployment. SeparatefullFriday9AMrefresh not markedcomplete by thisincrement.
+
+
 ## December 10 night — second large batch COMPLETE / LIVE
 
 Added8providers: RachelAnn limited Manteca pet-care contact; MountainHouseSuzukiStrings; EnPointe; D2M; HollyRochelle; SONdance; AcademyofPerformingArts; TracyJanitorial. Studio offerings explicitly distinguished from travel; Janitorial covers commercial buildings all4cities. RachelAnn has no verified travel area and is excluded from city-verified walker shortlist. Added8events:3GrandTheatreperformances,2MHlibraryprograms,3Mantecalibraryprograms. Lathropholidayleads HELD for primary year/time gaps, not counted.
