@@ -1,5 +1,12 @@
 # MoHoLocal active execution queue
 
+## December 10 — event accuracy correction LIVE
+
+Corrected Mountain House breakfast venue to Town Hall and held the unsupported 10:30AM seating; official City page now lists one9–10AM seating December12. Not a cancellation claim. Private before snapshot, guarded transaction, anonymousHTTP200 and production detail/calendar/Activity checks accepted. No new provider/event counted, no app build/deployment. Unchanged approaching Manteca/Tracy/Lathrop sources checked without fabricated fresh feed activity. [Evidence and next priorities](research/freshness-2026-12-10.md).
+
+Next: explicit provider coverage gaps and remaining December events/closures; renew expired opening features only after recheck. Durable event correction audit/Activity remains OPEN. No evidence of completed Dec1/4/8 scheduled periods; not backfilled as complete. FB unpublished; photo tasks OPEN with satellite retained; pet reporting LIVE.
+
+
 ## November 29 — afternoon pet contact and events COMPLETE / LIVE
 
 Added Oodles of Doodles Pet Styling & Nutrition as a Manteca-based business contact. Its operator-authored public page advertises home-based grooming and occasional pet sitting; identity, published base, phone and service wording checked. Travel/in-home visits, dog walking, boarding and availability remain unconfirmed. service_areas is deliberately empty: no new city-verified sitter/walker coverage claimed. Manteca Directory Newest, Activity approval card and detail/contact accepted; excluded from city-specific sitting shortlist and coverage-based Discover checks as intended.
