@@ -1,5 +1,6 @@
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 import { CITIES } from '@/lib/cities'
+import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 import { SERVICE_CHOICES } from '@/lib/services'
 import { CHECK_COLUMNS, type ListingCheck } from '@/lib/listing-evidence'
 import LocalOpenings from '@/app/components/LocalOpenings'
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: PageProps) {
     title,
     description,
     alternates: { canonical: url },
+    ...(!isLocalDiscoveryCity(city.name) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {title,description,url,type:'website',siteName:'MoHoLocal',locale:'en_US',images:[image]},
     twitter: {card:'summary',title,description,images:[image]},
   }

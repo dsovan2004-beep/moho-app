@@ -1,5 +1,14 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 11 — local Google SEO, sponsorship delivery preparation and 3 providers / 4 events
+
+Current Search Console evidence confirms real Google clicks including local-intent queries; detailed metrics private. Sitemap Success/lastreadDec10; indexing snapshotDec6 includes historical URLs, not all exclusions are defects. [Local SEO evidence and changes](marketing/google-local-focus-2026-12-11.md): align business/city/category indexing with4cities or explicit checked local coverage, retain qualified outside-city providers, selfcanonicals on categories, retire2SanJosecampaigns. Google recrawl/ranking outcome OPEN.
+
+[Sales/fulfillment kit](marketing/sponsorship-sales-kit-2026-12-11.md) and inactive text-only Sponsored slot/API prepared: approved public business, exact checked city/service, actual payment/editorial flags, server-clock expiry, no-store and failclosed conflicts. Empty config, no fake sponsors/revenue, organic results intact. Not yet ready to accept money: merchant setup/confirmed payment integration, final commercial terms and genuine buyer acceptance OPEN. No new account/access or outreach.
+
+Published3providers: GarciaIrrigation and GShop home/business tint cover all4; ProfessionalAutoStereo Manteca is shop-only.4dated2027events: MH KidLibrarianJan4,TracyTeenHabitsJan4,LathropStorytimeJan5,MantecaToddlerJan7. Anonymous3business/3checks/4event readback plus four-city Newest/Activity and all7details accepted. Initial MHActivityerror recovered after one refresh; root cause unknown. [Sources and acceptance](research/local-second-batch-2026-12-11.md). Added bounded transient retry and safe stage/status/code logs; permissions/query/rate-limit/SQLerrors still fail visibly. Final233tests, TypeScript, OpenNext and localSEO/recovery/empty-ad checks pass; native production acceptance pending. FB unpublished; photo tasks OPEN, satellite retained; pet reporting LIVE. No full scheduled refresh completion claim.
+
+
 ## December 11 — 4 new providers + 4 events LIVE; revenue work elevated
 
 Published PerFix appliance repair, On-Site Mobile RV Repair, Mountain House Tool Rental and MD Home Services after individual primary-source and duplicate checks. First three explicitly cover all four cities; MD only Mountain House/Tracy. Four events: Tracy Tech Teardown Dec15, Mountain House Stay & Play Dec17, Manteca Toddler Storytime Dec17, Lathrop LEGO Club Jan2,2027. No recurrence guessed. Four actual checks/private publication audits. AnonymousAPI 4businesses/4checks/4events HTTP200 and exact fields match; production four-city Newest/Activity plus all8detail/contact/source links accepted. Data-only, no build/deployment.

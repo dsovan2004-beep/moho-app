@@ -7,6 +7,7 @@ import { businessHref, discoveryContext, directoryReturn, textContact } from '@/
 import { businessPhoneHref, businessWebsiteHref } from '@/lib/contact-links'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
+import { isLocalDiscoveryBusiness } from '@/lib/local-discovery'
 export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Business, type BusinessImage } from '@/lib/supabase'
@@ -72,6 +73,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: `https://www.moholocal.com/business/${biz.id}` },
+    ...(!isLocalDiscoveryBusiness(biz.city, biz.listing_checks) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,

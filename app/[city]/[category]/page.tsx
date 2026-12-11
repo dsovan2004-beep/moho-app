@@ -2,6 +2,7 @@ import ListingEvidence from '@/app/components/ListingEvidence'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
+import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Business } from '@/lib/supabase'
@@ -202,8 +203,10 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${category} in ${city}, CA | MoHoLocal`,
     description: `Browse ${category.toLowerCase()} listings located in ${city}, CA. Compare contact details and dated information checks. Confirm services directly.`,
+    alternates: { canonical: `https://www.moholocal.com/${citySlug}/${categorySlug}` },
+    ...(!isLocalDiscoveryCity(city) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-      title: `Best ${category} in ${city}, CA | MoHoLocal`,
+      title: `${category} in ${city}, CA | MoHoLocal`,
       description: `Browse ${category.toLowerCase()} businesses in ${city}, CA. Information checks and sources are shown per listing.`,
       url: `https://www.moholocal.com/${citySlug}/${categorySlug}`,
       siteName: 'MoHoLocal',

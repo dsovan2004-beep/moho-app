@@ -19,6 +19,7 @@ import DirectoryServices from '@/app/components/DirectoryServices'
 import ShortlistShare from '@/app/components/ShortlistShare'
 import DirectoryEmptyState from '@/app/components/DirectoryEmptyState'
 import { regionalDirectoryFilter } from '@/lib/directory-scope'
+import SponsoredSpotlight from '@/app/components/SponsoredSpotlight'
 
 const PAGE_SIZE = 20
 
@@ -572,6 +573,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           )}
 
           {/* Header row — stacks on mobile, side-by-side on sm+ */}
+          <SponsoredSpotlight city={city} category={category} serviceKey={service?.key} query={query} />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
             <p role="status" aria-live="polite" className="text-sm text-gray-500">
               {loadError ? <span>Results unavailable</span> : loading ? (

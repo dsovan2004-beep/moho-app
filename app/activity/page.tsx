@@ -9,6 +9,7 @@ import { regionalDirectoryFilter } from '@/lib/directory-scope'
 import { mergeActivity } from '@/lib/activity-feed'
 import { isUpcomingEvent } from '@/lib/event-dates'
 import { ACTIVITY_STREAMS, activityStream, activityHref, type ActivityStream } from '@/lib/activity-filters'
+import {ActivityReadError,activityFailureSummary,recoverActivityRead} from '@/lib/activity-recovery'
 
 export const dynamic = 'force-dynamic'
 const CITIES: string[] = [...RELAUNCH_CITY_NAMES]
@@ -20,7 +21,7 @@ async function fetchActivityFeed(city: string | undefined, stream: ActivityStrea
   const wantsListings=stream==='all' || stream==='listings'
   const empty={data:[],error:null}
   const coverage = wantsListings ? await db.from('listing_checks').select('business_id').overlaps('service_areas',isFiltered ? [city] : CITIES) : empty
-  if (coverage.error) throw coverage.error
+  if (coverage.error) throw new ActivityReadError('coverage',coverage.status??0,coverage.error.code)
   const ids = (coverage.data ?? []).map(row=>row.business_id)
   let businesses = db.from('businesses').select('id,name,description,city,category,created_at,verified_at').eq('status','approved').eq('verified',true).order('verified_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false,nullsFirst:false}).order('id',{ascending:true}).limit(40)
   businesses = isFiltered
@@ -37,7 +38,9 @@ async function fetchActivityFeed(city: string | undefined, stream: ActivityStrea
     stream==='all' || stream==='pets' ? db.from('lost_and_found').select('id,title,description,city,created_at').in('city',cities).in('status',['lost','found']).order('created_at',{ascending:false}).limit(40) : empty,
     wantsListings ? businesses : empty, wantsListings ? checks : empty,
   ])
-  for (const result of [posts,events,pets,listed,checked]) if (result.error) throw result.error
+  for (const [index,result] of [posts,events,pets,listed,checked].entries()) {
+    if (result.error) throw new ActivityReadError(['posts','events','pets','businesses','checks'][index],('status' in result ? result.status : 0) as number,result.error.code)
+  }
   const additions: ActivityItem[] = (listed.data ?? []).map(b=>({id:b.id,type:'business',title:b.name,description:b.description ?? '',city:b.city,category:b.category,created_at:b.verified_at ?? b.created_at,approval_recorded:!!b.verified_at}))
   const refreshes: ActivityItem[] = (checked.data ?? []).map((check:any)=>({id:check.business_id,type:'business_check',title:check.businesses.name,description:check.businesses.description ?? 'Website information checked; confirm your service needs and current availability directly.',city:check.businesses.city,category:check.businesses.category,created_at:check.checked_at,service_areas:check.service_areas}))
   return mergeActivity([
@@ -65,9 +68,9 @@ export default async function ActivityPage({ searchParams }: PageProps) {
   let fetchError = false
 
   try {
-    feed = await fetchActivityFeed(selectedCity,selectedStream)
+    feed = await recoverActivityRead(()=>fetchActivityFeed(selectedCity,selectedStream),error=>console.warn('Activity transient read retry:',activityFailureSummary(error)))
   } catch (err) {
-    console.error('ActivityPage fetch failed:', err)
+    console.error('ActivityPage fetch failed:', activityFailureSummary(err))
     fetchError = true
   }
 
