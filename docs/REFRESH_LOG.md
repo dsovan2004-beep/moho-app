@@ -1,5 +1,14 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 10 night — second large batch COMPLETE / LIVE
+
+Added8providers: RachelAnn limited Manteca pet-care contact; MountainHouseSuzukiStrings; EnPointe; D2M; HollyRochelle; SONdance; AcademyofPerformingArts; TracyJanitorial. Studio offerings explicitly distinguished from travel; Janitorial covers commercial buildings all4cities. RachelAnn has no verified travel area and is excluded from city-verified walker shortlist. Added8events:3GrandTheatreperformances,2MHlibraryprograms,3Mantecalibraryprograms. Lathropholidayleads HELD for primary year/time gaps, not counted.
+
+AnonymousHTTP2008businesses/8checks/8events; applicable4cityNewest/Activity, allproviderdetails,8eventdetails/source links and3cityEvents/Activity accepted. MHActivity firstloadfailed, one refresh recovered; reliabilityissue OPEN, notfixed. Dataonly, no build/deployment. [Full sources, scope, IDs, holds and acceptance](research/night-batch-2026-12-10.md).
+
+NEXT P1: audit patterned legacy education contacts/explicit555placeholders discovered duringdeduplication, with reversible scoped corrections/quarantine; do not prioritize raw listingcount over integrity. P1Activityfailure followup; then primary Lathrop/Manteca sitter/walker travel evidence, culturaldiscovery and fullerrecentchecks route. FB unpublished; photo tasks OPEN, satellite retained; petreporting LIVE. Earlierbatches separate, notcountedagain.
+
+
 ## December 10 — large batch COMPLETE / LIVE: 8 providers + 8 events
 
 Published8distinct website-checked providers: Westland, Scoopy Co, AKU/All Keyed Up, The Lock Doctors, Adams Pool Solutions, Schoolings Lock & Key, Kitty Key and Grasso. Applicable checked city coverage MH6/Tracy7/Lathrop8/Manteca8; overlapping providers, not29businesses. Services scoped to actual source evidence, no new sitter/walker claimed. Published8exact events: MH puppetshow/snowflakecraft/meditation; Tracy stringart/homeschoolmeetup/booksale; LathropDec29storytime; MantecaReindeerGames. Source discrepancies and unknowns retained.
