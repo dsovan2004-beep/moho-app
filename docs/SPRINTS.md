@@ -1,5 +1,14 @@
 # MoHoLocal — SPRINTS.md
 
+## December 10 — large batch COMPLETE / LIVE: 8 providers + 8 events
+
+Published8distinct website-checked providers: Westland, Scoopy Co, AKU/All Keyed Up, The Lock Doctors, Adams Pool Solutions, Schoolings Lock & Key, Kitty Key and Grasso. Applicable checked city coverage MH6/Tracy7/Lathrop8/Manteca8; overlapping providers, not29businesses. Services scoped to actual source evidence, no new sitter/walker claimed. Published8exact events: MH puppetshow/snowflakecraft/meditation; Tracy stringart/homeschoolmeetup/booksale; LathropDec29storytime; MantecaReindeerGames. Source discrepancies and unknowns retained.
+
+Individual duplicate guards and private business history, anonymousHTTP2008businesses/8checks/8events and production applicable DirectoryNewest/Activity, all detail contacts/source links and Events accepted. Data only, no app build/deployment. Discover six-card preview is limited: queue clearer full recent-checks route; not all8asserted there. [Full evidence, IDs and holds](research/large-batch-2026-12-10.md).
+
+Priority sitter/walker gap OPEN: WalkItOut mirror shows2021posts, primaryFacebook inaccessible; not published. Existing AmericanKeyTech/DelSol excluded as duplicates; unreadable Sampa/C&S/Memos held. Next: materially new petcoverage, broader category mix, non-library organizers and full-check discovery affordance. FB unpublished; photo tasks OPEN, satellite retained; petreporting LIVE. Earlier Dec10 batches separate, not counted again.
+
+
 ## December 10 evening — four-city pet-related service and events LIVE
 
 Published one distinct website-checked provider, Loomis Pet Waste Management, explicitly serving all four cities for pet-waste cleanup; no sitting/walking claim. Published four exact events: MH Antarctica book club Dec21; Tracy Family Game Day Dec17; Lathrop Preschool Storytime Dec22; Manteca teen Magic the Gathering Dec22. Contacts/services/cities, exact occurrences and venue details individually checked; unknowns retained, duplicates guarded and private business history saved.
