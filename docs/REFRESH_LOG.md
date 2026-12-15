@@ -1,5 +1,12 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 15 — individual babysitter/nanny offers LIVE
+
+Founder approved individual providers; company registration is not a listing prerequisite. Published3 self-published offers: LorenaH babysitting explicitly Lathrop/Tracy/Manteca; JasminB babysitting+nanny MountainHouse/Tracy; FatimaR nanny Manteca. Exact source/coverage/service checks, no claimed screening/identity/availability verification. Contact through Sitter.com; account/fees may apply, message flow not tested. No photos, child data, home addresses, fabricated phone, outreach or FB publication.
+
+Production city/service/Newest and all-city Activity show the additions; Lorena detail/source/return accepted.3 private audits and exact database read-back pass. Standalone local anonymous REST401 remains a credential-configuration follow-up, not a public browser failure. No app code/build. More direct-contact/corroborated care supply remains OPEN; hold conflicting LittleElm/Lathrop profile. Next focused UI fix: generic Office location label for city-only individual providers. [Evidence](research/individual-care-offers-2026-12-15.md). Photo tasksOPEN/satellite retained; pet reportingLIVE. Tuesday09:00 refresh not marked complete.
+
+
 ## December 15 — babysitting, nanny and daycare discovery
 
 Added separate Babysitters / Nanny care / Daycare service shortcuts and exact search aliases, using existing Education storage/category. Public group Child & family care; city/service filters and SEO stay distinct. Contextual parent referral/facility links, honest website-check scope and same-city daycare alternative. No sitter/daycare/pet-care conflation or screening/availability promises. [Sources and acceptance](research/childcare-discovery-2026-12-15.md).
