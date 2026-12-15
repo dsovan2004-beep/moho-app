@@ -1,5 +1,10 @@
 # MoHoLocal active execution queue
 
+## December 15 — moving and assembly discovery IN RELEASE
+
+Implement4exact shortcuts: Movers(moving), Moving labor only(moving labor), TV mounting, Furniture assembly. Existing checked inventory only, no data changes or new listing counts. Generic assembly not relabeled furniture assembly. Added narrow aliases and transport/labor scope guidance.242regressions,TypeScript,OpenNext PASS; local representative4city mobile390px exact providers/title/canonical/nooverflow PASS. Production acceptance pending. No claim Manteca mover empty-state passed yet; local navigation observed but final empty result not captured. [Release evidence](research/moving-assembly-discovery-2026-12-15.md). FBUNPUBLISHED; photosOPEN. Keep accuracy/Activity priorities; no marketplace drift.
+
+
 ## December 15 — Craigslist four-city gap comparison
 
 Reviewed current Stockton-region services searches for all4city keywords, not every ad/provider. [Evidence and checked inventory matrix](research/craigslist-comparison-2026-12-15.md). Moving,TV/furniture assembly andEV installation already have checked supply but no dedicated shortcuts. Exact-tag gaps: general mobile mechanic/errands/seniorcare all4; roofrepairMH. Zero tags do not prove total inventory absence. Ads are research leads, not verified providers/demand; repeated ads/$1/mixed-city results cannot establish unique supply or availability.

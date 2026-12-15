@@ -50,3 +50,15 @@ test('babysitting, nanny care and daycare stay distinct and use exact resident t
  assert.equal(serviceForCategory('babysitting','Pet Services'),undefined)
  assert.equal(serviceForCategory('daycare','Education')?.tag,'daycare')
 })
+
+
+test('moving transport, labor and installation retain exact service boundaries',()=>{
+ assert.equal(serviceSearchTag('movers'),'moving')
+ assert.equal(serviceSearchTag('moving help only'),'moving labor')
+ assert.equal(serviceSearchTag('loading and unloading'),'moving labor')
+ assert.equal(serviceSearchTag('TV mounting'),'TV mounting')
+ assert.equal(serviceSearchTag('flat pack assembly'),'furniture assembly')
+ for(const query of ['moving help','assembly','installation','truck rental','Panda Moving'])assert.equal(serviceSearchTag(query),undefined)
+ assert.equal(serviceForCategory('moving-labor','Home Services')?.tag,'moving labor')
+ assert.equal(serviceForCategory('moving','Automotive'),undefined)
+})

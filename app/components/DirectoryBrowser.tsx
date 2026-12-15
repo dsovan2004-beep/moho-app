@@ -433,6 +433,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
         </ul>
       </details>}
 
+      {(service?.key === 'moving' || service?.key === 'moving-labor') && <p className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">{service.key === 'moving-labor' ? 'Moving labor covers help such as loading and unloading; a truck or transport is not established by this listing.' : 'Confirm whether the mover provides a truck, transport, packing or loading help for your exact route.'} Confirm dates, total charges and any required credentials directly.</p>}
       <ChildcareGuidance serviceKey={service?.key} city={city} />
       <ShortlistShare city={city} service={service?.key} />
 
