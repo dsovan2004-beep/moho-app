@@ -1,5 +1,14 @@
 # MoHoLocal Product Roadmap
 
+## December 15 early — Google local follow-up and event metadata
+
+Current Search Console confirms all four city pages indexed and sitemap Success/lastreadDec13. Manteca selfcanonical smartphone crawlDec14 observed; MH/Tracy prior crawl dates and URL-level sitemap-discovery processing warnings tracked separately. Current indexing reportDec10 predates latest release. Detailed performance/query evidence private; no traffic geography, booking or ranking attribution inferred. [Evidence and implementation](marketing/google-local-update-2026-12-15.md).
+
+Fixed generic event detail SEO: actual event/city titles, Pacific date/venue descriptions, canonical/OG URL, archived-event wording, nonlocal noindex boundary and shared approved-record read. All239 tests, TypeScript, OpenNext and four-city local normal-browser metadata/archive checks PASS; native production acceptance PENDING.
+
+Published2Tracyevents: EnglishConversationDec18 and Adult/TeenYogaDec19; exact primary occurrence/venue/times, guarded dedupe and anonymousHTTP2002records match. Grasso/ValleyPro deduplicated, inaccessibleAllState lead HELD; no new providers claimed. Next: native/public release acceptance, local nonindexed URL evidence and primary-source provider gaps. FB unpublished; photo tasks OPEN/satellite retained; pet reporting LIVE; merchant/terms/payment gates OPEN. Pre9AM increment does not mark scheduled Tuesday refresh complete.
+
+
 ## December 11 afternoon — checked service coverage markup, sponsorship preflight and 2 providers / 4 events
 
 Published The Pool Table Pros (billiard-table services, not swimming pools) and Ultimate Pools by Fetter (construction/design, not routine cleaning), each explicitly covering all four cities. Four exact 2027 events: MH JuniorRangersJan6, TracyPomPomJan6, MantecaClassicMovieJan9, LathropAMC8Session2Jan26. Two checks/private audits, anonymous2business/2checks/4events HTTP200 and exact fields/coverage/dates match. [Sources and acceptance](research/local-afternoon-batch-2026-12-11.md). No new sitters/walkers, bulk seeds, ratings or image reuse.

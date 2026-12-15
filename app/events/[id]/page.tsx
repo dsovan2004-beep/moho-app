@@ -2,6 +2,8 @@ export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
+import {cache} from 'react'
+import {eventDetailMetadata} from '@/lib/event-metadata'
 import { eventDateParts, isUpcomingEvent } from '@/lib/event-dates'
 import { notFound } from 'next/navigation'
 
@@ -9,7 +11,7 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
-async function getEvent(id: string): Promise<Event | null> {
+const getEvent = cache(async (id: string): Promise<Event | null> => {
   const supabase = getSupabaseClient()
   const { data, error } = await supabase
     .from('events')
@@ -19,6 +21,12 @@ async function getEvent(id: string): Promise<Event | null> {
     .single()
   if (error || !data) return null
   return data as Event
+})
+
+export async function generateMetadata({params}:PageProps) {
+  const {id}=await params
+  const event=await getEvent(id)
+  return event ? eventDetailMetadata(event) : {title:'Event not found | MoHoLocal',robots:{index:false,follow:true}}
 }
 
 const CITY_THEMES: Record<string, { bg: string; badge: string }> = {

@@ -1,0 +1,13 @@
+import type {Metadata} from 'next'
+import type {Event} from './supabase'
+import {RELAUNCH_CITY_NAMES} from './cities'
+import {eventDateParts,isUpcomingEvent} from './event-dates'
+const base='https://www.moholocal.com'
+export function eventDetailMetadata(event:Pick<Event,'id'|'title'|'city'|'start_date'|'end_date'|'location'>,now=new Date()):Metadata {
+ const date=eventDateParts(event.start_date).date
+ const past=!isUpcomingEvent(event,now)
+ const title=`${event.title} — ${event.city} | MoHoLocal`
+ const description=`${past?'Past event':'Event'} in ${event.city} on ${date}${event.location?` at ${event.location}`:''}. Check organizer details for attendance and changes.`
+ const url=`${base}/events/${event.id}`
+ return {title,description,alternates:{canonical:url},...(!RELAUNCH_CITY_NAMES.some(city=>city===event.city)?{robots:{index:false,follow:true}}:{}),openGraph:{title,description,url,type:'website',siteName:'MoHoLocal'},twitter:{card:'summary',title,description}}
+}
