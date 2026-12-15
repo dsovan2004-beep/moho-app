@@ -1,5 +1,10 @@
 # MoHoLocal — SPRINTS.md
 
+## December 15 — moving and assembly discovery LIVE accepted
+
+Native moho-web build2d1ba9f7-836c-4a7c-a139-45adc13e112e succeeded09:53:54UTC; public source00b6d5277fa50d61c68b97aa6ee2cc357844bb20 exact.4production mobile390px representative city/service shortlists show expected exact providers, correct titles and nooverflow. MantecaMovers0 honestempty/recovery accepted, laborproviderexcluded; Mantecalabor detail/contact/returnpreservesservice accepted.242tests/TypeScript/OpenNextPASS. No new editorialrecords/checkdates/availabilityclaims. [Acceptance](research/moving-assembly-discovery-2026-12-15.md). Next: exact primary-source mobilemechanic/roadside/MHroof coverage, legacyaccuracy and actualActivityfailureevidence; stop this accepted discovery batch. FBUNPUBLISHED/photosOPEN/petLIVE. Not fullTuesday09:00refresh.
+
+
 ## December 15 — moving and assembly discovery IN RELEASE
 
 Implement4exact shortcuts: Movers(moving), Moving labor only(moving labor), TV mounting, Furniture assembly. Existing checked inventory only, no data changes or new listing counts. Generic assembly not relabeled furniture assembly. Added narrow aliases and transport/labor scope guidance.242regressions,TypeScript,OpenNext PASS; local representative4city mobile390px exact providers/title/canonical/nooverflow PASS. Production acceptance pending. No claim Manteca mover empty-state passed yet; local navigation observed but final empty result not captured. [Release evidence](research/moving-assembly-discovery-2026-12-15.md). FBUNPUBLISHED; photosOPEN. Keep accuracy/Activity priorities; no marketplace drift.

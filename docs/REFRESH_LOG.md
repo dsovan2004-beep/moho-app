@@ -1,5 +1,10 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 15 — moving and assembly discovery LIVE accepted
+
+Native moho-web build2d1ba9f7-836c-4a7c-a139-45adc13e112e succeeded09:53:54UTC; public source00b6d5277fa50d61c68b97aa6ee2cc357844bb20 exact.4production mobile390px representative city/service shortlists show expected exact providers, correct titles and nooverflow. MantecaMovers0 honestempty/recovery accepted, laborproviderexcluded; Mantecalabor detail/contact/returnpreservesservice accepted.242tests/TypeScript/OpenNextPASS. No new editorialrecords/checkdates/availabilityclaims. [Acceptance](research/moving-assembly-discovery-2026-12-15.md). Next: exact primary-source mobilemechanic/roadside/MHroof coverage, legacyaccuracy and actualActivityfailureevidence; stop this accepted discovery batch. FBUNPUBLISHED/photosOPEN/petLIVE. Not fullTuesday09:00refresh.
+
+
 ## December 15 — accuracy correction / restoration coverage LIVE; Activity investigation
 
 Corrected KumonLathrop official phone/address/exactcenterURL, preserving original approval/creation with private before/after audit. Published2 distinct restoration providers, SERVPROofTracy and TDIUSA, each explicitly naming all4cities; checked contacts/services/coverage, no credential/availability/quality guarantees or imagery reuse.3checks/3privateaudits, database read-back and public details accepted. All4city Directory/Newest and Activity show the additions; LathropActivity shows Kumon as website check, not opening. Data-only, no app build.
