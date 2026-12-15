@@ -1,5 +1,14 @@
 # MoHoLocal active execution queue
 
+## December 15 — babysitting, nanny and daycare discovery
+
+Added separate Babysitters / Nanny care / Daycare service shortcuts and exact search aliases, using existing Education storage/category. Public group Child & family care; city/service filters and SEO stay distinct. Contextual parent referral/facility links, honest website-check scope and same-city daycare alternative. No sitter/daycare/pet-care conflation or screening/availability promises. [Sources and acceptance](research/childcare-discovery-2026-12-15.md).
+
+Published4facility-based daycare providers: HappyFeetMH, TracyKinderCare, JungleJunctionLathrop, KidsAcademyManteca. Each checked only for its own setting/city, not mobile travel.4scoped checks/private audits; anonymousHTTP2004businesses/4checks exact contacts/areas match. No personal/minor profiles, child photos or FB imports. Actual in-home babysitter/nanny supply remains OPEN; zero qualified such additions, personal ads/recruiting leads held rather than fabricated.
+
+All241 regressions, TypeScript, OpenNext and local four-city daycare/empty-sitter separation/mobile390px44px action checks PASS; native production acceptance PENDING. Next: release/public acceptance, primary-backed babysitter/nanny coverage and legacy childcare accuracy audit. FB unpublished; photosOPEN/satellite retained; pet reportingLIVE; payment gatesOPEN. No full scheduled refresh completion claim.
+
+
 ## December 15 early — Google local follow-up and event metadata
 
 Current Search Console confirms all four city pages indexed and sitemap Success/lastreadDec13. Manteca selfcanonical smartphone crawlDec14 observed; MH/Tracy prior crawl dates and URL-level sitemap-discovery processing warnings tracked separately. Current indexing reportDec10 predates latest release. Detailed performance/query evidence private; no traffic geography, booking or ranking attribution inferred. [Evidence and implementation](marketing/google-local-update-2026-12-15.md).

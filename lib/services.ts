@@ -22,6 +22,9 @@ export const SERVICE_CHOICES = [
   { key: 'pet-boarding', label: 'Pet boarding', category: 'Pet Services', tag: 'pet boarding' },
   { key: 'dog-training', label: 'Dog training', category: 'Pet Services', tag: 'dog training' },
   { key: 'dog-walking', label: 'Dog walking', category: 'Pet Services', tag: 'dog walking' },
+  { key: 'babysitting', label: 'Babysitters', category: 'Education', tag: 'babysitting' },
+  { key: 'nanny-care', label: 'Nanny care', category: 'Education', tag: 'nanny care' },
+  { key: 'daycare', label: 'Daycare', category: 'Education', tag: 'daycare' },
 ] as const
 
 export function serviceForCategory(key: string | null | undefined, category: string) {
@@ -45,10 +48,19 @@ const SERVICE_SEARCH_ALIASES:Record<string,readonly string[]> = {
   'dog-training':['dog trainer','dog trainers'],
   landscaping:['landscaper','landscapers'],
   handyman:['handymen'],
+  babysitting:['babysitter','baby sitter','baby sitters','baby sitting'],
+  'nanny-care':['nanny','nannies','nanny services'],
+  daycare:['day care'],
 }
 export function serviceSearchTag(query:string):string|undefined {
   const normalize=(value:string)=>value.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu,' ').replace(/\s+/g,' ').trim()
   const normalized=normalize(query)
   return SERVICE_CHOICES.find(item=>[item.label,item.tag,...(SERVICE_SEARCH_ALIASES[item.key]??[])]
     .some(term=>normalize(term)===normalized))?.tag
+}
+
+// Child care services reuse the existing Education category while retaining
+// exact service types; a daycare must never satisfy an in-home sitter search.
+export function isChildcareService(key:string|undefined) {
+ return key==='babysitting'||key==='nanny-care'||key==='daycare'
 }

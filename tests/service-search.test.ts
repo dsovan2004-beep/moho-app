@@ -40,3 +40,13 @@ test('cleanout and dryer vent discovery preserves exact specialties and category
  assert.equal(serviceForCategory('mobile-auto-detailing','Home Services'),undefined)
  assert.equal(serviceForCategory('trash-can-cleaning','Automotive'),undefined)
  })
+
+test('babysitting, nanny care and daycare stay distinct and use exact resident terms',()=>{
+ for(const q of ['babysitter','Babysitters','baby sitters','baby sitting'])assert.equal(serviceSearchTag(q),'babysitting')
+ for(const q of ['nanny','nannies','Nanny care'])assert.equal(serviceSearchTag(q),'nanny care')
+ for(const q of ['daycare','day care'])assert.equal(serviceSearchTag(q),'daycare')
+ for(const q of ['sitter','child care','pet sitter agency','school pickup'])assert.equal(serviceSearchTag(q),undefined)
+ assert.equal(serviceForCategory('babysitting','Education')?.tag,'babysitting')
+ assert.equal(serviceForCategory('babysitting','Pet Services'),undefined)
+ assert.equal(serviceForCategory('daycare','Education')?.tag,'daycare')
+})

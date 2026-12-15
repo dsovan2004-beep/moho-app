@@ -16,6 +16,7 @@ import { directoryTextSearch, normalizeSearchApostrophes } from '@/lib/directory
 import { businessHref } from '@/lib/business-discovery'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 import DirectoryServices from '@/app/components/DirectoryServices'
+import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import ShortlistShare from '@/app/components/ShortlistShare'
 import DirectoryEmptyState from '@/app/components/DirectoryEmptyState'
 import { regionalDirectoryFilter } from '@/lib/directory-scope'
@@ -432,6 +433,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
         </ul>
       </details>}
 
+      <ChildcareGuidance serviceKey={service?.key} city={city} />
       <ShortlistShare city={city} service={service?.key} />
 
       <div className="flex flex-col lg:flex-row gap-6">
