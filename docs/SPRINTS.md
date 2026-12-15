@@ -1,5 +1,12 @@
 # MoHoLocal — SPRINTS.md
 
+## December 15 — Craigslist four-city gap comparison
+
+Reviewed current Stockton-region services searches for all4city keywords, not every ad/provider. [Evidence and checked inventory matrix](research/craigslist-comparison-2026-12-15.md). Moving,TV/furniture assembly andEV installation already have checked supply but no dedicated shortcuts. Exact-tag gaps: general mobile mechanic/errands/seniorcare all4; roofrepairMH. Zero tags do not prove total inventory absence. Ads are research leads, not verified providers/demand; repeated ads/$1/mixed-city results cannot establish unique supply or availability.
+
+Next bounded discovery batch: moving/labor-only andTV/furniture routes backed by exact checked tags, then qualify mobile mechanic/roadside/MHroof providers. Keep current accuracy/Activity work primary; no marketplace/rebuild drift. No imports/photos/outreach/publication/app changes. FBUNPUBLISHED; photo tasksOPEN; pet reportingLIVE.
+
+
 ## December 15 — accuracy correction / restoration coverage LIVE; Activity investigation
 
 Corrected KumonLathrop official phone/address/exactcenterURL, preserving original approval/creation with private before/after audit. Published2 distinct restoration providers, SERVPROofTracy and TDIUSA, each explicitly naming all4cities; checked contacts/services/coverage, no credential/availability/quality guarantees or imagery reuse.3checks/3privateaudits, database read-back and public details accepted. All4city Directory/Newest and Activity show the additions; LathropActivity shows Kumon as website check, not opening. Data-only, no app build.
