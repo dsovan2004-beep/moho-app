@@ -1,0 +1,14 @@
+-- ALREADY EXECUTED December 15, 2026. Do not rerun.
+-- Scoped corrections: preserve original approval/creation, audit old/new.
+begin;
+do $fix$ declare r jsonb;oldrow jsonb;newrow jsonb;oldchecks jsonb;begin
+for r in select value from jsonb_array_elements('[{"id": "32dbf38e-e897-4aad-a465-09db38fe8e7f", "old_phone": "(209) 858-8006", "phone": "(209) 309-7799", "address": "15132 S Harlan Road, Lathrop, CA 95330", "url": "https://www.kumon.com/Lathrop", "city": "Lathrop", "description": "Kumon Math & Reading center in Lathrop offering math and reading programs at 15132 S Harlan Road. Official center phone is (209) 309-7799. Confirm program fit, ages, fees, schedule and assessment arrangements with the center. This is a center location, not mobile tutoring or childcare.", "extra": "Official exact Lathrop center page identifies phone2093097799 and15132SHarlanRoad, replacing the legacy phone/address and generic brand URL. No travel coverage, virtual availability, academic results or childcare service inferred."}]'::jsonb) loop
+select to_jsonb(b) into oldrow from businesses b where id=(r->>'id')::uuid and status='approved' and phone=r->>'old_phone' and claimed=false for update;
+if oldrow is null then raise exception 'Expected current record changed: %',r->>'id';end if;
+select coalesce(jsonb_agg(to_jsonb(c)),'[]') into oldchecks from listing_checks c where business_id=(r->>'id')::uuid;
+update businesses set phone=r->>'phone',address=r->>'address',website=r->>'url',description=r->>'description',source_url=r->>'url',verification_source='first_party_website_desk_check',needs_review=false where id=(r->>'id')::uuid;
+insert into listing_checks(business_id,source_url,checked_fields,service_areas,service_tags,scope_note)values((r->>'id')::uuid,r->>'url',array['institution identity','main phone','office/campus address','official website','contact scope'],array[r->>'city'],array['math and reading programs'],'Official center website information checked December15,2026. '||(r->>'extra')||' City identifies office/campus location only, not attendance boundaries, enrollment eligibility or mobile coverage. No student/staff personal records, school quality/rating, accreditation, available places, current office hours or owner confirmation validated. Original approval/creation retained.');
+select to_jsonb(b) into newrow from businesses b where id=(r->>'id')::uuid;
+insert into directory_private.listing_corrections(business_id,previous_values,applied_values,reason,source_reference)values((r->>'id')::uuid,oldrow||jsonb_build_object('listing_checks',oldchecks),newrow||jsonb_build_object('checked_fields',array['institution identity','main phone','office/campus address','official website','contact scope']),'December15 legacy education contact correction against current official source; not a new listing',r->>'url');
+end loop;end $fix$;
+commit;

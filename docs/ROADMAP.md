@@ -1,5 +1,12 @@
 # MoHoLocal Product Roadmap
 
+## December 15 — accuracy correction / restoration coverage LIVE; Activity investigation
+
+Corrected KumonLathrop official phone/address/exactcenterURL, preserving original approval/creation with private before/after audit. Published2 distinct restoration providers, SERVPROofTracy and TDIUSA, each explicitly naming all4cities; checked contacts/services/coverage, no credential/availability/quality guarantees or imagery reuse.3checks/3privateaudits, database read-back and public details accepted. All4city Directory/Newest and Activity show the additions; LathropActivity shows Kumon as website check, not opening. Data-only, no app build.
+
+Activity current4city feeds PASS; bounded Supabase endpoint log aggregates show no5xx in inspected08:00–09:42UTC window, but cannot attribute every request or historical cause. Wrangler tail returned no confirmed attachment/evidence and stopped. Root cause OPEN, no speculative code fix. Next: actual failed request stage/status/code correlation; remaining legacy contact audits and underserved direct-contact service supply. [Evidence](research/accuracy-activity-coverage-2026-12-15.md). Local anonymous read-back credential follow-up remains open; public browser read-back passed. FBUNPUBLISHED; photosOPEN/satellite retained; pet reportingLIVE. Not completion of Tuesday09:00 refresh.
+
+
 ## December 15 — individual babysitter/nanny offers LIVE
 
 Founder approved individual providers; company registration is not a listing prerequisite. Published3 self-published offers: LorenaH babysitting explicitly Lathrop/Tracy/Manteca; JasminB babysitting+nanny MountainHouse/Tracy; FatimaR nanny Manteca. Exact source/coverage/service checks, no claimed screening/identity/availability verification. Contact through Sitter.com; account/fees may apply, message flow not tested. No photos, child data, home addresses, fabricated phone, outreach or FB publication.
