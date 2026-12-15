@@ -486,7 +486,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
             )}
             <InfoRow
               icon="🏙️"
-              label="Office location"
+              label="City / base"
               value={`${officeEmoji} ${biz.city === 'Service area only' ? 'Office location not listed' : `${biz.city}, CA`}`}
             />
             <InfoRow

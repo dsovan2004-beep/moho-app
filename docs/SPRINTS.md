@@ -1,5 +1,28 @@
 # MoHoLocal — SPRINTS.md
 
+## Current execution queue — December 15 morning
+
+This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
+
+| Priority / item | Status and next acceptance |
+|---|---|
+| Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
+| Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
+| Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
+| Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
+| Mobile mechanic / roof / EV shortcuts and base label | IN RELEASE; complete app regression/build/localbrowser/native/source/production acceptance |
+| Activity reliability root cause | OPEN; capture actual failing request stage/status/code and correlated Worker evidence; current healthy loads do not close it |
+| Legacy listing accuracy / provider depth | NEXT continuous queue; audit individual identities/contacts, add supported underserved supply, no bulk verification |
+| Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
+| Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
+| Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
+| Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
+
+FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
+
+## Historical delivery entries
+
+
 ## December 15 — moving and assembly discovery LIVE accepted
 
 Native moho-web build2d1ba9f7-836c-4a7c-a139-45adc13e112e succeeded09:53:54UTC; public source00b6d5277fa50d61c68b97aa6ee2cc357844bb20 exact.4production mobile390px representative city/service shortlists show expected exact providers, correct titles and nooverflow. MantecaMovers0 honestempty/recovery accepted, laborproviderexcluded; Mantecalabor detail/contact/returnpreservesservice accepted.242tests/TypeScript/OpenNextPASS. No new editorialrecords/checkdates/availabilityclaims. [Acceptance](research/moving-assembly-discovery-2026-12-15.md). Next: exact primary-source mobilemechanic/roadside/MHroof coverage, legacyaccuracy and actualActivityfailureevidence; stop this accepted discovery batch. FBUNPUBLISHED/photosOPEN/petLIVE. Not fullTuesday09:00refresh.

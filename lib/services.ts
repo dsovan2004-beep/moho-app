@@ -4,6 +4,8 @@ export const SERVICE_CHOICES = [
   { key: 'tv-mounting', label: 'TV mounting', category: 'Home Services', tag: 'TV mounting' },
   { key: 'furniture-assembly', label: 'Furniture assembly', category: 'Home Services', tag: 'furniture assembly' },
   { key: 'handyman', label: 'Handyman & small repairs', category: 'Home Services', tag: 'handyman' },
+  { key: 'roof-repair', label: 'Roof repair', category: 'Home Services', tag: 'roof repair' },
+  { key: 'ev-charger-installation', label: 'EV charger installation', category: 'Home Services', tag: 'EV charger installation' },
   { key: 'garage-door-repair', label: 'Garage door repair', category: 'Home Services', tag: 'garage door repair' },
   { key: 'heating-air-conditioning', label: 'Heating & air conditioning', category: 'Home Services', tag: 'heating and air conditioning' },
   { key: 'electrical-services', label: 'Electrical services', category: 'Home Services', tag: 'electrical services' },
@@ -20,6 +22,7 @@ export const SERVICE_CHOICES = [
   { key: 'landscaping', label: 'Landscaping & yard care', category: 'Home Services', tag: 'landscaping' },
   { key: 'solar-bird-exclusion', label: 'Solar bird exclusion', category: 'Home Services', tag: 'solar bird exclusion' },
   { key: 'holiday-light-installation', label: 'Holiday light installation', category: 'Home Services', tag: 'holiday light installation' },
+  { key: 'mobile-mechanic', label: 'Mobile car mechanic', category: 'Automotive', tag: 'mobile mechanic' },
   { key: 'mobile-auto-detailing', label: 'Mobile auto detailing', category: 'Automotive', tag: 'mobile auto detailing' },
   { key: 'mobile-dog-grooming', label: 'Mobile dog grooming', category: 'Pet Services', tag: 'mobile dog grooming' },
   { key: 'pet-sitting', label: 'Pet sitting', category: 'Pet Services', tag: 'pet sitting' },
@@ -38,6 +41,9 @@ export function serviceForCategory(key: string | null | undefined, category: str
 // Exact resident job terms only; ambiguous words and company names stay text searches.
 const SERVICE_SEARCH_ALIASES:Record<string,readonly string[]> = {
   'mobile-auto-detailing':['mobile car detailing'],
+  'mobile-mechanic':['mobile auto repair','mobile car repair'],
+  'roof-repair':['roof leak repair'],
+  'ev-charger-installation':['ev charger install'],
   'trash-can-cleaning':['trash bin cleaning','bin cleaning','garbage can cleaning'],
   'gutter-cleaning':['gutter cleaners'],
   'pressure-washing':['pressure wash'],

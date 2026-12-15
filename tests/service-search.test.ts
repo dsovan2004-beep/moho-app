@@ -62,3 +62,13 @@ test('moving transport, labor and installation retain exact service boundaries',
  assert.equal(serviceForCategory('moving-labor','Home Services')?.tag,'moving labor')
  assert.equal(serviceForCategory('moving','Automotive'),undefined)
 })
+
+
+test('repair shortcuts separate passenger cars, roofing and EV installation from related trades',()=>{
+ for(const query of ['mobile mechanic','mobile car mechanic','mobile auto repair'])assert.equal(serviceSearchTag(query),'mobile mechanic')
+ assert.equal(serviceSearchTag('roof leak repair'),'roof repair')
+ assert.equal(serviceSearchTag('EV charger install'),'EV charger installation')
+ for(const query of ['mechanic','mobile diesel repair','RV repair','roadside assistance','roof cleaning','EV repair'])assert.equal(serviceSearchTag(query),undefined)
+ assert.equal(serviceForCategory('mobile-mechanic','Automotive')?.tag,'mobile mechanic')
+ assert.equal(serviceForCategory('mobile-mechanic','Home Services'),undefined)
+})
