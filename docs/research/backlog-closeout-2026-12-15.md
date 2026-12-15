@@ -30,3 +30,11 @@ All243 regressions, TypeScript and OpenNext PASS. Local390px normal-browser pass
 3. Near-term event/opening freshness, separate09:00cycle.
 4. Genuine resident outcomes and indexedlocal search usefulness; merchant/finalterms/payment evidence before sponsorship activation.
 5. Existingphoto date/location/reuse and physicaldevice QA stay explicit. No wholebacklogcompletion claim or newpetpilot gate.
+
+## Final release acceptance — LIVE
+
+Native Workers Builds moho-web **d6750f6e-4d56-485d-b5d5-4a969d78d688** succeeded December15 **15:59:33UTC (07:59:33Pacific)**. Public build-info exact source **49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf**. All243regressions,TypeScript/OpenNext accepted beforepush. No changes aftertests except operatingdocs.
+
+Production normal-browser390px passenger-car service all4cities:1exact provider each,0heavyprovider, correctcitytitle/canonical and nohorizontaloverflow. Roofrepairall4:MH1,Tracy2,Lathrop2,Manteca2, Eaglepresent each. TracyEV3/nooverflow. Passengerlisting detail City/base and returnManteca+mobilemechanic retained. Contact/source previouslyaccepted thisincrement; no call sent. Not entireEV4citymanualgrid or physicalphone test. Viewport restored/tabsclosed/localpreview+testPGstopped.
+
+Current queue now separates closed increments from continuous or evidence-dependent work. Closed: mobilepassengerfirstcoverage, EHSroofservicecorrection, explicitrepairdiscovery, misleadingbase-label item and scopedanonymousreadbacktooling. Activity historicalcause remainsOPEN despite successfulcurrentfeeds; moreproviderdepth/legacycontactaudits,eventsfreshness,photos,physicaldeviceQAandmerchantgates remain accuratelyopen. Wholebacklog not declaredcomplete. FBUNPUBLISHED;photo tasksOPEN;petreportingLIVE. SeparateTuesday09:00freshness not markedcomplete by thisearlyincrement.

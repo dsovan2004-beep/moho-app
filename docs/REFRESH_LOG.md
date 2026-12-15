@@ -1,5 +1,14 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 15 morning — repair coverage and backlog closeout LIVE
+
+Published2individually checked mobile repair contacts: passenger-car site explicitlyall4cities; heavy-equipment/diesel operator onlyTracy/Lathrop/Manteca(currentpage lacksMH). CorrectedexistingEagle roofrepair/gutterrepair/replacement service evidenceall4; preservedoriginalapproval/creation, no duplicatebusiness.3checks/3newprivateaudits; anonymousHTTP200 exact3business/3checks and fourcityNewest/Activity/details accepted. Scope websiteinformation only, no owner/credential/availability guarantee, imagery or fabricatedengagement.
+
+Closedanonymousreadbacktooling with existingenabledpublicconfiguration/explicitpermittedcolumns; earliercaregiver3recordreadback alsoPASS. No securitygrant/RLS/productionkeychange. Addedexactmobilecarmechanic/roofrepair/EVshortcuts andCity/base label.243tests/TypeScript/OpenNext/local390pxPASS. Nativebuildd6750f6e success07:59:33Pacific, exactpublicsource49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf. Production4citypassenger/roof,TracyEV,base-label/contactreturn accepted. [Fullscope/evidence](research/backlog-closeout-2026-12-15.md).
+
+Backlog/roadmap/sprint nowcurrentstatusqueue plushistoricalentries; completedreleasesnotreopenedbyoldpendingnotes. Activityhistoricalrootcause,continuouscoverage/legacyaudits/photos/merchantandrealoutcomegaps remainOPEN. FBUNPUBLISHED;photo tasksOPEN/satellite retained;petLIVE. Pre09:00increment, notfullTuesdayfreshnesscompletion.
+
+
 ## December 15 — moving and assembly discovery LIVE accepted
 
 Native moho-web build2d1ba9f7-836c-4a7c-a139-45adc13e112e succeeded09:53:54UTC; public source00b6d5277fa50d61c68b97aa6ee2cc357844bb20 exact.4production mobile390px representative city/service shortlists show expected exact providers, correct titles and nooverflow. MantecaMovers0 honestempty/recovery accepted, laborproviderexcluded; Mantecalabor detail/contact/returnpreservesservice accepted.242tests/TypeScript/OpenNextPASS. No new editorialrecords/checkdates/availabilityclaims. [Acceptance](research/moving-assembly-discovery-2026-12-15.md). Next: exact primary-source mobilemechanic/roadside/MHroof coverage, legacyaccuracy and actualActivityfailureevidence; stop this accepted discovery batch. FBUNPUBLISHED/photosOPEN/petLIVE. Not fullTuesday09:00refresh.

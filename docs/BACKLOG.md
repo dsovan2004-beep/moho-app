@@ -10,7 +10,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
-| Mobile mechanic / roof / EV shortcuts and base label | IN RELEASE; complete app regression/build/localbrowser/native/source/production acceptance |
+| Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
 | Activity reliability root cause | OPEN; capture actual failing request stage/status/code and correlated Worker evidence; current healthy loads do not close it |
 | Legacy listing accuracy / provider depth | NEXT continuous queue; audit individual identities/contacts, add supported underserved supply, no bulk verification |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
