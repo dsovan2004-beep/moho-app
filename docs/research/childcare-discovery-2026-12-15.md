@@ -31,3 +31,11 @@ Independent babysitting/nanny supply across all four cities remains OPEN; zero s
 All241 tests, TypeScript and OpenNext build pass. Local normal-browser daycare discovery accepted for all four cities. MountainHouse babysitting and Manteca nanny empty shortlists are honest, with no daycare leakage and with referral/broaden options. Mobile390px: no horizontal overflow; three parent/resource actions44px high; clicked daycare alternative retained MountainHouse and displayed HappyFeet. Shared metadata produces actual city/care-specific titles. Native release/public UI acceptance PENDING at this revision. Public data publication itself does not require an app build; build is for the new discovery UI.
 
 FB unpublished; photo tasks OPEN/labeled satellite retained; pet reporting LIVE. No events, paid placements, revenue, permissions expansion or messages added. Sponsorship merchant/terms/payment gates remain OPEN. This scoped pre9AM increment does not complete the scheduled Tuesday refresh.
+
+## Editorial production acceptance
+
+All four detail pages accepted: public phone/tel routes, official links, care setting, exact one-city checks and tags visible. Education/Newest in each city shows the respective new provider; all four Activity feeds show their real publication with no visible loading error in these samples. No phone calls, bookings, child information or credentials checked by these UI observations. Native buildaa9141cc is in progress; new service shortcut production acceptance pending.
+
+## Final production acceptance
+
+Native moho-web build aa9141cc-91c2-471c-948e-7e9b8bd392ca succeeded December15 at09:31:05UTC (1:31:05AM Pacific). Public build-info.json matches exact source25e9cc2d66a8d90798eb93aa486eb6838165c1e4. Live four-city daycare shortlists display the respective new provider, Child & family care shortcuts, scoped guidance and exact city/service canonical. Live MountainHouse babysitting and Manteca nanny-care shortlists correctly have no providers and no daycare leakage, with referral resources. Production390px no horizontal overflow, three44px resource actions and clicked same-city daycare recovery to HappyFeet accepted. No booked sitter, background screening, license, seat availability or Google indexing claim.

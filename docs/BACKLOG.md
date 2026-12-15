@@ -6,7 +6,7 @@ Added separate Babysitters / Nanny care / Daycare service shortcuts and exact se
 
 Published4facility-based daycare providers: HappyFeetMH, TracyKinderCare, JungleJunctionLathrop, KidsAcademyManteca. Each checked only for its own setting/city, not mobile travel.4scoped checks/private audits; anonymousHTTP2004businesses/4checks exact contacts/areas match. No personal/minor profiles, child photos or FB imports. Actual in-home babysitter/nanny supply remains OPEN; zero qualified such additions, personal ads/recruiting leads held rather than fabricated.
 
-All241 regressions, TypeScript, OpenNext and local four-city daycare/empty-sitter separation/mobile390px44px action checks PASS; native production acceptance PENDING. Next: release/public acceptance, primary-backed babysitter/nanny coverage and legacy childcare accuracy audit. FB unpublished; photosOPEN/satellite retained; pet reportingLIVE; payment gatesOPEN. No full scheduled refresh completion claim.
+All241 regressions, TypeScript, OpenNext and local four-city daycare/empty-sitter separation/mobile390px44px action checks PASS; native production accepted: buildaa9141cc succeeded, public source25e9cc2d66a8d90798eb93aa486eb6838165c1e4 matches; live four-city daycare/separate empty babysitter+nanny/mobile recovery checks PASS. Next: primary-backed babysitter/nanny coverage and legacy childcare accuracy audit. Sitter/nanny supply remains OPEN despite the completed discovery release. FB unpublished; photosOPEN/satellite retained; pet reportingLIVE; payment gatesOPEN. No full scheduled refresh completion claim.
 
 
 ## December 15 early — Google local follow-up and event metadata
