@@ -1,0 +1,6 @@
+-- ALREADY EXECUTED December15, 2026. Do not rerun.
+begin;
+do $$ declare n int;begin
+update events set title='Tween Random Fandom: Clay Ornaments',description='Holiday clay-ornament craft meetup for ages 8–13 at Lathrop Branch Library on December 17, 2026, 4–5 PM Pacific. Online registration is required. At the December 15 website check, the organizer displayed the reserved places as full and offered a waitlist; this is a dated observation, not a current seat or waitlist guarantee. Check the organizer page before making plans. Date, times, venue, ages and registration rule rechecked; no photos reused.',source_url='https://www.ssjcpl.org/events-services/events-calendar/lathrop/tween-random-fandom-clay-ornaments?id=1797552000-250240' where id='5acc675a-7284-43fe-aaf3-7a045530fc20' and description='Holiday clay-ornament craft meetup for ages 8–13 at Lathrop library, December 17, 2026, 4–5 PM Pacific. The official page requires online registration and says registration opens December 1. Exact date, time, venue, age range and registration rule checked November 23, 2026. This is not a walk-in guarantee; use the library’s current page for booking, supplies and capacity updates. No event images reused.' and status='approved';
+get diagnostics n=row_count;if n<>1 then raise exception 'Correction state changed';end if;end $$;
+commit;

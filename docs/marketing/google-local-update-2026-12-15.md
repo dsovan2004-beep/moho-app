@@ -25,3 +25,19 @@ Guarded exact city/start/source/title duplicates checked; 2approved events inser
 Provider leads Grasso and ValleyPro already exist, deduplicated; no fake new listings or artificial recheck dates. AllStateAirDuct primary page inaccessible to research tool, held; no phone, coverage, availability or quality guessed. Independent Lathrop/Manteca sitter/walker gap remains open.
 
 Facebook unpublished; photo tasks OPEN, labeled satellite retained. Pet reporting LIVE. Sponsorship enquiry and inactive placement controls retained; merchant payment/refund path, final terms and genuine buyer/payment remain open. No messages, payments, new accounts/access or outreach. This pre-9AM scoped increment does not complete the Tuesday9AM freshness period.
+
+## Editorial production acceptance
+
+Both new Tracy detail pages show exact Pacific start/end dates, Wadsworth Room address and primary organizer hrefs. Tracy Activity shows both genuine approved events with no visible loading error in this sample. No attendance or contact outcome invented. No new provider qualified in this pass; duplicate/held decisions are not additions. Native buildd3b375bf is in progress; app acceptance remains pending.
+
+## Four-city near-term source recheck
+
+Rechecked organizer details for [MH Fratello Marionettes Dec15](https://www.ssjcpl.org/events-services/events-calendar/mountain-house/fratello-marionettes-north-pole-review-puppet-show!-all-ages?id=1797377400-249596), [Tracy Tech Teardown Dec15](https://www.ssjcpl.org/events-services/events-calendar/tracy/december-2026/tech-teardown?id=1797379200-248739), [Lathrop Clay Ornaments Dec17](https://www.ssjcpl.org/events-services/events-calendar/lathrop/tween-random-fandom-clay-ornaments?id=1797552000-250240) and [Manteca Reindeer Games Dec16](https://www.ssjcpl.org/events-services/events-calendar/manteca-branch/reindeer-games-ages-4-12?id=1797465600-249846). Dates/times/venues/audience remain consistent with the three MH/Tracy/Manteca stored records; no fabricated new rows or recheck timestamps for unchanged records. Manteca heading/body age discrepancy remains accurately disclosed in its existing description.
+
+Lathrop organizer now displays reserved spots full with a waitlist and explicitly requires online registration for ages8–13. Corrected title to Tween Random Fandom, canonical organizer href and description to a dated December15 observation, not live availability. Start/end/city/venue/approval remain unchanged. Guarded exact-before-value SQL ALREADY EXECUTED once, anonymousHTTP200 exact title/description/source readback accepted; private before/after/state history .private-refresh/2026-12-15-lathrop-event-correction.json mode0600, not Git. Production page shows the notice. No registration, email, purchase or private registrant data accessed/imported.
+
+## Final production release acceptance
+
+Native moho-web build d3b375bf-1c26-462d-8e2b-0bb4f1e0e576 succeeded December15 at09:00:02UTC (1:00:02AM Pacific). Public build-info.json matches exact source29258a60c52d53efcb050756301d86a33990b8d5. Production normal-browser checks accepted actual event/city titles, Pacific dates/venues, stable canonical/OG URLs for sampled Tracy/Lathrop/Manteca pages and archived MountainHouse event. Lathrop correction page displays its dated full-place/waitlist notice. This confirms deployment, not Google recrawl of new metadata, rankings or shared Facebook posts.
+
+Next local SEO work: inspect representative submitted local URLs among exclusion reasons before changing anything; event-calendar filter metadata remains a separately reviewable follow-up. Main sitemap success and URL-level temporary discovery errors are distinct. Sponsorship merchant/terms/payment gates unchanged. Photo tasks remain OPEN, FB unpublished; no full scheduled Tuesday9AM refresh completion.
