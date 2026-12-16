@@ -1,6 +1,6 @@
 # MoHoLocal — SPRINTS.md
 
-## Current execution queue — December 15 morning
+## Current execution queue — December 15 evening
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
@@ -12,7 +12,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
 | Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
 | Activity reliability root cause | OPEN; capture actual failing request stage/status/code and correlated Worker evidence; current healthy loads do not close it |
-| Legacy listing accuracy / provider depth | NEXT continuous queue; audit individual identities/contacts, add supported underserved supply, no bulk verification |
+| Legacy listing accuracy / provider depth | Evening batch CLOSED:2center corrections,2reversible holds,2newhomecare providers all4cities; continue individual legacy audits and underserved supply |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
 | Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
@@ -21,6 +21,13 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 15 evening — legacy audit / home-care coverage LIVE and FB follow-up
+
+Published2website-checkednonmedicalhomecareprovidersAEA/Legacy, each explicitlyall4cities. Corrected2legacycentercontacts(CodeNinjasTracy,SylvanManteca); put2unsupportedLathropbranchrecordsintoreversiblependingreview, no closureclaim.6privateaudits/4publicchecks; anonymousHTTP2004publicbusiness/4checks and2heldrecordsnotexposed. All4cityDirectoryNewest/Activitynewproviders and4detailcontactlinks accepted. Data-only,noappbuild. [Sources/scope/acceptance](research/evening-audit-2026-12-15.md).
+
+Activitybounded24hlogreview finds401/406responsesbutnoattributableActivityfailure/rootcause; current4cityfeedspass. KeepOPEN, requirefailedrequeststage/status/Workertrace. FBactualread-onlyMH/Tracyselectedposts/replies: exactjobscope/customerexperience/contactfragmentation; openedreplies1y, historicalTracypostrevisitnotnewdemand. [Aggregatefindings](research/fb-resident-needs-2026-12-15-evening.md). Queuedate-boundedLathrop/Mantecaresearch andprimaryservicecapabilities; no privateimports/photos/outreach. FBUNPUBLISHED;photosOPEN;petLIVE. Nofullscheduled09:00refreshcompletionclaim.
+
 
 
 ## December 15 — moving and assembly discovery LIVE accepted

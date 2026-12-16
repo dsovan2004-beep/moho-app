@@ -1,5 +1,12 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 15 evening — legacy audit / home-care coverage LIVE and FB follow-up
+
+Published2website-checkednonmedicalhomecareprovidersAEA/Legacy, each explicitlyall4cities. Corrected2legacycentercontacts(CodeNinjasTracy,SylvanManteca); put2unsupportedLathropbranchrecordsintoreversiblependingreview, no closureclaim.6privateaudits/4publicchecks; anonymousHTTP2004publicbusiness/4checks and2heldrecordsnotexposed. All4cityDirectoryNewest/Activitynewproviders and4detailcontactlinks accepted. Data-only,noappbuild. [Sources/scope/acceptance](research/evening-audit-2026-12-15.md).
+
+Activitybounded24hlogreview finds401/406responsesbutnoattributableActivityfailure/rootcause; current4cityfeedspass. KeepOPEN, requirefailedrequeststage/status/Workertrace. FBactualread-onlyMH/Tracyselectedposts/replies: exactjobscope/customerexperience/contactfragmentation; openedreplies1y, historicalTracypostrevisitnotnewdemand. [Aggregatefindings](research/fb-resident-needs-2026-12-15-evening.md). Queuedate-boundedLathrop/Mantecaresearch andprimaryservicecapabilities; no privateimports/photos/outreach. FBUNPUBLISHED;photosOPEN;petLIVE. Nofullscheduled09:00refreshcompletionclaim.
+
+
 ## December 15 morning — repair coverage and backlog closeout LIVE
 
 Published2individually checked mobile repair contacts: passenger-car site explicitlyall4cities; heavy-equipment/diesel operator onlyTracy/Lathrop/Manteca(currentpage lacksMH). CorrectedexistingEagle roofrepair/gutterrepair/replacement service evidenceall4; preservedoriginalapproval/creation, no duplicatebusiness.3checks/3newprivateaudits; anonymousHTTP200 exact3business/3checks and fourcityNewest/Activity/details accepted. Scope websiteinformation only, no owner/credential/availability guarantee, imagery or fabricatedengagement.
