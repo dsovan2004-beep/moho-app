@@ -121,7 +121,8 @@ function BusinessCard({ biz, activeCategory, city, service, returnTo, showApprov
       <div className="flex-1 min-w-0">
         {/* Resident name first; owner actions follow contact details */}
         <div className="flex items-start justify-between gap-2">
-          <Link href={businessHref(biz.id, city, service, returnTo)} className="min-w-0 min-h-11 flex flex-1 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <Link href={businessHref(biz.id, city, service, returnTo)} className="min-w-0 min-h-11 flex flex-1 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+            <span aria-hidden="true" className="sm:hidden flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f0f4ec] text-2xl">{getCategoryEmoji(biz.category)}</span>
             <h3 className="font-bold text-gray-900 group-hover:text-blue-700 transition leading-snug break-words">
               {biz.name}
             </h3>
@@ -151,9 +152,9 @@ function BusinessCard({ biz, activeCategory, city, service, returnTo, showApprov
         </div>
 
         {showApprovalDate && <p className="mt-2 text-xs text-slate-600">{biz.verified_at ? `Recorded approval · ${checkDate(biz.verified_at)}` : `Record created · ${checkDate(biz.created_at)} (approval date unavailable)`}</p>}
-        <ListingEvidence check={biz.listing_checks} />
+        <ListingEvidence check={biz.listing_checks} compact />
 
-        <BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} />
+        <BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} compact />
         <div className="mt-2 flex flex-wrap gap-x-4 border-t border-slate-100 pt-1">
           <Link href={`/report-listing/${biz.id}?${new URLSearchParams({city})}`} aria-label={`Suggest a correction for ${biz.name}`} className="inline-flex min-h-11 items-center text-xs font-semibold text-slate-600 underline underline-offset-4 hover:text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">Suggest a correction</Link>
           {!biz.claimed && <Link href={`/claim-listing/${biz.id}`} aria-label={`Claim listing for ${biz.name}`} className="inline-flex min-h-11 items-center text-xs font-semibold text-slate-600 underline underline-offset-4 hover:text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">Own this business? Claim listing</Link>}
@@ -347,10 +348,10 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const hasMore = businesses.length < total
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+      <div className="mb-4 sm:mb-6">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 break-words">{service ? `${service.label}${city === 'All Cities' ? ' across our four cities' : ` in ${city}`}` : 'Find your local help'}</h1>
-        <p className="text-gray-500 mt-1">Find local help in Mountain House, Tracy, Lathrop and Manteca. Confirm the exact service area with each business.</p>
+        <p className="text-sm sm:text-base text-gray-500 mt-1">Find services across our four cities. Confirm your exact job and service address directly.</p>
       </div>
 
       {loadError && <p role="alert" className="mb-5 bg-amber-50 border border-amber-300 p-4 rounded-xl">We couldn't load these listings. <button onClick={() => fetchPage(0, true)} className="inline-flex min-h-11 items-center font-bold underline">Try again</button></p>}
@@ -380,42 +381,33 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           </button>
         </form>
 
-        {/* All relaunch cities remain visible without sideways scrolling. */}
-        <nav aria-label="Filter by city" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          {CITIES.map((c) => (
-            <Link
-              key={c}
-              href={filterUrl(c, category)}
-              aria-current={city === c ? 'page' : undefined}
-              className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border px-3 py-2 text-sm font-semibold text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 ${
-                c === 'All Cities' ? 'col-span-2 ' : ''
-              }${city === c
-                ? 'bg-blue-700 text-white border-blue-700'
-                : 'bg-white text-gray-700 border-gray-200 hover:border-blue-300'
-              }`}
-            >
-              {city === c && <span aria-hidden="true">✓</span>}
-              {c === 'All Cities' ? 'All four cities' : c}
-            </Link>
-          ))}
-        </nav>
-
-        <div>
-          <label htmlFor="mobile-directory-category" className="mb-1 block text-sm font-semibold text-slate-700">Category</label>
-          <select id="mobile-directory-category" value={category} onChange={event=>router.push(filterUrl(city,event.target.value))} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
-            {!CATEGORIES.some(item=>item.key===category) && <option value={category}>{category}</option>}
-            {CATEGORIES.map(({key,emoji})=><option key={key} value={key}>{emoji} {key === 'All' ? 'All categories' : key}</option>)}
-          </select>
-        </div>
-      </div>
-
-      <div className="lg:hidden mb-4 flex flex-wrap items-center gap-2">
-        {query ? <p className="text-sm text-slate-600">Sorted by search relevance</p> : <>
-          <label htmlFor="mobile-directory-sort" className="text-sm font-semibold text-slate-700">Sort results</label>
-          <select id="mobile-directory-sort" value={SORT_OPTIONS.some(option=>option.value===sortBy) ? sortBy : 'rating'} onChange={event=>router.push(sortUrl(event.target.value))} className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
-            {SORT_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
-          </select>
-        </>}
+        <details className="rounded-xl border border-slate-200 bg-white px-3">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">
+            Filters · {city === 'All Cities' ? 'All four cities' : city}{category !== 'All' ? ` · ${category}` : ''}{!query && sortBy === 'newest' ? ' · Newest' : ''}
+          </summary>
+          <div className="space-y-3 border-t border-slate-100 py-3">
+            <div>
+              <label htmlFor="mobile-directory-city" className="mb-1 block text-sm font-semibold text-slate-700">City served</label>
+              <select id="mobile-directory-city" value={city} onChange={event=>router.push(filterUrl(event.target.value,category))} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
+                {!CITIES.includes(city as typeof CITIES[number]) && <option value={city}>{city}</option>}
+                {CITIES.map(c=><option key={c} value={c}>{c === 'All Cities' ? 'All four cities' : c}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="mobile-directory-category" className="mb-1 block text-sm font-semibold text-slate-700">Category</label>
+              <select id="mobile-directory-category" value={category} onChange={event=>router.push(filterUrl(city,event.target.value))} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
+                {!CATEGORIES.some(item=>item.key===category) && <option value={category}>{category}</option>}
+                {CATEGORIES.map(({key,emoji})=><option key={key} value={key}>{emoji} {key === 'All' ? 'All categories' : key}</option>)}
+              </select>
+            </div>
+            {query ? <p className="text-sm text-slate-600">Sorted by search relevance</p> : <div>
+              <label htmlFor="mobile-directory-sort" className="mb-1 block text-sm font-semibold text-slate-700">Sort results</label>
+              <select id="mobile-directory-sort" value={SORT_OPTIONS.some(option=>option.value===sortBy) ? sortBy : 'rating'} onChange={event=>router.push(sortUrl(event.target.value))} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
+                {SORT_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </div>}
+          </div>
+        </details>
       </div>
 
       {!query && sortBy === 'newest' && <p className="mb-4 text-sm text-slate-600">Newest uses recorded approval dates. Legacy listings without that date follow by record creation date. A website recheck does not change this order.</p>}
@@ -435,7 +427,6 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
 
       {(service?.key === 'moving' || service?.key === 'moving-labor') && <p className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">{service.key === 'moving-labor' ? 'Moving labor covers help such as loading and unloading; a truck or transport is not established by this listing.' : 'Confirm whether the mover provides a truck, transport, packing or loading help for your exact route.'} Confirm dates, total charges and any required credentials directly.</p>}
       <ChildcareGuidance serviceKey={service?.key} city={city} />
-      <ShortlistShare city={city} service={service?.key} />
 
       <div className="flex flex-col lg:flex-row gap-6">
 
@@ -537,7 +528,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
 
           {/* Active filter chips */}
           {(city !== 'All Cities' || category !== 'All' || service || query) && (
-            <div className="flex flex-wrap gap-2 mb-3">
+            <div className={`${category === 'All' && !service && !query ? 'hidden lg:flex' : 'flex'} flex-wrap gap-2 mb-3`}>
               {city !== 'All Cities' && (
                 <Link
                   aria-label={`Remove city filter: ${city}`}
@@ -577,8 +568,8 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
 
           {/* Header row — stacks on mobile, side-by-side on sm+ */}
           <SponsoredSpotlight city={city} category={category} serviceKey={service?.key} query={query} />
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
-            <p role="status" aria-live="polite" className="text-sm text-gray-500">
+          <div className="flex flex-row items-center justify-between gap-2 mb-4">
+            <p role="status" aria-live="polite" className="min-w-0 text-sm text-gray-500">
               {loadError ? <span>Results unavailable</span> : loading ? (
                 <span className="text-gray-400">Loading…</span>
               ) : query ? (
@@ -600,13 +591,13 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             <div className="flex gap-2 shrink-0">
               <Link
                 href="/suggest-business"
-                className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-xl border border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-800 transition-all"
+                className="hidden sm:flex min-h-11 items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-xl border border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-800 transition-all"
               >
                 💡 Suggest
               </Link>
               <Link
                 href="/submit-business"
-                className="flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap"
+                className="flex min-h-11 items-center gap-1.5 text-sm font-bold px-3 sm:px-4 py-2 rounded-xl transition-all whitespace-nowrap"
                 style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
               >
                 + <span className="hidden sm:inline">Submit a Business</span><span className="sm:hidden">Add Listing</span>
@@ -676,6 +667,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           )}
         </div>
       </div>
+      <div className="mt-6"><ShortlistShare city={city} service={service?.key} /></div>
       <a href="#resident-outcome" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-[#19352d] underline">Already used the directory? Share an optional outcome</a>
       <ResidentOutcome city={city} />
     </div>

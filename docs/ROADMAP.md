@@ -1,6 +1,6 @@
 # MoHoLocal Product Roadmap
 
-## Current execution queue — December 15 late
+## Current execution queue — December 16
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
@@ -14,7 +14,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; capture attributable failed invocation/stage/status/code |
 | Legacy listing accuracy / provider depth | Latest batch CLOSED:AllStar piano moving all4cities;Turf-N-Tree Tracy/Manteca only.2checks/private audits/publicreadback/production4cityacceptance. Continue sitter/walker depth and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
-| Directory UI hierarchy | P1 NEXT bounded batch: compact390px filters/earlier result and scannable cards; preserve existing city/service/return, checked scope and44px contacts. [Six-comparator audit](ux/competitor-ui-audit-2026-12-15.md); research completed, implementation not shipped |
+| Directory UI hierarchy | IN RELEASE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local browser accepted. Native deployment and production source/mobile acceptance pending. [Release](ux/compact-directory-release-2026-12-16.md) |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
 | Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
@@ -23,6 +23,11 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 16 — compact mobile directory IN RELEASE
+
+Implemented expandable city/category/sort filters, earlier mobile results, category-icon fallback, compact evidence with full coverage/source scope and side-by-side directory contacts. Safe sharing moved after results; exact filters/return and default detail actions retained.243regressions/TypeScript/OpenNext/local browser PASS; Lathrop390px firstcard600px, MHNewesttitle706px,44px+contacts,nooverflow; Mantecamoving return/empty recovery and Tracysort/desktop accepted. Native deployment/production acceptance pending. [Evidence](ux/compact-directory-release-2026-12-16.md). No provider/data/imagery imports. FBUNPUBLISHED/photosOPEN;ActivityhistoricalcauseOPEN.
+
 
 ## December 15 — competitor directory UI audit completed
 
