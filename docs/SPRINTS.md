@@ -14,7 +14,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; capture attributable failed invocation/stage/status/code |
 | Legacy listing accuracy / provider depth | Latest batch CLOSED:AllStar piano moving all4cities;Turf-N-Tree Tracy/Manteca only.2checks/private audits/publicreadback/production4cityacceptance. Continue sitter/walker depth and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
-| Directory UI hierarchy | IN RELEASE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local browser accepted. Native deployment and production source/mobile acceptance pending. [Release](ux/compact-directory-release-2026-12-16.md) |
+| Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
 | Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
@@ -23,6 +23,11 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 16 — compact mobile directory LIVE accepted
+
+Native moho-web build03ecf3f0 completed success09:04:28UTC/01:04:28PST; public source969af02293bf353ea006c670660ce1cdfa7eeb31 exact. Production390px compact filters, four-city sampled results/nooverflow, Lathropfirstcard600px, MHNewesttitle706px, Mantecamoving contact/evidence/exactreturn and Tracyemptyrecovery/1280pxdesktop accepted.243tests/TypeScript/OpenNext/local checks PASS. [Release evidence](ux/compact-directory-release-2026-12-16.md). No provider/data/photo changes; no physicalphone or conversion claim. Stop this accepted UI batch; next verified provider depth/legacy accuracy/currentevents and attributableActivityfailure evidence. FBUNPUBLISHED/photosOPEN;petLIVE.
+
 
 ## December 16 — compact mobile directory IN RELEASE
 

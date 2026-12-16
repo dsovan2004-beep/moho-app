@@ -18,6 +18,10 @@ Earlier read immediately after navigation can show prior state; acceptance uses 
 
 ## Release
 
-IN RELEASE: app commit/native build/public source acceptance to be recorded after deployment. Local build-info generated from precommit HEAD is not production release proof. Native source guard must pass; verify exact public build-info plus production compact controls, contact/evidence and return behavior before closing.
+LIVE ACCEPTED: app source **969af02293bf353ea006c670660ce1cdfa7eeb31**, native moho-web build **03ecf3f0-3d74-4ed8-9948-5c99ec506397** completed success **December16 09:04:28UTC /01:04:28PST**. Public build-info.json matches exact source. Build and deployment source guards retained. Local precommit build-info was not used as release proof.
+
+Production normal-browser acceptance:390×844 Lathrop firstcard600/title619px; MHNewest firsttitle706px; all four city result routes checked, no sampled horizontal overflow. Manteca moving card call targettel:+12094071201 and expanded moving/piano evidence accepted; detail Back to Manteca results returns exact city/category/service/newest. Settled Newest selection survives city change. Tracy no-match RemoveSearchTerm stays inTracy;1280px desktop has one visible search/nooverflow. Viewport initially applied to the older dashboard tab, so the first production screenshot was desktop; resized the actual production tab and verified390×844 dimensions before mobile acceptance. Physical-phone QA remains separate and unclaimed. All temporary preview/database processes stopped; viewport reset.
+
+No directory records, approval/check dates or photos changed by this release. Shared card/contact components keep full default detail behavior; compact rendering is directory-only.
 
 FB UNPUBLISHED; photos OPEN; pet reporting LIVE. Next.js/Cloudflare/Supabase retained. Continuous provider accuracy/coverage, current events and attributable Activity failure evidence remain next operational priorities after this bounded release.

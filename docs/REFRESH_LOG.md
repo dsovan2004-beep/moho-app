@@ -1,5 +1,10 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 16 — compact mobile directory LIVE accepted
+
+Native moho-web build03ecf3f0 completed success09:04:28UTC/01:04:28PST; public source969af02293bf353ea006c670660ce1cdfa7eeb31 exact. Production390px compact filters, four-city sampled results/nooverflow, Lathropfirstcard600px, MHNewesttitle706px, Mantecamoving contact/evidence/exactreturn and Tracyemptyrecovery/1280pxdesktop accepted.243tests/TypeScript/OpenNext/local checks PASS. [Release evidence](ux/compact-directory-release-2026-12-16.md). No provider/data/photo changes; no physicalphone or conversion claim. Stop this accepted UI batch; next verified provider depth/legacy accuracy/currentevents and attributableActivityfailure evidence. FBUNPUBLISHED/photosOPEN;petLIVE.
+
+
 ## December 15 late — piano moving / tree-service additions LIVE
 
 Published2individually checked businesses: AllStarMovers piano-moving coverage explicitly all4cities; Turf-N-Tree onlyTracy/Manteca per operator pages, not broader third-party coverage.2checks/private audits, freshprimaryHTTP200, exactanonymous2business/2check readback and production4cityNewest/Activity/detailcontacts accepted. No credential/availability/quality guarantee or photos copied. [Sources, scope and acceptance](research/late-services-2026-12-15.md).
