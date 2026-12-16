@@ -14,6 +14,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; capture attributable failed invocation/stage/status/code |
 | Legacy listing accuracy / provider depth | Latest batch CLOSED:AllStar piano moving all4cities;Turf-N-Tree Tracy/Manteca only.2checks/private audits/publicreadback/production4cityacceptance. Continue sitter/walker depth and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
+| Directory UI hierarchy | P1 NEXT bounded batch: compact390px filters/earlier result and scannable cards; preserve existing city/service/return, checked scope and44px contacts. [Six-comparator audit](ux/competitor-ui-audit-2026-12-15.md); research completed, implementation not shipped |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
 | Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
@@ -22,6 +23,11 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 15 — competitor directory UI audit completed
+
+Live read-only review: AapliMarathi,DowntownTracy,LathropSMART,MantecaChamber,TracyChamber,Yelp plusMoHoLocal; selected search/filter/detail interactions and390×844browser viewport, not physicalphone. [Evidence and prioritized UI acceptance](ux/competitor-ui-audit-2026-12-15.md). Next bounded UI proposal: compact mobile filter header/earlier first result and scannable optional-image cards, preserve exactcoverage/checkscope/contact/return. Existing shortcuts/correction/share features not reopened. Noapp/data/deploymentchanges or superiority/conversion claim. FBUNPUBLISHED/photosOPEN.
+
 
 ## December 15 late — piano moving / tree-service additions LIVE
 
