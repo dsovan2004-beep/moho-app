@@ -1,5 +1,12 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 15 late — piano moving / tree-service additions LIVE
+
+Published2individually checked businesses: AllStarMovers piano-moving coverage explicitly all4cities; Turf-N-Tree onlyTracy/Manteca per operator pages, not broader third-party coverage.2checks/private audits, freshprimaryHTTP200, exactanonymous2business/2check readback and production4cityNewest/Activity/detailcontacts accepted. No credential/availability/quality guarantee or photos copied. [Sources, scope and acceptance](research/late-services-2026-12-15.md).
+
+Additional selected Lathrop/regional FB sitter searches and replies: pet-laundry acceptance/collection scope,4w replies(originaldateunestablished), provider promotions separated from demand. Linked high-school-student offer held age/consent unresolved; no personalcontacts/photos imported. Activity24h exact failure search noevents; field-specific negative not accepted because controlalsoempty, broad /activity search returns requests. Fourcityloads pass; historicalcauseOPEN. No appchange/build. FBUNPUBLISHED;photosOPEN;petLIVE. Not fullTuesday09:00refresh completion.
+
+
 ## December 15 night — Lathrop/Manteca needs and two scoped additions LIVE
 
 Selected public Lathrop plumbing discussion/replies (displayed1day) and historical Manteca mosquito thread/replies(17weeks) reviewed; no demand ranking, contacts/photos imported, outreach or FB publication. Independently published Tracy-only1stClassPlumbing plus county mosquito district resource serving all4cities. Two records/checks/private audits; exact anonymousHTTP200 readback and production four-city Activity/Newest plus both contacts accepted. Routine residential adulticide spraying not promised. DynamicFlow held inaccessible; no inferred coverage. [Sources, limits and acceptance](research/lathrop-manteca-needs-2026-12-15.md).

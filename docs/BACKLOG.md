@@ -1,6 +1,6 @@
 # MoHoLocal active execution queue
 
-## Current execution queue — December 15 night
+## Current execution queue — December 15 late
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
@@ -11,9 +11,9 @@ This section is the current status. Dated entries below are retained history; ol
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
 | Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
-| Activity reliability root cause | OPEN; Cloudflare24h exact Activity failure/retry searches noevents;7last-hour network errors include inspected /ask prefetch, not proven Activity. Capture actual failing Activity invocation/stage/status/code |
-| Legacy listing accuracy / provider depth | Latest batch CLOSED:Tracy-only plumber plus mosquito district resource all4cities;2checks/private audits/publicreadback/liveacceptance. Continue underserved supply and individual legacy audits |
-| Lathrop / Manteca FB needs | First selected-thread increment CLOSED; Lathrop1day plumbing / Manteca17week mosquito evidence. No current-demand ranking; expand dated samples and verify primary sources before changes |
+| Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; capture attributable failed invocation/stage/status/code |
+| Legacy listing accuracy / provider depth | Latest batch CLOSED:AllStar piano moving all4cities;Turf-N-Tree Tracy/Manteca only.2checks/private audits/publicreadback/production4cityacceptance. Continue sitter/walker depth and legacy audits |
+| Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
 | Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
@@ -22,6 +22,13 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 15 late — piano moving / tree-service additions LIVE
+
+Published2individually checked businesses: AllStarMovers piano-moving coverage explicitly all4cities; Turf-N-Tree onlyTracy/Manteca per operator pages, not broader third-party coverage.2checks/private audits, freshprimaryHTTP200, exactanonymous2business/2check readback and production4cityNewest/Activity/detailcontacts accepted. No credential/availability/quality guarantee or photos copied. [Sources, scope and acceptance](research/late-services-2026-12-15.md).
+
+Additional selected Lathrop/regional FB sitter searches and replies: pet-laundry acceptance/collection scope,4w replies(originaldateunestablished), provider promotions separated from demand. Linked high-school-student offer held age/consent unresolved; no personalcontacts/photos imported. Activity24h exact failure search noevents; field-specific negative not accepted because controlalsoempty, broad /activity search returns requests. Fourcityloads pass; historicalcauseOPEN. No appchange/build. FBUNPUBLISHED;photosOPEN;petLIVE. Not fullTuesday09:00refresh completion.
+
 
 ## December 15 night — Lathrop/Manteca needs and two scoped additions LIVE
 
