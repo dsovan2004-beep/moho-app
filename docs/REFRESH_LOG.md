@@ -1,5 +1,12 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 15 night — Lathrop/Manteca needs and two scoped additions LIVE
+
+Selected public Lathrop plumbing discussion/replies (displayed1day) and historical Manteca mosquito thread/replies(17weeks) reviewed; no demand ranking, contacts/photos imported, outreach or FB publication. Independently published Tracy-only1stClassPlumbing plus county mosquito district resource serving all4cities. Two records/checks/private audits; exact anonymousHTTP200 readback and production four-city Activity/Newest plus both contacts accepted. Routine residential adulticide spraying not promised. DynamicFlow held inaccessible; no inferred coverage. [Sources, limits and acceptance](research/lathrop-manteca-needs-2026-12-15.md).
+
+Activity investigation now includes existing Cloudflare Worker logs:7network errors in displayed last1h; inspected /ask prefetch is not Activity. Exact Activity failure/retry phrase searches over displayed24h return noevents; current4cityfeeds pass. Historical rootcause remainsOPEN, no speculativeappchange/build. Next: attributable failed Activity invocation and underserved provider depth/legacy audits. FBUNPUBLISHED;photosOPEN/satellite retained;petLIVE. Not a fullTuesday09:00refresh completion.
+
+
 ## December 15 evening — legacy audit / home-care coverage LIVE and FB follow-up
 
 Published2website-checkednonmedicalhomecareprovidersAEA/Legacy, each explicitlyall4cities. Corrected2legacycentercontacts(CodeNinjasTracy,SylvanManteca); put2unsupportedLathropbranchrecordsintoreversiblependingreview, no closureclaim.6privateaudits/4publicchecks; anonymousHTTP2004publicbusiness/4checks and2heldrecordsnotexposed. All4cityDirectoryNewest/Activitynewproviders and4detailcontactlinks accepted. Data-only,noappbuild. [Sources/scope/acceptance](research/evening-audit-2026-12-15.md).

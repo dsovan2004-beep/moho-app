@@ -1,6 +1,6 @@
 # MoHoLocal active execution queue
 
-## Current execution queue — December 15 evening
+## Current execution queue — December 15 night
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
@@ -11,8 +11,9 @@ This section is the current status. Dated entries below are retained history; ol
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
 | Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
-| Activity reliability root cause | OPEN; capture actual failing request stage/status/code and correlated Worker evidence; current healthy loads do not close it |
-| Legacy listing accuracy / provider depth | Evening batch CLOSED:2center corrections,2reversible holds,2newhomecare providers all4cities; continue individual legacy audits and underserved supply |
+| Activity reliability root cause | OPEN; Cloudflare24h exact Activity failure/retry searches noevents;7last-hour network errors include inspected /ask prefetch, not proven Activity. Capture actual failing Activity invocation/stage/status/code |
+| Legacy listing accuracy / provider depth | Latest batch CLOSED:Tracy-only plumber plus mosquito district resource all4cities;2checks/private audits/publicreadback/liveacceptance. Continue underserved supply and individual legacy audits |
+| Lathrop / Manteca FB needs | First selected-thread increment CLOSED; Lathrop1day plumbing / Manteca17week mosquito evidence. No current-demand ranking; expand dated samples and verify primary sources before changes |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
 | Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
@@ -21,6 +22,13 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 15 night — Lathrop/Manteca needs and two scoped additions LIVE
+
+Selected public Lathrop plumbing discussion/replies (displayed1day) and historical Manteca mosquito thread/replies(17weeks) reviewed; no demand ranking, contacts/photos imported, outreach or FB publication. Independently published Tracy-only1stClassPlumbing plus county mosquito district resource serving all4cities. Two records/checks/private audits; exact anonymousHTTP200 readback and production four-city Activity/Newest plus both contacts accepted. Routine residential adulticide spraying not promised. DynamicFlow held inaccessible; no inferred coverage. [Sources, limits and acceptance](research/lathrop-manteca-needs-2026-12-15.md).
+
+Activity investigation now includes existing Cloudflare Worker logs:7network errors in displayed last1h; inspected /ask prefetch is not Activity. Exact Activity failure/retry phrase searches over displayed24h return noevents; current4cityfeeds pass. Historical rootcause remainsOPEN, no speculativeappchange/build. Next: attributable failed Activity invocation and underserved provider depth/legacy audits. FBUNPUBLISHED;photosOPEN/satellite retained;petLIVE. Not a fullTuesday09:00refresh completion.
+
 
 ## December 15 evening — legacy audit / home-care coverage LIVE and FB follow-up
 
