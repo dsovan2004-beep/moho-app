@@ -585,6 +585,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
           )}
 
           {/* Best Of link */}
+          <Link href={`/my-businesses/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Manage listing photos →</Link>
           {CAT_TO_BEST_SLUG[biz.category] && (
             <Link
               href={`/directory?${returnQuery}`}

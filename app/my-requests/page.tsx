@@ -27,6 +27,7 @@ export default function MyRequests() {
   }, [user?.id])
   return <div className="max-w-2xl mx-auto px-4 py-10 space-y-5">
     <h1 className="text-2xl font-bold">My business requests</h1>
+    <Link className="inline-flex min-h-11 items-center font-semibold underline" href="/my-businesses">Manage my listing photos →</Link>
     {checking ? <p role="status">Checking your account…</p> : !user ? <RequestAccount returnTo="/my-requests" /> : <>
       {loading && <p role="status">Loading requests…</p>}
       {error && <p role="alert">{error}</p>}

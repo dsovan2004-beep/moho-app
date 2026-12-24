@@ -1096,3 +1096,7 @@ Two primary-checked four-city providers published (CR Painting garage coating, C
 ## December24 — incremental recovery follow-up
 
 8restored/9canonical corrections,17checks/privateaudits; cumulative15restored/14corrected, regional510. Originalreviews preserved;41newphoto flagsheld without asset deletion. DisposablePG guards and anonymous/publicdetail/Newest/Activity checks PASS. Sources/scope/holds: research/individual-listing-recovery-2026-12-24-followup.md. Data-only/noappbuild; not a full scheduled refresh. FBunpublished/photosOPEN, overallrecoveryOPEN.
+
+## December 24 — owner photo workflow / Kyle partial photo publication
+
+Four existing owner-supplied Liquid Solutions AVIFs independently rendered, guarded rollback-tested, published with private permission/audit history and verified on all four live gallery selections. Existing listing row, global IDs and reviews preserved. 01/05 transfers held after safety rejection; no rerouting or email. Separate owner-upload feature now implemented: approved ownership, private bucket, rights/credit record, admin review, public delivery, status and withdrawal. Hosted additive schema applied; 260 tests/TypeScript/OpenNext and 390px synthetic local owner/admin flow pass. Anonymous production metadata/reservation calls denied; unknown public media returns null. Application release pending; no real owner/device test claimed. Recovery continues independently. [Evidence](research/owner-photo-workflow-2026-12-24.md).

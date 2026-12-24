@@ -10,6 +10,7 @@ import DirectoryInteractionSummary from '@/app/components/DirectoryInteractionSu
 import PetModeration from '@/app/components/PetModeration'
 import PetShareInbox from '@/app/components/PetShareInbox'
 import BusinessRequestInbox from '@/app/components/BusinessRequestInbox'
+import BusinessPhotoInbox from '@/app/components/BusinessPhotoInbox'
 import { reviewBusiness } from '@/lib/review-business'
 
 
@@ -271,6 +272,7 @@ export default function AdminPage() {
         <DirectoryInteractionSummary />
         <ResidentOutcomeSummary />
         <BusinessRequestInbox />
+        <BusinessPhotoInbox />
         <PetModeration />
         <PetShareInbox />
 

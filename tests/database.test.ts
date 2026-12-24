@@ -14,6 +14,12 @@ const business = '00000000-0000-4000-8000-000000000010'
 const as = (user: string) => `set local role authenticated; set local request.jwt.claim.sub='${user}';`
 const submission = JSON.stringify({ name: 'Fixture Plumbing', category: 'Home Services', city: 'Tracy', description: 'Local plumbing repairs', phone: '2095550100' })
 const claim = JSON.stringify({ owner_name: 'Alice Test', owner_phone: '2095550100', role: 'Owner' })
+const photo = '00000000-0000-4000-8000-000000000090'
+const businessPhotoPath = `${alice}/${photo}/photo.jpg`
+const photoOwner = `${as(alice)} select public.create_business_request('claim','${business}','${claim}'::jsonb,'00000000-0000-4000-8000-000000000091') as claim_id \\gset
+  ${as(admin)} select public.review_business_request(:'claim_id','approve','Verified ownership with published business contact','https://example.test/owner');`
+const reservePhoto = `select public.reserve_business_photo('${business}','${photo}','Water treatment equipment','Fixture photographer',true);`
+const uploadPhoto = `insert into storage.objects(bucket_id,name,owner_id,metadata) values('business-photo-submissions','${businessPhotoPath}','${alice}','{"mimetype":"image/jpeg","size":1200}');`
 const create = (kind = 'submission', key = '00000000-0000-4000-8000-000000000020', payload = submission) =>
   `public.create_business_request('${kind}',${kind === 'claim' ? `'${business}'` : 'null'},'${payload}'::jsonb,'${key}')`
 
@@ -37,6 +43,80 @@ test('setup isolated fixture and apply the exact production migration', () => {
 
 test('event visibility migration keeps approved reads and hides held editorial records', () => {
   assert.match(sql(readFileSync('supabase/tests/events_visibility.sql', 'utf8')), /fixture assertions passed/)
+})
+
+test('business photos require confirmed approved ownership and explicit rights', () => {
+  assert.throws(()=>sql(`begin; ${as(bob)} ${reservePhoto} rollback;`), /Approved ownership required/)
+  assert.throws(()=>sql(`begin; ${as(unconfirmed)} ${reservePhoto} rollback;`), /Confirmed sign-in required/)
+  assert.throws(()=>sql(`begin; set local role anon; ${reservePhoto} rollback;`), /permission denied/)
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} select public.reserve_business_photo('${business}','${photo}','Equipment photo','Alice',false); rollback;`), /permission/)
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} select public.submit_business_photo('${photo}'); rollback;`), /upload is incomplete/)
+})
+
+test('pending business photos and storage are private and cannot be self-published', () => {
+  const result=sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto}
+    select public.submit_business_photo('${photo}');
+    ${as(bob)} select count(*) from public.business_photo_submissions;
+    select count(*) from storage.objects where bucket_id='business-photo-submissions';
+    set local role anon; select coalesce(public.business_photo_media('${photo}'),'PRIVATE');
+    select count(*) from storage.objects where bucket_id='business-photo-submissions'; rollback;`).split('\n')
+  assert.deepEqual(result.slice(-4),['0','0','PRIVATE','0'])
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); select public.review_business_photo('${photo}','approve','I approve my own photos',true); rollback;`), /Admin required/)
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} insert into public.business_photo_submissions(id,business_id,submitted_by,caption,credit,permission_version,permission_text,status) values('${photo}','${business}','${alice}','Equipment photo','Alice','2026-12-24-v1','permission','approved'); rollback;`), /permission denied/)
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${as(bob)} ${uploadPhoto} rollback;`), /row-level security/)
+})
+
+test('admin approval appends one gallery image, is idempotent, and withdrawal revokes access', () => {
+  const result=sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}');
+    ${as(admin)} select public.review_business_photo('${photo}','approve','Inspected equipment, credit and owner permission',true);
+    select public.review_business_photo('${photo}','approve','Repeated safe confirmation of photo decision',true);
+    set local role anon; select count(*) from public.business_images where business_id='${business}';
+    select public.business_photo_media('${photo}');
+    select count(*) from storage.objects where bucket_id='business-photo-submissions';
+    ${as(alice)} select public.withdraw_business_photo('${photo}');
+    set local role anon; select coalesce(public.business_photo_media('${photo}'),'PRIVATE');
+    select count(*) from public.business_images where business_id='${business}';
+    select count(*) from storage.objects where bucket_id='business-photo-submissions'; rollback;`).split('\n')
+  assert.deepEqual(result.slice(-7),['1',businessPhotoPath,'1',photo,'PRIVATE','0','0'])
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); ${as(admin)} select public.review_business_photo('${photo}','approve','Rights confirmation missing',false); rollback;`), /publication rights/)
+})
+
+test('reviewed photo bytes cannot be overwritten and other owners cannot withdraw', () => {
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); ${uploadPhoto} rollback;`), /row-level security/)
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); ${as(bob)} select public.withdraw_business_photo('${photo}'); rollback;`), /Photo unavailable/)
+  const result=sql(`begin; grant update,delete on storage.objects to authenticated; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}');
+    update storage.objects set name='replaced' where bucket_id='business-photo-submissions';
+    delete from storage.objects where bucket_id='business-photo-submissions';
+    select name from storage.objects where bucket_id='business-photo-submissions'; rollback;`).split('\n')
+  assert.equal(result.at(-1),businessPhotoPath)
+})
+
+test('business photo rejection stays private and held listings immediately lose photo access', () => {
+  const rejected=sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); ${as(admin)} select public.review_business_photo('${photo}','reject','Photo contains private customer information',false);
+    ${as(alice)} select status||':'||review_note from public.business_photo_submissions where id='${photo}';
+    set local role anon; select coalesce(public.business_photo_media('${photo}'),'PRIVATE'); rollback;`).split('\n')
+  assert.deepEqual(rejected.slice(-2),['rejected:Photo contains private customer information','PRIVATE'])
+  const held=sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); ${as(admin)} select public.review_business_photo('${photo}','approve','Checked relevance and rights for publication',true);
+    reset role; update public.businesses set status='pending_review',verified=false where id='${business}';
+    set local role anon; select coalesce(public.business_photo_media('${photo}'),'PRIVATE'); rollback;`).split('\n')
+  assert.equal(held.at(-1),'PRIVATE')
+})
+
+test('business photo reservations have bounded pending capacity and no ownership side effects', () => {
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} select public.reserve_business_photo('${business}',gen_random_uuid(),'Equipment image','Alice',true) from generate_series(1,7); rollback;`), /Photo limit reached/)
+  const result=sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); reset role;
+    select count(*) from public.reviews;
+    select count(*) from public.businesses;
+    select status||':'||verified::text from public.businesses where id='${business}'; rollback;`).split('\n')
+  assert.deepEqual(result.slice(-3),['0','2','approved:true'])
+})
+
+test('admin ownership cannot approve its own photos and invalid stored types cannot be submitted', () => {
+  assert.throws(()=>sql(`begin; ${as(admin)} select public.create_business_request('claim','${business}','${claim}'::jsonb,'00000000-0000-4000-8000-000000000091') as claim_id \\gset
+    select public.review_business_request(:'claim_id','approve','Verified ownership control independently','https://example.test');
+    ${reservePhoto} insert into storage.objects(bucket_id,name,owner_id,metadata) values('business-photo-submissions','${admin}/${photo}/photo.jpg','${admin}','{"mimetype":"image/jpeg","size":1200}');
+    select public.submit_business_photo('${photo}'); select public.review_business_photo('${photo}','approve','Reviewed own photo submission',true); rollback;`), /different admin/)
+  assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} insert into storage.objects(bucket_id,name,owner_id,metadata) values('business-photo-submissions','${businessPhotoPath}','${alice}','{"mimetype":"image/svg+xml","size":1200}'); select public.submit_business_photo('${photo}'); rollback;`), /upload is incomplete/)
 })
 
 test('anonymous reads see only approved verified rows; private columns are denied', () => {

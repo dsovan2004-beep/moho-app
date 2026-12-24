@@ -268,8 +268,8 @@ function NavContent() {
 
   // Active-state helpers — one tab active at a time
   const isDirectory = pathname === '/directory'
-    || /^\/[a-z-]+$/.test(pathname) && !['ask','discover','classes','events','community','activity','lost-and-found','new-resident','for-business','submit-business','login','register','profile','admin','best','directory','messages','my-pet-reports','privacy','terms','my-requests'].includes(pathname.slice(1))
-    || /^\/[a-z-]+\/[a-z-]+/.test(pathname) && !pathname.startsWith('/best') && !pathname.startsWith('/community')
+    || /^\/[a-z-]+$/.test(pathname) && !['ask','discover','classes','events','community','activity','lost-and-found','new-resident','for-business','submit-business','login','register','profile','admin','best','directory','messages','my-pet-reports','privacy','terms','my-requests','my-businesses'].includes(pathname.slice(1))
+    || /^\/[a-z-]+\/[a-z-]+/.test(pathname) && !pathname.startsWith('/best') && !pathname.startsWith('/community') && !pathname.startsWith('/my-businesses')
   const isExplore   = pathname === '/discover' || pathname === '/classes' || pathname.startsWith('/best')
   const isEvents    = pathname === '/events'
   const isCommunity = pathname === '/community' || pathname === '/activity'
@@ -568,6 +568,7 @@ function NavContent() {
                       <Link href="/messages" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">Private messages<MessageBadge/></Link>
                       <Link href="/my-pet-reports" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">My pet reports</Link>
                       <Link href="/my-requests" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">My business requests</Link>
+                      <Link href="/my-businesses" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">Manage my businesses</Link>
                       <button
                         onClick={handleSignOut}
                         className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition"

@@ -52,7 +52,7 @@ export default function ImageGallery({ images, businessName, accentColor }: Imag
         <img
           src={activeImage.image_url}
           alt={activeImage.alt_text || `${businessName} — photo ${activeIndex + 1}`}
-          className="w-full h-full object-cover transition-opacity duration-300"
+          className="w-full h-full object-contain transition-opacity duration-300"
           loading={activeIndex === 0 ? 'eager' : 'lazy'}
         />
         {/* Image counter badge */}
@@ -83,6 +83,7 @@ export default function ImageGallery({ images, businessName, accentColor }: Imag
       </div>
 
       {/* Thumbnail row */}
+      {activeImage.source === 'owner_upload' && activeImage.source_reference && <p className="px-4 py-3 text-xs text-slate-600 break-words">{activeImage.source_reference}</p>}
       {images.length > 1 && (
         <div className="flex gap-1.5 p-2.5 overflow-x-auto">
           {images.map((img, i) => (
