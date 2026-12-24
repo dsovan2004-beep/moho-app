@@ -1044,3 +1044,7 @@ P1 next: November27 recheck/remove Sam’s time-sensitive closure text, upcoming
 ## November 25 — Activity event UI LIVE
 
 Resolved observed event-preview gap: Activity now distinguishes Added publication age from explicit Pacific event date/time/venue, with calendar panels, clear next-action footers and visible keyboard focus. Existing source records/ordering/check dates unchanged; no new data or imagery.219regressions,TypeScript,OpenNextbuild and local/four-city320px browser accepted. Native build e2624797-380c-4daa-b9c5-10be0fe81567 Ready1m59s, version66f2d45c; public source marker38e653bfa9dc35b08bf10ab7e313b1354c8a4ecf. Production four-city event feeds nooverflow320px, Manteca actual date/time/detail/backcity and Lathrop listing action/check labels accepted. [Evidence](research/activity-ui-2026-11-25.md). Local server/testPostgres stopped. Backlog/roadmap/sprint updated. FB unpublished; photos open; pet reporting LIVE. Intermittent backend load failure not claimed fixed. November27 scheduled refresh and dated Sam’s closure follow-up remain pending.
+
+## December 23 — incremental provider / measurement work
+
+Two primary-checked four-city providers published (CR Painting garage coating, Care Cura nonmedical care),2checks/private audits/exact anonymous readback. Interaction measurement245tests/localQA PASS, release pending; not full scheduled freshness completion. Sources/limits: research/providers-2026-12-23.md and research/directory-measurement-2026-12-23.md. FB unpublished, photos open, pet LIVE.

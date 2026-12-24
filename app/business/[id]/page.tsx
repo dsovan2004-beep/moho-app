@@ -1,3 +1,4 @@
+import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
 import BusinessSummary from '@/app/components/BusinessSummary'
 import {businessMapQuery} from '@/lib/business-map'
 import {buildBusinessJsonLd} from '@/lib/business-json-ld'
@@ -211,9 +212,9 @@ function StarRating({ rating, reviewCount }: { rating?: number; reviewCount?: nu
 
 // ── Info row ──────────────────────────────────────────────────────────────────
 function InfoRow({
-  icon, label, value, href, internalHref,
+  icon, label, value, href, internalHref, businessId, city, event,
 }: {
-  icon: string; label: string; value: string; href?: string; internalHref?: string
+  icon: string; label: string; value: string; href?: string; internalHref?: string; businessId?:string; city?:string; event?:'call_click'|'sms_click'|'website_click'
 }) {
   return (
     <div className="flex items-start gap-3 py-3 border-b border-gray-100 last:border-0">
@@ -221,14 +222,14 @@ function InfoRow({
       <div className="min-w-0 flex-1">
         <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider mb-0.5">{label}</p>
         {href ? (
-          <a
+          <MeasuredContactLink businessId={businessId} city={city} event={event}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center text-sm text-blue-600 hover:underline break-all"
           >
             {value}
-          </a>
+          </MeasuredContactLink>
         ) : internalHref ? (
           <Link href={internalHref} className="inline-flex min-h-11 items-center text-sm text-blue-600 hover:underline break-all">
             {value}
@@ -275,6 +276,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <DirectoryMeasurement businessId={biz.id} city={context.city} />
 
       {/* JSON-LD structured data for Google rich results */}
       <script
@@ -366,7 +368,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
           {/* Action buttons — full width on mobile, auto-width on sm+ */}
           <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
-            <BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} tone="dark" />
+            <BusinessContactActions businessId={biz.id} city={context.city} businessName={biz.name} phone={biz.phone} website={biz.website} tone="dark" />
             {biz.address && (
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(businessMapQuery(biz.address,biz.city))}`}
@@ -463,12 +465,13 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
               />
             )}
             {phoneHref && (
-              <InfoRow icon="📞" label={textChannel ? "Text" : "Phone"} value={biz.phone!} href={textChannel?.href ?? phoneHref} />
+              <InfoRow businessId={biz.id} city={context.city} event={textChannel?'sms_click':'call_click'} icon="📞" label={textChannel ? "Text" : "Phone"} value={biz.phone!} href={textChannel?.href ?? phoneHref} />
             )}
             {websiteHref && (
               <InfoRow
                 icon="🌐"
                 label="Website"
+                businessId={biz.id} city={context.city} event="website_click"
                 value={websiteHref.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                 href={websiteHref}
               />
@@ -507,7 +510,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
               </div>
             )}
 
-            <BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} />
+            <BusinessContactActions businessId={biz.id} city={context.city} businessName={biz.name} phone={biz.phone} website={biz.website} />
             {biz.contact_email && !biz.phone && (
               <a
                 href={`mailto:${biz.contact_email}`}
@@ -624,7 +627,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 </Link>
                 <p className="mt-1 text-xs text-slate-500">{r.city === 'Service area only' ? 'Office location not listed' : `Based in ${r.city}`}</p>
                 <ListingEvidence check={r.listing_checks} />
-                <BusinessContactActions businessName={r.name} phone={r.phone} website={r.website} />
+                <BusinessContactActions businessId={r.id} city={context.city} businessName={r.name} phone={r.phone} website={r.website} />
               </article>
             ))}
           </div>

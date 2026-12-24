@@ -16,7 +16,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
-| Resident outcomes / local SEO | OPEN; clicks/inquiries/hires distinguished; no ranking or success guarantees |
+| Resident outcomes / local SEO | IN RELEASE: minimal listing views/contact clicks in private Worker logs;245tests/local390px PASS. Production acceptance pending; persistent reporting and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
 
@@ -24,9 +24,15 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 
 ## Historical delivery entries
 
+## December 23 — interaction measurement IN RELEASE; two providers published
+
+Added detail views and directory/detail call, website and SMS click signals to existing private Worker logs; strict minimal payload, founder skip, DNT/GPC, test exclusion and privacy copy.245tests/TypeScript/OpenNext/local390px view+websiteclick test=true HTTP204 PASS. Native release/production log acceptance pending. Rolling logs are not a persistent dashboard, unique residents or inquiries. Zero optional outcome reports last30days does not establish zero actual inquiries. [Measurement evidence](research/directory-measurement-2026-12-23.md).
+
+Published CR Painting garage coating and Care Cura nonmedical home care, each explicitly all4cities;2checks/private audits and exact anonymousHTTP200 readback. Public UI acceptance pending. [Sources and holds](research/providers-2026-12-23.md). Prior authorized Kyle reply SENT December23 17:47PST with optional rights-owned photo instructions; business interest, not resident inquiry. No further outreach. FB UNPUBLISHED; photos OPEN; pet reporting LIVE.
+
 ## December 23 — approved existing Liquid Solutions submission LIVE
 
-Founder-approved existing pending submission resolved, one newHomeServiceslisting basedModesto and explicitly serving all4cities. Publiccontact/weekdayhours/services corroborated on operator pages; company-reported license distinguished from current independent credential verification. Originalpayload/privatehistory retained; noownershipaccessgrant orduplicate.1check/privateaudit;anonymousHTTP200 and production4cityNewest/Activity/detail accepted. [Evidence](research/liquid-solutions-approval-2026-12-23.md). Replydraftonly,notsent. Data-only,noappbuild. FBUNPUBLISHED/photosOPEN.
+Founder-approved existing pending submission resolved, one newHomeServiceslisting basedModesto and explicitly serving all4cities. Publiccontact/weekdayhours/services corroborated on operator pages; company-reported license distinguished from current independent credential verification. Originalpayload/privatehistory retained; noownershipaccessgrant orduplicate.1check/privateaudit;anonymousHTTP200 and production4cityNewest/Activity/detail accepted. [Evidence](research/liquid-solutions-approval-2026-12-23.md). Follow-up: founder-authorized reply SENT December23 17:47PST; optional owned-photo instructions, no photo approval implied. Data-only,noappbuild. FBUNPUBLISHED/photosOPEN.
 
 
 ## December 16 — compact mobile directory LIVE accepted
