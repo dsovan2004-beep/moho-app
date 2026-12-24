@@ -7,10 +7,10 @@ import Link from 'next/link'
 export const metadata = {
   title: 'Best Pizza in Tracy CA — Local Pizzerias & Italian | MoHo Local',
   description:
-    "Looking for pizza in Tracy, CA? Here are the top verified pizzerias and Italian restaurants serving Tracy and San Joaquin County.",
+    "Looking for pizza in Tracy, CA? Here are local pizzerias and Italian restaurants serving Tracy and San Joaquin County.",
   openGraph: {
     title: 'Best Pizza in Tracy CA',
-    description: 'Top-rated local pizzerias in Tracy, CA — verified picks from your neighbors in the 209.',
+    description: 'Local pizzerias in Tracy, CA.',
     url: 'https://www.moholocal.com/best-pizza-tracy',
   },
 }
@@ -32,13 +32,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(60)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isPizzaSpot)
   return { featured, all }
@@ -50,7 +50,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Pizza in Tracy CA',
-      description: 'Top-rated local pizzerias in Tracy, CA verified by the MoHo Local community.',
+      description: 'Local pizzerias in Tracy, CA.',
       url: 'https://www.moholocal.com/best-pizza-tracy',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -109,9 +109,6 @@ function BizCard({ biz }: { biz: Business }) {
               Website ↗
             </a>
           )}
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
         </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
@@ -132,7 +129,7 @@ export default async function BestPizzaTracyPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/tracy/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Tracy Restaurants →</Link>
       </div>
     )
@@ -167,7 +164,7 @@ export default async function BestPizzaTracyPage() {
                 Best Pizza in Tracy, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local pizzerias and Italian restaurants.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -180,7 +177,7 @@ export default async function BestPizzaTracyPage() {
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Tracy has a solid lineup of local pizza spots — from classic New York-style slices to family-owned Italian kitchens that have been feeding the 209 for years. Whether you want a fast lunch, a family dinner, or a pie to take home on a Friday night, you will find real options here. All listings are verified by the MoHo Local community. No ghost kitchens, no placeholder entries.
+          These are the local listings we have for Tracy, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

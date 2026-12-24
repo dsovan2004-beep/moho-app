@@ -7,10 +7,10 @@ import Link from 'next/link'
 export const metadata = {
   title: 'Best Hair Salons in Tracy CA — Local Stylists & Barbers | MoHo Local',
   description:
-    "Find the best hair salons and barbershops in Tracy, CA. Browse verified local stylists, colorists, and barbers in San Joaquin County.",
+    "Find the best hair salons and barbershops in Tracy, CA. Browse local stylists, colorists, and barbers in San Joaquin County.",
   openGraph: {
     title: 'Best Hair Salons in Tracy CA',
-    description: 'Top-rated hair salons and barbershops in Tracy, CA — verified picks from your neighbors in the 209.',
+    description: 'Hair salons and barbershops in Tracy, CA.',
     url: 'https://www.moholocal.com/best-hair-salon-tracy',
   },
 }
@@ -33,13 +33,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Beauty & Spa')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(40)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isHairSpot)
   return { featured, all }
@@ -51,7 +51,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Hair Salons in Tracy CA',
-      description: 'Top-rated hair salons and barbershops in Tracy, CA verified by the MoHo Local community.',
+      description: 'Hair salons and barbershops in Tracy, CA.',
       url: 'https://www.moholocal.com/best-hair-salon-tracy',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -110,9 +110,6 @@ function BizCard({ biz }: { biz: Business }) {
               Website ↗
             </a>
           )}
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
         </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
@@ -133,7 +130,7 @@ export default async function BestHairSalonTracyPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/tracy/beauty-spa" className="text-blue-600 hover:underline mt-4 inline-block">Browse Tracy Beauty & Spa →</Link>
       </div>
     )
@@ -168,7 +165,7 @@ export default async function BestHairSalonTracyPage() {
                 Best Hair Salons in Tracy, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local hair salons and barbershops.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -181,7 +178,7 @@ export default async function BestHairSalonTracyPage() {
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Tracy has a strong community of independent hair salons and barbershops. From quick fades to color treatments and bridal styling, the local beauty scene here is deeply rooted — many stylists have been serving the same families for years. These are all verified local businesses, not national chains. Find your next go-to stylist right here in the 209.
+          These are the local listings we have for Tracy, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

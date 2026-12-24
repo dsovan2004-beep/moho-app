@@ -1658,3 +1658,7 @@ WhatsApp steering November12: founder reports group discussion among Indian-comm
 ## November 12 — FB-01 fresh detailed group batch
 
 Six selected full posts across four accessible group views reviewed; five threads contributed25displayed comment/reply entries, with unfiltered completeness recorded separately. New source-based gaps: QUOTE-GAP-01 minimum-job/scope checklist; EVT-GAP-01 attendee/vendor/indoor-outdoor fields; PET-GAP-01 latest reporter status versus stale narrative; GEO-GAP-01 actual job city versus group name. ACT-02 real discussion filters remains P1. These are product-priority judgments from bounded evidence, not population frequency. Regional event and provider leads held for first-party verification; no publication, fabricated posts, comments, memberships, messages or photos reused. Dedicated Manteca/full-group windows and partial comment/source checkpoints remain queued. [Anonymized evidence](research/facebook-needs-review-2026-11-12.md); exact sources retained privately. FB UNPUBLISHED; photo tasks and genuine-reporter pilot OPEN.
+
+## City guide wording (2026-12-23)
+
+25 city guide pages now list approved listings A-Z with neutral wording. Removed star ratings, review counts and neighbor-verification wording that the stored data does not support; page addresses and main headings unchanged. Regression: tests/city-guide-claims.test.ts. Follow-up OPEN: the directory's Top Rated sort still orders by stored ratings.

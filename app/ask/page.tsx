@@ -344,7 +344,7 @@ export default async function AskPage({ searchParams }: PageProps) {
           {/* Signal layer explanation */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              { icon: '🏢', label: 'Businesses', desc: '202+ verified local businesses across the 209' },
+              { icon: '🏢', label: 'Businesses', desc: 'Local business listings across the 209' },
               { icon: '📅', label: 'Events',     desc: 'Upcoming community events from 8 live sources' },
               { icon: '💬', label: 'Community',  desc: 'Real posts from your neighbors' },
             ].map(({ icon, label, desc }) => (

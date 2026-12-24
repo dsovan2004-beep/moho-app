@@ -5,12 +5,12 @@ import { getSupabaseClient, type Business } from '@/lib/supabase'
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Best Dentists in Manteca CA — Verified Dental Offices | MoHo Local',
+  title: 'Best Dentists in Manteca CA — Dental Offices | MoHo Local',
   description:
-    "Looking for a dentist in Manteca, CA? Here are the top verified dental offices and orthodontists serving Manteca and San Joaquin County.",
+    "Looking for a dentist in Manteca, CA? Here are local dental offices and orthodontists serving Manteca and San Joaquin County.",
   openGraph: {
     title: 'Best Dentists in Manteca CA',
-    description: 'Top verified dentists in Manteca, CA — trusted picks from your neighbors in the 209.',
+    description: 'Dentists in Manteca, CA.',
     url: 'https://www.moholocal.com/best-dentists-manteca',
   },
 }
@@ -32,13 +32,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Health & Wellness')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(40)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isDentalSpot)
   return { featured, all }
@@ -50,7 +50,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Dentists in Manteca CA',
-      description: 'Top verified dentists and dental offices in Manteca, CA.',
+      description: 'Dentists and dental offices in Manteca, CA.',
       url: 'https://www.moholocal.com/best-dentists-manteca',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -108,14 +108,6 @@ function BizCard({ biz }: { biz: Business }) {
             </a>
           )}
         </div>
-        <div className="flex flex-col items-end gap-2 shrink-0">
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
-          {(biz.review_count ?? 0) > 0 && (
-            <span className="text-xs text-gray-400">{biz.review_count} reviews</span>
-          )}
-        </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
         <Link href={`/business/${biz.id}`}
@@ -135,7 +127,7 @@ export default async function BestDentistsMantecaPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/manteca/health-wellness" className="text-blue-600 hover:underline mt-4 inline-block">Browse Manteca Health & Wellness →</Link>
       </div>
     )
@@ -170,7 +162,7 @@ export default async function BestDentistsMantecaPage() {
                 Best Dentists in Manteca, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local dental and health providers.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -183,7 +175,7 @@ export default async function BestDentistsMantecaPage() {
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Manteca has a well-established healthcare community, and dental care is no exception. From family general dentistry to orthodontics and specialized procedures, the city has verified local providers that residents have actually visited. These are real practices serving real patients in Manteca — no placeholder listings, no outdated information.
+          These are the local listings we have for Manteca, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

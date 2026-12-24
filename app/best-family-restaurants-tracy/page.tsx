@@ -11,7 +11,7 @@ export const metadata = {
   openGraph: {
     title: 'Best Family Restaurants in Tracy CA',
     description:
-      'Top kid-friendly and family restaurants in Tracy, CA — verified picks from parents in the 209.',
+      'Kid-friendly and family restaurants in Tracy, CA.',
     url: 'https://www.moholocal.com/best-family-restaurants-tracy',
   },
 }
@@ -37,13 +37,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(60)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isFamilySpot)
   return { featured, all }
@@ -55,7 +55,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Family Restaurants in Tracy CA',
-      description: 'Top kid-friendly and family restaurants in Tracy, CA verified by the MoHo Local community.',
+      description: 'Kid-friendly and family restaurants in Tracy, CA.',
       url: 'https://www.moholocal.com/best-family-restaurants-tracy',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -107,14 +107,6 @@ function BizCard({ biz }: { biz: Business }) {
             )}
           </div>
         </div>
-        <div className="flex flex-col items-end gap-2 shrink-0">
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
-          {(biz.review_count ?? 0) > 0 && (
-            <span className="text-xs text-gray-400">{biz.review_count} reviews</span>
-          )}
-        </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
         <Link href={`/business/${biz.id}`}
@@ -134,7 +126,7 @@ export default async function BestFamilyRestaurantsTracyPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/tracy/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Tracy Restaurants →</Link>
       </div>
     )
@@ -169,7 +161,7 @@ export default async function BestFamilyRestaurantsTracyPage() {
                 Best Family Restaurants in Tracy, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local restaurants great for dining out with the family.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -177,12 +169,12 @@ export default async function BestFamilyRestaurantsTracyPage() {
 
         {isFallback && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-3 mb-6 text-sm text-amber-800">
-            👨‍👩‍👧 Showing all Tracy restaurants — these are the top community-reviewed spots for families.
+            👨‍👩‍👧 Showing all Tracy restaurants — listed A–Z.
           </div>
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Tracy is a family city through and through. With a large percentage of households with kids, the restaurant scene here reflects it: roomy spots with broad menus, places where a busy Friday night means families, not just happy hour crowds. Whether you're after pizza, a sit-down Mexican dinner, or something the whole table can agree on, these are the verified local picks that Tracy families actually visit.
+          These are the local listings we have for Tracy, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

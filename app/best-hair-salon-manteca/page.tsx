@@ -7,10 +7,10 @@ import Link from 'next/link'
 export const metadata = {
   title: 'Best Hair Salons in Manteca CA — Local Stylists & Barbers | MoHo Local',
   description:
-    "Find the best hair salons and barbershops in Manteca, CA. Browse verified local stylists, colorists, and barbers in San Joaquin County.",
+    "Find the best hair salons and barbershops in Manteca, CA. Browse local stylists, colorists, and barbers in San Joaquin County.",
   openGraph: {
     title: 'Best Hair Salons in Manteca CA',
-    description: 'Top-rated hair salons in Manteca, CA — verified picks from your neighbors in the 209.',
+    description: 'Hair salons in Manteca, CA.',
     url: 'https://www.moholocal.com/best-hair-salon-manteca',
   },
 }
@@ -33,13 +33,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Beauty & Spa')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(40)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isHairSpot)
   return { featured, all }
@@ -51,7 +51,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Hair Salons in Manteca CA',
-      description: 'Top-rated hair salons in Manteca, CA verified by the MoHo Local community.',
+      description: 'Hair salons in Manteca, CA.',
       url: 'https://www.moholocal.com/best-hair-salon-manteca',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -110,9 +110,6 @@ function BizCard({ biz }: { biz: Business }) {
               Website ↗
             </a>
           )}
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
         </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
@@ -133,7 +130,7 @@ export default async function BestHairSalonMantecaPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/manteca/beauty-spa" className="text-blue-600 hover:underline mt-4 inline-block">Browse Manteca Beauty & Spa →</Link>
       </div>
     )
@@ -168,7 +165,7 @@ export default async function BestHairSalonMantecaPage() {
                 Best Hair Salons in Manteca, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local hair salons and barbershops.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -181,7 +178,7 @@ export default async function BestHairSalonMantecaPage() {
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Manteca has a tight-knit local identity and a beauty scene that reflects it — independent salons and barbershops that have earned their loyal following through real results and consistent service. From classic cuts to color work and braids, the local stylists here know their community. All listings are verified by real Manteca residents.
+          These are the local listings we have for Manteca, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

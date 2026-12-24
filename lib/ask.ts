@@ -310,7 +310,7 @@ export function eventHeading(parsed: ParsedQuery): string {
 export function bizHeading(parsed: ParsedQuery): string {
   const city = parsed.city ?? 'the 209'
   const cat  = parsed.category ? parsed.category.toLowerCase() : 'local businesses'
-  return `🏢 Top-rated ${cat} in ${city}`
+  return `🏢 ${cat.charAt(0).toUpperCase()}${cat.slice(1)} in ${city}`
 }
 
 export function communityHeading(parsed: ParsedQuery): string {

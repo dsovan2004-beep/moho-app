@@ -5,12 +5,12 @@ import { getSupabaseClient, type Business } from '@/lib/supabase'
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Best Dinner in Manteca CA — Top Evening Restaurants | MoHo Local',
+  title: 'Best Dinner in Manteca CA — Local Restaurants | MoHo Local',
   description:
-    "Looking for a great dinner in Manteca, CA? Browse top-rated local restaurants open for dinner in Manteca, San Joaquin County.",
+    "Looking for a great dinner in Manteca, CA? Browse local restaurants in Manteca, San Joaquin County.",
   openGraph: {
     title: 'Best Dinner in Manteca CA',
-    description: 'Top dinner restaurants in Manteca, CA — verified picks from your neighbors in the 209.',
+    description: 'Dinner restaurants in Manteca, CA.',
     url: 'https://www.moholocal.com/best-dinner-manteca',
   },
 }
@@ -33,13 +33,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(60)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isDinnerSpot)
   return { featured, all }
@@ -51,7 +51,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Dinner in Manteca CA',
-      description: 'Top dinner restaurants in Manteca, CA verified by the MoHo Local community.',
+      description: 'Dinner restaurants in Manteca, CA.',
       url: 'https://www.moholocal.com/best-dinner-manteca',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -110,9 +110,6 @@ function BizCard({ biz }: { biz: Business }) {
               Website ↗
             </a>
           )}
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
         </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
@@ -133,7 +130,7 @@ export default async function BestDinnerMantecaPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/manteca/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Manteca Restaurants →</Link>
       </div>
     )
@@ -168,7 +165,7 @@ export default async function BestDinnerMantecaPage() {
                 Best Dinner in Manteca, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local restaurants for a great evening out.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -176,12 +173,12 @@ export default async function BestDinnerMantecaPage() {
 
         {isFallback && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-3 mb-6 text-sm text-amber-800">
-            🌙 Showing top Manteca restaurants while we grow dedicated dinner listings.
+            🌙 Showing all Manteca restaurants while we grow dedicated dinner listings.
           </div>
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Manteca is a city with real community spirit — and that shows up at the dinner table. Whether you are after a hearty Mexican meal, a good grill spot, or something more adventurous, the local restaurant scene delivers. These verified listings represent real businesses where Manteca families actually eat on a Friday night.
+          These are the local listings we have for Manteca, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

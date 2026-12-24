@@ -11,7 +11,7 @@ export const metadata = {
   openGraph: {
     title: 'Best Coffee Shops in Tracy CA',
     description:
-      'Top local cafes, coffee shops, and boba tea in Tracy, CA — verified picks from the MoHo Local community.',
+      'Local cafes, coffee shops, and boba tea in Tracy, CA.',
     url: 'https://www.moholocal.com/best-coffee-tracy',
   },
 }
@@ -33,13 +33,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(80)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isCoffeeSpot)
   return { featured, all }
@@ -51,7 +51,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Coffee Shops in Tracy CA',
-      description: 'Top local cafes, coffee shops, and boba tea in Tracy, CA verified by the MoHo Local community.',
+      description: 'Local cafes, coffee shops, and boba tea in Tracy, CA.',
       url: 'https://www.moholocal.com/best-coffee-tracy',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -103,11 +103,6 @@ function BizCard({ biz }: { biz: Business }) {
             )}
           </div>
         </div>
-        <div className="flex flex-col items-end gap-2 shrink-0">
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
-        </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
         <Link href={`/business/${biz.id}`}
@@ -127,7 +122,7 @@ export default async function BestCoffeeTracyPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/tracy/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Tracy Restaurants →</Link>
       </div>
     )
@@ -162,7 +157,7 @@ export default async function BestCoffeeTracyPage() {
                 Best Coffee Shops in Tracy, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local cafes and coffee spots.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -175,7 +170,7 @@ export default async function BestCoffeeTracyPage() {
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Whether you're fueling up before a Bay Area commute or settling in for a work-from-home morning, Tracy has a growing scene of local cafes, boba shops, and specialty coffee spots. Many are independent — not the chains you'd find at every strip mall. Tracy residents tend to be loyal to their favorites, so you'll find spots with hundreds of community reviews.
+          These are the local listings we have for Tracy, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

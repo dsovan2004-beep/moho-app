@@ -7,10 +7,10 @@ import Link from 'next/link'
 export const metadata = {
   title: 'Best Breakfast in Tracy CA — Morning Spots & Diners | MoHo Local',
   description:
-    "Looking for breakfast in Tracy, CA? Here are the top local morning spots, diners, and cafes in San Joaquin County's fastest-growing city.",
+    "Looking for breakfast in Tracy, CA? Here are local morning spots, diners, and cafes in San Joaquin County's fastest-growing city.",
   openGraph: {
     title: 'Best Breakfast in Tracy CA',
-    description: 'Top breakfast spots in Tracy, CA — verified picks from your neighbors in the 209.',
+    description: 'Breakfast spots in Tracy, CA.',
     url: 'https://www.moholocal.com/best-breakfast-tracy',
   },
 }
@@ -33,13 +33,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(60)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isBreakfastSpot)
   return { featured, all }
@@ -51,7 +51,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Breakfast in Tracy CA',
-      description: 'Top breakfast spots and morning diners in Tracy, CA verified by the MoHo Local community.',
+      description: 'Breakfast spots and morning diners in Tracy, CA.',
       url: 'https://www.moholocal.com/best-breakfast-tracy',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -110,9 +110,6 @@ function BizCard({ biz }: { biz: Business }) {
               Website ↗
             </a>
           )}
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
         </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
@@ -133,7 +130,7 @@ export default async function BestBreakfastTracyPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/tracy/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Tracy Restaurants →</Link>
       </div>
     )
@@ -168,7 +165,7 @@ export default async function BestBreakfastTracyPage() {
                 Best Breakfast in Tracy, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local morning spots — diners, cafes, and breakfast joints.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -176,12 +173,12 @@ export default async function BestBreakfastTracyPage() {
 
         {isFallback && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-3 mb-6 text-sm text-amber-800">
-            🍳 Showing top Tracy restaurants while we grow dedicated breakfast listings.
+            🍳 Showing all Tracy restaurants while we grow dedicated breakfast listings.
           </div>
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Tracy is a commuter city — which means breakfast matters here. Residents heading out to the Bay Area or Sacramento want something real before they hit the highway, and the local breakfast scene delivers. From old-school diners with bottomless coffee to neighborhood cafes with fresh baked goods, these are the verified spots where Tracy starts its day.
+          These are the local listings we have for Tracy, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

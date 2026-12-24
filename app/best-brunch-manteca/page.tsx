@@ -7,11 +7,11 @@ import Link from 'next/link'
 export const metadata = {
   title: 'Best Brunch in Manteca CA — Local Breakfast & Brunch Spots | MoHo Local',
   description:
-    'Looking for brunch in Manteca, CA? Here are the top local breakfast and brunch restaurants in Manteca, San Joaquin County.',
+    'Looking for brunch in Manteca, CA? Here are local breakfast and brunch restaurants in Manteca, San Joaquin County.',
   openGraph: {
     title: 'Best Brunch in Manteca CA',
     description:
-      'Top brunch and breakfast spots in Manteca, CA — verified picks from your neighbors in the 209.',
+      'Brunch and breakfast spots in Manteca, CA.',
     url: 'https://www.moholocal.com/best-brunch-manteca',
   },
 }
@@ -34,13 +34,13 @@ async function getListings(): Promise<{ featured: Business[]; all: Business[] }>
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(60)
+    .order('name')
+    .limit(200)
   const all = (data as Business[]) ?? []
   const featured = all.filter(isBrunchSpot)
   return { featured, all }
@@ -52,7 +52,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Brunch in Manteca CA',
-      description: 'Top brunch and breakfast restaurants in Manteca, CA verified by the MoHo Local community.',
+      description: 'Brunch and breakfast restaurants in Manteca, CA.',
       url: 'https://www.moholocal.com/best-brunch-manteca',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -104,11 +104,6 @@ function BizCard({ biz }: { biz: Business }) {
             )}
           </div>
         </div>
-        <div className="flex flex-col items-end gap-2 shrink-0">
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
-        </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
         <Link href={`/business/${biz.id}`}
@@ -128,7 +123,7 @@ export default async function BestBrunchMantecaPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/manteca/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Manteca Restaurants →</Link>
       </div>
     )
@@ -163,7 +158,7 @@ export default async function BestBrunchMantecaPage() {
                 Best Brunch in Manteca, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local brunch and breakfast spots.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
@@ -176,7 +171,7 @@ export default async function BestBrunchMantecaPage() {
         )}
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Manteca is a city of close to 90,000 people in San Joaquin County with a strong community identity and a real appreciation for a good meal. Weekend brunch here means local diners with real portions, neighborhood spots where the staff knows your order, and the occasional gem that locals keep to themselves. These listings are all verified — no chains padding the results.
+          These are the local listings we have for Manteca, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">

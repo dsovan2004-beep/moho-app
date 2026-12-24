@@ -7,11 +7,11 @@ import Link from 'next/link'
 export const metadata = {
   title: 'Best Restaurants in Tracy CA — Local Picks | MoHo Local',
   description:
-    "Discover the best restaurants in Tracy, CA. From taquerias to sit-down spots, here are the top local picks in San Joaquin County's fastest-growing city.",
+    "Discover the best restaurants in Tracy, CA. From taquerias to sit-down spots, here are local spots in San Joaquin County's fastest-growing city.",
   openGraph: {
     title: 'Best Restaurants in Tracy CA',
     description:
-      'Top-rated local restaurants in Tracy, CA — verified by your neighbors in the 209.',
+      'Local restaurants in Tracy, CA.',
     url: 'https://www.moholocal.com/best-restaurants-tracy',
   },
 }
@@ -23,13 +23,13 @@ async function getListings(): Promise<Business[]> {
   const supabase = getSupabaseClient()
   const { data } = await supabase
     .from('businesses')
-    .select('id,name,description,category,city,address,phone,website,rating,review_count')
+    .select('id,name,description,category,city,address,phone,website')
     .eq('city', CITY)
     .eq('category', 'Restaurants')
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('review_count', { ascending: false })
-    .limit(60)
+    .order('name')
+    .limit(200)
   return (data as Business[]) ?? []
 }
 
@@ -39,7 +39,7 @@ function buildSchema(businesses: Business[]) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Best Restaurants in Tracy CA',
-      description: 'Top-rated local restaurants in Tracy, CA verified by the MoHo Local community.',
+      description: 'Local restaurants in Tracy, CA.',
       url: 'https://www.moholocal.com/best-restaurants-tracy',
       numberOfItems: businesses.length,
       itemListElement: businesses.slice(0, 20).map((biz, i) => ({
@@ -98,9 +98,6 @@ function BizCard({ biz }: { biz: Business }) {
               Website ↗
             </a>
           )}
-          {(biz.rating ?? 0) > 0 && (
-            <span className="text-xs text-amber-600 font-semibold">★ {biz.rating!.toFixed(1)}</span>
-          )}
         </div>
       </div>
       <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
@@ -119,7 +116,7 @@ export default async function BestRestaurantsTracyPage() {
   if (listings.length < 3) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 text-center text-gray-500">
-        <p>Listings loading — check back soon.</p>
+        <p>We don&apos;t have enough listings for this page yet.</p>
         <Link href="/tracy/restaurants" className="text-blue-600 hover:underline mt-4 inline-block">Browse Tracy Restaurants →</Link>
       </div>
     )
@@ -154,14 +151,14 @@ export default async function BestRestaurantsTracyPage() {
                 Best Restaurants in Tracy, CA
               </h1>
               <p className="text-white/80 text-sm leading-relaxed">
-                {listings.length} verified local restaurants — sorted by community reviews.
+                {listings.length} local listings, A–Z.
               </p>
             </div>
           </div>
         </div>
 
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          Tracy has grown from a quiet San Joaquin County town into a city of over 100,000 residents — and its restaurant scene has grown with it. You'll find everything from neighborhood taquerias and family-owned Filipino spots to pizza joints and sit-down American grills. These are all real businesses verified by the MoHo Local community. No chain filler, no ghost listings.
+          These are the local listings we have for Tracy, in A–Z order. This page isn&apos;t a ranking, and MoHo Local hasn&apos;t rated or reviewed these businesses. Hours and details can change, so please call or check the business&apos;s website before you go.
         </p>
 
         <div className="space-y-4 mb-10">
