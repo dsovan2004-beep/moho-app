@@ -24,9 +24,9 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 
 ## Historical delivery entries
 
-## December 23 — directory coverage lookup limit fixed, IN RELEASE
+## December 23 — directory coverage lookup limit fixed, LIVE accepted
 
-Measured in production: the businesses request accepted 500 listing IDs and returned HTTP400 at 650, because every covered listing ID joins one request URL. The all-city directory, Activity and sitemap sent 185. Lookup now fetches only covered listings based outside the selected cities, since the city match already includes the rest: 185 to 85 all-city; Mountain House 109 to 100, Tracy 144 to 98, Lathrop 121 to 104, Manteca 128 to 100. Live before/after comparison returned identical ordered listing IDs for all five scopes (1100/162/459/338/458). 249 tests, TypeScript and OpenNext build PASS. No database or data change.
+Measured in production: the businesses request accepted 500 listing IDs and returned HTTP400 at 650, because every covered listing ID joins one request URL. The all-city directory, Activity and sitemap sent 185. Lookup now fetches only covered listings based outside the selected cities, since the city match already includes the rest: 185 to 85 all-city; Mountain House 109 to 100, Tracy 144 to 98, Lathrop 121 to 104, Manteca 128 to 100. Live before/after comparison returned identical ordered listing IDs for all five scopes (1100/162/459/338/458). 249 tests, TypeScript and OpenNext build PASS. No database or data change. Production accepted at source 819ecdb: directory 1100 all-city and 459 Tracy, sitemap 1100 business pages, all five Activity views loaded.
 
 This did NOT cause the earlier intermittent Activity failure, whose cause stays OPEN; 20 of 20 production Activity loads passed December 23. Follow-up trigger: move the lookup into a database function before any single scope reaches 350 outside listings. Service and search filters add their own IDs to the same URL.
 
