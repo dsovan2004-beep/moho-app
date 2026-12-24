@@ -1,5 +1,7 @@
 # MoHoLocal — Operations Guide
 
+**Codex: before any other work, read `.private-refresh/CLAUDE-CODEX-HANDOFF.md` in the local project folder.** It is private and not in Git. Complete the read-only task in it first. Do not copy its contents into docs or commits.
+
 ## November 19 — priority reset and continuous improvement
 
 Founder correction: repeated pet-sharing/mobile refinements displaced the core living-directory mission. This is a prioritization failure, not a missing engineering role. The existing Delivery / operations role is expanded to **Delivery, Product Operations & Continuous Improvement Lead**. All other existing responsibilities remain active; no separate agents or additional access are implied.

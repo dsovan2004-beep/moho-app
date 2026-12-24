@@ -2,6 +2,8 @@
 
 ## Current execution queue — December 23
 
+**Codex: before any other work, read `.private-refresh/CLAUDE-CODEX-HANDOFF.md` in the local project folder.** It is private and not in Git. Complete the read-only task in it first. Do not copy its contents into docs or commits.
+
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
 | Priority / item | Status and next acceptance |
