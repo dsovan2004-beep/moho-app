@@ -8,7 +8,7 @@ This section is the current status. Dated entries below are retained history; ol
 
 | Priority / item | Status and next acceptance |
 |---|---|
-| P0 individual listing recovery | First increment CLOSED LIVE:7restored/5canonical corrections/2exact duplicate holds;12checks/14private audits, original reviews retained. DisposablePG/anonymous12record readback/productiondetail/Newest/Activity accepted. Overall recovery OPEN; next identity-backed records and precise facility/duplicate review. No blanket undo |
+| P0 individual listing recovery | Follow-up CLOSED LIVE:8more restored/9canonical corrections; cumulative15restored/14corrected, regional510.17checks/private audits/disposablePG/anonymous/publicUI acceptance. Overall recovery OPEN; continue exact identity/contact and duplicate review, no blanket undo |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
@@ -26,6 +26,10 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December24 — recovery follow-up LIVE accepted
+
+8additional existing-ID restorations and9canonical corrections/checks;17datedchecks/privateaudits. Cumulative15restored/14corrected, regional510; originalreviewIDs retained. Exact-ID transaction guards passed disposablePG; anonymous17recordreadback and all17productiondetailphones/Newest/Activity accepted. Kaiser identity and both later auto-shop conflicts resolved; CaliberLathropcustomercoverage explicitshoponly.41additional image flagsheld, assetsretained. [Sources, identity decisions and acceptance](research/individual-listing-recovery-2026-12-24-followup.md). Data-only/noappbuild. Claude read-only research/Codex singlewriter; overallrecoveryOPEN, FBunpublished/photosOPEN.
 
 ## December 24 — first individual recovery increment LIVE accepted
 

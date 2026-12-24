@@ -1052,3 +1052,7 @@ Two primary-checked four-city providers published (CR Painting garage coating, C
 ## December24 — incremental individual recovery
 
 7existing-ID restorations,5canonical corrections/checks,2reversible duplicate holds.12checks/14private audits; reviews preserved,45photo flags held with assets retained. DisposablePG rollback guards and anonymous/publicUI acceptance PASS; Directory502. Data-only/noappbuild, not a full scheduled freshness cycle. Evidence: research/individual-listing-recovery-2026-12-24.md. Further recoveryOPEN; FBunpublished/photosOPEN.
+
+## December24 — incremental recovery follow-up
+
+8restored/9canonical corrections,17checks/privateaudits; cumulative15restored/14corrected, regional510. Originalreviews preserved;41newphoto flagsheld without asset deletion. DisposablePG guards and anonymous/publicdetail/Newest/Activity checks PASS. Sources/scope/holds: research/individual-listing-recovery-2026-12-24-followup.md. Data-only/noappbuild; not a full scheduled refresh. FBunpublished/photosOPEN, overallrecoveryOPEN.
