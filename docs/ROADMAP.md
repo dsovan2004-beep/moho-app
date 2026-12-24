@@ -8,7 +8,7 @@ This section is the current status. Dated entries below are retained history; ol
 
 | Priority / item | Status and next acceptance |
 |---|---|
-| P0 individual listing recovery | Morning batches CLOSED LIVE: 25 more restored; cumulative 46 restored / 14 canonical corrections; 541 regional listings, 557 held. Existing IDs/reviews retained; public detail/Newest/Activity and anonymous checks passed. Full remaining inventory triaged; overall recovery OPEN. [Evidence](research/batch-listing-recovery-2026-12-24-morning.md) |
+| P0 individual listing recovery | Batch 10 CLOSED LIVE: 4 more restored and 2 live listings corrected; cumulative 50 restored / 16 canonical corrections; 545 regional listings, 553 held, 253 dated checks. Existing IDs/reviews retained; public detail/Newest/Activity and anonymous checks passed. Overall recovery OPEN; next, primary branch sources for identity-matched candidates and the two live Habit Burger Tracy rows. [Evidence](research/batch-listing-recovery-2026-12-24-batch10.md) |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
