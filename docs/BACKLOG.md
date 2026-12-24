@@ -8,7 +8,7 @@ This section is the current status. Dated entries below are retained history; ol
 
 | Priority / item | Status and next acceptance |
 |---|---|
-| P0 individual listing recovery | Batch 17 CLOSED LIVE: 6 held listings restored and 1 public listing corrected from operator pages; cumulative 70 restored / 68 canonical corrections; 559 regional listings, 533 held, 325 dated checks. Existing IDs/reviews retained; public detail/Newest/Activity checks passed. Overall recovery OPEN, but readily found operator sources are nearly used up: most remaining held rows show signs of generated data. Next, the 93 public listings in the four cities that still have no phone or website. [Evidence](research/batch-listing-recovery-2026-12-24-batch17.md) |
+| P0 individual listing recovery | Batch 18 CLOSED LIVE: 4 public listings given verified contact details and 2 permanently closed businesses hidden; cumulative 70 restored / 72 canonical corrections; 557 regional listings, 533 held in the recovery queue, 329 dated checks. Existing IDs/reviews retained; public detail/Activity checks passed. Recovery is now lead-driven: 87 public listings in the four cities still have no phone or website, and most were searched without finding an operator page. Restore or correct one only when official proof turns up. [Evidence](research/batch-listing-recovery-2026-12-24-batch18.md) |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
