@@ -16,13 +16,23 @@ This section is the current status. Dated entries below are retained history; ol
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
-| Resident outcomes / local SEO | First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent reporting, honest baseline and real inquiry evidence remain OPEN |
+| Resident outcomes / local SEO | First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals BUILT and database applied, awaiting app release; honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
 
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 23 — saved daily interaction totals: DATABASE APPLIED, APP NOT RELEASED
+
+Private daily totals keep directory views and call/website/text taps beyond the up-to-7-day log window. Stored fields: Pacific day, business ID, selected city context, event type, count. No visitor, account, IP, browser or search fields. Admin panel shows 7 and 30 days by city, event and listing. Tests, founder signed-in browsing and DNT/GPC visitors excluded. 248 tests, TypeScript and OpenNext build PASS; panel checked in a 390px local browser with synthetic data. No backfill of earlier logs.
+
+Coordination: this uncommitted work belongs to the Claude session of December 23. Codex: do not rebuild it, discard it or rerun the migration.
+
+Release gate, in order: (1) DONE December 23, founder-directed: supabase/migrations/20261224060000_directory_interaction_daily_counts.sql applied to production through the SQL Editor; (2) commit and push to main; (3) production acceptance: a measurement=test event leaves totals unchanged, a non-test event adds one, anonymous summary read is denied, admin panel loads. Until step 2, the live app does not write to the new table.
+
+Known limit: the web Worker holds only the public key, so anonymous callers can execute the narrow increment function directly. They cannot read totals. Approved listings only, and a cap of 5000 per listing/city/event/day bounds inflation. Do not present totals to sponsors as verified leads.
 
 ## December 23 — interaction measurement and two providers LIVE accepted
 

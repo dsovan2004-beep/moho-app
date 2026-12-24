@@ -652,3 +652,28 @@ test('expired approved shares no longer expose public photo metadata',()=>{
  update public.lost_and_found set expires_at=now()-interval '1 second' where id=(select published_report_id from public.pet_report_shares where id='${shareId}');
  set local role anon;set local request.jwt.claim.sub='';select public.pet_share_media('${shareId}') is null;select count(*) from storage.objects where bucket_id='pet-share-pending';rollback;`).split('\n').slice(-2).join(':'),'t:0')
 })
+
+test('daily interaction totals are write-only for visitors, validated, capped and admin-readable', () => {
+  // Supabase Auth columns that the minimal fixture table does not define.
+  sql('alter table auth.users add column if not exists banned_until timestamptz, add column if not exists is_anonymous boolean not null default false;')
+  const pending = '00000000-0000-4000-8000-000000000011'
+  const record = (id = business, city = `'Tracy'`, event = 'call_click') => `select public.record_directory_interaction('${id}',${city},'${event}');`
+  const anon = (query: string) => sql(`begin; set local role anon; ${query} rollback;`)
+  const result = sql(`begin; set local role anon; ${record()} ${record()} ${record(business, 'null', 'listing_view')} reset role;
+    insert into directory_private.directory_interaction_daily values((now() at time zone 'America/Los_Angeles')::date-10,'${business}','Tracy','call_click',4),((now() at time zone 'America/Los_Angeles')::date-40,'${business}','Tracy','call_click',99);
+    ${as(admin)} select public.admin_directory_interaction_summary(); rollback;`)
+  const report = JSON.parse(result.split('\n').filter(Boolean).pop()!)
+  assert.equal(report.cities.length, 20)
+  const row = (city: string, event: string) => report.cities.find((r: any) => r.city === city && r.event === event)
+  assert.deepEqual([row('Tracy', 'call_click').last7, row('Tracy', 'call_click').last30], [2, 6])
+  assert.equal(row('Not specified', 'listing_view').last7, 1)
+  assert.deepEqual(report.businesses.map((b: any) => [b.name, b.contacts7, b.contacts30, b.views7]), [['Fixture Public', 2, 6, 1]])
+  assert.throws(() => anon(record(pending)), /not available/)
+  assert.throws(() => anon(record(business, `'San Jose'`)), /Invalid interaction/)
+  assert.throws(() => anon(record(business, `'Tracy'`, 'inquiry')), /Invalid interaction/)
+  assert.throws(() => anon('select * from directory_private.directory_interaction_daily;'), /permission denied/)
+  assert.throws(() => anon('select public.admin_directory_interaction_summary();'), /permission denied/)
+  assert.throws(() => sql(`begin; ${as(alice)} select * from directory_private.directory_interaction_daily; rollback;`), /permission denied/)
+  assert.throws(() => sql(`begin; ${as(alice)} select public.admin_directory_interaction_summary(); rollback;`), /Administrator required/)
+  assert.match(sql(`begin; insert into directory_private.directory_interaction_daily values((now() at time zone 'America/Los_Angeles')::date,'${business}','Tracy','call_click',5000); set local role anon; ${record()} reset role; select interactions from directory_private.directory_interaction_daily; rollback;`), /5000$/)
+})

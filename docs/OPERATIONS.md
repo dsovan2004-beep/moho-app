@@ -142,6 +142,16 @@ Founder requests sponsorship readiness. Prepare honest offer, private order brie
 
 Babysitting, nanny care and daycare are exact distinct services under existing Education storage. Public Child & family care group is a discovery label, not a new permission or booking workflow. A provider-operated daycare setting does not establish in-home babysitting, mobile nanny coverage or school pickups. Tag only the actual source-checked mode/city. Website checks do not establish licensing, background screening, CPR/first aid, quality or availability. Use primary provider public contacts and state/referral resources; hold unsupported personal profiles, parent requests, hiring ads and unverified city coverage. Do not import child/family identities, schedules, private home-access details, photos or minor caregiver profiles. No blanket licensing requirement is asserted for all forms of care. Keep the independent sitter/nanny coverage gap open until qualified.
 
+## December 23 — saved daily interaction totals: DATABASE APPLIED, APP NOT RELEASED
+
+Private daily totals keep directory views and call/website/text taps beyond the up-to-7-day log window. Stored fields: Pacific day, business ID, selected city context, event type, count. No visitor, account, IP, browser or search fields. Admin panel shows 7 and 30 days by city, event and listing. Tests, founder signed-in browsing and DNT/GPC visitors excluded. 248 tests, TypeScript and OpenNext build PASS; panel checked in a 390px local browser with synthetic data. No backfill of earlier logs.
+
+Coordination: this uncommitted work belongs to the Claude session of December 23. Codex: do not rebuild it, discard it or rerun the migration.
+
+Release gate, in order: (1) DONE December 23, founder-directed: supabase/migrations/20261224060000_directory_interaction_daily_counts.sql applied to production through the SQL Editor; (2) commit and push to main; (3) production acceptance: a measurement=test event leaves totals unchanged, a non-test event adds one, anonymous summary read is denied, admin panel loads. Until step 2, the live app does not write to the new table.
+
+Known limit: the web Worker holds only the public key, so anonymous callers can execute the narrow increment function directly. They cannot read totals. Approved listings only, and a cap of 5000 per listing/city/event/day bounds inflation. Do not present totals to sponsors as verified leads.
+
 ## Directory interaction measurement — December 23
 
 Use minimal private Worker events only as best-effort interactions, not unique residents, inquiries, bookings or revenue. Validated Cloudflare query: `kind = "directory_interaction" AND test = false`; event/version/businessId/city are root fields. Test=true positive control returned4 and test=false excluded all4 on December23. Recheck controls if logging format changes. All QA detail URLs must include measurement=test; founder signed-in sessions skip. DNT/GPC honored. Logs have bounded retention up to7days and possible ingestion/sampling gaps; no historical backfill or persistent dashboard claim. Keep actual voluntary outcomes and attributable inquiries separately evidenced; no fabricated conversions. [Implementation and acceptance](research/directory-measurement-2026-12-23.md).
