@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — recovery batch 11 accepted
+
+6 existing listings corrected and restored from operator pages. Cumulative 56 restores / 16 canonical corrections; 551 regional live, 547 held, 259 dated listing checks. Guarded local-PG negative/positive tests, private before/after history, database read-back and production detail/Newest/Activity checks passed; IDs and creation dates retained and the review count is unchanged at 4. Data-only, no app/schema/deployment changes. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch11.md). FB unpublished; photo tasks open; pet reporting live. This is recovery work, not completion of a scheduled freshness period.
+
 ## December 24 — recovery batch 10 accepted
 
 4 existing listings restored and 2 live listings corrected from operator pages. Cumulative 50 restores / 16 canonical corrections; 545 regional live, 553 held, 253 dated listing checks. Guarded local-PG negative/positive tests, private before/after history, anonymous read-back and production detail/Newest/Activity checks passed; IDs, creation dates and all 4 review rows unchanged. Data-only, no app/schema/deployment changes. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch10.md). FB unpublished; photo tasks open; pet reporting live. This is recovery work, not completion of a scheduled freshness period.
