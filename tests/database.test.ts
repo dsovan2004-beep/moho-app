@@ -145,6 +145,49 @@ test('admin-on-behalf publication needs a separate saved review decision and pre
  assert.throws(()=>sql(`begin; ${as(admin)} ${adminPhotoReserve} ${adminPhotoUpload} select public.submit_business_photo('${photo}');select public.review_business_photo('${photo}','approve','Consent inspection not yet confirmed',false); rollback;`),/publication rights/)
 })
 
+const logo2='00000000-0000-4000-8000-000000000092'
+const ownerLogo=(id=photo)=>`select public.reserve_business_logo('${business}','${id}','Fixture Public logo','Fixture Public',true);
+  insert into storage.objects(bucket_id,name,owner_id,metadata) values('business-photo-submissions','${alice}/${id}/photo.jpg','${alice}','{"mimetype":"image/jpeg","size":1200}');
+  select public.submit_business_photo('${id}');`
+const approveLogo=(id=photo)=>`${as(admin)} select public.review_business_photo('${id}','approve','Inspected logo and business permission',true);`
+const publicLogo=`set local role anon; select coalesce(public.business_logo('${business}')::text,'NONE');`
+test('logo reservations keep the photo ownership, admin, rights and evidence checks',()=>{
+ assert.throws(()=>sql(`begin; ${as(bob)} ${ownerLogo()} rollback;`),/Approved ownership required/)
+ assert.throws(()=>sql(`begin; set local role anon; ${ownerLogo()} rollback;`),/permission denied/)
+ assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} select public.reserve_business_logo('${business}','${photo}','Fixture logo','Fixture',false); rollback;`),/permission required/)
+ const reserve=(evidence:string)=>`select public.reserve_admin_business_logo('${business}','${photo}','Fixture Public logo','Fixture Public','${evidence}',true);`
+ assert.throws(()=>sql(`begin; ${as(alice)} ${reserve('Owner email explicitly permits this logo here.')} rollback;`),/Admin required/)
+ assert.throws(()=>sql(`begin; ${as(admin)} ${reserve('')} rollback;`),/permission evidence/)
+ assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} reset role; update public.business_photo_submissions set created_at=now()-interval '1 minute';
+  ${as(alice)} select public.reserve_business_logo('${business}','${photo}','Water treatment equipment','Fixture photographer',true); rollback;`),/reference unavailable/)
+})
+test('an approved logo is public without entering the gallery; pending logos stay private',()=>{
+ const result=sql(`begin; ${photoOwner} ${as(alice)} ${ownerLogo()} ${publicLogo} select coalesce(public.business_photo_media('${photo}'),'PRIVATE');
+  ${approveLogo()} ${publicLogo} select public.business_photo_media('${photo}');
+  select count(*) from storage.objects where bucket_id='business-photo-submissions';
+  select count(*) from public.business_images where business_id='${business}'; rollback;`).split('\n')
+ assert.deepEqual(result.slice(-7),['NONE','PRIVATE',photo,photo,businessPhotoPath,'1','0'])
+})
+test('admin logo intake publishes after review with its own permission record',()=>{
+ const result=sql(`begin; ${as(admin)} select public.reserve_admin_business_logo('${business}','${photo}','Fixture Public logo','Fixture Public','Owner email explicitly permits this logo here.',true);
+  ${adminPhotoUpload} select public.submit_business_photo('${photo}'); ${approveLogo()}
+  select purpose||':'||intake_kind||':'||(permission_text like '%this logo%') from public.business_photo_submissions where id='${photo}'; ${publicLogo} rollback;`).split('\n')
+ assert.deepEqual(result.slice(-2),['logo:admin_on_behalf:true',photo])
+})
+test('a newer approved logo replaces the old one, and withdrawal or a held listing removes it',()=>{
+ const two=`${photoOwner} ${as(alice)} ${ownerLogo()} ${approveLogo()} ${as(alice)} ${ownerLogo(logo2)}`
+ const replaced=sql(`begin; ${two} ${publicLogo} ${approveLogo(logo2)} ${publicLogo} select coalesce(public.business_photo_media('${photo}'),'PRIVATE');
+  ${as(alice)} select status from public.business_photo_submissions where id='${photo}'; select public.withdraw_business_photo('${logo2}'); ${publicLogo} rollback;`).split('\n')
+ assert.deepEqual(replaced.slice(-7),[photo,logo2,logo2,'PRIVATE','replaced',logo2,'NONE'])
+ const held=sql(`begin; ${photoOwner} ${as(alice)} ${ownerLogo()} ${approveLogo()} reset role; update public.businesses set status='pending' where id='${business}'; ${publicLogo} select coalesce(public.business_photo_media('${photo}'),'PRIVATE'); rollback;`).split('\n')
+ assert.deepEqual(held.slice(-2),['NONE','PRIVATE'])
+})
+test('gallery approval beside a logo is unchanged',()=>{
+ const result=sql(`begin; ${photoOwner} ${as(alice)} ${ownerLogo(logo2)} ${approveLogo(logo2)} ${as(alice)} ${reservePhoto} ${uploadPhoto} select public.submit_business_photo('${photo}'); ${approveLogo()}
+  ${publicLogo} select count(*) from public.business_images where business_id='${business}'; select public.business_photo_media('${photo}'); rollback;`).split('\n')
+ assert.deepEqual(result.slice(-3),[logo2,'1',businessPhotoPath])
+})
+
 test('anonymous reads see only approved verified rows; private columns are denied', () => {
   assert.equal(sql('begin; set local role anon; select count(id) from public.businesses; rollback;'), '1')
   assert.throws(() => sql('begin; set local role anon; select contact_email from public.businesses; rollback;'), /permission denied/)

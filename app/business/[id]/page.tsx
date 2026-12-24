@@ -16,6 +16,7 @@ import { getSupabaseClient, type Business, type BusinessImage } from '@/lib/supa
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ReviewSection from '@/app/components/ReviewSection'
+import BusinessLogo from '@/app/components/BusinessLogo'
 import ImageGallery from '@/app/components/ImageGallery'
 import ShareButton from '@/app/components/ShareButton'
 
@@ -190,6 +191,12 @@ async function getBusinessImages(businessId: string) {
   return (data ?? []) as BusinessImage[]
 }
 
+// A missing or unavailable logo falls back to the category icon.
+async function getBusinessLogo(businessId: string): Promise<string | null> {
+  const { data, error } = await getSupabaseClient().rpc('business_logo', { bid: businessId })
+  return !error && typeof data === 'string' ? data : null
+}
+
 // ── Star rating ───────────────────────────────────────────────────────────────
 function StarRating({ rating, reviewCount }: { rating?: number; reviewCount?: number }) {
   if (!rating || !reviewCount || reviewCount <= 0) return null
@@ -250,9 +257,10 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
   const search = await searchParams
   const context = discoveryContext(biz, search.city, search.service)
-  const [relatedResult, images] = await Promise.all([
+  const [relatedResult, images, logoId] = await Promise.all([
     getRelated(context.city, biz.category, biz.id, context.tags),
     getBusinessImages(biz.id),
+    getBusinessLogo(biz.id),
   ])
   const related = relatedResult.businesses
   const returnQuery = new URLSearchParams({city: context.city, category: biz.category})
@@ -321,9 +329,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
           <div className="flex flex-col min-[400px]:flex-row items-start gap-4 flex-1 min-w-0">
 
             {/* Logo / icon */}
-            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0 shadow-lg">
-              {catEmoji}
-            </div>
+            <BusinessLogo id={logoId} name={biz.name} fallback={catEmoji} />
 
             {/* Core info */}
             <div className="flex-1 min-w-0">
@@ -585,7 +591,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
           )}
 
           {/* Best Of link */}
-          <Link href={`/my-businesses/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Manage listing photos →</Link>
+          <Link href={`/my-businesses/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Manage logo and photos →</Link>
           {CAT_TO_BEST_SLUG[biz.category] && (
             <Link
               href={`/directory?${returnQuery}`}
