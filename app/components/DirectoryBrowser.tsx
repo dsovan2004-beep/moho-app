@@ -19,7 +19,7 @@ import DirectoryServices from '@/app/components/DirectoryServices'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import ShortlistShare from '@/app/components/ShortlistShare'
 import DirectoryEmptyState from '@/app/components/DirectoryEmptyState'
-import { regionalDirectoryFilter } from '@/lib/directory-scope'
+import { outsideCoverage, regionalDirectoryFilter } from '@/lib/directory-scope'
 import SponsoredSpotlight from '@/app/components/SponsoredSpotlight'
 
 const PAGE_SIZE = 20
@@ -237,12 +237,12 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       .range(from, to)
 
     if (city === 'All Cities') {
-      const {data: regionalChecks,error: regionalError}=await supabase.from('listing_checks').select('business_id').overlaps('service_areas',[...RELAUNCH_CITY_NAMES])
+      const {data: regionalChecks,error: regionalError}=await outsideCoverage(supabase,RELAUNCH_CITY_NAMES)
       if (requestId !== fetchSequence.current) return
       if (regionalError) { failPage(); return }
       req=req.or(regionalDirectoryFilter((regionalChecks ?? []).map(row=>row.business_id)))
     } else {
-      const { data: checks, error: checkError } = await supabase.from('listing_checks').select('business_id').contains('service_areas', [city])
+      const { data: checks, error: checkError } = await outsideCoverage(supabase,[city])
       if (requestId !== fetchSequence.current) return
       if (checkError) { failPage(); return }
       const ids = (checks ?? []).map(row => row.business_id).filter(id => /^[0-9a-f-]{36}$/i.test(id))

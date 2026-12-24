@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ActivityCard, type ActivityItem } from '@/app/components/ActivityCard'
 
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
-import { regionalDirectoryFilter } from '@/lib/directory-scope'
+import { outsideCoverage, regionalDirectoryFilter } from '@/lib/directory-scope'
 import { mergeActivity } from '@/lib/activity-feed'
 import { isUpcomingEvent } from '@/lib/event-dates'
 import { ACTIVITY_STREAMS, activityStream, activityHref, type ActivityStream } from '@/lib/activity-filters'
@@ -20,7 +20,7 @@ async function fetchActivityFeed(city: string | undefined, stream: ActivityStrea
   // Coverage must be looked up before the regional business predicate is built.
   const wantsListings=stream==='all' || stream==='listings'
   const empty={data:[],error:null}
-  const coverage = wantsListings ? await db.from('listing_checks').select('business_id').overlaps('service_areas',isFiltered ? [city] : CITIES) : empty
+  const coverage = wantsListings ? await outsideCoverage(db,isFiltered ? [city] : CITIES) : empty
   if (coverage.error) throw new ActivityReadError('coverage',coverage.status??0,coverage.error.code)
   const ids = (coverage.data ?? []).map(row=>row.business_id)
   let businesses = db.from('businesses').select('id,name,description,city,category,created_at,verified_at').eq('status','approved').eq('verified',true).order('verified_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false,nullsFirst:false}).order('id',{ascending:true}).limit(40)

@@ -1,6 +1,7 @@
 export const runtime='nodejs'
 import {getSupabaseClient} from '@/lib/supabase'
 import {RELAUNCH_CITY_NAMES} from '@/lib/cities'
+import {outsideCoverage} from '@/lib/directory-scope'
 import {sitemapStaticPaths,sitemapXml} from '@/lib/sitemap'
 
 export async function GET() {
@@ -10,7 +11,7 @@ export async function GET() {
   try {
     const ids:string[]=[]
     for(let from=0;;from+=500) {
-      const {data:checks,error:checkError}=await db.from('listing_checks').select('business_id').overlaps('service_areas',[...RELAUNCH_CITY_NAMES]).order('business_id').range(from,from+499)
+      const {data:checks,error:checkError}=await outsideCoverage(db,RELAUNCH_CITY_NAMES).order('business_id').range(from,from+499)
       if(checkError) throw checkError
       ids.push(...(checks??[]).map(c=>c.business_id).filter(id=>/^[0-9a-f-]{36}$/i.test(id)))
       if((checks??[]).length<500) break
