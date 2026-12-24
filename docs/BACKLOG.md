@@ -8,7 +8,7 @@ This section is the current status. Dated entries below are retained history; ol
 
 | Priority / item | Status and next acceptance |
 |---|---|
-| P0 individual listing recovery | Batch 12 CLOSED LIVE: 2 more restored, 1 live listing corrected and 2 duplicate public rows held; cumulative 58 restored / 17 canonical corrections; 551 regional listings, 545 held, 262 dated checks. Existing IDs/reviews retained; public detail/Newest/Activity checks passed. Overall recovery OPEN; next, primary sources for remaining website-only candidates and vague live rows without contact details. [Evidence](research/batch-listing-recovery-2026-12-24-batch12.md) |
+| P0 individual listing recovery | Batch 13 CLOSED LIVE: 4 more restored and 3 live listings corrected; cumulative 62 restored / 20 canonical corrections; 555 regional listings, 541 held, 269 dated checks. Existing IDs/reviews retained; public detail/Newest/Activity checks passed. Overall recovery OPEN; next, official branch pages for remaining website-only candidates and live rows without contact details. [Evidence](research/batch-listing-recovery-2026-12-24-batch13.md) |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
