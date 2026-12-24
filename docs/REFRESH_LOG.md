@@ -1047,4 +1047,4 @@ Resolved observed event-preview gap: Activity now distinguishes Added publicatio
 
 ## December 23 — incremental provider / measurement work
 
-Two primary-checked four-city providers published (CR Painting garage coating, Care Cura nonmedical care),2checks/private audits/exact anonymous readback. Interaction measurement245tests/localQA PASS, release pending; not full scheduled freshness completion. Sources/limits: research/providers-2026-12-23.md and research/directory-measurement-2026-12-23.md. FB unpublished, photos open, pet LIVE.
+Two primary-checked four-city providers published (CR Painting garage coating, Care Cura nonmedical care),2checks/private audits/exact anonymous readback. Interaction measurement LIVE source4d65cd8/native300b4fea success17:59:16PST;245tests/TypeScript/OpenNext/local+production390px PASS;4explicit synthetic eventsHTTP204 and private log positivecontrol/testexclusion accepted. Actual inquiry evidence remains separate; not full scheduled freshness completion. Sources/limits: research/providers-2026-12-23.md and research/directory-measurement-2026-12-23.md. FB unpublished, photos open, pet LIVE.

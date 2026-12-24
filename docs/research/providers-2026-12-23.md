@@ -1,6 +1,6 @@
 # Two scoped provider additions — December 23, 2026
 
-Published two deduplicated providers with individual first-party checks; phone/name/domain dedupe clear. Two listing_checks and two private correction records. Anonymous HTTP200 read-back matches exact contacts, services and four-city coverage. No imported photos, reviews, portfolios or owner claims. Production Directory Newest/Activity/detail acceptance pending.
+Published two deduplicated providers with individual first-party checks; phone/name/domain dedupe clear. Two listing_checks and two private correction records. Anonymous HTTP200 read-back matches exact contacts, services and four-city coverage. No imported photos, reviews, portfolios or owner claims. Production Directory Newest and Activity display both additions in Mountain House, Tracy, Lathrop and Manteca. Both detail pages show matching public phone/site and scoped coverage; accepted December23. No contact sent.
 
 | Provider | Checked scope | Primary sources |
 |---|---|---|

@@ -21,8 +21,12 @@ Audit found zero optional resident outcome reports in the previous30days; this d
 
 ## Release
 
-IN RELEASE — native build/public source marker, production test-tagged view/contact and log ingestion acceptance pending. No completion claim until recorded here.
+LIVE accepted. Native build `300b4fea-e4ef-4c1b-9562-d2421899d555` succeeded December24at01:59:16UTC / December23at17:59:16PST. Public build-info exactly `4d65cd8a3df932a159355d5af551cdfbfb31d424`. Earlier923c941 build79f39968 stopped on the unchanged release-source guard after the privacy wording correction advanced main; its older application was not deployed. No guard bypass.
+
+Production endpoint control requests: all four event types test=true returned204; bad origin403, extra private field400, fake inquiry400. These were explicit synthetic QA signals, not real calls or inquiries. Cloudflare Observability then displayed4matching structured records. Inspected sms_click record has root fields kind/event/businessId/city/version/test=true and standard platform metadata. Query `kind = "directory_interaction" AND test = true` returns4; `kind = "directory_interaction" AND test = false` returns0 in the checked15minute window. Positive control proves field paths and test exclusion; zero is only this initial bounded window, not a traffic/inquiry conclusion. Dashboard notes up to2minutes ingestion delay.
+
+Production390×844 Care Cura detail width390/nooverflow, phone links44px, correct phone/site/coverage. Founder signed-in browser correctly skipped measurement; this is UI/exclusion QA, not a new anonymous-resident event. Local browser hydrated view/website click and production endpoint/log controls are distinct acceptance observations. Final privacy wording TypeScript/OpenNext PASS. No physical-phone, completed-call, attribution-to-resident or conversion claim.
 
 ## Next acceptance
 
-Validate production structured field paths with test=true positive control; establish an honest rolling baseline excluding tests/operator events. Longer-term persistent aggregate reporting and a dashboard remain open. Preserve optional outcome reporting; require real evidence before claiming successful connections.
+Production field-path and test-exclusion controls accepted. Establish an honest rolling baseline excluding tests/operator events; use exact validated query above plus event filters. Longer-term persistent aggregate reporting and a dashboard remain open. Preserve optional outcome reporting; require real evidence before claiming successful connections.

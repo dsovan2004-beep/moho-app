@@ -12,11 +12,11 @@ This section is the current status. Dated entries below are retained history; ol
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
 | Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
 | Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; capture attributable failed invocation/stage/status/code |
-| Legacy listing accuracy / provider depth | Latest batch CLOSED:AllStar piano moving all4cities;Turf-N-Tree Tracy/Manteca only.2checks/private audits/publicreadback/production4cityacceptance. Continue sitter/walker depth and legacy audits |
+| Legacy listing accuracy / provider depth | Latest batch CLOSED: CR Painting garage-floor coating and Care Cura nonmedical care, each explicitly all4cities.2checks/private audits/exact anonymous readback/production4cityNewest+Activity/details accepted. Continue underserved supply and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
 | Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
-| Resident outcomes / local SEO | IN RELEASE: minimal listing views/contact clicks in private Worker logs;245tests/local390px PASS. Production acceptance pending; persistent reporting and real inquiry evidence remain OPEN |
+| Resident outcomes / local SEO | First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent reporting, honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
 
@@ -24,11 +24,11 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 
 ## Historical delivery entries
 
-## December 23 — interaction measurement IN RELEASE; two providers published
+## December 23 — interaction measurement and two providers LIVE accepted
 
-Added detail views and directory/detail call, website and SMS click signals to existing private Worker logs; strict minimal payload, founder skip, DNT/GPC, test exclusion and privacy copy.245tests/TypeScript/OpenNext/local390px view+websiteclick test=true HTTP204 PASS. Native release/production log acceptance pending. Rolling logs are not a persistent dashboard, unique residents or inquiries. Zero optional outcome reports last30days does not establish zero actual inquiries. [Measurement evidence](research/directory-measurement-2026-12-23.md).
+Added detail views and directory/detail call, website and SMS click signals to existing private Worker logs; strict minimal payload, founder skip, DNT/GPC, test exclusion and privacy copy.245tests/TypeScript/OpenNext/local390px view+websiteclick test=true HTTP204 PASS. Native300b4fea success17:59:16PST; public source4d65cd8 exact, production390px accepted, four synthetic test=true eventsHTTP204/logged and non-test filter excludes all4. Cross-origin403/privatefields400/fakeinquiry400 accepted. Rolling logs are not a persistent dashboard, unique residents or inquiries. Zero optional outcome reports last30days does not establish zero actual inquiries. [Measurement evidence](research/directory-measurement-2026-12-23.md).
 
-Published CR Painting garage coating and Care Cura nonmedical home care, each explicitly all4cities;2checks/private audits and exact anonymousHTTP200 readback. Public UI acceptance pending. [Sources and holds](research/providers-2026-12-23.md). Prior authorized Kyle reply SENT December23 17:47PST with optional rights-owned photo instructions; business interest, not resident inquiry. No further outreach. FB UNPUBLISHED; photos OPEN; pet reporting LIVE.
+Published CR Painting garage coating and Care Cura nonmedical home care, each explicitly all4cities;2checks/private audits and exact anonymousHTTP200 readback. Production4cityDirectoryNewest/Activity and both detailcontacts accepted. [Sources and holds](research/providers-2026-12-23.md). Prior authorized Kyle reply SENT December23 17:47PST with optional rights-owned photo instructions; business interest, not resident inquiry. No further outreach. FB UNPUBLISHED; photos OPEN; pet reporting LIVE.
 
 ## December 23 — approved existing Liquid Solutions submission LIVE
 
