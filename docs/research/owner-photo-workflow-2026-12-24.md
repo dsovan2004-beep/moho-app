@@ -2,7 +2,7 @@
 
 Founder requested claim/sign-in → manage listing → upload and confirm rights → admin review → publish with visible status. Code inspection found existing claims and approved ownership records, but no business-photo uploader. Anonymous production `/admin` redirects to the public site; no signed-in production uploader existed in the inspected source.
 
-## Implemented and tested; app release pending
+## LIVE application release; real-owner acceptance remains open
 
 - `/my-businesses` lists the signed-in account's approved, published ownership records. `/my-businesses/[id]` accepts up to six JPG/PNG/WebP originals, each up to 10 MB. Browser preparation resizes to at most 1600px, re-encodes JPEG, removes original metadata and limits the output to 2 MB. No original filenames are stored.
 - The existing claim review must assign ownership first. Listing submission, a claimed flag or an email alone does not grant access. No owner was assigned by this release.
@@ -23,3 +23,7 @@ Existing listing UUID `62c08daa-f23a-4b04-9b43-0042d9838837` is preserved. Four 
 Photos 01 and 05 are not in storage. An explicitly scoped retry, with safety controls retained, was rejected again under `Undermining Oversight`; transfer remains stopped. Do not reroute that rejected transfer through the new feature or another provider. The new workflow is for client-driven authorized submissions. Kyle's email reply remains unsent: the previous draft inaccurately said all six were live. Original files and permission evidence remain private. No capture date or installation-location claims were made.
 
 App release source and production acceptance will be recorded below when verified. Recovery continues in Claude's separate workstream; no blanket restoration or interruption. Facebook remains unpublished; city photo tasks remain open; pets remain live.
+
+## Production release acceptance
+
+Native Git deployment is live at `579b7232cdc840fb26038889efe1642f4f68e3fc`, independently confirmed through public build-info.json. `/my-businesses` HTTP200/noindex, listing-specific entry and exact safe sign-in link accepted. At 390px both entry and Kyle gallery have document width390/no horizontal overflow. All four gallery choices decode, portrait main photo uses contain, and owner permission/context credit is visible. Unknown media HTTP404; anonymous reservation/metadata checks denied. Existing business-ID digest `1ee79976f50efe6bee0151b07a3df675` and full-review digest `e45261997019ec878b660d541aa1eb82` unchanged after schema application. No signed-in production owner claim/upload, physical phone test or complete six-photo publication claimed.
