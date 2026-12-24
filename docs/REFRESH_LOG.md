@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — existing-ID batch recovery accepted
+
+Morning: 25 additional restorations (11 + 9 + 5), plus documentation closeout for six accepted before the overnight pause. Cumulative 46 restores / 14 canonical corrections; 541 regional live, 557 held, 247 dated listing checks. Full remaining inventory screened for duplicate/identity/source queues; classification does not authorize publication. Guarded local-PG negative/positive tests, private before/after history, anonymous read-backs and staged production detail/Newest/Activity checks passed; IDs and reviews retained. Data-only, no app/schema/deployment changes or observed interruption. [Sources, limits and next priorities](research/batch-listing-recovery-2026-12-24-morning.md). FB unpublished; photo tasks open; pet reporting live. This is recovery work, not completion of every scheduled freshness period.
+
 ## December 23 — approved existing Liquid Solutions submission LIVE
 
 Founder-approved existing pending submission resolved, one newHomeServiceslisting basedModesto and explicitly serving all4cities. Publiccontact/weekdayhours/services corroborated on operator pages; company-reported license distinguished from current independent credential verification. Originalpayload/privatehistory retained; noownershipaccessgrant orduplicate.1check/privateaudit;anonymousHTTP200 and production4cityNewest/Activity/detail accepted. [Evidence](research/liquid-solutions-approval-2026-12-23.md). Replydraftonly,notsent. Data-only,noappbuild. FBUNPUBLISHED/photosOPEN.
