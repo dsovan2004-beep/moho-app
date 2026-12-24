@@ -1,5 +1,10 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 23 — approved existing Liquid Solutions submission LIVE
+
+Founder-approved existing pending submission resolved, one newHomeServiceslisting basedModesto and explicitly serving all4cities. Publiccontact/weekdayhours/services corroborated on operator pages; company-reported license distinguished from current independent credential verification. Originalpayload/privatehistory retained; noownershipaccessgrant orduplicate.1check/privateaudit;anonymousHTTP200 and production4cityNewest/Activity/detail accepted. [Evidence](research/liquid-solutions-approval-2026-12-23.md). Replydraftonly,notsent. Data-only,noappbuild. FBUNPUBLISHED/photosOPEN.
+
+
 ## December 16 — compact mobile directory LIVE accepted
 
 Native moho-web build03ecf3f0 completed success09:04:28UTC/01:04:28PST; public source969af02293bf353ea006c670660ce1cdfa7eeb31 exact. Production390px compact filters, four-city sampled results/nooverflow, Lathropfirstcard600px, MHNewesttitle706px, Mantecamoving contact/evidence/exactreturn and Tracyemptyrecovery/1280pxdesktop accepted.243tests/TypeScript/OpenNext/local checks PASS. [Release evidence](ux/compact-directory-release-2026-12-16.md). No provider/data/photo changes; no physicalphone or conversion claim. Stop this accepted UI batch; next verified provider depth/legacy accuracy/currentevents and attributableActivityfailure evidence. FBUNPUBLISHED/photosOPEN;petLIVE.

@@ -1,6 +1,6 @@
 # MoHoLocal — SPRINTS.md
 
-## Current execution queue — December 16
+## Current execution queue — December 23
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
@@ -23,6 +23,11 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 23 — approved existing Liquid Solutions submission LIVE
+
+Founder-approved existing pending submission resolved, one newHomeServiceslisting basedModesto and explicitly serving all4cities. Publiccontact/weekdayhours/services corroborated on operator pages; company-reported license distinguished from current independent credential verification. Originalpayload/privatehistory retained; noownershipaccessgrant orduplicate.1check/privateaudit;anonymousHTTP200 and production4cityNewest/Activity/detail accepted. [Evidence](research/liquid-solutions-approval-2026-12-23.md). Replydraftonly,notsent. Data-only,noappbuild. FBUNPUBLISHED/photosOPEN.
+
 
 ## December 16 — compact mobile directory LIVE accepted
 
