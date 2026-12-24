@@ -119,6 +119,32 @@ test('admin ownership cannot approve its own photos and invalid stored types can
   assert.throws(()=>sql(`begin; ${photoOwner} ${as(alice)} ${reservePhoto} insert into storage.objects(bucket_id,name,owner_id,metadata) values('business-photo-submissions','${businessPhotoPath}','${alice}','{"mimetype":"image/svg+xml","size":1200}'); select public.submit_business_photo('${photo}'); rollback;`), /upload is incomplete/)
 })
 
+const adminPhotoReserve = `select public.reserve_admin_business_photo('${business}','${photo}','Owner-supplied equipment photo','Fixture business','Owner email on December24 explicitly permits this image on this exact listing.',true);`
+const adminPhotoPath=`${admin}/${photo}/photo.jpg`
+const adminPhotoUpload=`insert into storage.objects(bucket_id,name,owner_id,metadata) values('business-photo-submissions','${adminPhotoPath}','${admin}','{"mimetype":"image/jpeg","size":1200}');`
+test('admin photo intake needs admin and explicit permission evidence, never grants ownership',()=>{
+ assert.throws(()=>sql(`begin; ${as(alice)} ${adminPhotoReserve} rollback;`),/Admin required/)
+ assert.throws(()=>sql(`begin; set local role anon; ${adminPhotoReserve} rollback;`),/permission denied/)
+ assert.throws(()=>sql(`begin; ${as(admin)} select public.reserve_admin_business_photo('${business}','${photo}','Equipment photo','Business','',true); rollback;`),/permission evidence/)
+ const result=sql(`begin; ${as(admin)} ${adminPhotoReserve} ${adminPhotoUpload} select public.submit_business_photo('${photo}');
+  reset role; select count(*) from public.business_owners;
+  ${as(alice)} select count(*) from public.business_photo_submissions;
+  set local role anon; select coalesce(public.business_photo_media('${photo}'),'PRIVATE'); rollback;`).split('\n')
+ assert.deepEqual(result.slice(-3),['0','0','PRIVATE'])
+})
+test('admin-on-behalf publication needs a separate saved review decision and preserves existing gallery rows',()=>{
+ const result=sql(`begin; insert into public.business_images(business_id,image_url,alt_text,position,source,verified) values('${business}','https://example.test/existing.jpg','Existing photo',0,'admin_verified',true);
+  ${as(admin)} ${adminPhotoReserve} ${adminPhotoUpload} select public.submit_business_photo('${photo}');
+  select count(*) from public.business_images where business_id='${business}';
+  select public.review_business_photo('${photo}','approve','Inspected photo and recorded owner consent evidence',true);
+  set local role anon; select count(*) from public.business_images where business_id='${business}';
+  select public.business_photo_media('${photo}'); reset role;
+  select image_url||':'||position from public.business_images where image_url='https://example.test/existing.jpg';
+  select count(*) from public.business_owners; rollback;`).split('\n')
+ assert.deepEqual(result.slice(-6),['1',photo,'2',adminPhotoPath,'https://example.test/existing.jpg:0','0'])
+ assert.throws(()=>sql(`begin; ${as(admin)} ${adminPhotoReserve} ${adminPhotoUpload} select public.submit_business_photo('${photo}');select public.review_business_photo('${photo}','approve','Consent inspection not yet confirmed',false); rollback;`),/publication rights/)
+})
+
 test('anonymous reads see only approved verified rows; private columns are denied', () => {
   assert.equal(sql('begin; set local role anon; select count(id) from public.businesses; rollback;'), '1')
   assert.throws(() => sql('begin; set local role anon; select contact_email from public.businesses; rollback;'), /permission denied/)

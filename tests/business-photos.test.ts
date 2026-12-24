@@ -1,6 +1,12 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {checkBusinessPhotoFiles,isJpeg} from '../lib/business-photos'
+import {checkBusinessPhotoFiles,isJpeg,businessPhotoTarget} from '../lib/business-photos'
+test('admin photo intake accepts only exact listing targets',()=>{
+ const id='00000000-0000-4000-8000-000000000010'
+ assert.equal(businessPhotoTarget(id),id)
+ assert.equal(businessPhotoTarget('https://www.moholocal.com/business/'+id),id)
+ for(const url of ['https://evil.test/business/'+id,'https://www.moholocal.com/business/'+id+'?next=evil','javascript:alert(1)','/business/'+id])assert.equal(businessPhotoTarget(url),null)
+})
 import {safeReturnTo} from '../lib/auth-return'
 test('owner photo login returns to an exact local listing, never an arbitrary destination',()=>{
  const path='/my-businesses/00000000-0000-4000-8000-000000000010'

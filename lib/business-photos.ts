@@ -1,3 +1,11 @@
+import {UUID} from './directory-requests'
+export function businessPhotoTarget(value:string):string|null {
+  const text=value.trim()
+  if(UUID.test(text))return text
+  try{const url=new URL(text);if(url.origin!=='https://www.moholocal.com'||url.search||url.hash)return null
+    const match=url.pathname.match(/^\/business\/([^/]+)$/);return match&&UUID.test(match[1])?match[1]:null
+  }catch{return null}
+}
 export const BUSINESS_PHOTO_BUCKET = 'business-photo-submissions'
 export const BUSINESS_PHOTO_LIMIT = 6
 export const BUSINESS_PHOTO_PERMISSION = 'I own these photos or have the photographer’s permission, and authorize MoHoLocal to publish them on this business listing. I have permission from identifiable people and have removed private customer details.'
@@ -9,6 +17,7 @@ export interface BusinessPhoto {
   id: string; business_id: string; submitted_by: string; object_path: string
   caption: string; credit: string; status: string; created_at: string
   review_note: string | null; permission_text: string; permission_granted_at: string
+  intake_kind?: 'owner'|'admin_on_behalf'; permission_evidence?: string|null
 }
 export function checkBusinessPhotoFiles(files: readonly {type: string; size: number}[]) {
   if (!files.length || files.length > BUSINESS_PHOTO_LIMIT) throw new Error('Choose 1–6 photos.')
