@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — recovery batch 19 accepted
+
+13 public listings without contact details corrected, mostly from operator pages, and 2 closed chain stores hidden. Cumulative 70 restores / 85 canonical corrections; 555 regional live, 533 in the recovery queue, 342 dated listing checks, 72 public listings in the four cities still without a phone or website. Guarded local-PG negative/positive tests on the current schema, private before/after history, database read-back and production detail/Activity checks passed; IDs and creation dates retained, the review count is unchanged at 4 and the image count at 3,061. Data-only, no app/schema/deployment changes. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch19.md). This is recovery work, not completion of a scheduled freshness period.
+
 ## December 24 — recovery batch 18 accepted
 
 4 public listings without contact details corrected from operator pages, and 2 permanently closed businesses hidden. Cumulative 70 restores / 72 canonical corrections; 557 regional live, 533 in the recovery queue, 329 dated listing checks, 87 public listings in the four cities still without a phone or website. Guarded local-PG negative/positive tests, private before/after history, database read-back and production detail/Activity checks passed; IDs and creation dates retained and the review count is unchanged at 4. Data-only, no app/schema/deployment changes. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch18.md). This is recovery work, not completion of a scheduled freshness period.
