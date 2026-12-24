@@ -1,13 +1,14 @@
 # MoHoLocal Product Roadmap
 
-## Current execution queue — December 23
+## Current execution queue — December 24
 
-**Codex: before any other work, read `.private-refresh/CLAUDE-CODEX-HANDOFF.md` in the local project folder.** It is private and not in Git. Complete the read-only task in it first. Do not copy its contents into docs or commits.
+**Recovery coordination:** independent review completed. Follow the current ownership log in `.private-refresh/CLAUDE-CODEX-HANDOFF.md`; one production writer, primary-source checks and existing listing IDs. Private operational detail stays outside Git.
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
 | Priority / item | Status and next acceptance |
 |---|---|
+| P0 individual listing recovery | First increment CLOSED LIVE:7restored/5canonical corrections/2exact duplicate holds;12checks/14private audits, original reviews retained. DisposablePG/anonymous12record readback/productiondetail/Newest/Activity accepted. Overall recovery OPEN; next identity-backed records and precise facility/duplicate review. No blanket undo |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
@@ -25,6 +26,10 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 24 — first individual recovery increment LIVE accepted
+
+7restored existingIDs,5canonical corrections/checks,2individually confirmed contactless duplicate placeholders held for review.12dated checks/14private before-after audits; original review IDs/relationships retained;45unqualified legacy image flags held without asset deletion. Exact-ID rollback guards passed disposablePG; anonymousHTTP20012business/12checks/contacts/scopes/tags and production7detail contacts/Newest/Activity accepted. Regional inventory502; no new business IDs, schema/app changes/build. [Evidence and primary sources](research/individual-listing-recovery-2026-12-24.md). Claude source research read-only; Codex sole writer. Overall recovery OPEN: further independent identity/contact checks and duplicate resolution, Kaiser exact facility held. FBUNPUBLISHED/photosOPEN.
 
 ## December 23 — directory coverage lookup limit fixed, LIVE accepted
 

@@ -1,6 +1,6 @@
 # MoHoLocal — Operations Guide
 
-**Codex: before any other work, read `.private-refresh/CLAUDE-CODEX-HANDOFF.md` in the local project folder.** It is private and not in Git. Complete the read-only task in it first. Do not copy its contents into docs or commits.
+**Recovery coordination:** independent review completed. Follow current ownership in `.private-refresh/CLAUDE-CODEX-HANDOFF.md`; Codex owns production writes, Claude performs read-only source research. Founder authorized individual correction/restoration December24. Private review details stay outside Git.
 
 ## November 19 — priority reset and continuous improvement
 
@@ -159,3 +159,7 @@ Known limit: the web Worker holds only the public key, so anonymous callers can 
 Use minimal private Worker events only as best-effort interactions, not unique residents, inquiries, bookings or revenue. Validated Cloudflare query: `kind = "directory_interaction" AND test = false`; event/version/businessId/city are root fields. Test=true positive control returned4 and test=false excluded all4 on December23. Recheck controls if logging format changes. All QA detail URLs must include measurement=test; founder signed-in sessions skip. DNT/GPC honored. Logs have bounded retention up to7days and possible ingestion/sampling gaps; no historical backfill or persistent dashboard claim. Keep actual voluntary outcomes and attributable inquiries separately evidenced; no fabricated conversions. [Implementation and acceptance](research/directory-measurement-2026-12-23.md).
 
 During existing twice-weekly refreshes, review the available non-test interaction window and optional resident outcome totals separately; record the exact time window, ingestion/quota limits and any actual counts in the private measurement ledger. Never turn an empty or unvalidated query into a zero-resident conclusion. Persistent aggregate reporting remains queued; this does not create a new automation or outreach permission.
+
+## Individual listing recovery — December24
+
+Use current primary-source identity/contact checks and dedupe before restoring existing UUIDs. Preserve review/image relationships; a GoogleID is a research lead, not a new verification claim. Snapshot the complete business, check/media metadata and hold state privately before mutation. Archive resolved hold evidence in private correction history; never delete business/review/image assets for recovery. Keep image verification held unless context/reuse evidence qualifies it. No broad status rollback. Exact-ID/current-value guards and anonymous/public acceptance are required. Rechecks retain creation/approval chronology; newly restored approvals/check dates are not opening dates. Public source scopes must state missing contacts, cached/challenged source limits, location-only coverage and unconfirmed availability. [First increment acceptance](research/individual-listing-recovery-2026-12-24.md).
