@@ -8,7 +8,7 @@ This section is the current status. Dated entries below are retained history; ol
 
 | Priority / item | Status and next acceptance |
 |---|---|
-| P0 individual listing recovery | Batch 14 CLOSED LIVE: 24 public listings that had no phone or website corrected from operator pages; cumulative 62 restored / 44 canonical corrections; 555 regional listings, 541 held, 293 dated checks. Existing IDs/reviews retained; public detail/Newest/Activity checks passed. Overall recovery OPEN; next, the 119 public listings in the four cities that still have no phone or website, then remaining website-only candidates. [Evidence](research/batch-listing-recovery-2026-12-24-batch14.md) |
+| P0 individual listing recovery | Batch 15 CLOSED LIVE: 12 public listings corrected from operator pages and 1 duplicate Kia row held; cumulative 62 restored / 56 canonical corrections; 554 regional listings, 541 held, 305 dated checks. Existing IDs/reviews retained; public detail/Activity checks passed. Overall recovery OPEN; next, the 107 public listings in the four cities that still have no phone or website, then remaining website-only candidates. [Evidence](research/batch-listing-recovery-2026-12-24-batch15.md) |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
