@@ -1,8 +1,8 @@
 # MoHoLocal living-directory refresh ledger
 
-## December 24 evening — 172 more local businesses added, 307 in total
+## December 24 evening — 198 more local businesses added, 333 in total
 
-Four more add-only batches, 44, 40, 43 and 45, executed December 25 UTC. No earlier listing was hidden or deleted. Separately, 16 older public listings with no recorded source were confirmed on the operators' own pages and now carry a branch link and dated check; they are not counted as additions. Now 2,428 records in total, 1,704 public across all cities, 865 in the four-city directory and 733 dated listing checks; the review count is unchanged at 4. Guarded local-PG negative/positive tests, database read-back and production detail pages passed. Eleven of the new businesses print no phone number, so none is shown. Same sourcing and limits as the 135 below. Data only, no app/schema/deployment changes. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+Five more add-only batches, 44, 40, 43, 45 and 26, executed December 25 UTC. No earlier listing was hidden or deleted. Separately, 16 older public listings with no recorded source were confirmed on the operators' own pages and now carry a branch link and dated check; they are not counted as additions. Service tags were corrected on seven of the new listings, and 209 Handyman was widened to the services its site lists. Now 2,454 records in total, 1,730 public across all cities, 891 in the four-city directory and 759 dated listing checks; the review count is unchanged at 4. Guarded local-PG negative/positive tests, database read-back and production detail pages passed. Eleven of the new businesses print no phone number, so none is shown. Same sourcing and limits as the 135 below. Data only, no app/schema/deployment changes. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
 
 ## December 24 evening — 135 new local businesses added
 
