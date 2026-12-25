@@ -2,6 +2,7 @@ import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 import { CITY_HELP } from '@/lib/city-help'
+import { freeHelpPath } from '@/lib/free-help'
 import { SERVICE_CHOICES } from '@/lib/services'
 import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
 import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
@@ -102,6 +103,12 @@ export default async function CityPage({ params }: PageProps) {
       <h2 id="city-help-heading" className="text-xl font-bold text-[#19352d]">Need the city instead?</h2>
       <p className="mt-2 text-slate-700 text-sm">Pay a water bill, report a problem, book a park or find who to call.</p>
       <Link href={`/new-resident/${slug}#city-help`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">City services and who to call →</Link>
+    </section>}
+
+    {isLocalDiscoveryCity(city.name) && <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="free-help-heading">
+      <h2 id="free-help-heading" className="text-xl font-bold text-[#19352d]">Money tight right now?</h2>
+      <p className="mt-2 text-slate-700 text-sm">See where to get free food, clothes and school help in or near {city.name}, and what to bring.</p>
+      <Link href={freeHelpPath(city.name)} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Free help near {city.name} →</Link>
     </section>}
 
     <section className="mt-10 rounded-2xl bg-[#f6f3eb] border border-[#e8e3d7] p-6" aria-labelledby="pet-heading">
