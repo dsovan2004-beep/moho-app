@@ -17,10 +17,10 @@ export const RESIDENT_RESOURCES: Record<
   "mountain-house": {
     utilities: [
       {
-        title: "City utilities and waste",
+        title: "Start or stop city service",
         detail:
-          "City water and wastewater information; West Valley Disposal provides waste collection. Follow the city’s current setup instructions.",
-        href: "https://www.mountainhouseca.gov/241/Utilities-Waste",
+          "The city handles water, sewer and garbage billing; West Valley Disposal collects. Owners start service online and need a closing statement or deed. Renting? Ask your landlord to add you to the account.",
+        href: "https://www.mountainhouseca.gov/455/Service-Forms",
       },
       {
         title: "Electricity: MID · Gas: PG&E",
@@ -34,7 +34,7 @@ export const RESIDENT_RESOURCES: Record<
       {
         title: "Lammersville enrollment",
         detail:
-          "Official 2026–27 registration instructions. Confirm boundaries and placement with the district; placement depends on capacity.",
+          "Registration for 2026–27 is open, and 2027–28 opens February 1, 2027. Confirm boundaries and placement with the district; placement depends on capacity.",
         href: "https://www.lammersvilleschooldistrict.net/apps/pages/index.jsp?pREC_ID=1478050&type=d&uREC_ID=1243883",
       },
     ],

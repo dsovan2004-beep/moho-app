@@ -1,6 +1,7 @@
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
+import { CITY_HELP } from '@/lib/city-help'
 import { SERVICE_CHOICES } from '@/lib/services'
 import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
 import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
@@ -93,6 +94,12 @@ export default async function CityPage({ params }: PageProps) {
         <ListingEvidence check={biz.listing_checks} basedIn={biz.city} compact />
       </article>)}</div> : <div className="mt-5 border border-dashed border-slate-300 rounded-2xl p-6 text-slate-700">{served.error ? 'Checked providers could not load right now.' : 'No website-checked providers are ready for this city yet.'} <Link href={directoryUrl} className="underline font-semibold">Browse existing listings</Link> and check details directly.</div>}
     </section>
+
+    {CITY_HELP[slug] && <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="city-help-heading">
+      <h2 id="city-help-heading" className="text-xl font-bold text-[#19352d]">Need the city instead?</h2>
+      <p className="mt-2 text-slate-700 text-sm">Pay a water bill, report a problem, check road closures, book a park or find an after-hours number.</p>
+      <Link href={`/new-resident/${slug}#city-help`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">City services and who to call →</Link>
+    </section>}
 
     <section className="mt-10 rounded-2xl bg-[#f6f3eb] border border-[#e8e3d7] p-6" aria-labelledby="pet-heading">
       <h2 id="pet-heading" className="text-xl font-bold text-[#19352d]">Lost or found a pet?</h2>
