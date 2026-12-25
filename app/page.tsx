@@ -4,6 +4,8 @@ import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import LocalOpenings from '@/app/components/LocalOpenings'
 import CityPhoto from '@/app/components/CityPhoto'
+import HolidayGreeting from '@/app/components/HolidayGreeting'
+import { showHolidayGreeting } from '@/lib/holiday-greeting'
 import { servicePagePath } from '@/lib/service-pages'
 import { eventDateParts, isUpcomingEvent } from '@/lib/event-dates'
 
@@ -50,6 +52,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         {FOCUS.map(name => <Link key={name} href={`/?city=${encodeURIComponent(name)}`} aria-current={city === name ? 'page' : undefined}
           className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
       </div>
+      {showHolidayGreeting() && <HolidayGreeting city={city} />}
       <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">
         <div>
           <p className="hidden sm:block text-sm text-amber-800 font-bold tracking-wide mb-4">YOUR PEOPLE. YOUR PLACES. YOUR NEIGHBORHOOD.</p>
@@ -66,7 +69,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
         <div className="hidden min-w-0 relative sm:block">
           {photoCity ? <CityPhoto city={photoCity} priority className="h-80 sm:h-[27rem] shadow-xl shadow-[#18324f]/10 lg:rounded-tr-[5rem]" /> : <aside className="rounded-3xl bg-[#e9eee5] p-8"><p className="text-xs font-bold uppercase tracking-widest text-[#59715d]">Around our communities</p><h2 className="text-2xl font-bold text-[#18324f] mt-4">Start close to home.</h2><p className="text-slate-600 mt-3 leading-relaxed">Find nearby help, check local pet reports and explore upcoming gatherings.</p><Link className="inline-flex min-h-11 items-center font-bold text-[#1e3a5f] underline mt-5" href={`/events?city=${encodeURIComponent(city)}`}>See {city} events →</Link></aside>}
-          <p className="mt-3 text-xs text-slate-500">Local views, with capture dates and credits. <Link href="/photo-credits" className="underline underline-offset-2">Image dates & credits →</Link></p>
+          <p className="mt-3 text-xs text-slate-500">Local views, with dates and credits. <Link href="/photo-credits" className="underline underline-offset-2">Image dates & credits →</Link></p>
         </div>
       </div>
     </section>

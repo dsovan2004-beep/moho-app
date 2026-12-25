@@ -1,24 +1,22 @@
-// Each published image requires exact-area, 2026 capture and reuse evidence.
-const evidence = {
-  capturedAt: '2026-11-04T19:04:06.870Z',
-  author: 'Copernicus Sentinel-2',
-  notice: 'Contains modified Copernicus Sentinel data 2026',
-  source: 'https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_10SFG_20261104_0_L2A',
-  license: 'Copernicus open data terms',
-  licenseUrl: 'https://ads.atmosphere.copernicus.eu/licences/ec-sentinel',
-  resolution: '10 m per source pixel',
-} as const
+// Each published image is a real photograph with location, 2026 date and reuse evidence.
 export const CITY_PHOTOS = {
   'Mountain House': {
-    ...evidence,
-    kind: 'satellite',
-    authorUrl: evidence.source,
-    adaptation: 'Geographic crop / resized',
-    processing: 'Geographic crop of the provider’s true-color product; resized to WebP. No generated geographic detail.',
-    file: 'mountain-house-sentinel-20261104',
-    alt: 'November 4, 2026 true-color satellite view of Mountain House, including neighborhoods and surrounding farmland',
-    caption: 'Mountain House · satellite capture November 4, 2026',
-    bbox: [-121.575, 37.745, -121.515, 37.795],
+    kind: 'landscape',
+    // Unsplash gives a publication date, not a capture date, so say "published".
+    capturedAt: '2026-06-28',
+    dateNote: 'Published June 28, 2026; the photographer does not state the capture date',
+    file: 'altamont-hills-sunrise-2026',
+    alt: 'Sunrise over green hills and white wind turbines in the Altamont hills west of Mountain House, with low fog in front and the valley beyond',
+    caption: 'Sunrise over the Altamont hills, just west of Mountain House',
+    author: 'Zetong Li / Unsplash',
+    authorUrl: 'https://unsplash.com/@zetong',
+    source: 'https://unsplash.com/photos/livermore-wind-turbines-on-misty-green-hills-4iNQdT4mDLc',
+    license: 'Unsplash License',
+    licenseUrl: 'https://unsplash.com/license',
+    notice: 'Photo by Zetong Li on Unsplash',
+    adaptation: 'Cropped / resized',
+    processing: 'Cropped and resized to WebP. The photographer places it in Livermore, CA; it shows the hills beside Mountain House, not the city itself. No scenery generated.',
+    resolution: '3858 × 5638 original',
   },
   Lathrop: {
     kind: 'street',
