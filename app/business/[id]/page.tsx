@@ -1,3 +1,4 @@
+import { listingHours } from '@/lib/listing-hours'
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
 import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
 import {buildBusinessJsonLd} from '@/lib/business-json-ld'
@@ -146,16 +147,6 @@ function getCategoryEmoji(category: string): string {
   return '🏢'
 }
 
-// ── Hours parsing ─────────────────────────────────────────────────────────────
-// hours field is free-text (e.g. "Mon-Fri 9am-6pm, Sat 10am-4pm")
-// We just display as-is but split on commas/semicolons for readability
-function parseHours(hours: string): string[] {
-  return hours
-    .split(/[,;|]/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-}
-
 // ── Data fetching ─────────────────────────────────────────────────────────────
 async function getBusiness(id: string) {
   const supabase = getSupabaseClient()
@@ -287,7 +278,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const websiteHref = businessWebsiteHref(biz.website)
   const textChannel = phoneHref ? textContact(websiteHref ?? undefined,biz.phone) : null
   const hasContact = !!(phoneHref || websiteHref || biz.contact_email)
-  const hoursList = biz.hours ? parseHours(biz.hours) : []
+  const hoursList = listingHours(biz.hours)
 
   const jsonLd = buildBusinessJsonLd(biz)
   // Gallery images are now filtered at query level:
@@ -295,7 +286,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const verifiedImages = images
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-8">
       <DirectoryMeasurement businessId={biz.id} city={context.city} />
 
       {/* JSON-LD structured data for Google rich results */}
@@ -304,7 +295,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <Link href={returnHref} className="mb-3 inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-[#19352d] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">← Back to {returnLabel} results</Link>
+      <Link href={returnHref} className="mb-1 sm:mb-3 inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-[#19352d] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">← Back to {returnLabel} results</Link>
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="hidden sm:flex text-sm text-slate-500 mb-5 items-center gap-2 flex-wrap">
@@ -411,6 +402,11 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         </div>
       </div>
 
+      {hoursList.length > 0 && <section aria-labelledby="hours-heading" className="mb-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
+        <h2 id="hours-heading" className="font-bold"><span aria-hidden="true">🕐 </span>Hours</h2>
+        <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words">{line}</li>)}</ul>
+        <p className="mt-2 text-xs text-slate-600">Hours can change, so check with the business before you go.</p>
+      </section>}
       <div className="mb-6"><ListingEvidence check={biz.listing_checks} /></div>
 
       {/* ── Photo Gallery ── only verified Google Places / owner / admin images */}
@@ -507,9 +503,6 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 href={`mailto:${biz.contact_email}`}
               />
             )}
-            {hoursList.length === 0 && biz.hours && (
-              <InfoRow icon="🕐" label="Hours" value={biz.hours} />
-            )}
             <InfoRow
               icon="🏙️"
               label="City / base"
@@ -567,18 +560,6 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                   📍 Get Directions
                 </a>
               </div>
-            </div>
-          )}
-
-          {/* Hours */}
-          {hoursList.length > 0 && (
-            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-              <h2 className="text-sm font-bold text-gray-900 mb-3">🕐 Hours</h2>
-              <ul className="space-y-1">
-                {hoursList.map((line, i) => (
-                  <li key={i} className="text-xs text-gray-600 leading-relaxed">{line}</li>
-                ))}
-              </ul>
             </div>
           )}
 

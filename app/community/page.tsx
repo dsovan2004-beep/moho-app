@@ -1,5 +1,6 @@
 export const runtime = 'nodejs'
 
+import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient, type CommunityPost } from '@/lib/supabase'
 import Link from 'next/link'
 import CommunityNewPost from '@/app/components/CommunityNewPost'
@@ -197,11 +198,11 @@ export default async function CommunityPage({ searchParams }: PageProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-6 flex items-start justify-between gap-4 flex-wrap">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <div className="mb-4 sm:mb-6 flex items-start justify-between gap-2 sm:gap-4 flex-wrap">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900">Community Board</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">Community Board</h1>
+          <p className="text-sm sm:text-base text-slate-600 mt-1">
             {city !== 'All Cities'
               ? `${posts.length} post${posts.length !== 1 ? 's' : ''} in ${city}`
               : `${posts.length} post${posts.length !== 1 ? 's' : ''} across the 209`}
@@ -211,25 +212,25 @@ export default async function CommunityPage({ searchParams }: PageProps) {
       </div>
 
       {/* Most questions here are "anyone know a good…", which the directory can often answer right away. */}
-      <form action="/directory" className="mb-6 rounded-2xl border border-[#dce5d5] bg-[#f0f4ec] p-4 sm:p-5">
+      <form action="/directory" className="mb-4 sm:mb-6 rounded-2xl border border-[#dce5d5] bg-[#f0f4ec] p-3 sm:p-5">
         <input type="hidden" name="city" value={CITIES.includes(city) ? city : 'All Cities'} />
         <label htmlFor="community-ask" className="block font-bold text-[#19352d]">Need a recommendation?</label>
         <p className="mt-1 text-sm text-slate-600">Ask it the way you’d ask a neighbor. We’ll show local listings right away, no sign-in needed.</p>
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <div className="mt-2 sm:mt-3 flex gap-2">
           <input id="community-ask" name="q" type="search" required maxLength={100} placeholder="Anyone know a good handyman in Tracy?" className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[#19352d]" />
-          <button className="min-h-11 rounded-xl bg-[#19352d] px-5 py-2.5 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#19352d]">Find local help</button>
+          <button className="min-h-11 rounded-xl bg-[#19352d] px-5 py-2.5 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#19352d]">Find<span className="sr-only sm:not-sr-only"> local help</span></button>
         </div>
       </form>
 
       {/* City Filter */}
-      <div className="flex gap-2 flex-wrap mb-3">
+      <div className={`${CHIP_ROW} mb-2 sm:mb-3`}>
         {CITIES.map((c) => (
           <Link
             key={c}
             href={`/community?city=${encodeURIComponent(c)}&category=${encodeURIComponent(category)}`}
-            className={`text-sm font-semibold px-4 py-1.5 rounded-full transition-all ${
+            className={`inline-flex min-h-11 items-center text-sm font-semibold px-4 rounded-full transition-all ${
               city === c
-                ? 'bg-blue-700 text-white shadow-sm'
+                ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white shadow-sm'
                 : 'bg-white border border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700'
             }`}
           >
@@ -239,14 +240,14 @@ export default async function CommunityPage({ searchParams }: PageProps) {
       </div>
 
       {/* Category Filter */}
-      <div className="flex gap-2 flex-wrap mb-6 pb-6 border-b border-gray-100">
+      <div className={`${CHIP_ROW} mb-4 sm:mb-6 sm:pb-6 border-b border-gray-100`}>
         {CATEGORIES.map((cat) => (
           <Link
             key={cat}
             href={`/community?city=${encodeURIComponent(city)}&category=${encodeURIComponent(cat)}`}
-            className={`text-xs font-semibold px-3 py-1 rounded-full transition-all ${
+            className={`inline-flex min-h-11 items-center text-xs font-semibold px-3 rounded-full transition-all ${
               category === cat
-                ? 'bg-gray-800 text-white'
+                ? CHOSEN_CHIP + ' bg-gray-800 text-white'
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >

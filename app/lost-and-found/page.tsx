@@ -1,3 +1,4 @@
+import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import {petBoardMetadata,type PetBoardSearch} from '@/lib/pet-board-metadata'
 import {MatchComparisonGuide} from '@/app/components/PetMatches'
 import {PetProgressSummary} from '@/app/components/PetProgress'
@@ -232,15 +233,11 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
   const reunitedCount = allPets.filter((p) => p.status === 'reunited').length
 
   return (
-    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-      <Link href="/my-pet-reports" className="inline-block underline font-semibold mb-4 min-h-11 py-2">Manage my pet reports →</Link>
-      <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl mb-5 text-sm text-slate-700">Reports expire from public results after 30 days without confirmation. Expiry does not mean a pet was found. Reporters can renew from My pet reports. A report date does not confirm a pet is still missing. <Link className="font-semibold underline" href={`/lost-and-found?${new URLSearchParams({city,...(includeOlder ? {} : {history:'1'})})}`}>{includeOlder ? 'Show recent reports' : 'View older report history'}</Link></div>
+    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
 
       {/* ── Header ── */}
-      <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
+      <div className="flex items-start justify-between gap-3 flex-wrap mb-1">
         <div>
-          <Link href="/share-pet-report" className="inline-flex min-h-11 items-center font-semibold underline mb-2">Share your existing pet report →</Link>
           <h1 className="text-2xl font-extrabold text-gray-900">🐾 Lost &amp; Found Pets</h1>
           <p className="text-gray-500 text-sm mt-1">
             {includeOlder ? 'Report history; older reports may be out of date' : 'Reports added or reporter-confirmed in the last 30 days'} · Confirm the date and current status before sharing.
@@ -254,29 +251,31 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
           + Post Lost or Found Pet
         </Link>
       </div>
-
-      <details className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4"><summary className="min-h-11 cursor-pointer font-semibold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">How to compare reports and check custody</summary><p className="mt-2 text-sm text-slate-700"><strong>Sighted</strong> means seen but not secured. <strong>Secured</strong> means the reporter says the animal is in someone’s care. Owner contact and an arranged return do not confirm a completed reunion. Check the observation time and latest reporter confirmation separately.</p><MatchComparisonGuide/></details>
+      <div className="mb-2 flex flex-wrap gap-x-5 text-sm font-semibold">
+        <Link href="/my-pet-reports" className="inline-flex min-h-11 items-center underline underline-offset-4">Manage my reports</Link>
+        <Link href="/share-pet-report" className="inline-flex min-h-11 items-center underline underline-offset-4">Share an existing report</Link>
+      </div>
 
       {/* ── Stats bar ── */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-white rounded-xl border border-gray-200 p-4 text-center">
-          <div className="text-3xl font-extrabold text-red-600">{lostCount}</div>
-          <div className="text-xs text-gray-500 mt-1">Lost reports</div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4 sm:mb-6">
+        <div className="bg-white rounded-xl border border-gray-200 p-2 sm:p-4 text-center">
+          <div className="text-xl sm:text-3xl font-extrabold text-red-600">{lostCount}</div>
+          <div className="text-xs text-gray-600 sm:mt-1">Lost reports</div>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-4 text-center">
-          <div className="text-3xl font-extrabold text-amber-600">{foundCount}</div>
-          <div className="text-xs text-gray-500 mt-1">Found reports</div>
+        <div className="bg-white rounded-xl border border-gray-200 p-2 sm:p-4 text-center">
+          <div className="text-xl sm:text-3xl font-extrabold text-amber-600">{foundCount}</div>
+          <div className="text-xs text-gray-600 sm:mt-1">Found reports</div>
         </div>
-        <div className="bg-white rounded-xl border border-gray-200 p-4 text-center">
-          <div className="text-3xl font-extrabold text-green-600">{reunitedCount}</div>
-          <div className="text-xs text-gray-500 mt-1">Reunited reports</div>
+        <div className="bg-white rounded-xl border border-gray-200 p-2 sm:p-4 text-center">
+          <div className="text-xl sm:text-3xl font-extrabold text-green-600">{reunitedCount}</div>
+          <div className="text-xs text-gray-600 sm:mt-1">Reunited reports</div>
         </div>
       </div>
 
       {/* ── Filters ── */}
-      <div className="flex gap-2 flex-wrap items-center mb-6">
+      <div className={`${CHIP_ROW} items-center mb-2`}>
         {/* City label */}
-        <span className="text-xs font-bold text-gray-500 mr-1">City:</span>
+        <span className="order-first sm:order-none text-xs font-bold text-gray-600 mr-1">City:</span>
 
         {CITIES.map((c) => {
           const isActive = city === c
@@ -286,7 +285,7 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
               href={`/lost-and-found?city=${encodeURIComponent(c)}&status=${encodeURIComponent(status)}${includeOlder ? '&history=1' : ''}`}
               className={`inline-flex min-h-11 items-center justify-center text-xs font-semibold px-3 py-1.5 rounded-full border transition-all ${
                 isActive
-                  ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]'
+                  ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white border-[#1e3a5f]'
                   : 'bg-white text-gray-600 border-gray-200 hover:border-blue-300 hover:text-blue-700'
               }`}
             >
@@ -295,9 +294,9 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
           )
         })}
 
-        {/* Divider */}
-        <span className="w-px bg-gray-200 self-stretch mx-1" />
-        <span className="text-xs font-bold text-gray-500 mr-1">Status:</span>
+      </div>
+      <div className={`${CHIP_ROW} items-center mb-4 sm:mb-6`}>
+        <span className="order-first sm:order-none text-xs font-bold text-gray-600 mr-1">Status:</span>
 
         {STATUSES.map(({ key, label }) => {
           const isActive = status === key
@@ -313,7 +312,7 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
               href={`/lost-and-found?city=${encodeURIComponent(city)}&status=${encodeURIComponent(key)}${includeOlder ? '&history=1' : ''}`}
               className={`inline-flex min-h-11 items-center justify-center text-xs font-semibold px-3 py-1.5 rounded-full border transition-all ${
                 isActive
-                  ? activeStyle
+                  ? `${CHOSEN_CHIP} ${activeStyle}`
                   : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300 hover:text-gray-800'
               }`}
             >
@@ -337,6 +336,11 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
           ))}
         </div>
       )}
+      {/* Reading help sits under the reports so the reports come first */}
+      <div className="mt-6">
+      <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl mb-5 text-sm text-slate-700">Reports expire from public results after 30 days without confirmation. Expiry does not mean a pet was found. Reporters can renew from My pet reports. A report date does not confirm a pet is still missing. <Link className="font-semibold underline" href={`/lost-and-found?${new URLSearchParams({city,...(includeOlder ? {} : {history:'1'})})}`}>{includeOlder ? 'Show recent reports' : 'View older report history'}</Link></div>
+      <details className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4"><summary className="min-h-11 cursor-pointer font-semibold text-teal-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">How to compare reports and check custody</summary><p className="mt-2 text-sm text-slate-700"><strong>Sighted</strong> means seen but not secured. <strong>Secured</strong> means the reporter says the animal is in someone’s care. Owner contact and an arranged return do not confirm a completed reunion. Check the observation time and latest reporter confirmation separately.</p><MatchComparisonGuide/></details>
+      </div>
     </div>
   )
 }

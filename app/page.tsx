@@ -1,3 +1,4 @@
+import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
@@ -41,18 +42,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const seasonal = (seasonalData ?? []).filter(event => isUpcomingEvent(event)).slice(0, 6)
   const photoCity = city === 'Mountain House' || city === 'Tracy' ? city : null
   return <div className="bg-[#faf9f6]">
-    <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
-      <div className="flex flex-wrap items-center gap-2 mb-8" aria-label="Choose your city">
-        <span className="text-xs font-bold uppercase tracking-widest text-slate-500 mr-2">Your neighborhood</span>
+    <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 sm:pt-12 pb-6 sm:pb-12">
+      <div className={`${CHIP_ROW} items-center mb-4 sm:mb-8`} aria-label="Choose your city">
+        <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-slate-500 mr-2">Your neighborhood</span>
         {FOCUS.map(name => <Link key={name} href={`/?city=${encodeURIComponent(name)}`} aria-current={city === name ? 'page' : undefined}
-          className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
+          className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
       </div>
       <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">
         <div>
-          <p className="text-sm text-amber-800 font-bold tracking-wide mb-4">YOUR PEOPLE. YOUR PLACES. YOUR NEIGHBORHOOD.</p>
+          <p className="hidden sm:block text-sm text-amber-800 font-bold tracking-wide mb-4">YOUR PEOPLE. YOUR PLACES. YOUR NEIGHBORHOOD.</p>
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#18324f] leading-[1.08] max-w-2xl">A little closer<br />to <span className="text-[#59715d]">home.</span></h1>
-          <p className="text-lg text-slate-600 mt-6 max-w-xl leading-relaxed">Find everyday help in {city}, discover local celebrations and stay connected to the people around you.</p>
-          <form action="/directory" className="mt-8 bg-white rounded-2xl border border-slate-300 shadow-sm p-2 flex flex-col sm:flex-row gap-2">
+          <p className="text-base sm:text-lg text-slate-600 mt-3 sm:mt-6 max-w-xl leading-relaxed">Find everyday help in {city}, discover local celebrations and stay connected to the people around you.</p>
+          <form action="/directory" className="mt-4 sm:mt-8 bg-white rounded-2xl border border-slate-300 shadow-sm p-2 flex flex-col sm:flex-row gap-2">
             <input type="hidden" name="city" value={city} />
             <label className="flex-1 px-3 py-2 text-xs font-semibold text-slate-500">What do you need?
               <input name="q" type="search" maxLength={100} placeholder="An honest plumber, a kids haircut…" className="block w-full text-base font-normal text-slate-900 mt-1 bg-transparent outline-none focus:ring-2 focus:ring-blue-600 rounded" />
@@ -61,7 +62,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </form>
           <p className="mt-3 text-xs text-slate-500">Free to browse · Contact businesses directly</p>
         </div>
-        <div className="min-w-0 relative">
+        <div className="hidden min-w-0 relative sm:block">
           {photoCity ? <CityPhoto city={photoCity} priority className="h-80 sm:h-[27rem] shadow-xl shadow-[#18324f]/10 lg:rounded-tr-[5rem]" /> : <aside className="rounded-3xl bg-[#e9eee5] p-8"><p className="text-xs font-bold uppercase tracking-widest text-[#59715d]">Around our communities</p><h2 className="text-2xl font-bold text-[#18324f] mt-4">Start close to home.</h2><p className="text-slate-600 mt-3 leading-relaxed">Find nearby help, check local pet reports and explore upcoming gatherings.</p><Link className="inline-flex min-h-11 items-center font-bold text-[#1e3a5f] underline mt-5" href={`/events?city=${encodeURIComponent(city)}`}>See {city} events →</Link></aside>}
           <p className="mt-3 text-xs text-slate-500">Local views, with capture dates and credits. <Link href="/photo-credits" className="underline underline-offset-2">Image dates & credits →</Link></p>
         </div>
