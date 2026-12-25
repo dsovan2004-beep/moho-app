@@ -13,13 +13,17 @@ export const metadata = {
   alternates: { canonical: 'https://www.moholocal.com/' },
 }
 const FOCUS: readonly string[] = RELAUNCH_CITY_NAMES
-const TASKS = [
-  { name: 'Handyman & small repairs', term: 'handyman', icon: '↗', note: 'Assembly, fixes and everyday home projects' },
-  { name: 'Plumbing', term: 'plumbing', icon: '⌁', note: 'Leaks, drains and plumbing repairs' },
-  { name: 'House cleaning', term: 'house-cleaning', icon: '✧', note: 'Regular cleaning and move-out help' },
-  { name: 'Landscaping & yard care', term: 'landscaping', icon: '❋', note: 'Garden care, maintenance and outdoor projects' },
-  { name: 'Solar bird exclusion', term: 'solar-bird-exclusion', icon: '⌂', note: 'Find solar mesh and under-panel pigeon cleanup services' },
-  { name: 'Holiday light installation', term: 'holiday-light-installation', icon: '✦', note: 'Seasonal setup, maintenance and takedown options' },
+// The first six come from what neighbors ask for in local groups
+// (docs/research/fb-resident-requests-2026-12-24.md); plumbing and car repair were kept as everyday needs.
+const TASKS: { name: string; icon: string; note: string; service?: string; search?: string; category?: string }[] = [
+  { name: 'House cleaning', service: 'house-cleaning', icon: '🧹', note: 'Regular, deep and move-out cleaning' },
+  { name: 'Handyman', service: 'handyman', icon: '🔧', note: 'Small repairs and odd jobs' },
+  { name: 'Babysitters', service: 'babysitting', icon: '🧸', note: 'Sitters to contact and check yourself' },
+  { name: 'Yard care', service: 'landscaping', icon: '🌿', note: 'Lawns, cleanups and landscaping' },
+  { name: 'Haircuts', search: 'haircut', category: 'Beauty & Spa', icon: '💇', note: 'Barbers and salons, kids too' },
+  { name: 'Heating & AC', service: 'heating-air-conditioning', icon: '🌡️', note: 'Repairs, service and new systems' },
+  { name: 'Plumbing', service: 'plumbing', icon: '🚿', note: 'Leaks, clogs and water heaters' },
+  { name: 'Car repair', search: 'auto repair', category: 'Automotive', icon: '🚗', note: 'Local shops and mechanics' },
 ]
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ city?: string }> }) {
@@ -51,7 +55,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <form action="/directory" className="mt-8 bg-white rounded-2xl border border-slate-300 shadow-sm p-2 flex flex-col sm:flex-row gap-2">
             <input type="hidden" name="city" value={city} />
             <label className="flex-1 px-3 py-2 text-xs font-semibold text-slate-500">What do you need?
-              <input name="q" type="search" maxLength={100} placeholder="A plumber, house cleaning, a business…" className="block w-full text-base font-normal text-slate-900 mt-1 bg-transparent outline-none focus:ring-2 focus:ring-blue-600 rounded" />
+              <input name="q" type="search" maxLength={100} placeholder="An honest plumber, a kids haircut…" className="block w-full text-base font-normal text-slate-900 mt-1 bg-transparent outline-none focus:ring-2 focus:ring-blue-600 rounded" />
             </label>
             <button className="rounded-xl bg-[#1e3a5f] hover:bg-[#142b48] text-white font-bold px-6 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Find local help →</button>
           </form>
@@ -62,6 +66,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <p className="mt-3 text-xs text-slate-500">Local views, with capture dates and credits. <Link href="/photo-credits" className="underline underline-offset-2">Image dates & credits →</Link></p>
         </div>
       </div>
+    </section>
+    <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-10">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`/directory?city=${encodeURIComponent(city)}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">Browse everything →</Link></div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{TASKS.map(task => <Link key={task.name} href={task.service ? servicePagePath(city, task.service)! : `/directory?${new URLSearchParams({ city, category: task.category!, q: task.search! })}`}
+        className="min-w-0 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
+        <span aria-hidden="true" className="text-2xl">{task.icon}</span><h3 className="font-bold text-[#18324f] mt-2">{task.name}</h3><p className="text-sm text-slate-600 mt-1 leading-snug">{task.note}</p>
+      </Link>)}</div>
+      <p className="text-xs text-slate-500 mt-4">Listings are not endorsements. Ask each business to confirm your exact job, price and address.</p>
     </section>
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-10"><LocalOpenings city={city} /></div>
     <section className="bg-[#e9eee5] border-y border-[#dce3d6]" aria-labelledby="seasonal-heading">
@@ -79,14 +91,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         })}</div> : <p className="text-slate-700">We’re checking the next local celebrations. <Link className="underline" href="/events">Browse the events calendar →</Link></p>}
         <p className="text-xs text-[#52654d] mt-4">Details can change. Check the organizer’s page for registration, costs and the latest schedule.</p>
       </div>
-    </section>
-    <section className="max-w-6xl mx-auto px-5 sm:px-8 py-10 border-t border-slate-200">
-      <div className="flex flex-wrap gap-4 justify-between items-end mb-6"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`/directory?city=${encodeURIComponent(city)}`} className="text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">Browse all categories →</Link></div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{TASKS.map(task => <Link key={task.term} href={servicePagePath(city, task.term)!}
-        className="group bg-white rounded-2xl border border-slate-200 p-6 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
-        <span aria-hidden="true" className="text-3xl text-[#59715d]">{task.icon}</span><h3 className="text-lg font-bold text-[#18324f] mt-5">{task.name}</h3><p className="text-sm text-slate-600 mt-2 leading-relaxed">{task.note}</p><span className="block mt-5 text-sm font-semibold text-[#1e3a5f]">Explore options →</span>
-      </Link>)}</div>
-      <p className="text-xs text-slate-500 mt-4">These service shortlists use dated website checks. Coverage is being rebuilt; ask each business to confirm your exact job and address.</p>
     </section>
     <aside className="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-3"><div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><h2 className="font-bold text-lg text-[#18324f]">Lost or found a pet in {city}?</h2><p className="text-sm text-slate-600 mt-1">Check local reports and reunited updates. Check the report date and source before sharing.</p></div><Link href={`/lost-and-found?city=${encodeURIComponent(city)}`} className="shrink-0 text-sm font-bold text-[#1e3a5f] underline underline-offset-4">View pet reports →</Link></div></aside>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 py-10 grid md:grid-cols-2 gap-8">

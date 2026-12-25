@@ -23,3 +23,5 @@ Other posts were about lost, found and rehomed pets, jobs, a room to rent and ho
 **Search fix from this review.** The directory matched only the exact phrase typed. A listing now also matches when it has every word, and searches reach checked service tags. Read-only check against live data: "barber manteca" 0 to 6, "kids haircut" 0 to 2.
 
 **Next.** Missing services were passed to the two business research threads.
+
+**Second fix: whole questions.** Ten requests typed the way people post them ("anyone know a honest plumber", "kids haircut for my 3 year old", "clogged drain") each returned 0 on the live directory on December 24. When a search finds nothing, `lib/local-request.ts` now reads the one job and city it names and shows those listings, and says so on the page. It never replaces a literal match. The community board and Ask MoHo use the same reading, and the homepage tasks now follow the needs above. No question text is stored.
