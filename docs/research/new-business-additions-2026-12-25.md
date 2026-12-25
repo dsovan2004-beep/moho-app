@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Five hundred forty-seven businesses that were missing from the directory were added in eighteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Five hundred sixty businesses that were missing from the directory were added in nineteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,932 public records** across all cities, **1,093 listings** in the four-city directory and **973 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,945 public records** across all cities, **1,106 listings** in the four-city directory and **986 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -557,6 +557,19 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Always Best Care Senior Services Modesto | Serves Lathrop, Manteca | [Operator page](https://alwaysbestcare.com/modesto/home-care/lathrop/) |
 | J. Dhillon Photography | Mountain House | [Operator page](https://www.jdhillonphoto.com/) |
 | Aaria's Blue Elephant | Mountain House | [Operator page](https://aariasblueelephant.org/) |
+| Harmony Doula Group | Mountain House | [Operator page](https://harmonydoula.com/contact.html) |
+| Doula Kim Hunter | Manteca | [Operator page](https://www.doulakimhunter.com/) |
+| Doula Karrie Hansen | Serves Tracy, Manteca | [Operator page](https://karriehansen.com/contact/) |
+| Modesto Birth & Beyond | Serves Manteca, Tracy | [Operator page](https://modestobirthandbeyond.com/birth-doula) |
+| Goli's Face & Body Painting | Serves Tracy, Mountain House | [Operator page](https://golisfacepainting.com/) |
+| Tracy Alterations & Bridal | Tracy | [Operator page](https://tracybridalandalteration.com/) |
+| BeeLicious Baked Goods | Manteca | [Operator page](https://beeliciousbakedgoo.wixsite.com/beeliciousbakedgoods) |
+| Chez Shari Food To Go | Manteca | [Operator page](https://www.chezsharitogo.com/) |
+| The Meat Corner | Serves Lathrop, Manteca, Mountain House, Tracy | [Operator page](https://themeatcornercalifornia.com/) |
+| British Swim School Manteca | Manteca | [Operator page](https://britishswimschool.com/tri-valley-castro-valley/california-total-fitness-manteca/) |
+| Green Technology Windows & Doors | Serves Lathrop, Tracy, Manteca | [Operator page](https://greentechwindows.com/window-replacement-lathrop-ca/) |
+| FG Pavers and Turf | Serves Mountain House, Tracy, Manteca | [Operator page](https://fgpaversandturf.com/city/mountain-house/) |
+| Gutierrez Tree Service | Serves Mountain House | [Operator page](https://gutierreztreeserviceca.com/mountain-house-ca/) |
 
 ## Accuracy and scope decisions
 
@@ -568,12 +581,14 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 - Pearl Pediatrics is sourced from its medical group's page, not a site of its own.
 - Mountain House Bicycles invites calls and texts; its number comes from the business details published in the page's code.
 - KHB Construction (Modesto) and KHB Flooring (Ripon) have separate sites, phones and bases, so they stay separate records.
+- British Swim School Manteca teaches inside California Total Fitness, so the two share an address and stay separate records.
+- Camp Bow Wow Tracy gained the site's standard pet boarding service word. Its own pages name overnight dog boarding and the four cities. Dogs stay at the Tracy facility; no home visits or transport are stated.
 
 ## Validation
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 547 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-two listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery and J. Dhillon Photography. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 560 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-three listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography and The Meat Corner. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
