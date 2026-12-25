@@ -13,7 +13,8 @@ import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
 import { businessDescription, businessTitle } from '@/lib/business-metadata'
 import { movedListing } from '@/lib/moved-listings'
-import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, servicePagePath, serviceTags } from '@/lib/service-pages'
+import { loadMealGuides, servesMeal } from '@/lib/meal-guides'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, serviceCategories, servicePagePath, serviceTags } from '@/lib/service-pages'
 import BusinessLink from '@/app/components/BusinessLink'
 import { isLocalDiscoveryBusiness } from '@/lib/local-discovery'
 export const runtime = 'nodejs'
@@ -274,9 +275,10 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const check = latestCheck(biz.listing_checks)
   const lists = (item: Business, tags: string[]) => latestCheck(item.listing_checks)?.service_tags.some(tag => tags.includes(tag))
   // Newer needs are linked only when at least two other listings here share them, so the page has something to compare.
-  const checkedServices = SERVICE_PAGES.filter(item => item.category === biz.category
+  const checkedServices = SERVICE_PAGES.filter(item => serviceCategories(item).includes(biz.category)
     && check?.service_areas.includes(context.city) && lists(biz, serviceTags(item))
     && (inServiceFilter(item) || related.filter(other => lists(other, serviceTags(item))).length >= MIN_INDEXED_PROVIDERS - 1))
+  const foods = biz.category === 'Restaurants' ? (await loadMealGuides(getSupabaseClient(), [biz.city]).catch(() => [])).filter(guide => servesMeal(biz, guide.meal)) : []
   const returnCity = new URL(returnHref, 'https://www.moholocal.com').searchParams.get('city')
   const returnLabel = returnCity === 'All Cities' ? 'all cities' : context.city
   const city = CITY_CFG[context.city] ?? CITY_CFG['Mountain House']
@@ -465,6 +467,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
               const href = servicePagePath(context.city, item.key)
               return href && <span key={item.key}>{index > 0 && ' · '}<Link href={href} className="inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">{item.label}</Link></span>
             })}</p>}
+            {foods.length > 0 && <p className="mt-4 text-sm text-slate-600">More places in {biz.city}: {foods.map((guide, index) => <span key={guide.path}>{index > 0 && ' · '}<Link href={guide.path} className="inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">{guide.label}</Link></span>)}</p>}
           </div>
 
           {/* Reviews */}
@@ -599,7 +602,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
           {/* Best Of link */}
           <Link href="/my-businesses" className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? See your numbers, manage photos →</Link>
-          <Link href={`/listing-badge/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Get a badge for your website →</Link>
+          <Link rel="nofollow" href={`/listing-badge/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Get a badge for your website →</Link>
           {CAT_TO_BEST_SLUG[biz.category] && (
             <Link
               href={`/directory?${returnQuery}`}

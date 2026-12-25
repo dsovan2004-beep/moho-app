@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { MEAL_GUIDES } from '../lib/meal-guides'
+import { BEST_GUIDES } from '../lib/meal-guides'
 import { categoryFromSlug } from '../lib/category-pages'
 import { servicePageFromSlugs } from '../lib/service-pages'
 
@@ -14,7 +14,7 @@ test('the shared guide page makes no review, rating or neighbor-verification cla
 })
 
 test('every other old "best" address leads to a real page for the same city', () => {
-  const retired = readdirSync('app').filter(d => d.startsWith('best-') && !d.includes('world-cup') && !(d in MEAL_GUIDES))
+  const retired = readdirSync('app').filter(d => d.startsWith('best-') && !d.includes('world-cup') && !(d in BEST_GUIDES))
   assert.equal(retired.length, 14)
   for (const dir of retired) {
     const target = readFileSync(`app/${dir}/page.tsx`, 'utf8').match(/permanentRedirect\('\/([a-z-]+)\/([a-z-]+)'\)/)

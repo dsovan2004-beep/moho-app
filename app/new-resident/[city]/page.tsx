@@ -20,10 +20,13 @@ export async function generateMetadata({ params }: Props) {
   const city = RESIDENT_CITIES.find((c) => c.slug === slug);
   return city
     ? {
-        title: `Moving to ${city.name} | MoHoLocal`,
+        title: CITY_HELP[slug]
+          ? `${city.name}, CA City Services, Utilities & Who to Call | MoHoLocal`
+          : `Moving to ${city.name}, CA: Utilities & Schools | MoHoLocal`,
         description: CITY_HELP[slug]
           ? `Pay a city bill, report a problem, book a park and find who to call in ${city.name}, plus utility, school and move-in help.`
           : `Official setup resources and a move-in checklist for ${city.name}.`,
+        alternates: { canonical: `https://www.moholocal.com/new-resident/${slug}` },
       }
     : {};
 }

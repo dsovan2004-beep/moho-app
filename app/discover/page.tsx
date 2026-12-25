@@ -4,6 +4,7 @@ import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
 import Link from 'next/link'
+import { categoryPagePath } from '@/lib/category-pages'
 import { exploreLinks } from '@/lib/explore-links'
 import { checkDate } from '@/lib/listing-evidence'
 import { eventDateParts, isUpcomingEvent } from '@/lib/event-dates'
@@ -133,9 +134,10 @@ export default async function DiscoverPage({searchParams}:{searchParams:Promise<
       <p className="mt-2 text-sm text-slate-600 max-w-3xl">Counts below show approved business locations, across listings with different information-check dates. Results can also include providers based elsewhere with checked service areas. Counts are not recommendations or independently checked-provider totals.</p>
       <div className="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-4">{CATEGORIES.map(category => <article key={category.name} className="rounded-2xl border border-slate-200 bg-white p-5">
         <h3 className="font-bold text-slate-900">{category.emoji} {category.name}</h3>
-        <div className="mt-3 grid grid-cols-2 gap-2">{LOCAL_CITIES.map(city => <Link key={city.slug} href={`/directory?${new URLSearchParams({city:city.name,category:category.name})}`} className="inline-flex min-h-11 flex-wrap items-center gap-x-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:border-[#19352d]">{city.name}<span className="text-xs text-slate-600">{counts ? `(${counts.matrix[city.name]?.[category.name]??0} based here)` : '(count unavailable)'}</span></Link>)}</div>
+        <div className="mt-3 grid grid-cols-2 gap-2">{LOCAL_CITIES.map(city => <Link key={city.slug} href={categoryPagePath(city.name,category.name)!} className="inline-flex min-h-11 flex-wrap items-center gap-x-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:border-[#19352d]">{city.name}<span className="text-xs text-slate-600">{counts ? `(${counts.matrix[city.name]?.[category.name]??0} based here)` : '(count unavailable)'}</span></Link>)}</div>
       </article>)}</div>
     </section>
+    <p className="mt-6"><Link href="/local-numbers" className="inline-flex min-h-11 items-center font-semibold text-[#1e3a5f] underline underline-offset-4">What’s open on weekends? See the local numbers →</Link></p>
     <aside className="mt-10 rounded-2xl bg-[#19352d] p-6 text-white">
       <h2 className="text-xl font-bold">Help your neighbors find you.</h2>
       <p className="mt-2 text-sm text-white/90">Suggest a business or submit your own listing for review.</p>

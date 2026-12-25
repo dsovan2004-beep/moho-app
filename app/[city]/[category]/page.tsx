@@ -13,7 +13,8 @@ import { cache } from 'react'
 import type { Metadata } from 'next'
 import BusinessCard from '@/app/components/BusinessCard'
 import { categoryRedirect, categoryFromSlug, categoryMetadata } from '@/lib/category-pages'
-import { cityMealGuides } from '@/lib/meal-guides'
+import MealGuide, { mealGuidePageMetadata } from '@/app/components/MealGuide'
+import { filledMealGuides, isMealGuide } from '@/lib/meal-guides'
 import { UUID } from '@/lib/directory-requests'
 import { outsideCoverage } from '@/lib/directory-scope'
 import { servicePageFromSlugs, servicePageMetadata } from '@/lib/service-pages'
@@ -129,6 +130,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: citySlug, category: categorySlug } = await params
+  if (isMealGuide(`${citySlug}/${categorySlug}`)) return mealGuidePageMetadata(`${citySlug}/${categorySlug}`)
   const servicePage = servicePageFromSlugs(citySlug, categorySlug)
   if (servicePage) {
     const { city, service } = servicePage
@@ -190,6 +192,7 @@ function getCardImage(biz: Business): string | null {
 export default async function CityLandingPage({ params }: PageProps) {
   const { city: citySlug, category: categorySlug } = await params
 
+  if (isMealGuide(`${citySlug}/${categorySlug}`)) return <MealGuide slug={`${citySlug}/${categorySlug}`} />
   const servicePage = servicePageFromSlugs(citySlug, categorySlug)
   if (servicePage) return <ServicePage {...servicePage} />
 
@@ -205,7 +208,7 @@ export default async function CityLandingPage({ params }: PageProps) {
   const cfg           = CITY_CFG[city] ?? CITY_CFG['Mountain House']
   const catEmoji      = getCategoryEmoji(category)
   const county        = COUNTY_MAP[city] ?? 'San Joaquin County'
-  const discoveryLinks = category === 'Restaurants' ? cityMealGuides(city) : []
+  const discoveryLinks = category === 'Restaurants' ? filledMealGuides(city, businesses) : []
 
   // Schema.org BreadcrumbList
   const breadcrumbSchema = {

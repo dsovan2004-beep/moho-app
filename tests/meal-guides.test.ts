@@ -1,16 +1,29 @@
 import {existsSync,readFileSync} from 'node:fs'
+import {categoryFromSlug,categoryRedirect} from '../lib/category-pages'
+import {servicePageFromSlugs} from '../lib/service-pages'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {MEAL_GUIDES,cityMealGuides,mealGuide,mealGuideMetadata,servesMeal,type MealGuideSlug} from '../lib/meal-guides'
+import {BEST_GUIDES,cityMealGuides,filledMealGuides,isMealGuide,mealGuide,mealGuideMetadata,servesMeal} from '../lib/meal-guides'
 
-const slugs=Object.keys(MEAL_GUIDES) as MealGuideSlug[]
+const slugs=Object.keys(BEST_GUIDES)
 test('every meal guide has its page, and pages use only their own guide',()=>{
   for(const slug of slugs) {
     const file=new URL(`../app/${slug}/page.tsx`,import.meta.url)
     assert.ok(existsSync(file),slug)
     assert.deepEqual([...readFileSync(file,'utf8').matchAll(/'(best-[a-z-]+)'|"(best-[a-z-]+)"/g)].map(m=>m[1]??m[2]),[slug,slug])
   }
-  assert.deepEqual(cityMealGuides('Lathrop'),[])
+})
+test('city food pages cover the four cities once each, without clashing with other pages',()=>{
+  const all=['Mountain House','Tracy','Lathrop','Manteca'].flatMap(cityMealGuides)
+  assert.equal(new Set(all.map(g=>g.city.name+g.meal)).size,all.length)
+  assert.ok(isMealGuide('tracy/mexican-food'));assert.ok(isMealGuide('lathrop/pizza'))
+  for(const slug of ['tracy/pizza','tracy/lunch','brentwood/pizza','tracy/constructor','constructor']) assert.equal(isMealGuide(slug),false)
+  for(const {slug} of all) if(slug.includes('/')) {const [city,key]=slug.split('/');assert.equal(categoryFromSlug(key),null);assert.equal(categoryRedirect(key,true),null);assert.equal(servicePageFromSlugs(city,key),null)}
+})
+test('a food page is linked only when three restaurants in that city match',()=>{
+  const row=(name:string,city='Tracy')=>({name,city,description:''})
+  const rows=[row('Taqueria A'),row('Taqueria B'),row('Tacos C'),row('Pho D'),row('Pho E'),row('Pho F','Manteca')]
+  assert.deepEqual(filledMealGuides('Tracy',rows).filter(g=>/food/.test(g.meal)).map(g=>[g.path,g.count]),[['/tracy/mexican-food',3]])
 })
 test('titles state a real count and never call a place the best',()=>{
   const m=mealGuideMetadata('best-brunch-manteca',6,['Alpha Cafe','Beta Diner'])

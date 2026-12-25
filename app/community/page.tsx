@@ -4,6 +4,8 @@ import { shareImage } from '@/lib/share-image'
 import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient, type CommunityPost } from '@/lib/supabase'
 import Link from 'next/link'
+import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
+import { boardIsEmpty } from '@/lib/empty-boards'
 import CommunityNewPost from '@/app/components/CommunityNewPost'
 
 // ── SEO Metadata ──────────────────────────────────────────────────────────────
@@ -24,9 +26,13 @@ export async function generateMetadata({ searchParams }: MetaProps) {
     ? `Join the ${city} community on MoHoLocal. Ask questions, share recommendations, post for sale items, and connect with your neighbors.`
     : 'Local conversations from Mountain House, Tracy, Lathrop and Manteca. Recommendations, questions, jobs, for sale, and more from your neighbors.'
 
+  const cityPath = RELAUNCH_CITY_NAMES.some(name => name === city) ? `?${new URLSearchParams({ city: city! })}` : ''
   return {
     title,
     description,
+    // Topic filters are views of one city's board.
+    alternates: { canonical: `https://www.moholocal.com/community${cityPath}` },
+    ...(await boardIsEmpty(getSupabaseClient(), 'posts', cityPath ? city! : undefined) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,
