@@ -1,5 +1,9 @@
 # MoHoLocal Data Model
 
+> **March 2026 document, kept as history.** Some of it is out of date. Today the site is one Next.js app on a Cloudflare Worker (`moho-web`, built with OpenNext), pages use the `nodejs` runtime, and the public scope is Mountain House, Tracy, Lathrop and Manteca. Follow [OPERATIONS.md](OPERATIONS.md).
+>
+> **Current schema:** the files in `supabase/migrations/` are the record of changes since November 2026. They add private listing checks and correction history, business claims and ownership, pet sharing and matches, messages and notifications, daily interaction totals, and private photo and logo submissions.
+
 > **Version:** March 2026
 > **Database:** Supabase (PostgreSQL) — `moholocal-db01`
 > **URL:** `https://ozjlfgipfzykzrjakwzb.supabase.co`

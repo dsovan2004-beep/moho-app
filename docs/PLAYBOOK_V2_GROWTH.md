@@ -1,5 +1,7 @@
 # MoHoLocal Playbook V2 — Growth & Monetization
 
+> **March 2026 document, kept as history.** Some of it is out of date. Today the site is one Next.js app on a Cloudflare Worker (`moho-web`, built with OpenNext), pages use the `nodejs` runtime, and the public scope is Mountain House, Tracy, Lathrop and Manteca. Follow [OPERATIONS.md](OPERATIONS.md).
+
 > **Phase:** Growth Engine (Phases 4–6)
 > **Goal:** Repeat visits, revenue, and city expansion
 > **Source:** MoHoLocal Master Playbook and Product Bible

@@ -1,6 +1,30 @@
 # MoHoLocal — PLAYBOOK.md
 # Daily Operations Guide
 
+**Updated December 24, 2026.** This first part is the current routine. The full rules are in [docs/OPERATIONS.md](docs/OPERATIONS.md), and the work queue is in [docs/BACKLOG.md](docs/BACKLOG.md).
+
+## Current routine
+
+**Scope:** Mountain House, Tracy, Lathrop and Manteca, plus businesses based elsewhere with checked coverage of one of them.
+
+1. **Admin queue** (`/admin`): review business submissions, claims, photos and logos, pet reports and community posts. Compare each with its source and check for duplicates. A rejected business submission cannot be reopened from the page, so leave doubtful ones pending.
+2. **Listings:** add or correct one at a time from the business's own site. Record the source, the fields checked and the date. An office address does not prove which cities a business serves.
+3. **Events and openings:** confirm date, place and organizer, and retire expired ones.
+4. **Site changes:** test, merge to `main`, then confirm the commit at https://www.moholocal.com/build-info.json and check the changed pages.
+5. **Record it:** update the backlog, roadmap, sprints and refresh log.
+
+**Never:** invent listings, reviews, posts or activity; import Google ratings, reviews or photos; bulk-seed businesses; delete listings, reviews or images to clean up; rerun an applied migration or recovery batch; message anyone without the founder's go-ahead; put secrets, private evidence or people's contact details in this public repository.
+
+**Ask MoHo** (`/ask`) matches words against listings, events and posts. It uses no AI model.
+
+**Scheduled jobs** (`workers/wrangler.toml`): notifications and pet-report expiry every five minutes; directory, events and lost-and-found intake on Mondays at 03:00, 04:00 and 05:00 UTC; events again on Thursdays at 04:00 UTC. Manual job addresses need an admin sign-in.
+
+---
+
+# March 2026 archive
+
+> **Kept as a record. Do not run the commands or SQL below.** They include bulk seeding, Google photo imports, deletions and Mac push scripts that are no longer allowed, and they describe Cloudflare Pages, Brentwood and South Bay coverage that no longer apply.
+
 This document describes how MoHoLocal is operated day-to-day.
 It covers signal intake, moderation, event promotion, directory maintenance, and city expansion.
 

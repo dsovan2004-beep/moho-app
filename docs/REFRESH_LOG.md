@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — owner-supplied logo and one approved submission LIVE
+
+The owner-supplied Liquid Solutions Inc logo was reviewed and published; the live page shows it with all six gallery photos. One waiting business submission, Mortgage Seth in Tracy, was approved after its details matched [the business's own site](https://mortgageseth.com/about/) and no duplicate was found; this was a website check, and licence numbers were not checked with a regulator. Two out-of-area submissions remain pending and private. The regional count of 555 was read at batch 19 and was not re-read after this approval. This is not completion of a scheduled freshness period: the last one recorded is November 27.
+
 ## December 24 — recovery batch 20 accepted, recovery closed
 
 The last eight leads were retried. One official site opened and was added to an already corrected listing; the other seven sites were still down, would not load or returned an error, so those listings are unchanged. Cumulative 70 restores / 85 canonical corrections; 533 in the recovery queue, 342 dated listing checks and 72 public listings without a phone or website, all unchanged. No listing changed visibility, so the regional count stays at the 555 read for batch 19. Guarded local-PG negative/positive tests on the current schema, private before/after history, database read-back and production detail/Activity checks passed; the review count is unchanged at 4 and the image count at 3,061. Data-only, no app/schema/deployment changes. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch20.md). This is recovery work, not completion of a scheduled freshness period.
