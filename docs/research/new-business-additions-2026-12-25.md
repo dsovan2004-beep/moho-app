@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-One hundred seventy-nine businesses that were missing from the directory were added in six guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Two hundred nineteen businesses that were missing from the directory were added in seven guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,576 public records** across all cities, **737 listings** in the four-city directory and **589 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,616 public records** across all cities, **777 listings** in the four-city directory and **629 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -189,6 +189,46 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Tracy One Stop Auto Care | Tracy | [Operator page](https://www.tracyonestopautocare.com/) |
 | G&C Auto Body Tracy | Tracy | [Operator page](https://gandcautobody.com/locations/tracy/) |
 | J&M Transmission and Auto Care | Tracy | [Operator page](https://tracyautomotiverepair.com/) |
+| Newstar Nail Spa | Manteca | [Operator page](https://newstarnailspamanteca.com/) |
+| The Hidden Chair | Manteca | [Operator page](https://www.thehiddenchair.com/) |
+| Beauty and the Barber | Manteca | [Operator page](https://www.beautyandthebarber.shop/) |
+| Family Barbershop | Manteca | [Operator page](https://family-barbershop.square.site/) |
+| The Vintage Barber Co. | Manteca | [Operator page](https://thevintagebarberco.com/) |
+| Precision Automotive of Manteca | Manteca | [Operator page](https://precisionautomotiveofmanteca.com/) |
+| Sunshine Auto Repair | Manteca | [Operator page](https://www.sunshineautocareinc.com/) |
+| Metro Truck & Auto Repair | Manteca | [Operator page](https://www.metrotruckautorepair.com/) |
+| Richards Mobile Mechanics | Manteca | [Operator page](https://richardsmobile.setmore.com/) |
+| Reliable Mobile Auto Care | Tracy | [Operator page](https://reliablemobileautocare.com/) |
+| Tracy Mobile RV Service | Tracy | [Operator page](https://tracymobilervservice.com/) |
+| Manteca Dental Care | Manteca | [Operator page](https://mantecadentistry.com/contact) |
+| Manteca Dental Office | Manteca | [Operator page](https://mantecadental.com/manteca-dental-office/) |
+| Family Dental Center of Manteca | Manteca | [Operator page](https://www.familydentalcenterofmanteca.com/about-us/) |
+| Manteca Dentistry and Implants | Manteca | [Operator page](https://mantecadentist.com/patient-information/) |
+| Aura Family Dental | Manteca | [Operator page](https://aurafamilydental.com/) |
+| Bethel Kids Dental Manteca | Manteca | [Operator page](https://www.bethelkidsdental.com/) |
+| Manteca Urgent Care | Manteca | [Operator page](https://www.mantecaurgentcare.com/contact/) |
+| Los Cazadores Taqueria | Manteca | [Operator page](https://loscazadorestaqueria.com/) |
+| Mani Thai Cuisine | Manteca | [Operator page](https://www.manithaicuisine.com/) |
+| Bean & Leaf Cafe | Manteca | [Operator page](https://www.beanandleafcoffee.com/) |
+| Manteca Furniture Outlet | Manteca | [Operator page](https://mantecafurnitureoutlet.com/contact) |
+| Furniture Pros | Manteca | [Operator page](https://furnitureprosca.com/) |
+| Kicks Tae Kwon Do Self Defense & Fitness | Manteca | [Operator page](https://kickstkd.net/) |
+| Moores Martial Arts Manteca | Manteca | [Operator page](https://www.mooresmartialartsmanteca.co/) |
+| Dance & Cheer Stars | Manteca | [Operator page](https://www.danceandcheerstars.com/) |
+| CalFit 24/7 Manteca | Manteca | [Operator page](https://calfitmanteca.com/) |
+| Apple Blossoms Daycare | Manteca | [Operator page](https://appleblossomsdaycare.com/) |
+| Hansel & Gretel Preschool & Day Care Center | Manteca | [Operator page](https://www.hanselandgretelkidcare.com/) |
+| Lions N' Lambs Preschool & Kindergarten | Manteca | [Operator page](https://www.lionsnlambs.calvarymanteca.org/) |
+| Bizzy Beez Academy | Tracy | [Operator page](https://www.bizzybeezacademy.com/) |
+| Jazmin's Small World Childcare | Tracy | [Operator page](https://www.jazminsmallworldchildcare.com/) |
+| Tiny Blossom Child Care Center | Tracy | [Operator page](https://tinyblossomdaycare.com/) |
+| Lathrop Quick Smog | Lathrop | [Operator page](https://m.smogchecklathrop.com/) |
+| Migliore Motorwerks | Lathrop | [Operator page](https://mmotorwerksinc.com/) |
+| Grace Moving Company Tracy | Tracy, Lathrop, Manteca, Mountain House | [Operator page](https://gracemoving.com/) |
+| Pete's Moving Services | Manteca, Tracy, Lathrop | [Operator page](https://www.petesmovingservices.com/service-areas/manteca/) |
+| BMS Moving & Storage | Manteca, Tracy, Lathrop | [Operator page](https://movebms.com/service-areas/manteca-movers/) |
+| Experienced Movers | Manteca | [Operator page](https://experienced-movers.com/pages/manteca) |
+| Smartfit Solutions | Manteca, Tracy, Lathrop | [Operator page](https://snap-fit-solutions.b12sites.com/) |
 
 ## Accuracy and scope decisions
 
@@ -201,4 +241,4 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 179 detail pages, fetched without credentials, return the expected name, phone and operator link. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 219 detail pages, fetched without credentials, return the expected name, phone and operator link. Two businesses, Tiny Blossom Child Care Center and Migliore Motorwerks, print no phone number, so none is shown. Checks use measurement=test and contacted no business.
