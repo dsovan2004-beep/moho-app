@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Two hundred sixty-two businesses that were missing from the directory were added in eight guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Three hundred seven businesses that were missing from the directory were added in nine guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,659 public records** across all cities, **820 listings** in the four-city directory and **672 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,704 public records** across all cities, **865 listings** in the four-city directory and **733 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -272,6 +272,51 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Frayer Electric | Tracy, Lathrop, Manteca, Mountain House | [Operator page](https://frayerelectricinc.com/locations/tracy-ca/) |
 | Fast Action Pest Control Tracy | Mountain House, Tracy, Manteca | [Operator page](https://www.fastactionpestcontrol.com/areas-we-serve/mountain-house-ca/) |
 | Curry Pizza House Manteca | Manteca | [Operator page](https://currypizzahouse.com/locations/manteca/) |
+| Best Brains Mountain House | Mountain House | [Operator page](https://bestbrains.com/mountain-house) |
+| Refined Real Estate | Mountain House | [Operator page](https://refinedre.com/) |
+| Nambi Academy | Mountain House | [Operator page](https://nambiacademy.net/) |
+| Creative Outdoor Environments | Lathrop, Manteca, Tracy, Mountain House | [Operator page](https://www.creativeoutdoor.net/) |
+| Lathrop Smog | Lathrop | [Operator page](https://www.lathropsmog.com/) |
+| Doughin Batter | Lathrop | [Operator page](https://www.doughinbatter.com/lathrop-location) |
+| Ghost Lab | Lathrop | [Operator page](https://ghostlab.setmore.com/) |
+| Bass Pro Shops Manteca | Manteca | [Operator page](https://stores.basspro.com/us/ca/manteca/1356-bass-pro-dr.html) |
+| Jersey Mike's Subs Manteca | Manteca | [Operator page](https://www.jerseymikes.com/20449/manteca-ca) |
+| Pizza Guys Manteca | Manteca | [Operator page](https://www.pizzaguys.com/location/east-yosemite-ave-manteca/) |
+| Godspeed Barbershop Manteca | Manteca | [Operator page](https://godspeed-barbershop-manteca.square.site/) |
+| Top Notch Barbershop | Manteca | [Operator page](https://canelita344.setmore.com/) |
+| Javii The Barber | Manteca | [Operator page](https://javiithebarber.setmore.com/) |
+| Fades by Kim | Manteca | [Operator page](https://square.site/book/9A2KXB5XXX85C/fades-by-kim-manteca-ca) |
+| Jeanette's Skin Studio | Manteca | [Operator page](https://jeanettes-skin-studio.square.site/) |
+| The Spoolie Club | Manteca | [Operator page](https://the-spoolie-club.square.site/) |
+| LASHGIRLDRI | Manteca | [Operator page](https://lashgirldri.square.site/) |
+| Beauty by Kaylee | Manteca | [Operator page](https://beautybykayleea.square.site/) |
+| UrbanLatinAesthetics | Manteca | [Operator page](https://urbanlatinaesthetics.square.site/) |
+| Gems Hair and Nailz Studio | Manteca | [Operator page](https://square.site/book/GTJ0YVKK3PT3C/gems-hair-and-nailz-studio-manteca-ca) |
+| Marissa's Nail Bar | Manteca | [Operator page](https://square.site/book/CZ4AJP63JYBPQ/marissa-s-nail-bar-manteca-ca) |
+| Andi's Cakes & Bakes | Manteca | [Operator page](https://andiscakesandbakes.wixsite.com/andiscakesbakes) |
+| Integrity Kutz N' Stylez | Tracy | [Operator page](https://www.integritykutznstylez.com/) |
+| Ron Driving School | Tracy | [Operator page](https://rondrivingschool.com/) |
+| Montessori Elementary & Middle School of Tracy | Tracy | [Operator page](https://www.montessorica.com/) |
+| Mellionaire Cuts | Tracy | [Operator page](https://mellionaire-cuts.square.site/) |
+| True Elegance Styles | Tracy | [Operator page](https://truelegancecuts.square.site/) |
+| TheDonClipperz | Tracy | [Operator page](https://toptierclipperz.square.site/) |
+| Hair Magic by Val | Tracy | [Operator page](https://hairmagicbyval.glossgenius.com/) |
+| Mandie Does My Hair | Tracy | [Operator page](https://mandiedoesmyhair.glossgenius.com/) |
+| Tracy WellBeing Retreat & Salon | Tracy | [Operator page](https://marcellastraub.glossgenius.com/) |
+| La Plaza Taqueria #1 | Tracy | [Operator page](https://order.toasttab.com/online/taqueria-tracy) |
+| 209 We Paint & Renovate | Lathrop, Manteca, Tracy | [Operator page](https://www.209wepaint.com/lathrop/) |
+| Nor-Cal Landscaping | Lathrop, Manteca, Tracy | [Operator page](https://www.nor-callandscaping.com/lathrop-ca) |
+| Walgreens W 11th St | Tracy | [Operator page](https://www.walgreens.com/locator/walgreens-1830+w+11th+st-tracy-ca-95376/id=2434) |
+| Walgreens S Tracy Blvd | Tracy | [Operator page](https://www.walgreens.com/locator/walgreens-2810+s+tracy+blvd-tracy-ca-95377/id=10766) |
+| CVS Pharmacy W 11th St | Tracy | [Operator page](https://www.cvs.com/store-locator/tracy-ca-pharmacies/1885-w-11th-st-tracy-ca-95376/storeid=3908) |
+| CVS Pharmacy Naglee Rd | Tracy | [Operator page](https://www.cvs.com/store-locator/tracy-ca-pharmacies/2800-naglee-rd-tracy-ca-95304/storeid=16223) |
+| CVS Pharmacy Spreckels Ave | Manteca | [Operator page](https://www.cvs.com/store-locator/manteca-ca-pharmacies/280-spreckels-ave-manteca-ca-95336/storeid=16856) |
+| Wingstop Ellis Town Dr | Tracy | [Operator page](https://locations.wingstop.com/ca/tracy/wingstop-3358-tracy-ca-95377) |
+| KFC Tracy | Tracy | [Operator page](https://locations.kfc.com/ca/tracy/2290-w-grant-line-road) |
+| Taqueria La Mexicana W 11th St | Tracy | [Operator page](https://taqlamexicana.com/contact-us/) |
+| Taqueria La Mexicana S Tracy Blvd | Tracy | [Operator page](https://taqlamexicana.com/contact-us/) |
+| Great Clips Grantline Commons | Tracy | [Operator page](https://salons.greatclips.com/us/ca/tracy/2108-w-grantline-rd) |
+| Great Clips Village Center | Tracy | [Operator page](https://salons.greatclips.com/us/ca/tracy/2050-ellis-town-dr) |
 
 ## Accuracy and scope decisions
 
@@ -284,4 +329,8 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 262 detail pages, fetched without credentials, return the expected name, phone and operator link. Six listings show no phone because their pages print none: Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House and Nekter Juice Bar Mountain House. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 307 detail pages, fetched without credentials, return the expected name, phone and operator link. Eleven listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House and Nekter Juice Bar Mountain House. Checks use measurement=test and contacted no business.
+
+## Older public listings confirmed the same day
+
+Sixteen listings that were already public but had no recorded source were checked against the operator's own page and now carry the exact branch link and a dated check. They are not counted as additions.
