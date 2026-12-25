@@ -25,13 +25,17 @@ This section is the current status. Dated entries below are retained history; ol
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
 | Events / openings freshness | ON REQUEST. The founder decided on December 24 not to restart the Tuesday/Friday schedule; checks are run by hand when the founder asks. The last scheduled period was November 27. A manual check on December 24 rechecked all 14 upcoming events and added 12, so 26 are listed through January 26. Local openings are back with six places. Next due: recheck them by January 24, 2027, or they hide themselves. ARCO stays hidden until its source can be confirmed. [Details](REFRESH_LOG.md) |
-| Resident outcomes / local SEO | First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals LIVE accepted, source f2c7714; honest baseline and real inquiry evidence remain OPEN |
+| Resident outcomes / local SEO | City service pages and clearer Google titles LIVE, PR 29 (source 7e9713f); 89 service pages have the three checked providers needed to be offered to Google. No result claimed yet: compare Search Console around January 21, 2027. [Details](marketing/local-service-pages-2026-12-24.md). First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals LIVE accepted, source f2c7714; honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
 
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 24 evening — city service pages and clearer Google titles LIVE
+
+PR 29 (7e9713f), confirmed by build-info. Each city and service now has its own page, such as `/tracy/plumbing`, which was read back live with 12 providers. A page is offered to Google and added to the sitemap only with three or more checked providers; 89 qualified at release. Old addresses such as `/tracy/plumbers` redirect, listing, category and event pages have clearer titles, and hidden listings show a helpful "not found" page. All 125 city pages in the live sitemap were reported loading without errors. 293 tests, TypeScript and the OpenNext build reported passing; no database change. No ranking or click result is claimed. Next: compare Search Console around January 21, 2027. [Scope and limits](marketing/local-service-pages-2026-12-24.md).
 
 ## December 24 evening — 135 new local businesses LIVE
 
