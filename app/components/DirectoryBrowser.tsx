@@ -12,7 +12,7 @@ import ListingEvidence from '@/app/components/ListingEvidence'
 import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
 import { serviceForCategory, serviceSearchTag } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
-import { directoryTextSearch, normalizeSearchApostrophes } from '@/lib/directory-search'
+import { directorySearchFilter, directoryTextSearch, normalizeSearchApostrophes, searchTagCandidates } from '@/lib/directory-search'
 import BusinessLink from '@/app/components/BusinessLink'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 import DirectoryServices from '@/app/components/DirectoryServices'
@@ -78,7 +78,8 @@ function sortByRelevance(bizs: Business[], q: string): Business[] {
       if (name.startsWith(lower))                    return 0
       if (name.includes(lower))                      return 1
       if (biz.category.toLowerCase().includes(lower)) return 2
-      return 3
+      if (normalizeSearchApostrophes(biz.description ?? '').toLowerCase().includes(lower)) return 3
+      return 4
     }
     const tDiff = tier(a) - tier(b)
     if (tDiff !== 0) return tDiff
@@ -262,19 +263,16 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     const textSearch = directoryTextSearch(query)
     const safeQuery = textSearch.term
     if (safeQuery) {
-      // Known job terms also match dated service evidence, retaining every existing filter.
+      // Job terms and checked tags also match dated service evidence, retaining every existing filter.
       const tag = serviceSearchTag(safeQuery)
-      let evidenceIds:string[]=[]
-      if (tag) {
-        let evidence = supabase.from('listing_checks').select('business_id').contains('service_tags',[tag])
-        if (city !== 'All Cities') evidence=evidence.contains('service_areas',[city])
-        const {data:matches,error:searchError}=await evidence
-        if (requestId !== fetchSequence.current) return
-        if (searchError) { failPage(); return }
-        evidenceIds=(matches??[]).map(row=>row.business_id).filter(id=>/^[0-9a-f-]{36}$/i.test(id))
-      }
-      const textFields=textSearch.filter
-      req=req.or(textFields+(evidenceIds.length?`,id.in.(${evidenceIds.join(',')})`:''))
+      let evidence = supabase.from('listing_checks').select('business_id')
+        .overlaps('service_tags',[...new Set([...(tag ? [tag] : []),...searchTagCandidates(query)])])
+      if (city !== 'All Cities') evidence=evidence.contains('service_areas',[city])
+      const {data:matches,error:searchError}=await evidence
+      if (requestId !== fetchSequence.current) return
+      if (searchError) { failPage(); return }
+      const evidenceIds=(matches??[]).map(row=>row.business_id).filter(id=>/^[0-9a-f-]{36}$/i.test(id))
+      req=req.or(directorySearchFilter(query)+(evidenceIds.length?`,id.in.(${evidenceIds.join(',')})`:''))
       // Fetch alphabetically; relevance re-sort happens client-side below
       req = req.order('name', { ascending: true })
     } else {

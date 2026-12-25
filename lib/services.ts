@@ -40,6 +40,7 @@ export function serviceForCategory(key: string | null | undefined, category: str
 
 // Exact resident job terms only; ambiguous words and company names stay text searches.
 const SERVICE_SEARCH_ALIASES:Record<string,readonly string[]> = {
+  'house-cleaning':['house cleaner','house cleaners','home cleaning','house cleaning services','maid service','maids'],
   'mobile-auto-detailing':['mobile car detailing'],
   'mobile-mechanic':['mobile auto repair','mobile car repair'],
   'roof-repair':['roof leak repair'],
@@ -52,11 +53,11 @@ const SERVICE_SEARCH_ALIASES:Record<string,readonly string[]> = {
   'garage-door-repair':['garage door repairs'],
   'dryer-vent-cleaning':['dryer vent','dryer vents'],
   'junk-removal':['junk hauling'],
-  'heating-air-conditioning':['hvac','heating and cooling'],
+  'heating-air-conditioning':['hvac','heating and cooling','air conditioning','air conditioning repair','ac repair','ac technician'],
   'pet-sitting':['pet sitter','pet sitters'],
   'dog-walking':['dog walker','dog walkers'],
   'dog-training':['dog trainer','dog trainers'],
-  landscaping:['landscaper','landscapers'],
+  landscaping:['landscaper','landscapers','gardener','gardeners','lawn service','lawn care'],
   handyman:['handymen'],
   moving:['mover','movers','moving company'],
   'moving-labor':['loading and unloading','moving help only'],

@@ -72,3 +72,10 @@ test('repair shortcuts separate passenger cars, roofing and EV installation from
  assert.equal(serviceForCategory('mobile-mechanic','Automotive')?.tag,'mobile mechanic')
  assert.equal(serviceForCategory('mobile-mechanic','Home Services'),undefined)
 })
+
+test('words residents use in local groups reach the matching checked service',()=>{
+ for(const q of ['house cleaner','House cleaners','maid service'])assert.equal(serviceSearchTag(q),'house cleaning')
+ for(const q of ['gardener','lawn service'])assert.equal(serviceSearchTag(q),'landscaping')
+ for(const q of ['AC repair','ac technician'])assert.equal(serviceSearchTag(q),'heating and air conditioning')
+ for(const q of ['cleaner','window cleaner repair','garden center'])assert.equal(serviceSearchTag(q),undefined)
+})
