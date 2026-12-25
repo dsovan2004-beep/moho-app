@@ -4,6 +4,7 @@ import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import LocalOpenings from '@/app/components/LocalOpenings'
 import CityPhoto from '@/app/components/CityPhoto'
+import type { PhotoCity } from '@/lib/city-photos'
 import HolidayGreeting from '@/app/components/HolidayGreeting'
 import { showHolidayGreeting } from '@/lib/holiday-greeting'
 import { servicePagePath } from '@/lib/service-pages'
@@ -44,7 +45,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
     .select('id,title,city,location,start_date,end_date,source_url,description')
     .eq('status', 'approved').eq('source', 'editorial_seasonal_2026').or(`start_date.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},end_date.gte.${new Date().toISOString()}`).order('start_date', { ascending: true }).limit(40)
   const seasonal = (seasonalData ?? []).filter(event => isUpcomingEvent(event)).slice(0, 6)
-  const photoCity = city === 'Mountain House' || city === 'Tracy' ? city : null
   return <div className="bg-[#faf9f6]">
     <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 sm:pt-12 pb-6 sm:pb-12">
       <div className={`${CHIP_ROW} items-center mb-4 sm:mb-8`} aria-label="Choose your city">
@@ -68,7 +68,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <p className="mt-3 text-xs text-slate-500">Free to browse · Contact businesses directly</p>
         </div>
         <div className="hidden min-w-0 relative sm:block">
-          {photoCity ? <CityPhoto city={photoCity} priority className="h-80 sm:h-[27rem] shadow-xl shadow-[#18324f]/10 lg:rounded-tr-[5rem]" /> : <aside className="rounded-3xl bg-[#e9eee5] p-8"><p className="text-xs font-bold uppercase tracking-widest text-[#59715d]">Around our communities</p><h2 className="text-2xl font-bold text-[#18324f] mt-4">Start close to home.</h2><p className="text-slate-600 mt-3 leading-relaxed">Find nearby help, check local pet reports and explore upcoming gatherings.</p><Link className="inline-flex min-h-11 items-center font-bold text-[#1e3a5f] underline mt-5" href={`/events?city=${encodeURIComponent(city)}`}>See {city} events →</Link></aside>}
+          <CityPhoto city={city as PhotoCity} priority className="h-80 sm:h-[27rem] shadow-xl shadow-[#18324f]/10 lg:rounded-tr-[5rem]" />
           <p className="mt-3 text-xs text-slate-500">Local views, with dates and credits. <Link href="/photo-credits" className="underline underline-offset-2">Image dates & credits →</Link></p>
         </div>
       </div>
@@ -108,7 +108,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <div className="rounded-2xl bg-white border border-slate-200 p-7"><h2 className="text-xl font-bold text-[#18324f]">Clear information. Clear expectations.</h2><p className="text-slate-600 leading-relaxed mt-4">An approved listing or owner claim is not a recommendation or a guarantee. Confirm pricing, availability and any credentials needed for your job directly with the provider.</p><p className="text-slate-600 leading-relaxed mt-4">Own a business? Submit a listing or request a claim. Every request goes through review before publication or ownership changes.</p><Link href="/my-requests" className="inline-block text-sm font-bold text-[#1e3a5f] underline underline-offset-4 mt-5">Track your submissions and claims →</Link></div>
     </section>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 pb-14 grid md:grid-cols-2 gap-6">
-      <CityPhoto city={photoCity === 'Mountain House' ? 'Tracy' : 'Mountain House'} className="h-72" />
+      <CityPhoto city={city === 'Mountain House' ? 'Tracy' : 'Mountain House'} className="h-72" />
       <div className="rounded-3xl bg-[#183f3b] text-white p-7 sm:p-9 flex flex-col justify-center"><p className="text-xs font-bold uppercase tracking-widest text-[#d2dfbd]">A community takes all of us</p><h2 className="text-2xl font-bold mt-3">Have something local to share?</h2><p className="text-white/85 leading-relaxed mt-3">Suggest a business, join a neighborhood conversation or help someone find a missing pet.</p><div className="flex flex-wrap gap-x-5 gap-y-2 mt-5"><Link className="inline-flex min-h-11 items-center underline underline-offset-4 font-semibold" href="/submit-business">Suggest a business →</Link><Link className="inline-flex min-h-11 items-center underline underline-offset-4 font-semibold" href="/community">Community board →</Link></div></div>
     </section>
   </div>

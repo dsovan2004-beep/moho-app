@@ -1,0 +1,31 @@
+{
+  "checked": "2026-12-25",
+  "photos": [
+    {
+      "city": "Tracy",
+      "page": "https://commons.wikimedia.org/wiki/File:Tracy_City_Hall.jpeg",
+      "author": "Mark E. Robertson",
+      "license": "CC BY-SA 4.0",
+      "pageDate": "2015-11-03",
+      "cameraDate": "2014-03-17 18:32",
+      "place": "Tracy City Hall (page title, description and categories)"
+    },
+    {
+      "city": "Lathrop",
+      "page": "https://commons.wikimedia.org/wiki/File:San_Joaquin_River_(27808631249).jpg",
+      "author": "USFWS Pacific Southwest Region, photo credit Steve Martarano",
+      "license": "Public domain",
+      "pageDate": "2017-11-28",
+      "place": "Near the Mossdale County boat launch in Lathrop (description)"
+    },
+    {
+      "city": "Manteca",
+      "page": "https://commons.wikimedia.org/wiki/File:Ramos_Country_Corner_-_September_2023_-_Sarah_Stierch_02.jpg",
+      "author": "Sarah Stierch (Missvain)",
+      "license": "CC BY 4.0",
+      "pageDate": "2023-09-07",
+      "place": "Ramos Country Corner, Manteca; coordinates about 37.797, -121.143"
+    }
+  ],
+  "note": "Replaces the 2026 street views of Tracy and Lathrop at the founder's request for more engaging photos. All three are older than 2026, so the year is in each caption."
+}
