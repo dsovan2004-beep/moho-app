@@ -93,6 +93,7 @@ export default function BusinessPhotos(){
   {notice&&<p role="status" className="rounded-xl bg-emerald-50 p-4 text-emerald-900">{notice}</p>}
   {checking?<p role="status">Checking your account…</p>:!user?<RequestAccount returnTo={`/my-businesses/${id}`}/>:loading?<p role="status">Loading your listing…</p>:!UUID.test(id)?<p>Invalid listing reference.</p>:!owned||!business?<div className="border rounded-2xl p-5 space-y-3"><p>Photo uploads require approved ownership and a currently published listing.</p><Link className="block underline" href={`/claim-listing/${id}`}>Request ownership review</Link><Link className="block underline" href="/my-requests">Check your claim status</Link></div>:<>
    <Link className="inline-flex min-h-11 items-center underline" href={`/business/${id}`}>View public listing →</Link>
+   <Link className="ml-6 inline-flex min-h-11 items-center underline" href={`/listing-badge/${id}`}>Get a badge for your website →</Link>
    <ol className="grid grid-cols-3 gap-2 text-center text-sm" aria-label="Photo submission steps"><li className="rounded-xl bg-emerald-50 p-3">1. Upload & permission</li><li className="rounded-xl bg-slate-100 p-3">2. Admin review</li><li className="rounded-xl bg-slate-100 p-3">3. Publish</li></ol>
    <form onSubmit={submit} className="rounded-2xl border bg-white p-5 space-y-5">
     <fieldset disabled={busy||locked} className="space-y-5 disabled:opacity-70">

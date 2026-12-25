@@ -3,7 +3,8 @@
 import { useRef, useState } from 'react'
 import { copyShareText } from '@/lib/share-links'
 
-type Action = 'link' | 'text' | 'device'
+type Copied = 'link' | 'text' | 'code'
+type Action = Copied | 'device'
 type Feedback = { scope: string; action: Action | null; message: string; manual: Action | null; attempt: number }
 
 // Share menus and clipboard writes can stay pending while the resident changes city.
@@ -24,13 +25,13 @@ export function useShareFeedback(scope: string) {
     setFeedback({ scope, action: null, message: result.message, manual: result.manual ?? null, attempt })
   }
 
-  function copy(text: string, kind: 'link' | 'text') {
+  function copy(text: string, kind: Copied) {
     return run(kind, async () => {
       let copied = false
       try { copied = await copyShareText(text, navigator.clipboard) } catch { /* Browser access may be restricted. */ }
       return copied
-        ? { message: `${kind === 'link' ? 'Link' : 'Suggested text'} copied. Paste it wherever you choose.` }
-        : { message: `Could not copy automatically. Tap Select ${kind === 'link' ? 'link' : 'text'}, then use your device’s Copy action.`, manual: kind }
+        ? { message: `${{ link: 'Link', text: 'Suggested text', code: 'Badge code' }[kind]} copied. Paste it wherever you choose.` }
+        : { message: `Could not copy automatically. Tap Select ${kind}, then use your device’s Copy action.`, manual: kind }
     })
   }
 
