@@ -1,12 +1,12 @@
 # December 25 new business additions
 
-Sixty-nine businesses that were missing from the directory were added in three guarded, add-only transactions. No existing listing was changed, hidden or deleted. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+One hundred thirty-five businesses that were missing from the directory were added in five guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A sixth small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,466 public records** across all cities, **627 listings** in the four-city directory and **479 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,532 public records** across all cities, **693 listings** in the four-city directory and **545 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
-Each row was read December 24, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names, and it also supplied three ZIP codes: Hector & Sons and Don's Mobile Glass do not print one, and Mi Cuca's Yoga Studio prints 95337 while the chamber lists 95336 for the same street, which is what is shown. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
@@ -79,15 +79,82 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | My Kid's Dentist Manteca | Manteca | [Operator page](https://www.mykidsdentiststadium.com) |
 | Roadrunner Glass Co. | Manteca | [Operator page](https://www.roadrunnerglassmanteca.com) |
 | M&M Garage Doors | Manteca | [Operator page](https://www.mantecagaragedoorservices.com) |
+| Mossdale Dental | Lathrop | [Operator page](https://www.mossdaledental.com/) |
+| Lathrop Modern Dentistry | Lathrop | [Operator page](https://www.lathropmoderndentistry.com/) |
+| First Lathrop Dental | Lathrop | [Operator page](https://firstlathropdental.com/general-dentistry/) |
+| Plume Dental Lathrop | Lathrop | [Operator page](https://www.plumedental.com/our-locations) |
+| Plume Dental Mountain House | Mountain House | [Operator page](https://www.plumedental.com/mountain-house-office) |
+| Valley Chiropractic Mountain House | Mountain House | [Operator page](https://www.tracychiro.com/locations/mountain-house) |
+| Charles Gracie Jiu-Jitsu Mountain House | Mountain House | [Operator page](https://graciemh.com/our-academy/) |
+| Catalyst Kids Wicklund | Mountain House | [Operator page](https://www.catalystkids.org/locations/wicklund/) |
+| RedRose Montessori School Mountain House | Mountain House | [Operator page](https://www.redrosemontessori.com/schools/mountainhouse/) |
+| Little Einsteins Daycare & Preschool | Mountain House | [Operator page](https://www.littleeinsteins.school/) |
+| Rainbow Kids Montessori | Mountain House | [Operator page](https://rainbowkidsmh.com/contact/) |
+| Safari Kid Mountain House | Mountain House | [Operator page](https://www.safarikid.com/mountain-house/) |
+| Tulip Kids Academy Mountain House | Mountain House | [Operator page](https://www.tulipkidsinc.com/locations/) |
+| The UPS Store Mountain House Pkwy | Mountain House | [Operator page](https://locations.theupsstore.com/ca/mountain-house/19663-mountain-house-pkwy) |
+| Chick-fil-A Lathrop Marketplace | Lathrop | [Operator page](https://www.chick-fil-a.com/locations/ca/lathrop-marketplace) |
+| Cold Stone Creamery Lathrop | Lathrop | [Operator page](https://www.coldstonecreamery.com/stores/ice-cream-near-lathrop/23929) |
+| Jamba Lathrop | Lathrop | [Operator page](https://locations.jamba.com/ca/lathrop/16460-golden-valley-parkway) |
+| Sourdough & Co. Lathrop | Lathrop | [Operator page](https://sourdoughandco.com/california-lathrop-golden-valley-parkway) |
+| Sprouts Farmers Market Lathrop | Lathrop | [Operator page](https://www.sprouts.com/store/ca/lathrop/golden-valley-pkwy/) |
+| Subway S Harlan Rd | Lathrop | [Operator page](https://restaurants.subway.com/united-states/ca/lathrop/15328-s-harlan-road) |
+| Cortez Full Circle Martial Arts Academy | Lathrop | [Operator page](https://cortezfullcirclemartialarts.com/) |
+| Ceramic Garage Lathrop | Lathrop | [Operator page](https://ceramicgarage.com/) |
+| De Colores Mexican Restaurant and Bar | Lathrop | [Operator page](https://www.decoloresrestaurant.com/) |
+| Little Cookie Learning Academy | Lathrop | [Operator page](https://littlecookielearningacademy.com/) |
+| Safety Training Seminars Lathrop | Lathrop | [Operator page](https://safetytrainingseminars.com/lathrop-cpr-bls-classes/) |
+| Destiny Assisted Living | Lathrop | [Operator page](https://www.destinyassistedlivingllc.com/) |
+| Blue Collar Electrical Services | Lathrop | [Operator page](https://bluecollarelectricalservices.com/) |
+| Accent Carpet One Floor & Home Tracy | Tracy | [Operator page](https://www.accentcarpetone.com/) |
+| Arch Dental Tracy | Tracy | [Operator page](https://www.tracyarchdental.com/) |
+| Aura IV & Wellness | Tracy | [Operator page](https://auraivw.com/) |
+| Take Care Termite & Pest Control | Tracy | [Operator page](https://takecaretermite.com/) |
+| Tenth Street Barber Co. | Tracy | [Operator page](https://barbershoptracyca.com/) |
+| Tracy Golf & Country Club | Tracy | [Operator page](https://tracycountryclub.com/) |
+| Smiles Dental Spa | Tracy | [Operator page](https://smilesdentaltracy.com/) |
+| Valley Chiropractic Center Tracy | Tracy | [Operator page](https://www.tracychiro.com/locations/tracy) |
+| Huckleberry's Tracy | Tracy | [Operator page](https://huckleberrys.com/locations/huckleberrys-tracy/) |
+| Pupuseria y Restaurante Platano Tracy | Tracy | [Operator page](https://platanotracy.com/) |
+| Town & Country Cafe | Tracy | [Operator page](https://tccafetracy.com/) |
+| Ceramic Pro Elite Tracy | Tracy | [Operator page](https://ceramicpro.com/tracy/ceramic-pro-coatings-tracy) |
+| Sourdough & Co. Tracy Blvd | Tracy | [Operator page](https://sourdoughandco.com/tracy) |
+| Sourdough & Co. Grant Line Road | Tracy | [Operator page](https://sourdoughandco.com/tracy-grantline) |
+| Sourdough & Co. Manteca | Manteca | [Operator page](https://sourdoughandco.com/manteca) |
+| Staples Manteca | Manteca | [Operator page](https://stores.staples.com/ca/manteca/249-commerce-ave) |
+| Blue Compass RV Manteca | Manteca | [Operator page](https://www.bluecompassrv.com/locations/california/manteca) |
+| Delicato Winery Tasting Room | Manteca | [Operator page](https://delicatowineshop.com/) |
+| By Any Means Jiu-Jitsu | Manteca | [Operator page](https://byanymeansacademy.com/) |
+| Chick-fil-A Yosemite Ave | Manteca | [Operator page](https://www.chick-fil-a.com/locations/ca/hwy-99-yosemite-ave) |
+| Chick-fil-A Atherton Drive | Manteca | [Operator page](https://www.chick-fil-a.com/locations/ca/airport-way-hwy-120) |
+| ATP Painting Services | Manteca, Tracy | [Operator page](https://atp-painting.com/) |
+| The UPS Store Naglee Rd | Tracy | [Operator page](https://locations.theupsstore.com/ca/tracy/2455-n-naglee-rd) |
+| The UPS Store W 11th St | Tracy | [Operator page](https://locations.theupsstore.com/ca/tracy/1852-w-11th-st) |
+| The UPS Store S Tracy Blvd | Tracy | [Operator page](https://locations.theupsstore.com/ca/tracy/793-south-tracy-blvd) |
+| The UPS Store N Main St | Manteca | [Operator page](https://locations.theupsstore.com/ca/manteca/1112-n-main-st) |
+| The UPS Store S Main St | Manteca | [Operator page](https://locations.theupsstore.com/ca/manteca/1169-s-main-st) |
+| Subway S Main St | Manteca | [Operator page](https://restaurants.subway.com/united-states/ca/manteca/1027-s-main-st) |
+| Subway E Yosemite Ave | Manteca | [Operator page](https://restaurants.subway.com/united-states/ca/manteca/1172-east-yosemite-ave) |
+| Subway N Main St | Manteca | [Operator page](https://restaurants.subway.com/united-states/ca/manteca/1186-n-main-st) |
+| Subway W Lathrop Rd | Manteca | [Operator page](https://restaurants.subway.com/united-states/ca/manteca/1224-w-lathrop-rd) |
+| Subway W Yosemite Ave | Manteca | [Operator page](https://restaurants.subway.com/united-states/ca/manteca/1235-w-yosemite-ave) |
+| Subway W 10th St | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/118-west-10th-street) |
+| Subway 1986 W 11th St | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/1986-w-11th-st) |
+| Subway Naglee Rd | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/2449-n-naglee-road) |
+| Subway Schulte Rd | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/25440-s-schulte-road) |
+| Subway S Tracy Blvd | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/2600-south-tracy-boulevard) |
+| Subway N Tracy Blvd | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/3310-north-tracy-blvd) |
+| Subway 7503 W 11th St | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/7503-w-11th-street) |
 
 ## Accuracy and scope decisions
 
 - Every row was compared with all existing records, including hidden and archived ones, by phone, name and street number before it was added.
-- Four service businesses are listed by the cities their own pages name, with no street address shown.
-- Four chain locations found in the same pass were already listed and were left alone.
+- Service businesses that publish no street address are listed by the cities their own pages name.
+- Four chain locations found in the same pass were already listed and were left alone, as was Splash Dental & Orthodontics.
+- The UPS Store on Mountain House Parkway and the Subway on South Harlan Road are new records. Older records with similar names but other addresses keep their own identity and were not reused.
 
 ## Validation
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 69 detail pages, fetched without credentials, return the expected name, phone and operator link. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 135 detail pages, fetched without credentials, return the expected name, phone and operator link. Checks use measurement=test and contacted no business.
