@@ -6,7 +6,7 @@ After these batches there are **1,466 public records** across all cities, **627 
 
 ## Sources
 
-Each row was read December 24, 2026 (Pacific) on the business's or chain's own page for that location. Directories and the chamber member list were used only to find names. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names, and it also supplied three ZIP codes: Hector & Sons and Don's Mobile Glass do not print one, and Mi Cuca's Yoga Studio prints 95337 while the chamber lists 95336 for the same street, which is what is shown. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
