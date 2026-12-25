@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Five hundred sixty-three businesses that were missing from the directory were added in twenty guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Five hundred ninety-eight businesses that were missing from the directory were added in twenty-one guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,930 public records** across all cities, **1,091 listings** in the four-city directory and **1,003 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,965 public records** across all cities, **1,126 listings** in the four-city directory and **1,038 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -573,6 +573,41 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Alimah's Beauty Salon | Lathrop | [Operator page](https://alimahsbeautysalon.com/) |
 | Pho Town | Tracy | [Operator page](https://photowntracy.com/) |
 | Desi Pizza Bite | Lathrop | [Operator page](https://www.desipizzabite.com/locations/) |
+| Shobhana Beauty Studio Lathrop | Lathrop | [Operator page](https://shobhanabeautystudio.com/) |
+| Shobhana Beauty Studio Naglee Rd | Tracy | [Operator page](https://shobhanabeautystudio.com/) |
+| Shobhana Beauty Studio Grant Line Rd | Tracy | [Operator page](https://shobhanabeautystudio.com/) |
+| Bliss Tree | Mountain House | [Operator page](https://bliss-tree-cv.us/) |
+| David Torres - Real Broker | Lathrop | [Operator page](https://www.davidtorresjr.com/) |
+| EZ Automotive Diagnostics & Repair | Tracy | [Operator page](https://ezaadauto.com/) |
+| Superior Window Tint | Tracy | [Operator page](https://superiorwindowtint209.net/) |
+| Rubio's Custom Repair | Manteca | [Operator page](https://rubioscustomrepair.com/) |
+| Valley Mobile Oil | Serves Tracy | [Operator page](https://www.valleymobileoil.com/tracy-mobile-oil-change) |
+| Mk Beauty Salon | Tracy | [Operator page](https://www.mk-beautysalon.com/) |
+| Aroma Beauty & Spa | Tracy | [Operator page](https://aromabeautyandspa.com/) |
+| Tammy's Nails and Spa | Tracy | [Operator page](https://tammysnailsandspatracy.com/) |
+| Luxury Nail Spa | Tracy | [Operator page](https://luxurynailspatracy.com/contact) |
+| Trendy Nails & Spa | Tracy | [Operator page](https://trendynailsandspatracy.com/) |
+| La Jolie Nails | Tracy | [Operator page](https://lajolienailstracy.com/contact) |
+| Grace Your Beauty | Tracy | [Operator page](https://www.graceyourbeautysalon.com/) |
+| The Cutting Room Salon | Tracy | [Operator page](https://thecuttingroomsalontracy.com/) |
+| The Beauty Lounge & Co | Tracy | [Operator page](https://www.thebeautyloungeandco.com/) |
+| Monarch Beauty Collective | Tracy | [Operator page](https://monarchbeautycollective.com/contact-us) |
+| Brenda's Fashion | Tracy | [Operator page](https://brendasfashiontrac.wixsite.com/brenda) |
+| iCustom Tracy | Tracy | [Operator page](https://www.icustomtracy.com/) |
+| Merlin Graphics C&C Design | Tracy | [Operator page](https://www.candcdesign.com/) |
+| Crunch Fitness Tracy | Tracy | [Operator page](https://www.crunch.com/locations/tracy) |
+| Eyebrow Arch Daniels St | Manteca | [Operator page](https://eyebrowarch.com/contact/) |
+| Eyebrow Arch Main St | Manteca | [Operator page](https://eyebrowarch.com/contact/) |
+| Queenbee Nails & Spa | Manteca | [Operator page](https://queenbeenailsmanteca.com/) |
+| La Orchid Nails & Spa | Manteca | [Operator page](https://laorchidnailsspamanteca.com/) |
+| Chic Hair Lounge | Manteca | [Operator page](https://chichairlounge.com/) |
+| Sadie's Salon | Manteca | [Operator page](https://sadiessalon.glossgenius.com/) |
+| Melt By Lacee | Manteca | [Operator page](https://meltbylacee.glossgenius.com/services) |
+| The Spa Room | Manteca | [Operator page](https://thesparoom209.com/) |
+| Therapeutic Healing Clinic | Manteca | [Operator page](https://www.therapeutichealingclinic.com/) |
+| Sycamore Restorative Massage | Manteca | [Operator page](https://srm.amtamembers.com/) |
+| Parklane Cleaners | Manteca | [Operator page](https://www.parklanecleaners.us/) |
+| Megawash Laundry | Manteca | [Operator page](https://www.megawash.org/locations/megawash-manteca/) |
 
 ## Accuracy and scope decisions
 
@@ -586,12 +621,15 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 - KHB Construction (Modesto) and KHB Flooring (Ripon) have separate sites, phones and bases, so they stay separate records.
 - British Swim School Manteca teaches inside California Total Fitness, so the two share an address and stay separate records.
 - Camp Bow Wow Tracy gained the site's standard pet boarding service word. Its own pages name overnight dog boarding and the four cities. Dogs stay at the Tracy facility; no home visits or transport are stated.
+- Shobhana Beauty Studio (three) and Eyebrow Arch (two) are separate branches, each with its own street and phone.
+- The phone and street for Sadie's Salon come from the business's own booking page data, not its visible text.
+- Central Valley K9 was widened from Lathrop to Lathrop, Manteca and Tracy, and gained dog walking, because its own areas page names these services in each city.
 
 ## Validation
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 563 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-three listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography and The Meat Corner. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 598 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-four listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner and Melt By Lacee. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
