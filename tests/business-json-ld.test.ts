@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {buildBusinessJsonLd} from '../lib/business-json-ld'
+import {openingHours} from '../lib/opening-hours'
 import {serializeJsonLd} from '../lib/json-ld'
 import type {Business} from '../lib/supabase'
 const business={id:'test',name:'Example',category:'Home Services',city:'Service area only',address:'',description:'Repairs',created_at:'2026-12-11'} satisfies Business
@@ -20,4 +21,28 @@ test('office location alone never creates travel coverage; an object-shaped chec
 test('missing coverage stays absent and structured text remains safely serialized',()=>{
  for(const checks of [null,[],{...check,service_areas:[]}])assert.equal(buildBusinessJsonLd({...business,listing_checks:checks}).areaServed,undefined)
  assert.doesNotMatch(serializeJsonLd(buildBusinessJsonLd({...business,name:'</script><script>alert(1)</script>'})),/<script|<\/script/)
+})
+
+test('city, state and ZIP leave the street line, and only when the stored city matches',()=>{
+ const at=(address:string,city='Tracy')=>buildBusinessJsonLd({...business,city,address}).address
+ const rest={addressRegion:'CA',addressCountry:'US'}
+ assert.deepEqual(at('2752 Naglee Rd, Tracy, CA 95304'),{'@type':'PostalAddress',streetAddress:'2752 Naglee Rd',addressLocality:'Tracy',postalCode:'95304',...rest})
+ assert.deepEqual(at('10 Tracy Blvd Tracy, CA'),{'@type':'PostalAddress',streetAddress:'10 Tracy Blvd',addressLocality:'Tracy',...rest})
+ assert.deepEqual(at('Tracy, CA'),{'@type':'PostalAddress',addressLocality:'Tracy',...rest})
+ assert.equal((at('12390 E Mariposa Rd, Stockton, CA 95215','Manteca') as {streetAddress:string}).streetAddress,'12390 E Mariposa Rd, Stockton, CA 95215')
+})
+test('a precise business type needs one matching checked service',()=>{
+ const type=(category:string,service_tags:string[])=>buildBusinessJsonLd({...business,category,listing_checks:[{...check,service_tags}]})['@type']
+ assert.equal(type('Home Services',['plumbing','drain cleaning']),'Plumber')
+ assert.equal(type('Home Services',['plumbing','heating and air conditioning']),'HomeAndConstructionBusiness')
+ assert.equal(type('Education',['tutoring']),'LocalBusiness')
+ assert.equal(type('Restaurants',[]),'Restaurant')
+})
+test('only plainly stated hours reach search engines',()=>{
+ const spec=(days:string[],opens:string,closes:string)=>({'@type':'OpeningHoursSpecification',dayOfWeek:days,opens,closes})
+ assert.deepEqual(openingHours('Thu-Sat 9am-5:30pm; Sun closed'),[spec(['Thursday','Friday','Saturday'],'09:00','17:30'),spec(['Sunday'],'00:00','00:00')])
+ assert.deepEqual(openingHours('Mon 7:30am-12pm and 1pm-5pm'),[spec(['Monday'],'07:30','12:00'),spec(['Monday'],'13:00','17:00')])
+ assert.deepEqual(openingHours('Mon-Tue 7am-7pm; Says it takes emergency calls 24 hours every day'),[spec(['Monday','Tuesday'],'07:00','19:00')])
+ for(const text of ['',null,'Says it is open 24 hours every day','Office Mon-Fri 8am-5pm','Sat 8am-5pm by appointment only','Mon-Fri 9-5','Mon-Fri 9am-5pm; Fri 9am-3pm','Mon 13am-5pm','Fri 6pm-2am','Sat-Mon 9am-5pm']) assert.deepEqual(openingHours(text),[],String(text))
+ assert.ok(!('openingHoursSpecification' in buildBusinessJsonLd(business)))
 })
