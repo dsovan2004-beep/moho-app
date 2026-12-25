@@ -8,6 +8,7 @@ import { freeHelpPath } from '@/lib/free-help'
 import { schoolKidsPath } from '@/lib/school-kids'
 import { SERVICE_CHOICES } from '@/lib/services'
 import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
+import { loadMealGuides } from '@/lib/meal-guides'
 import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
 import { CHECK_COLUMNS, type ListingCheck } from '@/lib/listing-evidence'
 import LocalOpenings from '@/app/components/LocalOpenings'
@@ -45,11 +46,12 @@ export default async function CityPage({ params }: PageProps) {
   const city = CITIES.find(c => c.slug === slug)
   if (!city) notFound()
   const db = getSupabaseClient()
-  const [count, local, served, services] = await Promise.all([
+  const [count, local, served, services, foods] = await Promise.all([
     db.from('businesses').select('id', { count: 'exact', head: true }).eq('city', city.name).eq('status', 'approved').eq('verified', true),
     db.from('businesses').select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks(${CHECK_COLUMNS})`).eq('city', city.name).eq('status', 'approved').eq('verified', true).order('name').limit(6),
     db.from('businesses').select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`).contains('listing_checks.service_areas', [city.name]).eq('category', 'Home Services').eq('status', 'approved').eq('verified', true).order('name').limit(12),
     loadServiceCounts(db, [city.name]).catch(() => null),
+    loadMealGuides(db, [city.name]).catch(() => []),
   ])
   const everyday = SERVICE_PAGES.filter(item => !inServiceFilter(item)).map(item => ({ ...item, path: servicePagePath(city.name, item.key) ?? '' }))
     .filter(item => (services?.get(item.path) ?? 0) >= MIN_INDEXED_PROVIDERS)
@@ -86,6 +88,10 @@ export default async function CityPage({ params }: PageProps) {
       {everyday.length > 0 && <>
         <h3 className="mt-8 text-lg font-bold text-slate-900">More everyday needs</h3>
         <div className="mt-3 flex flex-wrap gap-2">{everyday.map(item => <Link key={item.key} href={item.path} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{item.label}<span className="font-normal text-slate-600">({services!.get(item.path)})</span></Link>)}</div>
+      </>}
+      {foods.length > 0 && <>
+        <h3 className="mt-8 text-lg font-bold text-slate-900">Places to eat</h3>
+        <div className="mt-3 flex flex-wrap gap-2">{foods.map(item => <Link key={item.path} href={item.path} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]"><span aria-hidden="true">{item.emoji}</span>{item.label}<span className="font-normal text-slate-600">({item.count})</span></Link>)}</div>
       </>}
     </section>
 

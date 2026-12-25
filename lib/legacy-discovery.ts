@@ -18,7 +18,7 @@ const CATEGORIES: Record<string,{category:string;query?:string;service?:string}>
 }
 
 // Needs that now have a page of their own in the four current cities.
-const SERVICE_PAGE: Record<string,string> = {dentists:'dentists',gyms:'gyms','hair-salons':'haircuts','nail-salons':'nail-salons',plumbers:'plumbing',electricians:'electrical-services',tutors:'tutors'}
+const SERVICE_PAGE: Record<string,string> = {dentists:'dentists',gyms:'gyms','hair-salons':'haircuts','nail-salons':'nail-salons',plumbers:'plumbing',electricians:'electrical-services',tutors:'tutors','real-estate-agents':'real-estate-agents'}
 
 // Preserve old bookmarks while retiring unsupported quality/ranking claims.
 export function legacyBestDestination(categorySlug:string,citySlug:string) {

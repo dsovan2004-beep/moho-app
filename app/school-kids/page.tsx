@@ -12,18 +12,20 @@ export const runtime = 'nodejs'
 
 const title = 'School Sign-Up, Buses, Child Care & Kids’ Sports: Tracy, Manteca, Lathrop & Mountain House | MoHoLocal'
 const description = 'How to sign up for school, get a bus pass, find child care and join kids’ sports in Mountain House, Tracy, Lathrop and Manteca, with dates and phone numbers.'
-const url = 'https://www.moholocal.com/school-kids'
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ city?: string | string[] }> }) {
   const city = schoolKidsCity((await searchParams).city)
+  // Each city lists its own schools and programs, so each is its own page in search results.
+  const pageUrl = `https://www.moholocal.com${schoolKidsPath(city ?? undefined)}`
+  const pageTitle = city ? `${city}, CA School Sign-Up, Buses, Child Care & Kids’ Sports | MoHoLocal` : title
+  const pageDescription = city ? `How to sign up for school, get a bus pass, find child care and join kids’ sports in or close to ${city}, with dates and phone numbers.` : description
   return {
-    title,
-    description,
-    alternates: { canonical: url },
-    // A shared city view keeps its city; search engines still get the one main page.
+    title: pageTitle,
+    description: pageDescription,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      title: city ? `School Sign-Up, Buses, Child Care & Kids’ Sports near ${city} | MoHoLocal` : title,
-      description: city ? `How to sign up for school, get a bus pass, find child care and join kids’ sports in or close to ${city}, with dates and phone numbers.` : description,
-      url: `https://www.moholocal.com${schoolKidsPath(city ?? undefined)}`,
+      title: pageTitle,
+      description: pageDescription,
+      url: pageUrl,
       siteName: 'MoHoLocal',
       images: [shareImage(city)],
     },

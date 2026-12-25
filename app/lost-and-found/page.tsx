@@ -7,6 +7,7 @@ export const runtime = 'nodejs'
 
 import { getSupabaseClient, type LostAndFound } from '@/lib/supabase'
 import Link from 'next/link'
+import { boardIsEmpty } from '@/lib/empty-boards'
 import { isItemReport } from '@/lib/lost-items'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 
@@ -196,7 +197,8 @@ function PetCard({ pet }: { pet: LostAndFound }) {
 }
 
 export async function generateMetadata({searchParams}:{searchParams:Promise<PetBoardSearch>}) {
-  return petBoardMetadata(await searchParams)
+  const empty = await boardIsEmpty(getSupabaseClient(), 'pets')
+  return { ...petBoardMetadata(await searchParams), ...(empty ? { robots: { index: false, follow: true } } : {}) }
 }
 
 // ── Page ─────────────────────────────────────────────────────────────────────

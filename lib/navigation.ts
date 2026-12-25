@@ -5,7 +5,7 @@ export type NavSection = 'directory' | 'ask' | 'explore' | 'events' | 'community
 const SECTIONS: Record<string, NavSection> = {
   directory: 'directory', business: 'directory', shortlists: 'directory', 'claim-listing': 'directory', 'report-listing': 'directory',
   ask: 'ask',
-  discover: 'explore', classes: 'explore', best: 'explore',
+  discover: 'explore', classes: 'explore', best: 'explore', 'local-numbers': 'explore',
   events: 'events',
   community: 'community', activity: 'community', 'lost-and-found': 'community', 'post-lost-found': 'community', 'lost-items': 'community', 'new-resident': 'community', 'free-help': 'community', 'school-kids': 'community', messages: 'community',
   'for-business': 'business', 'submit-business': 'business', 'suggest-business': 'business', 'listing-badge': 'business',
