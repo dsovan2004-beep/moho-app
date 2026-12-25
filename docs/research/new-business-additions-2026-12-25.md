@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Six hundred twenty-six businesses that were missing from the directory were added in twenty-two guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Six hundred thirty-three businesses that were missing from the directory were added in twenty-three guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,993 public records** across all cities, **1,154 listings** in the four-city directory and **1,066 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,001 public records** across all cities, **1,162 listings** in the four-city directory and **1,074 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -636,6 +636,13 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Tacos Aldiamante | Tracy | [Operator page](https://www.tacosaldiamante.com/) |
 | Manna Biryanizz | Tracy | [Operator page](https://www.mannabiryanizz.com/) |
 | Doaba Sweets & Restaurant | Tracy | [Operator page](https://doabafoodstracy.com/pages/contact) |
+| Paradise Paws Mobile Euthanasia | Tracy | [Operator page](https://paradisepawsvet.com/services/) |
+| Rosebuds Daycare | Mountain House | [Operator page](https://rosebudsdaycare.wixsite.com/daycare) |
+| Little Sunshine Daycare | Lathrop | [Operator page](https://littlesunshinesai.com/) |
+| Royalty Athletes Skills Academy | Mountain House | [Operator page](https://www.royaltyathletes.com/) |
+| Ultimate Sport Academy | Mountain House | [Operator page](https://tenniscoachdinesh.com/contact/) |
+| Hattrick Sports Club | Tracy | [Operator page](https://www.hattricksportsclub.com/contact-us-2/) |
+| Ryan Baker, Realtor | Service area only | [Operator page](https://www.captainryanrealestate.com/) |
 
 ## Accuracy and scope decisions
 
@@ -657,7 +664,7 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 626 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner and Melt By Lacee. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 633 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner and Melt By Lacee. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -696,3 +703,11 @@ The strength of the evidence differs. Seven of the seventeen were closed on thei
 The last batch includes five pet sitters whose only public page is their own Rover profile. They are listed as they appear there, without a phone, street or rating, and visitors book through Rover. A profile shows what the sitter advertises; it is not proof of identity, background or quality.
 
 Plume Dental Mountain House was renamed Blue Petal Dental on the same record in a separate correction. [Its own page](https://bluepetaldental.com/) carries the label "Formerly Plume Dental" and shows the same phone and street address. The record ID and creation date were kept.
+
+## One hidden practice restored
+
+Splash Dental & Orthodontics in Mountain House was already on record but not public. [Its own page](https://www.splashdental.com/) shows the same name, phone and street address, so the existing record was made public again in a separate correction instead of adding a second one. It is not counted as an addition.
+
+Barbecue Nation in Lathrop was left out as a separate listing. It has the same phone, street address and operator as Rasoi Indian Kitchen, so the Rasoi listing now mentions it instead.
+
+Hattrick Sports Club's site shows its pages in full, although the server reports an error code with them. Its link should be looked at again.
