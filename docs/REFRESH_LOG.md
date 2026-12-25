@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 25, early morning — one event added, hours on 501 listings
+
+One event was added: Prime Time Seniors Zumba Gold (ages 55 and up), Mountain House, December 28, 5 to 6 PM Pacific at the Town Hall lobby, from the [city calendar](https://www.mountainhouseca.gov/Calendar.aspx?EID=2480). The live events page then showed 27 upcoming events. This was a single addition, not a freshness check. Listings with opening hours went from 437 to 501; the directory stays at 1,238. Data only.
+
 ## December 25, just after midnight — 16 more businesses added, 709 in total
 
 16 new listings bring the total to 709. All 709 pages were reported opening with the right name and link, and the right phone for the 668 that publish one. Contact details were corrected on three other listings from their operators' own pages; record IDs were kept. Listings with hours went from 418 to 437. Now 2,077 public records across all cities, 1,238 in the four-city directory and 1,152 dated checks. The review count and images are unchanged. Data only. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
