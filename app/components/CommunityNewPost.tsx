@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { getSupabaseClient } from '@/lib/supabase'
+import { prepareBusinessPhoto } from '@/lib/business-photos'
 import RequestMatch from '@/app/components/RequestMatch'
 
 const CATEGORIES = [
@@ -72,11 +73,13 @@ export default function CommunityNewPost({ currentCity }: Props) {
   async function uploadPhoto(userId: string): Promise<string | null> {
     const supabase = getSupabaseClient()
     if (!photo) return null
-    const ext = photo.name.split('.').pop()
-    const path = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
+    // Re-encoded on the device, so location (EXIF/GPS) saved by a phone never leaves it.
+    // If this fails, nothing is uploaded: never fall back to the original file.
+    const prepared = await prepareBusinessPhoto(photo)
+    const path = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`
     const { error } = await supabase.storage
       .from('community-images')
-      .upload(path, photo, { upsert: false })
+      .upload(path, prepared, { contentType: 'image/jpeg', upsert: false })
     if (error) throw new Error(error.message)
     const { data } = supabase.storage.from('community-images').getPublicUrl(path)
     return data.publicUrl
@@ -101,7 +104,7 @@ export default function CommunityNewPost({ currentCity }: Props) {
     try {
       imageUrl = await uploadPhoto(user.id)
     } catch (err: any) {
-      setError('Photo upload failed: ' + err.message)
+      setError('Your photo was not added: ' + err.message)
       setSubmitting(false)
       return
     }
@@ -250,14 +253,14 @@ export default function CommunityNewPost({ currentCity }: Props) {
                   >
                     <span className="text-2xl">📷</span>
                     <span className="text-xs font-medium">Click to add a photo</span>
-                    <span className="text-xs">JPG, PNG, WebP up to 5MB</span>
+                    <span className="text-xs">JPG, PNG or WebP up to 10 MB. Location details are removed.</span>
                   </button>
                 )}
 
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   className="hidden"
                   onChange={handlePhotoChange}
                 />
