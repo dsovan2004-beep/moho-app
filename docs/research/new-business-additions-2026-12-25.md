@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Three hundred thirty-three businesses that were missing from the directory were added in ten guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Four hundred forty-seven businesses that were missing from the directory were added in fourteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,730 public records** across all cities, **891 listings** in the four-city directory and **759 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,832 public records** across all cities, **993 listings** in the four-city directory and **873 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -343,6 +343,120 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Mr. Bucket Cleaning Company | Manteca, Lathrop, Tracy | [Operator page](https://mrbucketcc.com/contact/) |
 | Squeaky Clean Residential and Commercial | Lathrop, Manteca, Tracy | [Operator page](https://squeakycleanllc.pro/service-areas/lathrop-ca) |
 | Lone Pine Tree Service | Lathrop, Manteca, Tracy | [Operator page](https://lonepinetreeservice.com/lathrop/) |
+| Visiting Angels Tracy | Tracy | [Operator page](https://www.visitingangels.com/tracy/lathrop) |
+| Nurse Next Door Manteca and Tracy | Serves Manteca, Tracy, Lathrop | [Operator page](https://www.nursenextdoor.com/location/manteca-brentwood) |
+| Home Instead Stockton | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.homeinstead.com/home-care/usa/ca/stockton/284/) |
+| Comfort Keepers Tracy area | Serves Mountain House | [Operator page](https://www.comfortkeepers.com/offices/california/tracy/areas-served/area/mountain-house/) |
+| Right at Home East Bay | Serves Mountain House | [Operator page](https://www.rightathome.net/pleasanton/about-us/areas-served/mountain-house) |
+| Amada Senior Care | Serves Mountain House, Tracy | [Operator page](https://www.amadaseniorcare.com/tracy-senior-care/mountain-house-home-care/) |
+| Assisting Hands Home Care Fremont | Serves Mountain House | [Operator page](https://assistinghandsfremont.com/home-care-mountain-house/) |
+| Home Helpers Home Care of Manteca | Serves Mountain House | [Operator page](https://homehelpershomecare.com/modesto/communities-we-serve/mountain-house/) |
+| LoadUp Moving Labor | Serves Lathrop, Manteca, Mountain House, Tracy | [Operator page](https://goloadup.com/moving-labor/lathrop-ca/) |
+| Molina Garage Door Services | Lathrop | [Operator page](https://www.molinagaragedoorservices.com/) |
+| Wilfredo's Garage Door | Serves Lathrop, Manteca, Mountain House, Tracy | [Operator page](https://www.wilfredosgaragedoor.com/lathrop) |
+| Right Way Garage Doors | Serves Lathrop | [Operator page](https://www.rwgaragedoors.com/lathrop/garage-door-repair/) |
+| Brush Masters Painting | Lathrop | [Operator page](https://brushmasterspainting-inc.com/) |
+| Phoenix Roofing & Solar | Serves Mountain House, Lathrop, Manteca, Tracy | [Operator page](https://phoenix-constgroup.com/mountain-house-ca-residential-roofing/) |
+| ADC Construction | Serves Lathrop, Manteca | [Operator page](https://adc-construction.com/lathrop-ca/) |
+| Little Harvard Child Care Center | Lathrop | [Operator page](https://littleharvardchildcarecenter.com/) |
+| Gill Family Chiropractic | Lathrop | [Operator page](https://www.gillfamilychiropractic.com/) |
+| Rashi Henna | Serves Lathrop, Tracy, Manteca | [Operator page](https://rashihenna.com/services/) |
+| Greer Family Plumbing | Manteca | [Operator page](https://www.greerfamilyplumbing.net/) |
+| LM Plumbing and Drain Cleaning | Manteca | [Operator page](https://www.lmplumbinganddraincleaning.com/about/) |
+| Plumbing Services A+ | Manteca | [Operator page](https://www.plumbingservicesaplus.com/) |
+| Discount Plumbing | Serves Manteca, Tracy, Lathrop, Mountain House | [Operator page](https://www.discountplumbing24hr.com/) |
+| Avalon Roofing Services | Manteca | [Operator page](https://www.avalonroofing209.com/tracy-california) |
+| Barth Roofing Company | Lathrop | [Operator page](https://barthroofing.com/) |
+| NuShake Roofing | Serves Tracy, Mountain House, Manteca, Lathrop | [Operator page](https://nushake.com/roofing-companies-tracy-ca/) |
+| Central Valley Landscape & Tree | Serves Manteca, Tracy, Lathrop | [Operator page](https://www.cvltree.com/manteca) |
+| R's Tree Care | Manteca | [Operator page](https://www.rstreecare.com/) |
+| FC Valley Tree Care | Serves Manteca, Tracy | [Operator page](https://www.fcvalleytreecareinc.com/tree-service-stockton-manteca-tracy-service-area) |
+| Evergreen Tree Service | Serves Tracy, Manteca | [Operator page](https://www.evergreentreeservice.com/) |
+| Star Mechanical | Manteca | [Operator page](https://starairconditioningandheating.com/) |
+| The Little Guy's Heating & Air Conditioning | Manteca | [Operator page](https://littleguyshvac.com/hvac-services-manteca-ca/) |
+| Climate Care Heating & Air Conditioning | Manteca | [Operator page](https://www.thinkclimatecare.com/about-us) |
+| Res Comm Heating & Air Conditioning | Tracy | [Operator page](https://www.rescommheatingandair.com/) |
+| Basra Heating & Air Conditioning | Tracy | [Operator page](https://www.basraheatingandair.com/) |
+| Dycus Heating and Air Conditioning | Serves Manteca, Lathrop, Tracy | [Operator page](https://dycusheatingandair.com/manteca-ca/) |
+| MK Electric & Design | Serves Manteca, Tracy | [Operator page](https://mkelectric.design/electrician-manteca-ca) |
+| La France Pools | Manteca | [Operator page](https://www.lafrancepools.com/) |
+| Vintage Pool Service | Manteca | [Operator page](https://www.vintagepoolservice.com/services.html) |
+| Select Maids | Manteca | [Operator page](https://www.selectmaidsllc.com/) |
+| Martinez Cleaning Solutions | Serves Manteca, Lathrop | [Operator page](https://martinezhousecleaning.com/manteca/) |
+| 777 Detailing | Tracy | [Operator page](https://www.777mobiledetailing.com/) |
+| Prestige Mobile Detailing | Tracy | [Operator page](https://prestigemobiledetails.online/) |
+| GTE Mobile Detailing | Serves Manteca, Tracy, Lathrop | [Operator page](https://gtemobiledetailing.com/auto-detailing-manteca/) |
+| Montalvo Landscaping & Handyman Services | Tracy | [Operator page](https://bookmontalvo.com/service-areas/tracy.html) |
+| Lopez Complete Yard Care | Serves Tracy, Manteca | [Operator page](https://www.lopez-landscaping.net/tracy-ca-landscaping-services) |
+| Fisher Garden & Landscape Services | Serves Tracy | [Operator page](https://fishergardenlandscapeca.com/services/garden-and-lawn-care) |
+| BSR Renovations | Tracy | [Operator page](https://bsrrenovations.com/manteca/) |
+| Exclusive Resins | Tracy | [Operator page](https://exclusiveresins.com/epoxy-flooring) |
+| KHB Flooring | Serves Tracy, Manteca | [Operator page](https://khbflooring.com/) |
+| Simple Moving Labor | Serves Tracy, Manteca, Lathrop | [Operator page](https://www.simplemovinglabor.com/movers/tracy-ca/) |
+| Charlie's Day & Nite | Serves Tracy, Manteca, Lathrop | [Operator page](https://www.charliesdayandnite.com/tracy) |
+| Happy Bay Paws | Serves Tracy, Manteca | [Operator page](https://happybaypawsca.com/) |
+| Chioma Afigbo Photography | Mountain House | [Operator page](https://www.chiomaafigbophotography.com/family-photography) |
+| Grecia Lorien Photography | Mountain House | [Operator page](https://www.picktime.com/59024eac-70dd-4f10-b00b-691928a70f50) |
+| Jesica Allen Photography | Serves Lathrop | [Operator page](https://jesicaallen.com/family-photography-in-lathrop-ca) |
+| Rain or Shine Rentals | Tracy | [Operator page](https://rainorshinerentals.com/pages/bounce-house-rentals-mountain-house) |
+| Toddler Party Rental | Serves Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://toddlerpartyrental.com/) |
+| Valley Glam Photo Booth | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.vgphotobooth.com/) |
+| Pic Stop Photobooth | Tracy | [Operator page](https://picstopphotobooth.com/faqs/) |
+| Luna Events | Serves Tracy, Manteca | [Operator page](https://lunaevents.co/) |
+| Twisted Revolution Photo Booths | Manteca | [Operator page](https://www.twistedrevolutionphotobooths.com/home) |
+| Tax Partner US | Lathrop | [Operator page](https://www.taxpartner.us/) |
+| Paramount Tax & Accounting Lathrop - Manteca | Serves Lathrop, Manteca | [Operator page](https://paramount.tax/manteca/cities-we-serve/lathrop) |
+| Seth Notary Services | Tracy | [Operator page](https://sethnotaryservices.com/) |
+| NNIS Inc. | Tracy | [Operator page](https://nnisolutions.net/) |
+| Phone Daddy | Tracy | [Operator page](https://lowpricephonerepair.com/) |
+| Central Valley Sealcoating & Asphalt | Manteca | [Operator page](https://www.centralvalleysealcoating.com/lathrop-ca) |
+| CAL FOAM Inc. | Serves Lathrop | [Operator page](https://calfoaminc.com/home-insulation-lathrop-ca/) |
+| Simply Clean Solar Panels and Gutters | Serves Lathrop, Tracy, Manteca | [Operator page](https://www.simplycleans.org/lathrop-ca/) |
+| Rite Away Tow | Serves Tracy | [Operator page](https://riteawaytow.com/) |
+| Ivo's Handyman Services | Serves Tracy | [Operator page](https://www.handymanstockton.com/) |
+| Central Towing & Transport Tracy | Tracy | [Operator page](https://www.centraltowing.com/tracy) |
+| Metro Towing | Tracy | [Operator page](https://metrotowing.com/tracy-california/) |
+| 007 Towing | Tracy | [Operator page](https://www.007towing.com/) |
+| Titan Towing and Roadside Assistance | Tracy | [Operator page](https://titantowingusa.com/) |
+| Sandoval Fence | Lathrop | [Operator page](https://www.sandovalfence.com/tracy) |
+| Sunset Fencing | Tracy | [Operator page](https://www.sunsetfencing.com/wood-fencing) |
+| Padilla Painting | Manteca | [Operator page](https://www.padillapaintingmanteca.com/) |
+| Haro Painting Services | Manteca | [Operator page](https://haroservicesinc.com/) |
+| MasterCraft Painting | Serves Manteca | [Operator page](https://mastercraftpaintingca.com/areas/manteca-ca) |
+| Bronco Painting | Tracy | [Operator page](https://broncopainting.com/about) |
+| CK Construction | Tracy | [Operator page](https://ckbuilder.com/) |
+| Custom Cuts Construction | Tracy | [Operator page](https://customcutsconstruction.com/) |
+| Hernandez Tile and Construction | Serves Manteca, Lathrop, Tracy | [Operator page](https://www.mantecakitchenandbath.com/) |
+| Sarmento Bros. Construction | Manteca | [Operator page](https://www.sarmentobrosconstruction.com/) |
+| Premier Property Solutions | Manteca | [Operator page](https://premierpropertysolutionsca.com/) |
+| KGS Handyman Service | Serves Tracy, Mountain House, Lathrop, Manteca | [Operator page](https://kgshandymanservice.godaddysites.com/contact-us) |
+| JP Windows & Glass Doors | Manteca | [Operator page](https://jpwindowsandglassdoors.com/) |
+| ClearEdge Glass & Door | Manteca | [Operator page](https://clearedgeglass209.com/) |
+| Delta Glass Co. | Serves Manteca, Lathrop, Tracy | [Operator page](https://deltaglassco.com/) |
+| American Array Solar | Manteca | [Operator page](https://www.americanarraysolar.com/location/solar-company-manteca/) |
+| Ray's Vibe N Shine | Serves Manteca | [Operator page](https://vibenshine.squarespace.com/contact) |
+| Ecofriendly Precision | Serves Manteca | [Operator page](https://www.ecofriendlyprecisionca.com/) |
+| Carpet Care 2000 | Tracy | [Operator page](https://www.carpetcare2000.com/) |
+| Olga's Cleaning | Serves Tracy | [Operator page](https://olgasproservices.com/cleaning-services/tracy/carpet-tile-grout-cleaning) |
+| Dewey Pest Control Salida | Serves Manteca, Tracy, Lathrop, Mountain House | [Operator page](https://deweypest.com/location/manteca/) |
+| Advanced Integrated Pest Management | Serves Tracy, Mountain House, Lathrop, Manteca | [Operator page](https://advancedipm.com/location/tracy/) |
+| Leite Pump and Water Well | Tracy | [Operator page](https://www.waterwellpumpstracy.com/about/) |
+| A-1 Septic | Serves Manteca, Tracy | [Operator page](https://www.a1septic.org/location/manteca-ca/) |
+| AAA Septic Pumping | Manteca | [Operator page](https://aaasepticpumpinginc.com/) |
+| Liberty Appliance Repair | Manteca | [Operator page](https://www.libertyappliancerepair.com/) |
+| Delta Appliance Repair | Serves Tracy, Manteca, Lathrop | [Operator page](https://deltappliancerepair.com/) |
+| RepairAll Manteca | Manteca | [Operator page](https://repairall.com/phone-repair-manteca-ca/) |
+| JC Automotive | Manteca | [Operator page](https://jcautomotiverepair.net/) |
+| LE Automotive | Manteca | [Operator page](https://leautomanteca.com/) |
+| Manteca Monkey RV and Auto Repair | Manteca | [Operator page](https://mmrvandautorepair.com/) |
+| Amigo Tires And Brakes | Tracy | [Operator page](https://www.amigotires.com/Auto-Repair) |
+| SpeeDee Oil Change & Auto Service Tracy | Tracy | [Operator page](https://www.speedeeoil.com/locations/ca/tracy/711-w-grant-line-rd/) |
+| Tracy Auto Service Tire Pros W 11th St | Tracy | [Operator page](https://tracyautoservice.com/) |
+| Super 1 Auto Glass Tint | Tracy | [Operator page](https://super1autoglasstint.com/) |
+| All Pro Smog | Manteca | [Operator page](https://www.mantecasmogcheck.com/) |
+| Freedom Smog | Manteca | [Operator page](https://www.smogcheckmantecaca.com/) |
+| Gould Tax & Business Service | Manteca | [Operator page](https://www.gouldtax.com/) |
+| El Dorado Tax and Accounting | Manteca | [Operator page](https://www.eldoradotax.com/) |
 
 ## Accuracy and scope decisions
 
@@ -355,7 +469,7 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 333 detail pages, fetched without credentials, return the expected name, phone and operator link. Eleven listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House and Nekter Juice Bar Mountain House. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 447 detail pages, fetched without credentials, return the expected name, phone and operator link. Twenty listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental and Twisted Revolution Photo Booths. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -363,4 +477,22 @@ Sixteen listings that were already public but had no recorded source were checke
 
 ## Service page tags
 
-City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. Moving labor (all four cities) and daycare in Lathrop remain below three.
+City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. After TWO MEN AND A TRUCK and Southbay Moving were given the moving labor tag from their own labor-only pages, moving labor and daycare in Lathrop also reach three.
+
+## Twelve closed-looking listings hidden
+
+With the founder's approval, twelve older public listings were hidden in one reversible transaction. Nothing was deleted, the previous values are saved, and a tested undo exists. None had a review, owner, request or dated check. Their pages now return "not found".
+
+| Listing | City | Why |
+|---|---|---|
+| A&W (two copies) | Lathrop | Not on the chain's California list |
+| Denny's | Lathrop | Not on the chain's California list |
+| Firestone | Lathrop | Not on the chain's California list |
+| KFC | Lathrop | Not on the chain's California list |
+| Jiffy Lube | Lathrop | Chain directory shows Tracy and Manteca only |
+| NAPA Auto Parts | Lathrop | Not among nearby stores on the chain's Manteca page |
+| Straw Hat Pizza | Manteca | Not on the chain's location list |
+| Kohl's | Tracy | Not on the chain's California list |
+| MOD Pizza | Tracy | Not on the chain's California list |
+| CVS (3320 N Tracy Blvd) | Tracy | Chain lists two other Tracy stores only |
+| Sears Auto Center | Tracy | News reported the store closing by February 2020 |
