@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { signInWithGoogle, signInWithFacebook, signUpWithEmail } from '@/lib/supabase'
 import { signUpErrorMessage } from '@/lib/auth-messages'
+import { useAuthPage } from '@/app/components/useAuthPage'
 
 // ── Facebook F SVG icon ───────────────────────────────────────────────────────
 function FacebookIcon() {
@@ -68,6 +69,7 @@ export default function RegisterPage() {
   const [facebookLoading, setFacebookLoading] = useState(false)
   const [error, setError]   = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  useAuthPage(() => { setGoogleLoading(false); setFacebookLoading(false) })
 
   async function handleGoogleSignUp() {
     setGoogleLoading(true)
@@ -125,6 +127,11 @@ export default function RegisterPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Check your email</h2>
           <p className="text-gray-500 mb-6">
             We sent a confirmation link to <strong>{email}</strong>. Click it to activate your account.
+          </p>
+          <p className="text-sm text-gray-500 mb-6">
+            Nothing after a few minutes? Check your spam folder. If you already have an account with this email, no new link is sent:{' '}
+            <Link href={`/login?next=${encodeURIComponent(returnTo)}`} className="font-semibold underline">sign in</Link> or{' '}
+            <Link href="/forgot-password" className="font-semibold underline">reset your password</Link>.
           </p>
           <Link
             href="/"
@@ -223,7 +230,7 @@ export default function RegisterPage() {
 
           {/* Error */}
           {error && (
-            <div className="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+            <div role="alert" className="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
               {error}
             </div>
           )}
@@ -237,6 +244,7 @@ export default function RegisterPage() {
               <input
                 id="fullName"
                 type="text"
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Jane Smith"
@@ -252,6 +260,7 @@ export default function RegisterPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -268,6 +277,7 @@ export default function RegisterPage() {
               <input
                 id="password"
                 type="password"
+                autoComplete="new-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

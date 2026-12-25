@@ -80,6 +80,13 @@ export async function signUpWithEmail(email: string, password: string, fullName?
   return { data, error }
 }
 
+export async function resendConfirmation(email: string) {
+  const { error } = await getSupabaseClient().auth.resend({
+    type: 'signup', email, options: { emailRedirectTo: authCallbackUrl() },
+  })
+  return { error }
+}
+
 // Reuses the allowlisted callback URL; the callback routes recovery links to
 // /reset-password. The link must open in the browser that requested it (PKCE).
 export async function requestPasswordReset(email: string) {

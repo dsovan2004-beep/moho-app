@@ -26,7 +26,9 @@ function CallbackHandler() {
     const errorDescription = searchParams.get('error_description')
 
     if (error) {
-      setErrorMsg('Sign-in could not be completed. Please start again in this browser.')
+      setErrorMsg(searchParams.get('error_code') === 'otp_expired'
+        ? 'This email link has expired or was already used. If you were confirming your email, try signing in: you can ask for a new link there.'
+        : 'Sign-in could not be completed. Please start again in this browser.')
       setStatus('error')
       return
     }
@@ -39,7 +41,7 @@ function CallbackHandler() {
         .exchangeCodeForSession(code)
         .then(({ data, error }) => {
           if (error) {
-            setErrorMsg('This sign-in link could not be completed. Please start again in the same browser.')
+            setErrorMsg('If you were confirming your email, it is confirmed: sign in with your email and password. For a password reset, ask for a new link and open it in the same browser. For Google or Facebook, start again.')
             setStatus('error')
           } else {
             window.sessionStorage.removeItem('moho-auth-return')
@@ -60,7 +62,7 @@ function CallbackHandler() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="text-center max-w-sm">
           <div className="text-4xl mb-4">⚠️</div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Sign-in failed</h2>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">Let’s finish signing in</h2>
           <p className="text-sm text-gray-500 mb-6">{errorMsg || 'Something went wrong. Please try again.'}</p>
           <a
             href="/login"

@@ -22,3 +22,7 @@ test('the phone menu never wraps onto a second row',()=>{
   assert.match(html,/overflow-x-auto/);assert.match(html,/whitespace-nowrap/);assert.doesNotMatch(html,/flex-wrap/)
  }
 })
+test('More stays outside the sliding row, so it is always in view',()=>{
+ const html=renderToStaticMarkup(React.createElement(MobileNavigation,{city:'Tracy',signedIn:true}))
+ assert.match(html,/<\/div><button[^>]*aria-expanded="false"[^>]*>More<\/button>/)
+})

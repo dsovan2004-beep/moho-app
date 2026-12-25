@@ -13,11 +13,12 @@ import {
   type AskPost,
 } from '@/lib/ask'
 import Link from 'next/link'
+import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 
 // ── SEO ───────────────────────────────────────────────────────────────────────
 
 interface PageProps {
-  searchParams: Promise<{ q?: string }>
+  searchParams: Promise<{ q?: string; city?: string }>
 }
 
 export async function generateMetadata({ searchParams }: PageProps) {
@@ -281,12 +282,17 @@ function Results({ result }: { result: AskResult }) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default async function AskPage({ searchParams }: PageProps) {
-  const { q } = await searchParams
+  const { q, city } = await searchParams
   const query = q?.trim() ?? ''
+  const chosenCity = RELAUNCH_CITY_NAMES.find(name => name === city)
 
   let result: AskResult | null = null
+  let fromMenu = false
   if (query.length >= 3) {
+    // A city named in the question wins over the one chosen in the menu.
     const parsed = parseQuery(query)
+    fromMenu = !parsed.city && Boolean(chosenCity)
+    parsed.city ??= chosenCity ?? null
     result = await fetchAskResults(parsed)
   }
 
@@ -304,6 +310,7 @@ export default async function AskPage({ searchParams }: PageProps) {
 
       {/* Search form */}
       <form method="GET" action="/ask" className="mb-6">
+        {chosenCity && <input type="hidden" name="city" value={chosenCity} />}
         <div className="flex gap-2 items-center">
           <input
             name="q"
@@ -359,6 +366,8 @@ export default async function AskPage({ searchParams }: PageProps) {
           </div>
         </div>
       )}
+
+      {fromMenu && <p className="text-sm text-gray-600">Showing {chosenCity}. <Link href={`/ask?${new URLSearchParams({ q: query })}`} className="inline-flex min-h-11 items-center font-semibold underline">Search all four cities</Link></p>}
 
       {/* Results */}
       {result && <Results result={result} />}

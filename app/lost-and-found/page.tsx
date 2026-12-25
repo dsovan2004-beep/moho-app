@@ -219,6 +219,7 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
 
   let allPets: LostAndFound[] = []
   let filteredPets: LostAndFound[] = []
+  let failed = false
   try {
     ;[allPets, filteredPets] = await Promise.all([
       getPets(city,undefined,includeOlder),
@@ -226,6 +227,7 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
     ])
   } catch (err) {
     console.error('LostAndFoundPage fetch failed:', err)
+    failed = true
   }
 
   const lostCount = allPets.filter((p) => p.status === 'lost').length
@@ -326,8 +328,8 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
       {filteredPets.length === 0 ? (
         <div className="text-center py-24 text-gray-400">
           <p className="text-5xl mb-4">🐾</p>
-          <p className="font-semibold text-lg">No listings found</p>
-          <p className="text-sm mt-1">Try a different city or status filter</p>
+          <p className="font-semibold text-lg text-gray-600">{failed ? 'Pet reports couldn’t load' : allPets.length > 0 ? 'No reports match these filters' : `No current pet reports${city === 'All Cities' ? '' : ` in ${city}`}`}</p>
+          <p className="text-sm mt-1">{failed ? 'Please refresh the page to try again.' : allPets.length > 0 ? 'Try a different status filter.' : 'Lost or found a pet? Post a free report with the button above.'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">

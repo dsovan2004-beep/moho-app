@@ -10,6 +10,7 @@ import { useState, useEffect, useRef, Suspense } from 'react'
 import { getSupabaseClient, signOut } from '@/lib/supabase'
 import { CITIES as CITY_CONFIG, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { exploreLinks } from '@/lib/explore-links'
+import { cityDestination, communityLinks, navSection } from '@/lib/navigation'
 import { shortlistShare } from '@/lib/shortlist-share'
 import { OPERATOR_CONTACT } from '@/lib/site-policy'
 import type { User } from '@supabase/supabase-js'
@@ -107,17 +108,9 @@ const SLUG_TO_CITY: Record<string, string> = {
 function getCityFromPath(path: string): string | null {
   // Extract first segment: '/san-jose/restaurants' → 'san-jose'
   const parts = path.split('/')
-  const segment = parts[1] === 'shortlists' ? parts[2] ?? '' : parts[1] ?? ''
+  const segment = parts[1] === 'shortlists' || parts[1] === 'new-resident' ? parts[2] ?? '' : parts[1] ?? ''
   return SLUG_TO_CITY[segment] ?? null
 }
-
-// Community dropdown items
-const COMMUNITY_LINKS = [
-  { href: '/community',      label: 'Community Board', emoji: '💬' },
-  { href: '/activity',       label: 'Activity Feed',   emoji: '📋' },
-  { href: '/lost-and-found', label: 'Lost & Found',    emoji: '🐾' },
-  { href: '/new-resident',   label: 'New Residents',   emoji: '🏡' },
-]
 
 function getUserDisplayName(user: User): string {
   return (
@@ -241,21 +234,12 @@ function NavContent() {
   function handleCitySelect(c: string) {
     setCity(c)
     setCityPickerOpen(false)
-    // Navigate to the city's root page so pathname-based sync stays consistent.
-    // If user is on a city/category page (e.g. /mountain-house/restaurants)
-    // and switches to Tracy, take them to /tracy — not /mountain-house/restaurants?city=Tracy.
-    const currentCityFromPath = getCityFromPath(pathname)
+    // Shortlists and city pages move to the same city's version; other pages keep ?city= when they use it.
     if (pathname.startsWith('/shortlists/')) {
       const share=shortlistShare(c,pathname.split('/')[3])
       router.push(share?.path ?? `/directory?${new URLSearchParams({city:c})}`)
-    } else if (currentCityFromPath) {
-      // On a city page — jump to new city root
-      router.push(`/${CITY_SLUGS[c]}`)
     } else {
-      // On a global page (directory, events, etc.) — keep path, update ?city=
-      const params = new URLSearchParams(searchParams.toString())
-      params.set('city', c)
-      router.push(`${pathname}?${params.toString()}`)
+      router.push(cityDestination(c, pathname, searchParams.toString()))
     }
   }
 
@@ -266,16 +250,8 @@ function NavContent() {
     setUser(null)
   }
 
-  // Active-state helpers — one tab active at a time
-  const isDirectory = pathname === '/directory'
-    || /^\/[a-z-]+$/.test(pathname) && !['ask','discover','classes','events','community','activity','lost-and-found','new-resident','for-business','submit-business','login','register','profile','admin','best','directory','messages','my-pet-reports','privacy','terms','my-requests','my-businesses'].includes(pathname.slice(1))
-    || /^\/[a-z-]+\/[a-z-]+/.test(pathname) && !pathname.startsWith('/best') && !pathname.startsWith('/community') && !pathname.startsWith('/my-businesses')
-  const isExplore   = pathname === '/discover' || pathname === '/classes' || pathname.startsWith('/best')
-  const isEvents    = pathname === '/events'
-  const isCommunity = pathname === '/community' || pathname === '/activity'
-    || pathname.startsWith('/lost-and-found') || pathname === '/messages' || pathname === '/new-resident'
-  const isForBiz    = pathname === '/for-business' || pathname === '/submit-business'
-  const isAsk       = pathname === '/ask'
+  const section = navSection(pathname)
+  const cityQuery = new URLSearchParams({ city }).toString()
 
   const navActive   = { backgroundColor: 'rgba(255,255,255,0.2)', color: 'white' }
   const navInactive = { color: 'rgba(255,255,255,0.8)' }
@@ -353,7 +329,7 @@ function NavContent() {
                   aria-expanded={directoryOpen}
                   onClick={() => setDirectoryOpen((o) => !o)}
                   className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
-                  style={navStyle(isDirectory || directoryOpen)}
+                  style={navStyle(section === 'directory' || directoryOpen)}
                 >
                   Directory
                   <Chevron open={directoryOpen} />
@@ -370,13 +346,13 @@ function NavContent() {
                       <span>📋</span> All Listings
                     </Link>
 
-                    {/* Browse by Category — primary action, directly under All Listings */}
+                    {/* Every service in the chosen city, no typing needed */}
                     <Link
-                      href="/directory"
+                      href={`/${CITY_SLUGS[city]}#services`}
                       onClick={() => setDirectoryOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors border-b border-gray-100"
                     >
-                      <span>🗂️</span> Browse by Category
+                      <span>🗂️</span> Services in {city}
                     </Link>
 
                     {/* Browse by City */}
@@ -403,9 +379,9 @@ function NavContent() {
 
               {/* Ask MoHo ✨ */}
               <Link
-                href="/ask"
+                href={`/ask?${cityQuery}`}
                 className="text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
-                style={navStyle(isAsk)}
+                style={navStyle(section === 'ask')}
               >
                 Ask MoHo ✨
               </Link>
@@ -416,7 +392,7 @@ function NavContent() {
                   aria-expanded={exploreOpen}
                   onClick={() => setExploreOpen((o) => !o)}
                   className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
-                  style={navStyle(isExplore || exploreOpen)}
+                  style={navStyle(section === 'explore' || exploreOpen)}
                 >
                   Explore
                   <Chevron open={exploreOpen} />
@@ -463,9 +439,9 @@ function NavContent() {
 
               {/* Events */}
               <Link
-                href="/events"
+                href={`/events?${cityQuery}`}
                 className="text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
-                style={navStyle(isEvents)}
+                style={navStyle(section === 'events')}
               >
                 Events
               </Link>
@@ -476,7 +452,7 @@ function NavContent() {
                   aria-expanded={communityOpen}
                   onClick={() => setCommunityOpen((o) => !o)}
                   className="flex items-center gap-1 text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
-                  style={navStyle(isCommunity || communityOpen)}
+                  style={navStyle(section === 'community' || communityOpen)}
                 >
                   Community
                   <Chevron open={communityOpen} />
@@ -484,13 +460,13 @@ function NavContent() {
 
                 {communityOpen && (
                   <div className="absolute top-full left-0 mt-1 w-72 max-h-[75vh] overflow-y-auto bg-white rounded-xl shadow-lg border border-gray-100 z-50 animate-dropdown">
-                    {COMMUNITY_LINKS.map(({ href, label, emoji }) => (
+                    {communityLinks(city).map(({ href, label, emoji }) => (
                       <Link
                         key={href}
                         href={href}
                         onClick={() => setCommunityOpen(false)}
                         className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 transition"
-                        style={{ fontWeight: pathname === href ? 700 : 400, color: pathname === href ? '#1d4ed8' : undefined }}
+                        style={{ fontWeight: pathname === href.split('?')[0] ? 700 : 400, color: pathname === href.split('?')[0] ? '#1d4ed8' : undefined }}
                       >
                         <span>{emoji}</span>
                         {label}
@@ -504,7 +480,7 @@ function NavContent() {
               <Link
                 href="/for-business"
                 className="text-sm px-3 py-1.5 rounded-md transition-all font-medium whitespace-nowrap"
-                style={navStyle(isForBiz)}
+                style={navStyle(section === 'business')}
               >
                 For Business
               </Link>
@@ -687,6 +663,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                     { label: 'Events Calendar',   href: '/events' },
                     { label: 'Lost & Found',      href: '/lost-and-found' },
                     { label: 'New Resident Guide', href: '/new-resident' },
+                    { label: 'Activity Feed',     href: '/activity' },
                   ].map(({ label, href }) => (
                     <li key={label}>
                       <Link href={href} className="text-gray-400 hover:text-white transition-colors">
