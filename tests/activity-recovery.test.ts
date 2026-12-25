@@ -12,6 +12,13 @@ test('Activity preserves visible failure after a second transient error',async()
   await assert.rejects(recoverActivityRead(async()=>{calls++;throw new ActivityReadError('coverage',504)}),ActivityReadError)
   assert.equal(calls,2)
 })
+test('Activity retries dropped connections and unreachable-origin statuses',async()=>{
+  for(const failure of [new Error('Network connection lost.'),...[520,521,522,523,524].map(s=>new ActivityReadError('events',s))]) {
+    let calls=0
+    assert.equal(await recoverActivityRead(async()=>{if(++calls===1)throw failure;return 'ok'}),'ok')
+    assert.equal(calls,2)
+  }
+})
 test('permission, query, rate limit and server SQL failures are not retried',async()=>{
   for(const status of [400,401,403,404,429,500]) {
     let calls=0;const failure=new ActivityReadError('businesses',status,'PRIVATE_QUERY_CODE')
@@ -22,5 +29,5 @@ test('permission, query, rate limit and server SQL failures are not retried',asy
 test('safe Activity diagnostics identify stage without logging query, message or content',()=>{
   const e=new ActivityReadError('posts',503,'UPSTREAM');e.message='private post/query details'
   assert.deepEqual(activityFailureSummary(e),{stage:'posts',status:503,code:'UPSTREAM'})
-  assert.deepEqual(activityFailureSummary(new Error('private request URL')),{stage:'transport',status:null,code:null})
+  assert.deepEqual(activityFailureSummary(new Error('private request URL')),{stage:'transport',status:null,code:null,name:'Error'})
 })

@@ -66,11 +66,12 @@ export default async function ActivityPage({ searchParams }: PageProps) {
 
   let feed: ActivityItem[] = []
   let fetchError = false
+  const view = {city:selectedCity ?? 'all',stream:selectedStream}
 
   try {
-    feed = await recoverActivityRead(()=>fetchActivityFeed(selectedCity,selectedStream),error=>console.warn('Activity transient read retry:',activityFailureSummary(error)))
+    feed = await recoverActivityRead(()=>fetchActivityFeed(selectedCity,selectedStream),error=>console.warn('Activity transient read retry:',{...activityFailureSummary(error),...view}))
   } catch (err) {
-    console.error('ActivityPage fetch failed:', activityFailureSummary(err))
+    console.error('ActivityPage fetch failed:', {...activityFailureSummary(err),...view})
     fetchError = true
   }
 
