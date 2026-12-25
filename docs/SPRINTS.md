@@ -2,24 +2,28 @@
 
 ## Current execution queue — December 24
 
-**Recovery coordination:** independent review completed. Follow the current ownership log in `.private-refresh/CLAUDE-CODEX-HANDOFF.md`; one production writer, primary-source checks and existing listing IDs. Private operational detail stays outside Git.
+**Who does what (from December 24, 4:28 PM Pacific):** Codex is out of usage, and the founder asked Claude to lead. Claude works in separate threads: site and launch, listing data and production database writes, owner photos/logos and submissions, and project docs. One writer at a time for production data. Entries below that name Codex as owner or writer describe the past. Rules: [OPERATIONS.md](OPERATIONS.md). Private operational detail stays outside Git.
 
 This section is the current status. Dated entries below are retained history; older pending statements do not reopen accepted releases. Keep one primary outcome in progress. [Closeout evidence](research/backlog-closeout-2026-12-15.md).
 
 | Priority / item | Status and next acceptance |
 |---|---|
-| OWNER-PHOTO-01 owner/admin photo submissions | LIVE4837668. Permanent admin intake accepts exact listing/permission evidence/private files, saved review and incomplete recovery.263tests/TypeScript/OpenNext, local approval, live admin target/upload/private denial/rejection and390px checks pass. One explicit private QA duplicate rejected; gallery stays six, original four/listing/IDs/reviews intact. Kyle reply SENT11:25AM; Claude recovery active. Genuine owner/device QA remains OPEN, not a launch gate. [Evidence](research/owner-photo-workflow-2026-12-24.md) |
-| P0 individual listing recovery | RECOVERY CLOSED after batch 20: the last eight leads were retried, one official site opened and was added to its existing listing, and the other seven stay unsupported. Cumulative 70 restored / 85 canonical corrections; 555 regional listings, 533 held in the recovery queue, 342 dated checks. Existing IDs/reviews retained; public detail/Activity checks passed. Left as is: 72 public listings in the four cities have no phone or website, and the held rows stay hidden, not deleted. Correct or restore one only when official proof turns up. [Evidence](research/batch-listing-recovery-2026-12-24-batch20.md) |
+| OWNER-PHOTO-01 owner/admin photo submissions | CLOSED LIVE, source 4837668. Owners with an approved claim and admins can submit photos; files stay private until an admin approves them. First owner-supplied gallery (six photos) is live. OPEN QA, not a launch gate: a real owner submitting from their own account and phone. [Evidence](research/owner-photo-workflow-2026-12-24.md) |
+| OWNER-LOGO-01 business logos | CLOSED LIVE December 24: PR 11 (source f8d92db, migration `20261224223000_business_logos.sql` applied once, never rerun) and the clearer admin form in PR 13 (source 9e2ba14). An approved logo replaces the category icon at the top of a listing and never enters the gallery. First owner-supplied logo is live on Liquid Solutions Inc. OPEN QA: a real owner submitting a logo from their own account |
+| LAUNCH-01 public launch readiness | Browsing READY; accounts PARTLY PROVEN. Sign-up emails arrive and get confirmed. The December 24 check loaded all 637 sitemap pages and about 900 other links with none broken. Fixes LIVE in PR 14 (source 2f64065): password reset, Ask MoHo answers, Brentwood removed from sign-up, community and profile choices, page-not-found page. Known limit: account emails use Supabase's default sender, which allows very few an hour for the whole site, so set up a proper sender before announcing. Next acceptance: a real reset email, a fresh Facebook sign-in, and a claim and photo sent by a real owner. Quiet community and pet boards at launch are expected; never seed them |
+| SEARCH-TYPO-01 misspelled and split words | OPEN, in progress in the site thread: suggest the right word when a search finds nothing. "plumer" and "handy man" found nothing in the December 24 check |
+| SUBMISSIONS-01 business submission queue | One of three waiting submissions approved and public December 24 (Mortgage Seth, Tracy; website check only, licence numbers not checked). Two out-of-area submissions stay pending and private for the founder, because the admin page cannot reopen a rejection |
+| P0 individual listing recovery | RECOVERY CLOSED after batch 20: the last eight leads were retried, one official site opened and was added to its existing listing, and the other seven stay unsupported. Cumulative 70 restored / 85 canonical corrections; 555 regional listings, 533 held in the recovery queue, 342 dated checks. Existing IDs/reviews retained; public detail/Activity checks passed. Left as is: 72 public listings in the four cities have no phone or website, and the held rows stay hidden, not deleted. Correct or restore one only when official proof turns up. Batches 1-20 are executed; never rerun them. [Evidence](research/batch-listing-recovery-2026-12-24-batch20.md) |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
 | Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
-| Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; capture attributable failed invocation/stage/status/code |
+| Activity reliability root cause | OPEN; latest24h exact failure search noevents, broad Activity request logs visible. Field-path negative control failed: do not infer zeroerrors. Fourcityfeeds pass; 60 of 60 live loads passed December 24; capture attributable failed invocation/stage/status/code. Next for the site thread after search |
 | Legacy listing accuracy / provider depth | Latest batch CLOSED: CR Painting garage-floor coating and Care Cura nonmedical care, each explicitly all4cities.2checks/private audits/exact anonymous readback/production4cityNewest+Activity/details accepted. Continue underserved supply and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
-| Events / openings freshness | OPEN recurring; Tuesday09:00cycle remains separate from early increments |
+| Events / openings freshness | OPEN, AT RISK. The Tuesday/Friday 9 AM Pacific refresh was set up in the Codex chat. The last scheduled period recorded in [REFRESH_LOG.md](REFRESH_LOG.md) is November 27; December refreshes were separate batches. With Codex out of usage, do not assume it runs. Next: the founder decides whether Claude takes over the schedule |
 | Resident outcomes / local SEO | First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals LIVE accepted, source f2c7714; honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
@@ -27,6 +31,18 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 24 — business logos, launch fixes and docs reconciliation LIVE
+
+**Logos.** PR 11 (f8d92db) added a "Business logo" choice to the owner and admin photo forms, with the same private staging, permission evidence and saved review as photos. PR 13 (9e2ba14) keeps the file button usable at all times, checks a pasted listing address automatically and says what is missing before saving. 270 tests reported passing for each. The Liquid Solutions Inc page was read back with its logo at the top and all six gallery photos.
+
+**Launch check.** Browsing passed: 637 sitemap pages and about 900 other links, none broken, and 31 pages at phone width without errors. PR 14 (2f64065) then fixed the dead "Forgot password?" link, unrelated Ask MoHo answers, leftover Brentwood choices, a public author name that could show part of a member's email address, and the missing page-not-found page. It also added basic security headers. 274 tests, TypeScript and the OpenNext build reported passing; no database change. Read back live: build-info shows 2f64065, the reset form loads, the privacy page names Facebook sign-in, and "dentist in Tracy" returns two dental offices plus one animal hospital whose listing mentions dentistry.
+
+**Accounts.** Sign-up emails arrive: most email sign-ups since July were confirmed from the emailed link. Not proven: a real reset email end to end, a fresh Facebook sign-in, and a claim or photo sent by a real owner. Account emails still use Supabase's default sender with a very low hourly limit for the whole site.
+
+**Listing recovery** closed after batch 20: 72 public listings in the four cities have no phone or website, and 533 records stay held and hidden, not deleted. The 555 regional count was read at batch 19; one approved submission has been published since and the count was not re-read.
+
+**Docs.** Current ownership, release steps and status corrected here and in OPERATIONS.md, README.md and PLAYBOOK.md; March 2026 architecture and playbook documents marked as history. FB unpublished; photo tasks open; pet reporting live.
 
 ## December24 — recovery follow-up LIVE accepted
 
@@ -1228,6 +1244,8 @@ Acceptance evidence: `docs/security/continuation-2026-11-05.txt`, `docs/security
 
 ---
 
+> **History from here to "Sprint 5".** These March and April 2026 checklists are kept as a record. City expansion, bulk seeding and Google photo enrichment are not authorized now, and no sprint below is active. Use the relaunch definition of done above and the queue at the top of this file.
+
 ## Expansion Definition of Done (DoD)
 
 *(Adopted March 2026 — derived from Sprint 3.5 South Bay rollout)*
@@ -1472,6 +1490,8 @@ Cron System Hardening
 ---
 
 ## Sprint 5 — Distribution & Traffic Activation
+
+> Superseded by the November 2026 relaunch; the "ACTIVE" status below is historical.
 
 **Theme:** Turn the content we've built into inbound traffic
 **Status:** 🏃 ACTIVE

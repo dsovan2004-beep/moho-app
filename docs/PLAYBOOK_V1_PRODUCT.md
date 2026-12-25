@@ -1,5 +1,7 @@
 # MoHoLocal Playbook V1 — Product & Operations
 
+> **March 2026 document, kept as history.** Some of it is out of date. Today the site is one Next.js app on a Cloudflare Worker (`moho-web`, built with OpenNext), pages use the `nodejs` runtime, and the public scope is Mountain House, Tracy, Lathrop and Manteca. Follow [OPERATIONS.md](OPERATIONS.md).
+
 > **Phase:** Foundation (Phases 1–3)
 > **Goal:** Stable platform with high data quality and basic contribution loops
 > **Source:** MoHoLocal Master Playbook and Product Bible

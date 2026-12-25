@@ -1,5 +1,9 @@
 # MoHoLocal — Deployment Guide
 
+> **March 2026 document, kept as history.** Some of it is out of date. Today the site is one Next.js app on a Cloudflare Worker (`moho-web`, built with OpenNext), pages use the `nodejs` runtime, and the public scope is Mountain House, Tracy, Lathrop and Manteca. Follow [OPERATIONS.md](OPERATIONS.md).
+>
+> **Current deployment:** merge to `main`; Cloudflare Workers Builds runs `npm run release:check && npm run typecheck && npm run cf:build`, then `npm run release:check && npx wrangler deploy`. Settings are in `wrangler.jsonc`. Node 22 or newer. Confirm the release at `/build-info.json`. The scheduled jobs are a separate Worker, `moho-ingestion`, configured in `workers/wrangler.toml`. Do not use the Pages commands below.
+
 > **Audience:** Engineers and founder
 > **Last updated:** March 2026
 
