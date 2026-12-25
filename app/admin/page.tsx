@@ -11,7 +11,8 @@ import PetModeration from '@/app/components/PetModeration'
 import PetShareInbox from '@/app/components/PetShareInbox'
 import BusinessRequestInbox from '@/app/components/BusinessRequestInbox'
 import BusinessPhotoInbox from '@/app/components/BusinessPhotoInbox'
-import { reviewBusiness } from '@/lib/review-business'
+import type { BusinessDecision } from '@/lib/review-business'
+import BusinessDecisionForm from '@/app/components/BusinessDecisionForm'
 
 
 const WORKER_URL   = 'https://moho-ingestion.dsovan2004.workers.dev'
@@ -81,7 +82,7 @@ export default function AdminPage() {
   // Business state
   const [businesses,  setBusinesses]  = useState<PendingBusiness[]>([])
   const [bizLoading,  setBizLoading]  = useState(true)
-  const [bizActionId, setBizActionId] = useState<string | null>(null)
+  const [decision,    setDecision]    = useState<{ id: string; action: BusinessDecision } | null>(null)
   const [bizStats,    setBizStats]    = useState({ pending: 0, approved: 0, rejected: 0 })
 
   // Submissions state
@@ -148,17 +149,10 @@ export default function AdminPage() {
     setBizStats({ pending: counts.pending, approved: counts.approved, rejected: counts.rejected })
   }
 
-  async function updateBizStatus(id: string, status: 'approved' | 'rejected') {
-    setBizActionId(id)
-    try {
-      const saved = await reviewBusiness(id, status === 'approved' ? 'approve' : 'reject')
-      if (saved) {
-        await loadBizTab(activeSection)
-        await loadBizStats()
-        showToast(status === 'approved' ? 'Approved with dated evidence' : 'Rejected', true)
-      }
-    } catch (err) { showToast(err instanceof Error ? err.message : 'Review failed', false) }
-    finally { setBizActionId(null) }
+  async function decisionSaved(action: BusinessDecision) {
+    setDecision(null)
+    showToast(action === 'approve' ? 'Approved with dated evidence' : 'Rejected', true)
+    await Promise.all([loadBizTab(activeSection), loadBizStats()])
   }
 
   // ── Submission helpers ─────────────────────────────────────────────────────
@@ -389,23 +383,27 @@ export default function AdminPage() {
                       </div>
                       {activeSection === 'pending' && (
                         <div className="flex gap-2 shrink-0">
-                          <button onClick={() => updateBizStatus(biz.id, 'approved')} disabled={bizActionId === biz.id} className="px-4 py-2 rounded-xl text-sm font-bold text-white transition disabled:opacity-50" style={{ backgroundColor: '#16a34a' }}>
-                            {bizActionId === biz.id ? '…' : '✓ Approve'}
+                          <button onClick={() => setDecision({ id: biz.id, action: 'approve' })} className="px-4 py-2 rounded-xl text-sm font-bold text-white transition disabled:opacity-50" style={{ backgroundColor: '#16a34a' }}>
+                            ✓ Approve
                           </button>
-                          <button onClick={() => updateBizStatus(biz.id, 'rejected')} disabled={bizActionId === biz.id} className="px-4 py-2 rounded-xl text-sm font-bold text-white transition disabled:opacity-50" style={{ backgroundColor: '#dc2626' }}>
-                            {bizActionId === biz.id ? '…' : '✕ Reject'}
+                          <button onClick={() => setDecision({ id: biz.id, action: 'reject' })} className="px-4 py-2 rounded-xl text-sm font-bold text-white transition disabled:opacity-50" style={{ backgroundColor: '#dc2626' }}>
+                            ✕ Reject
                           </button>
                         </div>
                       )}
                       {activeSection === 'approved' && (
-                        <button onClick={() => updateBizStatus(biz.id, 'rejected')} disabled={bizActionId === biz.id} className="px-4 py-2 rounded-xl text-sm font-semibold border border-red-200 text-red-500 hover:bg-red-50 transition disabled:opacity-50 shrink-0">
+                        <button onClick={() => setDecision({ id: biz.id, action: 'reject' })} className="px-4 py-2 rounded-xl text-sm font-semibold border border-red-200 text-red-500 hover:bg-red-50 transition disabled:opacity-50 shrink-0">
                           Reject
                         </button>
                       )}
                       {activeSection === 'rejected' && (
-                        <button onClick={() => updateBizStatus(biz.id, 'approved')} disabled={bizActionId === biz.id} className="px-4 py-2 rounded-xl text-sm font-semibold border border-green-200 text-green-600 hover:bg-green-50 transition disabled:opacity-50 shrink-0">
+                        <button onClick={() => setDecision({ id: biz.id, action: 'approve' })} className="px-4 py-2 rounded-xl text-sm font-semibold border border-green-200 text-green-600 hover:bg-green-50 transition disabled:opacity-50 shrink-0">
                           Restore
                         </button>
+                      )}
+                      {decision?.id === biz.id && (
+                        <BusinessDecisionForm key={decision.action} id={biz.id} name={biz.name} action={decision.action}
+                          onSaved={() => decisionSaved(decision.action)} onCancel={() => setDecision(null)} />
                       )}
                     </div>
                   </div>
