@@ -68,6 +68,10 @@ const SERVICE_SEARCH_ALIASES:Record<string,readonly string[]> = {
   daycare:['day care'],
 }
 export const SERVICE_SEARCH_TERMS:readonly string[] = SERVICE_CHOICES.flatMap(item=>[item.tag,...(SERVICE_SEARCH_ALIASES[item.key]??[])])
+export function serviceTerms(key:string):readonly string[] {
+  const item=SERVICE_CHOICES.find(choice=>choice.key===key)
+  return item ? [item.tag,...(SERVICE_SEARCH_ALIASES[key]??[])] : []
+}
 export function serviceSearchTag(query:string):string|undefined {
   const normalize=(value:string)=>value.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu,' ').replace(/\s+/g,' ').trim()
   const normalized=normalize(query)

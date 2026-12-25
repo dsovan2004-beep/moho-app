@@ -4,6 +4,7 @@ import { getSupabaseClient, type CommunityPost } from '@/lib/supabase'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CommunityReplySection from '@/app/components/CommunityReplySection'
+import RequestMatch from '@/app/components/RequestMatch'
 import PostReactions from '@/app/components/PostReactions'
 
 interface PageProps {
@@ -129,6 +130,10 @@ export default async function CommunityPostPage({ params }: PageProps) {
         {/* Emoji Reactions */}
         <PostReactions postId={post.id} />
       </article>
+
+      {['General', 'Recommendations', 'Services', 'Neighbors', 'Question'].includes(post.category) && (
+        <div className="my-4"><RequestMatch text={`${post.title} ${post.content ?? ''}`} city={post.city} /></div>
+      )}
 
       {/* Replies */}
       <CommunityReplySection

@@ -7,7 +7,7 @@ import ListingEvidence from '@/app/components/ListingEvidence'
 import { RELAUNCH_CITY_NAMES, type CityConfig } from '@/lib/cities'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
-import { loadServiceCounts, servicePagePath, serviceProviders, type ServiceChoice } from '@/lib/service-pages'
+import { loadServiceCounts, serviceHeading, servicePagePath, serviceProviders, type ServiceChoice } from '@/lib/service-pages'
 import { SERVICE_CHOICES } from '@/lib/services'
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 
@@ -53,7 +53,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />
     <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-600"><Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href={`/${city.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{city.name}</Link><span className="mx-2" aria-hidden="true">/</span>{service.label}</nav>
     <header className="rounded-3xl border border-[#e8e3d7] bg-[#f6f3eb] p-6 sm:p-10">
-      <h1 className="text-3xl font-bold tracking-tight text-[#19352d] sm:text-4xl">{label} serving {city.name}</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-[#19352d] sm:text-4xl">{serviceHeading(service, city.name)}</h1>
       {providers && providers.length > 0 && <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">{providers.length === 1 ? 'One provider lists' : `${providers.length} providers list`} {city.name} in the area they serve{inCity.length > 0 ? `, including ${inCity.length} based in the city` : ''}. Each listing links to its official source and shows the date we checked it.</p>}
       <p className="mt-3 max-w-2xl text-sm text-slate-600">This list is in A–Z order, not a ranking. Confirm price, availability and any license your job needs with the provider.</p>
     </header>

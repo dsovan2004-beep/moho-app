@@ -210,6 +210,17 @@ export default async function CommunityPage({ searchParams }: PageProps) {
         <CommunityNewPost currentCity={city} />
       </div>
 
+      {/* Most questions here are "anyone know a good…", which the directory can often answer right away. */}
+      <form action="/directory" className="mb-6 rounded-2xl border border-[#dce5d5] bg-[#f0f4ec] p-4 sm:p-5">
+        <input type="hidden" name="city" value={CITIES.includes(city) ? city : 'All Cities'} />
+        <label htmlFor="community-ask" className="block font-bold text-[#19352d]">Need a recommendation?</label>
+        <p className="mt-1 text-sm text-slate-600">Ask it the way you’d ask a neighbor. We’ll show local listings right away, no sign-in needed.</p>
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <input id="community-ask" name="q" type="search" required maxLength={100} placeholder="Anyone know a good handyman in Tracy?" className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-[#19352d]" />
+          <button className="min-h-11 rounded-xl bg-[#19352d] px-5 py-2.5 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#19352d]">Find local help</button>
+        </div>
+      </form>
+
       {/* City Filter */}
       <div className="flex gap-2 flex-wrap mb-3">
         {CITIES.map((c) => (
