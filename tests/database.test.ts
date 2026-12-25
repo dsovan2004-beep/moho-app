@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
+import { parseListingNumbers } from '../lib/listing-numbers'
 import { ITEM_PREFIX, itemReport } from '../lib/lost-items'
 
 // This harness only connects to the disposable local cluster on this fixed port.
@@ -826,6 +827,32 @@ test('daily interaction totals are write-only for visitors, validated, capped an
   assert.throws(() => sql(`begin; ${as(alice)} select * from directory_private.directory_interaction_daily; rollback;`), /permission denied/)
   assert.throws(() => sql(`begin; ${as(alice)} select public.admin_directory_interaction_summary(); rollback;`), /Administrator required/)
   assert.match(sql(`begin; insert into directory_private.directory_interaction_daily values((now() at time zone 'America/Los_Angeles')::date,'${business}','Tracy','call_click',5000); set local role anon; ${record()} reset role; select interactions from directory_private.directory_interaction_daily; rollback;`), /5000$/)
+})
+
+test('owners read only their own listing totals, and nobody else can', () => {
+  const other = '00000000-0000-4000-8000-000000000012'
+  const day = (back: number) => `(now() at time zone 'America/Los_Angeles')::date-${back}`
+  const numbers = (id = business) => `select public.owner_listing_numbers('${id}');`
+  const setup = `${photoOwner} reset role;
+    insert into public.businesses(id,name,city,category,description,status,verified,claimed,contact_email) values('${other}','Fixture Rival','Tracy','Home Services','Fixture description','approved',true,false,'private@example.test');
+    insert into directory_private.directory_interaction_daily values
+      (${day(0)},'${business}','Tracy','listing_view',3),(${day(6)},'${business}','Lathrop','listing_view',2),(${day(7)},'${business}','Tracy','listing_view',10),
+      (${day(29)},'${business}','Tracy','sms_click',1),(${day(30)},'${business}','Tracy','sms_click',50),(${day(0)},'${other}','Tracy','listing_view',777);`
+  const lines = sql(`begin; ${setup} set local role anon; select public.record_directory_interaction('${business}','Tracy','directions_click'); reset role;
+    ${as(alice)} ${numbers()} rollback;`).split('\n').filter(Boolean)
+  const report = JSON.parse(lines.pop()!)
+  assert.deepEqual(Object.keys(report).sort(), ['end_day', 'start_day_30', 'start_day_7', 'totals'])
+  assert.deepEqual(report.totals.map((t: any) => [t.event, t.last7, t.last30]),
+    [['listing_view', 5, 15], ['call_click', 0, 0], ['sms_click', 0, 1], ['website_click', 0, 0], ['directions_click', 1, 1]])
+  assert.ok(parseListingNumbers(report))
+  assert.throws(() => sql(`begin; ${setup} ${as(alice)} ${numbers(other)} rollback;`), /Approved ownership required/)
+  // Being an administrator is not ownership; the admin summary is separate.
+  for (const user of [bob, admin, unconfirmed]) assert.throws(() => sql(`begin; ${setup} ${as(user)} ${numbers()} rollback;`), /Approved ownership required/)
+  assert.throws(() => sql(`begin; ${setup} set local role anon; ${numbers()} rollback;`), /permission denied/)
+  assert.throws(() => sql(`begin; ${setup} ${as(alice)} select * from directory_private.directory_interaction_daily; rollback;`), /permission denied/)
+  // A claim that is still waiting shows nothing.
+  assert.throws(() => sql(`begin; ${as(alice)} select public.create_business_request('claim','${business}','${claim}'::jsonb,'00000000-0000-4000-8000-000000000093'); ${numbers()} rollback;`), /Approved ownership required/)
+  assert.throws(() => sql(`begin; ${as(alice)} select public.owner_listing_numbers(null); rollback;`), /Approved ownership required/)
 })
 
 test('local feedback is write-only for visitors, capped, private and never changes a listing', () => {

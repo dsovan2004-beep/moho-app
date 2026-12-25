@@ -387,14 +387,14 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
           <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
             <BusinessContactActions businessId={biz.id} city={context.city} businessName={biz.name} phone={biz.phone} website={biz.website} tone="dark" />
             {biz.address && (
-              <a
+              <MeasuredContactLink businessId={biz.id} city={context.city} event="directions_click"
                 href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(businessMapQuery(biz.address,biz.city))}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-11 flex items-center justify-center bg-white/15 border border-white/30 text-white font-semibold text-sm px-5 py-2.5 rounded-xl text-center hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 transition"
               >
                 📍 Get Directions
-              </a>
+              </MeasuredContactLink>
             )}
             <ShareButton businessName={biz.name} businessId={biz.id} city={context.city} />
 
@@ -559,7 +559,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(businessMapQuery(biz.address,biz.city))}&output=embed`}
               />
               <div className="p-3">
-                <a
+                <MeasuredContactLink businessId={biz.id} city={context.city} event="directions_click"
                   href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(businessMapQuery(biz.address,biz.city))}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -567,7 +567,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                   style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
                 >
                   📍 Get Directions
-                </a>
+                </MeasuredContactLink>
               </div>
             </div>
           )}
@@ -582,7 +582,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                     Is this your business?
                   </p>
                   <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
-                    Request ownership review and track the decision in My business requests.
+                    Request ownership review. Once approved, you can add photos and see how often your page was viewed and tapped.
                   </p>
                 </div>
               </div>
@@ -598,7 +598,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
           )}
 
           {/* Best Of link */}
-          <Link href={`/my-businesses/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Manage logo and photos →</Link>
+          <Link href="/my-businesses" className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? See your numbers, manage photos →</Link>
           <Link href={`/listing-badge/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Get a badge for your website →</Link>
           {CAT_TO_BEST_SLUG[biz.category] && (
             <Link

@@ -1,10 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {INTERACTION_CITIES,interactionTotal,parseInteractionSummary} from '../lib/interaction-summary'
-import {DIRECTORY_EVENTS} from '../lib/directory-metrics'
+import {INTERACTION_CITIES,SUMMARY_EVENTS,interactionTotal,parseInteractionSummary} from '../lib/interaction-summary'
 import {POST} from '../app/api/directory-events/route'
 const valid={start_day_7:'2026-12-18',start_day_30:'2026-11-25',end_day:'2026-12-24',first_recorded_day:null as string|null,
-  cities:INTERACTION_CITIES.flatMap(city=>DIRECTORY_EVENTS.map(event=>({city,event,last7:1,last30:2}))),
+  cities:INTERACTION_CITIES.flatMap(city=>SUMMARY_EVENTS.map(event=>({city,event,last7:1,last30:2}))),
   businesses:[{id:'62c08daa-f23a-4b04-9b43-0042d9838837',name:'Fixture',views7:1,contacts7:0,views30:2,contacts30:1}]}
 test('interaction totals separate windows and never turn malformed data into zero',()=>{
   const r=parseInteractionSummary(valid)!
