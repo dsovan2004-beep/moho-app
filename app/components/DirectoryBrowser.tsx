@@ -9,10 +9,10 @@ import { getSupabaseClient, type Business } from '@/lib/supabase'
 import { CITIES as CITY_LIST, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import Link from 'next/link'
 import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
-import { serviceForCategory, serviceSearchTag } from '@/lib/services'
+import { SERVICE_CHOICES, serviceForCategory, serviceSearchTag } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
-import { directorySearchFilter, directoryTextSearch, searchTagCandidates } from '@/lib/directory-search'
-import { serviceAndCity, understandRequest, type LocalRequest } from '@/lib/local-request'
+import { anyTermFilter, directorySearchFilter, directoryTextSearch, searchTagCandidates } from '@/lib/directory-search'
+import { serviceAndCity, understandRequest, wholeNeed, type LocalRequest } from '@/lib/local-request'
 import BusinessCard from '@/app/components/BusinessCard'
 import DirectoryServices from '@/app/components/DirectoryServices'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
@@ -24,6 +24,7 @@ import { outsideCoverage, regionalDirectoryFilter } from '@/lib/directory-scope'
 import SponsoredSpotlight from '@/app/components/SponsoredSpotlight'
 
 const PAGE_SIZE = 20
+const FEW_RESULTS = 5
 const LISTING_COLUMNS = `${PUBLIC_BUSINESS_COLUMNS},listing_checks(${CHECK_COLUMNS})`
 type ListingPage = { data: Business[]; count: number; next: number; order?: string[]; error: false } | { data: null; count: null; error: true }
 
@@ -71,6 +72,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const [loading, setLoading] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
   const [understood, setUnderstood] = useState<LocalRequest | null>(null)
+  const [nearby, setNearby] = useState(false)
   const [searchInput, setSearchInput] = useState(query)
   const fetchSequence = useRef(0)
   const orderRef = useRef<string[] | undefined>(undefined)
@@ -107,21 +109,27 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   // Builds one page of results. Returns null when a newer search has replaced this one.
   // Local first and searches are ordered across every match before paging; `order` carries
   // that list of IDs, so later pages continue it without repeats or gaps.
-  async function loadListings(from: number, requestId: number, shownCity: string, text: string, exactTag?: string, needCategory?: string, order?: string[]): Promise<ListingPage | null> {
+  async function loadIds(ids: string[], from: number, requestId: number): Promise<ListingPage | null> {
+    const failed: ListingPage = { data: null, count: null, error: true }
+    const supabase = getSupabaseClient()
+    const stale = () => requestId !== fetchSequence.current
+    const wanted = ids.slice(from, from + PAGE_SIZE)
+    if (!wanted.length) return { data: [], count: ids.length, next: from, order: ids, error: false }
+    const { data, error } = await supabase.from('businesses').select(LISTING_COLUMNS).eq('status', 'approved').eq('verified', true).in('id', wanted)
+    if (stale()) return null
+    if (error) return failed
+    const found = new Map(((data ?? []) as unknown as Business[]).map(row => [row.id, row]))
+    return { data: wanted.flatMap(id => found.get(id) ?? []), count: ids.length, next: from + wanted.length, order: ids, error: false }
+  }
+
+  async function loadListings(from: number, requestId: number, shownCity: string, text: string, exactTag?: string, needCategory?: string, need?: LocalRequest): Promise<ListingPage | null> {
     const supabase = getSupabaseClient()
     const failed: ListingPage = { data: null, count: null, error: true }
     const stale = () => requestId !== fetchSequence.current
+    const needTerms = need?.terms ?? []
+    let checkedForNeed = new Set<string>()
 
-    const pageOf = async (ids: string[]): Promise<ListingPage | null> => {
-      const wanted = ids.slice(from, from + PAGE_SIZE)
-      if (!wanted.length) return { data: [], count: ids.length, next: from, order: ids, error: false }
-      const { data, error } = await supabase.from('businesses').select(LISTING_COLUMNS).eq('status', 'approved').eq('verified', true).in('id', wanted)
-      if (stale()) return null
-      if (error) return failed
-      const found = new Map(((data ?? []) as unknown as Business[]).map(row => [row.id, row]))
-      return { data: wanted.flatMap(id => found.get(id) ?? []), count: ids.length, next: from + wanted.length, order: ids, error: false }
-    }
-    if (from > 0 && order) return pageOf(order)
+    const pageOf = (ids: string[]) => loadIds(ids, from, requestId)
 
     const either: string[] = []
     const within: string[][] = []
@@ -142,6 +150,20 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       if (matchError) return failed
       const ids = (matching ?? []).map(row => row.business_id as string)
       within.push(ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])
+    }
+
+    if (needTerms.length) {
+      let evidenceIds: string[] = []
+      if (need?.tags?.length) {
+        let evidence = supabase.from('listing_checks').select('business_id').overlaps('service_tags', [...need.tags])
+        if (!regional) evidence = evidence.contains('service_areas', [shownCity])
+        const { data: matches, error: tagError } = await evidence
+        if (stale()) return null
+        if (tagError) return failed
+        evidenceIds = (matches ?? []).map(row => row.business_id as string).filter(id => /^[0-9a-f-]{36}$/i.test(id))
+      }
+      checkedForNeed = new Set(evidenceIds)
+      either.push(anyTermFilter(needTerms) + (evidenceIds.length ? `,id.in.(${evidenceIds.join(',')})` : ''))
     }
 
     const safeQuery = directoryTextSearch(text).term
@@ -179,7 +201,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
         rows.push(...((data ?? []) as unknown as OrderRow[]))
         if (!data?.length || rows.length >= (count ?? 0)) break
       }
-      return pageOf(localOrder(rows, shownCity, text).map(row => row.id))
+      return pageOf(localOrder(rows, shownCity, text, new Date(), needTerms.length ? { terms: needTerms, checked: checkedForNeed } : undefined).map(row => row.id))
     }
 
     let req = matching(LISTING_COLUMNS)
@@ -195,22 +217,62 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
 
   async function fetchPage(from: number, reset = false) {
     const requestId = ++fetchSequence.current
-    if (reset) { setLoading(true); setLoadError(false); setLoadMoreError(false); setUnderstood(null) }
+    if (reset) { setLoading(true); setLoadError(false); setLoadMoreError(false); setUnderstood(null); setNearby(false) }
     else { setLoadingMore(true) }
 
-    // "plumber tracy" names a service and a city outright. Later pages keep the first page's reading.
-    const exact = serviceAndCity(query)
-    let reading = reset ? exact : understood
-    const asRequest = (need: LocalRequest) => loadListings(from, requestId, need.city ?? city, need.search ?? '', need.tag, need.category, reset ? undefined : orderRef.current)
-    let page = reading && !exact ? await asRequest(reading)
-      : await loadListings(from, requestId, exact?.city ?? city, query, exact?.tag, undefined, reset ? undefined : orderRef.current)
-    if (page && !page.error && reset && !exact && query && page.count === 0) {
-      // Nothing has those words: read it the way a neighbor would mean it.
-      const need = understandRequest(query)
-      if (need) {
-        const matches = await asRequest(need)
+    const load = (where: string, need: LocalRequest | null) => need?.terms ? loadListings(from, requestId, where, '', undefined, need.category, need)
+      : need ? loadListings(from, requestId, where, '', need.tag, need.category)
+        : loadListings(from, requestId, where, query)
+    const found = (result: ListingPage | null) => Boolean(result && (result.error || result.count > 0))
+
+    let reading = reset ? null : understood
+    let elsewhere = reset ? false : nearby
+    let page: ListingPage | null
+    if (!reset && orderRef.current) page = await loadIds(orderRef.current, from, requestId)
+    else if (!query) page = await loadListings(from, requestId, city, '')
+    else {
+      // "plumber tracy" names a service and a city outright.
+      const exact = serviceAndCity(query)
+      const whole = wholeNeed(query)
+      const where = exact?.city ?? whole?.city ?? city
+      if (whole?.terms) {
+        // "vet" or "eye doctor": go by the meaning, because the letters alone match the wrong names.
+        page = await load(where, whole)
+        if (page && !found(page) && where !== 'All Cities') {
+          // The right business in the next city beats a stray word match in this one.
+          page = await load('All Cities', whole)
+          if (page && !page.error && page.count > 0) { reading = { ...whole, city: where }; elsewhere = true }
+        } else if (page && found(page)) reading = whole
+        if (page && !found(page)) page = await load(city, null)
+      } else {
+        const category = whole ? SERVICE_CHOICES.find(item => item.key === whole.service)?.category : undefined
+        page = await loadListings(from, requestId, where, query, exact?.tag, category)
+        if (exact) reading = exact
+        // Few listings use the word itself ("roofer"), so checked ones for the same job follow them.
+        if (page && !page.error && whole && !exact && page.count < FEW_RESULTS) {
+          const more = await load(where, whole)
+          if (!more) return
+          if (!more.error && more.count > 0) {
+            page = await loadIds([...new Set([...(page.order ?? []), ...(more.order ?? [])])], 0, requestId)
+            reading = whole
+          }
+        }
+      }
+      if (page && !found(page)) {
+        // Nothing has those words: read it the way a neighbor would mean it.
+        const need = understandRequest(query)
+        const matches = need ? await load(need.city ?? city, need) : page
         if (!matches) return
-        if (matches.error || matches.count > 0) { page = matches; reading = need }
+        if (need && found(matches)) { page = matches; reading = need }
+        const asked = need?.city ?? where
+        if (!found(matches) && asked !== 'All Cities') {
+          // Still nothing in this city, so show what the other three have and say so.
+          for (const option of need ? [need, null] : [null]) {
+            const wider = await load('All Cities', option)
+            if (!wider) return
+            if (!wider.error && wider.count > 0) { page = wider; reading = option && { ...option, city: asked }; elsewhere = true; break }
+          }
+        }
       }
     }
     if (!page) return
@@ -227,6 +289,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     orderRef.current = page.order
 
     setUnderstood(reading)
+    setNearby(elsewhere)
     setBusinesses(prev => reset ? listings : [...prev, ...listings.filter(row => !prev.some(shown => shown.id === row.id))])
     setTotal(page.count)
     setOffset(page.next)
@@ -504,8 +567,8 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           {/* Relevance sort indicator */}
           {query && !loading && businesses.length > 0 && (
             <p className="text-sm text-slate-600 mb-3">
-              {understood && <>Showing <strong className="font-semibold text-slate-900">{understood.label}</strong>{(understood.city ?? city) === 'All Cities' ? ' across our four cities' : ` for ${understood.city ?? city}`}, based on what you typed. </>}
-              Closest matches first, then businesses based in {(understood?.city ?? city) === 'All Cities' ? 'our four cities' : understood?.city ?? city}. Confirm your exact job and service address directly.
+              {nearby ? <>Nothing listed for this in {understood?.city ?? city} yet. <strong className="font-semibold text-slate-900">These are in or serve nearby cities</strong>, so ask if they can help at your address.</> : <>{understood && <>Showing <strong className="font-semibold text-slate-900">{understood.label}</strong>{(understood.city ?? city) === 'All Cities' ? ' across our four cities' : ` for ${understood.city ?? city}`}, based on what you typed. </>}
+              Closest matches first, then businesses based in {(understood?.city ?? city) === 'All Cities' ? 'our four cities' : understood?.city ?? city}. Confirm your exact job and service address directly.</>}
             </p>
           )}
           {!query && !loading && sortBy === 'local' && businesses.length > 0 && <OrderNote city={city} />}
@@ -553,6 +616,10 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
                     {loadingMore ? 'Loading…' : `Load More (${total - offset} remaining)`}
                   </button>
                 </div>
+              )}
+
+              {query && !nearby && city !== 'All Cities' && !understood?.city && total < FEW_RESULTS && (
+                <Link href={directoryHref(filters, {city:'All Cities'})} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d] sm:w-auto">Look in all four cities →</Link>
               )}
 
               {/* All loaded */}
