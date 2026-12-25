@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import BusinessContactActions from '../app/components/BusinessContactActions'
+import HoursText from '../app/components/HoursText'
 import ListingEvidence from '../app/components/ListingEvidence'
 import { serviceAreaText, type ListingCheck } from '../lib/listing-evidence'
 import { listingPlace } from '../lib/listing-place'
@@ -15,6 +16,26 @@ test('compact evidence keeps the date, areas, scope and source on every card', (
   assert.match(summary, /Website info checked Dec 24, 2026/)
   assert.match(summary, /Serves Tracy &amp; Lathrop/)
   for (const text of ['Phone checked on the website.', 'href="https://example.com/"', 'plumbing', 'OWNER_LINKS']) assert.ok(html.includes(text), text)
+})
+
+test('a business that lists only its own city does not repeat it beside the check date', () => {
+  const render = (areas: string[], basedIn: string) => {
+    const html = renderToStaticMarkup(React.createElement(ListingEvidence, { check: { ...check, service_areas: areas }, compact: true, basedIn }))
+    const end = html.indexOf('</summary>')
+    return [html.slice(0, end), html.slice(end)]
+  }
+  const [summary, details] = render(['Tracy'], 'Tracy')
+  assert.doesNotMatch(summary, /Serves/)
+  assert.match(details, /Serves Tracy/)
+  assert.match(render(['Tracy'], 'Modesto')[0], /Serves Tracy/)
+  assert.match(render(['Tracy', 'Lathrop'], 'Tracy')[0], /Serves Tracy &amp; Lathrop/)
+})
+
+test('hours never break inside a time range', () => {
+  const html = renderToStaticMarkup(React.createElement(HoursText, { lines: ['Mon-Fri 9am-7pm', 'Sun emergency service only, 9am-6pm by phone'] }))
+  assert.match(html, /nowrap">Mon-Fri 9am-7pm</)
+  assert.match(html, /nowrap">9am-6pm</)
+  assert.equal(html.replace(/<[^>]+>/g, ''), 'Mon-Fri 9am-7pm · Sun emergency service only, 9am-6pm by phone')
 })
 
 test('unchecked listings say so and still offer corrections', () => {
