@@ -46,3 +46,9 @@ test('only plainly stated hours reach search engines',()=>{
  for(const text of ['',null,'Says it is open 24 hours every day','Office Mon-Fri 8am-5pm','Sat 8am-5pm by appointment only','Mon-Fri 9-5','Mon-Fri 9am-5pm; Fri 9am-3pm','Mon 13am-5pm','Fri 6pm-2am','Sat-Mon 9am-5pm']) assert.deepEqual(openingHours(text),[],String(text))
  assert.ok(!('openingHoursSpecification' in buildBusinessJsonLd(business)))
 })
+
+test('hours are left out when an unreadable part covers a missing day, and extras do not hide regular hours',()=>{
+ for(const text of ['Open nonstop from Mon 5am to Fri 9pm; Sat-Sun 6am-9pm','Mon-Fri 9am-5pm; Sat open 24 hours','Takeout Tue-Sun 11am-8:30pm; Mon closed','Mon-Thu 9am-5pm; Fridays 9am-midnight']) assert.deepEqual(openingHours(text),[],text)
+ for(const extra of ['Sat by appointment','Sat 10am-2pm by appointment only','Closed 12pm-1pm for lunch','Walk-in vaccines Mon-Fri 12pm-3pm','Says it takes calls 24 hours every day','Jan 30 to Apr 15: Mon-Fri 8am-8pm and Sat 8am-5pm']) assert.deepEqual(openingHours(`Mon-Fri 9am-5pm; ${extra}`),openingHours('Mon-Fri 9am-5pm'),extra)
+ assert.equal(openingHours('Mon-Fri 9am-5pm').length,1)
+})
