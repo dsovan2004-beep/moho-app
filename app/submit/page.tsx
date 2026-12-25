@@ -127,6 +127,7 @@ export default function SubmitPage() {
         </div>
 
         {isListingCorrection && <div className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700"><p className="font-bold">{title.startsWith('Listing correction: ') ? title.slice(20) : 'Listing being corrected'}</p><Link className="mt-2 inline-flex min-h-11 items-center font-semibold underline" href={`/business/${businessId}${city ? `?${new URLSearchParams({city})}` : ''}`}>View the listing →</Link><p className="mt-1">Report outdated hours, contact details, service areas or a closure. Include a public source or the date you noticed the change. Keep private personal information out of the report.</p></div>}
+        {!isListingCorrection && <p className="mb-6 text-sm text-slate-700">Lost or found a wallet, phone, keys or a package? <Link href={`/lost-items/post${city ? `?${new URLSearchParams({city})}` : ''}`} className="inline-flex min-h-11 items-center font-semibold underline">Use the item form →</Link></p>}
         {!user && !checking && <RequestAccount returnTo={`/submit${params.size ? `?${params.toString()}` : ''}`} />}
           <form onSubmit={handleSubmit} className="space-y-5">
             <fieldset disabled={!user || checking || formState === 'submitting'} className="space-y-5">

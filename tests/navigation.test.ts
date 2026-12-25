@@ -18,6 +18,6 @@ test('the city picker always leads somewhere that shows the chosen city',()=>{
   assert.equal(cityDestination('Lathrop','/submit-business'),'/submit-business?city=Lathrop')
 })
 test('Community and More links keep the chosen city',()=>{
-  assert.deepEqual(communityLinks('Mountain House').map(link=>link.href),['/community?city=Mountain+House','/activity?city=Mountain+House','/lost-and-found?city=Mountain+House','/new-resident/mountain-house','/free-help?city=Mountain+House','/school-kids?city=Mountain+House'])
-  assert.deepEqual(phoneMoreLinks('Tracy').map(link=>link.label),['Ask MoHo','Activity Feed','New Residents','Free Help','School & Kids','Classes','For Business'])
+  assert.deepEqual(communityLinks('Mountain House').map(link=>link.href),['/community?city=Mountain+House','/activity?city=Mountain+House','/lost-and-found?city=Mountain+House','/new-resident/mountain-house','/free-help?city=Mountain+House','/school-kids?city=Mountain+House','/lost-items?city=Mountain+House'])
+  assert.deepEqual(phoneMoreLinks('Tracy').map(link=>link.label),['Ask MoHo','Activity Feed','New Residents','Free Help','School & Kids','Lost & Found Items','Classes','For Business'])
 })

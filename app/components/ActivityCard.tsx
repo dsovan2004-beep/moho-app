@@ -4,7 +4,7 @@ import { eventDateParts, eventTimeRange } from '@/lib/event-dates'
 import { checkDate } from '@/lib/listing-evidence'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 
-export type ActivityItemType = 'community' | 'event' | 'lost_pet' | 'business' | 'business_check'
+export type ActivityItemType = 'community' | 'event' | 'lost_pet' | 'lost_item' | 'business' | 'business_check'
 
 export interface ActivityItem {
   id: string
@@ -26,6 +26,7 @@ const TYPE_BADGE: Record<ActivityItemType, { label: string; classes: string }> =
   community: { label: 'COMMUNITY',    classes: 'bg-blue-100 text-blue-700'   },
   event:     { label: 'EVENT',        classes: 'bg-amber-100 text-amber-700' },
   lost_pet:  { label: 'PET REPORT',     classes: 'bg-red-100 text-red-700'     },
+  lost_item: { label: 'LOST & FOUND ITEM', classes: 'bg-red-100 text-red-700' },
   business_check: { label: 'WEBSITE CHECKED', classes: 'bg-emerald-100 text-emerald-800' },
   business:  { label: 'LISTING ADDED', classes: 'bg-green-100 text-green-700' },
 }
@@ -42,6 +43,7 @@ const TYPE_ICON: Record<ActivityItemType, string> = {
   community: '💬',
   event:     '📅',
   lost_pet:  '🐾',
+  lost_item: '🔑',
   business:  '🏢',
   business_check: '🔎',
 }
@@ -49,6 +51,7 @@ const TYPE_ICON: Record<ActivityItemType, string> = {
 function getHref(item: ActivityItem, currentCity?: string): string {
   if (item.type === 'community') return `/community/${item.id}`
   if (item.type === 'event')     return `/events/${item.id}`
+  if (item.type === 'lost_item') return `/lost-items/${item.id}`
   if (item.type === 'business' || item.type === 'business_check') {
     const city = currentCity ?? (RELAUNCH_CITY_NAMES.some(city=>city===item.city) ? item.city : item.service_areas?.[0])
     return `/business/${item.id}${city ? `?${new URLSearchParams({city})}` : ''}`
@@ -87,7 +90,7 @@ export function ActivityCard({ item, currentCity }: ActivityCardProps) {
   const cityColor = CITY_BADGE[item.city] ?? 'bg-gray-50 text-gray-600'
   const icon = TYPE_ICON[item.type]
   const href = getHref(item, currentCity)
-  const action = item.type === 'event' ? 'View event details' : item.type === 'community' ? 'Read discussion' : item.type === 'lost_pet' ? 'View pet reports' : 'View listing'
+  const action = item.type === 'event' ? 'View event details' : item.type === 'community' ? 'Read discussion' : item.type === 'lost_pet' ? 'View pet reports' : item.type === 'lost_item' ? 'View item' : 'View listing'
   const eventStart = item.type === 'event' && item.start_date && Number.isFinite(Date.parse(item.start_date)) ? item.start_date : undefined
   const eventDate = eventStart ? eventDateParts(eventStart) : undefined
   const eventEnd = eventStart && item.end_date && Number.isFinite(Date.parse(item.end_date)) && Date.parse(item.end_date) >= Date.parse(eventStart) ? item.end_date : undefined

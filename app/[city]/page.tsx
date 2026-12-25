@@ -3,6 +3,7 @@ import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 import { CITY_HELP } from '@/lib/city-help'
+import { itemPath } from '@/lib/lost-items'
 import { freeHelpPath } from '@/lib/free-help'
 import { schoolKidsPath } from '@/lib/school-kids'
 import { SERVICE_CHOICES } from '@/lib/services'
@@ -124,6 +125,12 @@ export default async function CityPage({ params }: PageProps) {
       <p className="mt-2 text-slate-700 text-sm">Browse dated reports for {city.name}, or submit a report for moderation. A past report does not confirm a pet is still missing.</p>
       <div className="flex flex-wrap gap-4 mt-4 text-sm font-semibold"><Link href={`/lost-and-found?city=${encodeURIComponent(city.name)}`} className="underline underline-offset-4">View local pet reports →</Link><Link href={`/submit?submission_type=lost_pet&city=${encodeURIComponent(city.name)}`} className="underline underline-offset-4">Report a lost or found pet →</Link></div>
     </section>
+
+    {isLocalDiscoveryCity(city.name) && <section className="mt-10 rounded-2xl bg-[#f6f3eb] border border-[#e8e3d7] p-6" aria-labelledby="item-heading">
+      <h2 id="item-heading" className="text-xl font-bold text-[#19352d]">Lost or found an item?</h2>
+      <p className="mt-2 text-slate-700 text-sm">Wallets, phones, keys, and packages left at the wrong house in {city.name}. Neighbors message you privately.</p>
+      <Link href={itemPath(city.name)} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Lost and found items in {city.name} →</Link>
+    </section>}
 
     <section className="mt-10" aria-labelledby="browse-heading">
       <h2 id="browse-heading" className="text-2xl font-bold text-slate-900">Browse the wider directory</h2>

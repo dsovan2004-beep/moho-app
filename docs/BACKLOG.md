@@ -1432,3 +1432,9 @@ WhatsApp steering November12: founder reports group discussion among Indian-comm
 ## November 12 — FB-01 fresh detailed group batch
 
 Six selected full posts across four accessible group views reviewed; five threads contributed25displayed comment/reply entries, with unfiltered completeness recorded separately. New source-based gaps: QUOTE-GAP-01 minimum-job/scope checklist; EVT-GAP-01 attendee/vendor/indoor-outdoor fields; PET-GAP-01 latest reporter status versus stale narrative; GEO-GAP-01 actual job city versus group name. ACT-02 real discussion filters remains P1. These are product-priority judgments from bounded evidence, not population frequency. Regional event and provider leads held for first-party verification; no publication, fabricated posts, comments, memberships, messages or photos reused. Dedicated Manteca/full-group windows and partial comment/source checkpoints remain queued. [Anonymized evidence](research/facebook-needs-review-2026-11-12.md); exact sources retained privately. FB UNPUBLISHED; photo tasks and genuine-reporter pilot OPEN.
+
+## Lost and found items (2026-12-25)
+
+LOST-ITEM-01: /lost-items lists wallets, phones, keys, misdelivered packages and other items, with a form at /lost-items/post. It reuses the reviewed pet-report intake, 30-day expiry, renewal and private messages, so it needs no database change. Items have no photos and no public replies on purpose. How items are told apart from pets: see lost_and_found in DATA_MODEL.md.
+
+LOST-ITEM-02 OPEN: the weekly cleanup in workers/lib/supabase.ts (archiveStaleLostFound) archives any lost or found report 30 days after it was first created, even if its reporter renewed it. This affects pets and items. It should use expires_at instead; the ingestion Worker is deployed separately from the site.

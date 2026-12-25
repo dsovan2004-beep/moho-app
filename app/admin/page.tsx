@@ -13,6 +13,7 @@ import PetShareInbox from '@/app/components/PetShareInbox'
 import BusinessRequestInbox from '@/app/components/BusinessRequestInbox'
 import BusinessPhotoInbox from '@/app/components/BusinessPhotoInbox'
 import OpeningsReviewNotice from '@/app/components/OpeningsReviewNotice'
+import { isItemReport } from '@/lib/lost-items'
 import { reviewBusiness } from '@/lib/review-business'
 import type { BusinessDecision } from '@/lib/review-business'
 import BusinessDecisionForm from '@/app/components/BusinessDecisionForm'
@@ -43,6 +44,7 @@ interface CommunitySubmission {
   description: string
   city: string
   submission_type: string
+  pet_status?: string | null
   event_date?: string
   image_url?: string
   contact_url?: string
@@ -449,7 +451,8 @@ export default function AdminPage() {
             ) : (
               <div className="space-y-4">
                 {submissions.map((sub) => {
-                  const t = TYPE_LABELS[sub.submission_type] ?? { label: sub.submission_type, emoji: '📋', color: '#374151', bg: '#f3f4f6' }
+                  const item = isItemReport(sub)
+                  const t = item ? { label: `${sub.pet_status === 'found' ? 'Found' : 'Lost'} Item`, emoji: '🔑', color: '#92400e', bg: '#fef3c7' } : TYPE_LABELS[sub.submission_type] ?? { label: sub.submission_type, emoji: '📋', color: '#374151', bg: '#f3f4f6' }
                   return (
                     <div key={sub.id} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
                       <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -464,7 +467,8 @@ export default function AdminPage() {
                             <span className="text-xs text-gray-400">{timeAgo(sub.created_at)}</span>
                           </div>
                           <h3 className="font-bold text-gray-900 mb-1">{sub.title}</h3>
-                          <p className="text-sm text-gray-500 line-clamp-3 mb-3">{sub.description}</p>
+                          <p className={`text-sm text-gray-500 mb-3 ${item ? 'whitespace-pre-wrap break-words' : 'line-clamp-3'}`}>{sub.description}</p>
+                          {item && <p className="mb-3 text-xs font-medium text-amber-700">Approve only if it shows no person’s name, house number, phone, card, ID or tracking number, and does not give away what proves ownership.</p>}
                           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
                             {sub.event_date  && <span>📅 {new Date(sub.event_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
                             {sub.contact_url && <a href={sub.contact_url} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">🔗 Contact link</a>}

@@ -133,6 +133,8 @@ Local events calendar.
 
 ### lost_and_found
 
+Also holds item reports (wallets, keys, packages). They are saved with `type = 'pet'` through the same intake; the title prefix `Lost & found item: ` is what marks an item. Any new reader of this table must check `isItemReport` in `lib/lost-items.ts`.
+
 Lost and found pet listings.
 
 | Column | Type | Notes |

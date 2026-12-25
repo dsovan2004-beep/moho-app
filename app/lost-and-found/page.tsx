@@ -7,6 +7,7 @@ export const runtime = 'nodejs'
 
 import { getSupabaseClient, type LostAndFound } from '@/lib/supabase'
 import Link from 'next/link'
+import { isItemReport } from '@/lib/lost-items'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 
 // ── Pet emoji map (matches index.html exactly) ───────────────────────────────
@@ -85,7 +86,7 @@ async function getPets(city?: string, status?: string, includeOlder=false) {
 
   const { data, error } = await req
   if (error) console.error(error)
-  return (data ?? []) as LostAndFound[]
+  return ((data ?? []) as LostAndFound[]).filter(report => !isItemReport(report))
 }
 
 // ── Card component ────────────────────────────────────────────────────────────
@@ -256,6 +257,7 @@ export default async function LostAndFoundPage({ searchParams }: PageProps) {
       <div className="mb-2 flex flex-wrap gap-x-5 text-sm font-semibold">
         <Link href="/my-pet-reports" className="inline-flex min-h-11 items-center underline underline-offset-4">Manage my reports</Link>
         <Link href="/share-pet-report" className="inline-flex min-h-11 items-center underline underline-offset-4">Share an existing report</Link>
+        <Link href={`/lost-items${city === 'All Cities' ? '' : `?${new URLSearchParams({city})}`}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Lost a wallet, phone or keys?</Link>
       </div>
 
       {/* ── Stats bar ── */}
