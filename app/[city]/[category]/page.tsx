@@ -1,4 +1,3 @@
-import ListingEvidence from '@/app/components/ListingEvidence'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
@@ -10,7 +9,7 @@ import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { cache } from 'react'
 import type { Metadata } from 'next'
-import BusinessLink from '@/app/components/BusinessLink'
+import BusinessCard from '@/app/components/BusinessCard'
 import { categoryRedirect, categoryFromSlug, categoryMetadata } from '@/lib/category-pages'
 import { UUID } from '@/lib/directory-requests'
 import { outsideCoverage } from '@/lib/directory-scope'
@@ -233,110 +232,6 @@ function getCardImage(biz: Business): string | null {
   return biz.image_url ?? null
 }
 
-// ── Business card ─────────────────────────────────────────────────────────────
-// Redesigned: image on top, bold name, category chip, rating (hidden if 0),
-// contact details, View Details CTA. Lazy image loading. Mobile-safe layout.
-
-function BusinessCard({ biz, city, cityCfg, catEmoji }: {
-  biz: Business
-  city: string
-  cityCfg: { gradient: string; chip: string; emoji: string; tagline: string }
-  catEmoji: string
-}) {
-  const image = getCardImage(biz)
-
-  return (
-    <div className="bg-white rounded-2xl border border-gray-200 hover:shadow-md hover:-translate-y-0.5 transition-all overflow-hidden">
-
-      {/* ── Image or gradient placeholder (Fix #1) ── */}
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/9' }}>
-        {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={image}
-            alt={biz.name}
-            loading="lazy"
-            width={600}
-            height={338}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          // Neutral gray placeholder — never use city gradient (avoids colored blocks)
-          <div className="w-full h-full flex items-center justify-center bg-gray-100">
-            <span className="text-4xl opacity-25" role="img" aria-label={biz.category}>{catEmoji}</span>
-          </div>
-        )}
-      </div>
-
-      {/* ── Card body ── */}
-      <div className="p-5">
-        {/* Name + rating row */}
-        <div className="flex items-start justify-between gap-2 flex-wrap mb-2">
-          <h3 className="text-base font-bold text-gray-900 leading-snug flex-1 min-w-0">{biz.name}</h3>
-          {/* Rating — only if present AND > 0 (null/0 both hidden) */}
-          {biz.rating != null && biz.rating > 0 && (biz.review_count ?? 0) > 0 && (
-            <span className="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
-              ★ {biz.rating.toFixed(1)}
-            </span>
-          )}
-        </div>
-
-        {biz.description && (
-          <p className="text-sm text-gray-500 mb-3 line-clamp-2 leading-relaxed">
-            {biz.description}
-          </p>
-        )}
-
-        <ListingEvidence check={biz.listing_checks} />
-        {/* Contact details */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-4">
-          {biz.address && (
-            <span className="flex items-center gap-1.5 text-xs text-gray-500 min-w-0">
-              <span className="shrink-0">📍</span>
-              <span className="truncate">{biz.address}</span>
-            </span>
-          )}
-          {biz.phone && (
-            <a
-              href={`tel:${biz.phone}`}
-              className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline"
-            >
-              <span>📞</span>
-              <span>{biz.phone}</span>
-            </a>
-          )}
-          {biz.website && (
-            <a
-              href={biz.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline min-w-0"
-            >
-              <span className="shrink-0">🌐</span>
-              <span className="truncate">{biz.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
-            </a>
-          )}
-        </div>
-      </div>
-
-      {/* ── Footer: city chip + CTA ── */}
-      <div className="px-5 pb-5 pt-0 border-t border-gray-100 flex items-center justify-between">
-        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${cityCfg.chip}`}>
-          {biz.city === city ? `${cityCfg.emoji} ${city}` : biz.city === 'Service area only' ? `Serves ${city}` : `Based in ${biz.city} · serves ${city}`}
-        </span>
-        <BusinessLink
-          id={biz.id}
-          city={city}
-          className="text-xs font-bold px-3 py-1.5 rounded-lg transition hover:opacity-90"
-          style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
-        >
-          View Details →
-        </BusinessLink>
-      </div>
-    </div>
-  )
-}
-
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default async function CityLandingPage({ params }: PageProps) {
@@ -441,10 +336,9 @@ export default async function CityLandingPage({ params }: PageProps) {
           </div>
         ) : (
           <>
-            {/* Responsive grid: 1 col mobile → 2 sm → 3 lg (Fix #8, #10) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <div className="space-y-3 mb-10">
               {businesses.map((biz) => (
-                <BusinessCard key={biz.id} biz={biz} city={city} cityCfg={cfg} catEmoji={catEmoji} />
+                <BusinessCard key={biz.id} biz={biz} city={city} image={getCardImage(biz)} />
               ))}
             </div>
 

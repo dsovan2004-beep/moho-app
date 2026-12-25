@@ -6,16 +6,14 @@ import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { getSupabaseClient, type Business } from '@/lib/supabase'
-import { CITIES as CITY_LIST, CITY_BY_NAME, RELAUNCH_CITY_NAMES } from '@/lib/cities'
+import { CITIES as CITY_LIST, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import Link from 'next/link'
-import ListingEvidence from '@/app/components/ListingEvidence'
 import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
 import { serviceForCategory, serviceSearchTag } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
 import { directorySearchFilter, directoryTextSearch, normalizeSearchApostrophes, searchTagCandidates } from '@/lib/directory-search'
 import { serviceAndCity, understandRequest, type LocalRequest } from '@/lib/local-request'
-import BusinessLink from '@/app/components/BusinessLink'
-import BusinessContactActions from '@/app/components/BusinessContactActions'
+import BusinessCard from '@/app/components/BusinessCard'
 import DirectoryServices from '@/app/components/DirectoryServices'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import ShortlistShare from '@/app/components/ShortlistShare'
@@ -37,23 +35,6 @@ const CATEGORIES = [
   { key: 'Real Estate',       emoji: '🏠' },
   { key: 'Retail',            emoji: '🛍️' },
 ]
-
-function getCategoryEmoji(cat: string): string {
-  const c = cat.toLowerCase()
-  if (c.includes('restaurant') || c.includes('food') || c.includes('dining')) return '🍽️'
-  if (c.includes('health') || c.includes('medical') || c.includes('doctor') || c.includes('dental') || c.includes('wellness')) return '🏥'
-  if (c.includes('beauty') || c.includes('salon') || c.includes('spa') || c.includes('hair')) return '💇'
-  if (c.includes('retail') || c.includes('shop') || c.includes('store')) return '🛍️'
-  if (c.includes('edu') || c.includes('school') || c.includes('tutor') || c.includes('child')) return '🏫'
-  if (c.includes('auto') || c.includes('car') || c.includes('vehicle')) return '🚗'
-  if (c.includes('real estate') || c.includes('housing')) return '🏠'
-  if (c.includes('home') || c.includes('plumb') || c.includes('electric') || c.includes('repair')) return '🔧'
-  if (c.includes('pet')) return '🐾'
-  if (c.includes('financial') || c.includes('bank') || c.includes('insurance')) return '💰'
-  if (c.includes('legal') || c.includes('law')) return '⚖️'
-  if (c.includes('tech') || c.includes('it ') || c.includes('software')) return '💻'
-  return '🏢'
-}
 
 // Relaunch choices; legacy explicit city URLs remain readable.
 const CITIES = ['All Cities', ...RELAUNCH_CITY_NAMES]
@@ -86,84 +67,6 @@ function sortByRelevance(bizs: Business[], q: string): Business[] {
     if (tDiff !== 0) return tDiff
     return (b.rating ?? 0) - (a.rating ?? 0)
   })
-}
-
-// ── Star rating ───────────────────────────────────────────────────────────────
-function StarRating({ rating }: { rating?: number | null }) {
-  if (rating == null || rating <= 0) return null
-  const full = Math.floor(rating)
-  return (
-    <span className="flex items-center gap-0.5 text-amber-400 text-sm">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <span key={i}>{i < full ? '★' : '☆'}</span>
-      ))}
-      <span className="text-gray-500 text-xs ml-1">({rating.toFixed(1)})</span>
-    </span>
-  )
-}
-
-// ── Business card ─────────────────────────────────────────────────────────────
-function BusinessCard({ biz, activeCategory, city, service, returnTo, showApprovalDate }: { biz: Business; activeCategory: string; city: string; service?: string; returnTo: string; showApprovalDate?: boolean }) {
-  // Category chip: amber highlight when the active filter matches this business's category
-  const catChip = activeCategory !== 'All' && biz.category === activeCategory
-    ? 'bg-amber-50 text-amber-800 border border-amber-200'
-    : 'bg-gray-100 text-gray-700'
-
-  return (
-    <div className="group flex gap-4 bg-white rounded-xl border border-gray-200 p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
-      {/* Thumbnail — links to detail page */}
-      <BusinessLink id={biz.id} city={city} service={service} returnTo={returnTo} className="hidden sm:flex shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-blue-50 items-center justify-center">
-        {biz.image_url ? (
-          <img src={biz.image_url} alt={biz.name} className="w-full h-full object-cover" loading="lazy" />
-        ) : (
-          <span className="text-3xl">{getCategoryEmoji(biz.category)}</span>
-        )}
-      </BusinessLink>
-
-      <div className="flex-1 min-w-0">
-        {/* Resident name first; owner actions follow contact details */}
-        <div className="flex items-start justify-between gap-2">
-          <BusinessLink id={biz.id} city={city} service={service} returnTo={returnTo} className="min-w-0 min-h-11 flex flex-1 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-            <span aria-hidden="true" className="sm:hidden flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f0f4ec] text-2xl">{getCategoryEmoji(biz.category)}</span>
-            <h3 className="font-bold text-gray-900 group-hover:text-blue-700 transition leading-snug break-words">
-              {biz.name}
-            </h3>
-          </BusinessLink>
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* Category chip — hidden on xs to prevent squeezing the name; visible sm+ */}
-            <span className={`hidden sm:inline text-xs font-medium px-2 py-0.5 rounded-full ${catChip}`}>
-              {biz.category}
-            </span>
-          </div>
-        </div>
-
-        {(biz.review_count ?? 0) > 0 && <StarRating rating={biz.rating} />}
-
-        {biz.description && (
-          <p className="text-sm text-gray-500 mt-1 line-clamp-2">{biz.description}</p>
-        )}
-
-        {/* Contact row — phone + website clickable directly from list */}
-        <div className="flex items-center gap-3 mt-2 flex-wrap">
-          <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${CITY_BY_NAME[biz.city]?.chip ?? 'bg-gray-100 text-gray-600'}`}>
-            📍 {biz.city === 'Service area only' ? 'Office location not listed' : `Located in ${biz.city}`}
-          </span>
-          {biz.address && (
-            <span className="text-xs text-gray-400 truncate max-w-[160px]">{biz.address}</span>
-          )}
-        </div>
-
-        {showApprovalDate && <p className="mt-2 text-xs text-slate-600">{biz.verified_at ? `Recorded approval · ${checkDate(biz.verified_at)}` : `Record created · ${checkDate(biz.created_at)} (approval date unavailable)`}</p>}
-        <ListingEvidence check={biz.listing_checks} compact />
-
-        <BusinessContactActions businessId={biz.id} city={city} businessName={biz.name} phone={biz.phone} website={biz.website} compact />
-        <div className="mt-2 flex flex-wrap gap-x-4 border-t border-slate-100 pt-1">
-          <Link href={`/report-listing/${biz.id}?${new URLSearchParams({city})}`} aria-label={`Suggest a correction for ${biz.name}`} className="inline-flex min-h-11 items-center text-xs font-semibold text-slate-600 underline underline-offset-4 hover:text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">Suggest a correction</Link>
-          {!biz.claimed && <Link href={`/claim-listing/${biz.id}`} aria-label={`Claim listing for ${biz.name}`} className="inline-flex min-h-11 items-center text-xs font-semibold text-slate-600 underline underline-offset-4 hover:text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">Own this business? Claim listing</Link>}
-        </div>
-      </div>
-    </div>
-  )
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -372,10 +275,9 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       </div>
 
       {loadError && <p role="alert" className="mb-5 bg-amber-50 border border-amber-300 p-4 rounded-xl">We couldn't load these listings. <button onClick={() => fetchPage(0, true)} className="inline-flex min-h-11 items-center font-bold underline">Try again</button></p>}
-      {/* ── Mobile: search + filter chips ── */}
-      <div className="lg:hidden mb-4 space-y-3">
-        {/* Mobile search bar */}
-        <form onSubmit={handleSearch} className="relative">
+      {/* ── Search at every size; filters fold away below lg ── */}
+      <div className="mb-4 space-y-3">
+        <form onSubmit={handleSearch} className="relative max-w-3xl">
           <input
             type="search"
             enterKeyHint="search"
@@ -384,7 +286,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             onChange={(e) => handleSearchInput(e.target.value)}
             aria-label="Search businesses"
             placeholder="What do you need help with?"
-            className="[&::-webkit-search-cancel-button]:hidden w-full border border-gray-200 rounded-xl pl-4 pr-24 min-h-11 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="[&::-webkit-search-cancel-button]:hidden w-full border border-slate-300 bg-white rounded-xl pl-4 pr-24 min-h-12 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           {searchInput.length > 0 && <button type="button" onClick={clearSearch} aria-label="Clear search text" title="Clear search text" className="absolute right-11 top-1/2 min-h-11 min-w-11 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"><span aria-hidden="true">✕</span></button>}
           <button
@@ -398,7 +300,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           </button>
         </form>
 
-        <details className="rounded-xl border border-slate-200 bg-white px-3">
+        <details className="lg:hidden rounded-xl border border-slate-200 bg-white px-3">
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">
             Filters · {city === 'All Cities' ? 'All four cities' : city}{category !== 'All' ? ` · ${category}` : ''}{!query && sortBy === 'newest' ? ' · Newest' : ''}
           </summary>
@@ -450,33 +352,6 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
         {/* ── Sidebar Filters (desktop) ── */}
         <aside className="hidden lg:block lg:w-56 shrink-0 space-y-4">
 
-          {/* Search */}
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1 block">
-              Search
-            </label>
-            <form onSubmit={handleSearch} className="relative">
-              <input
-                type="text"
-                value={searchInput}
-                onChange={(e) => handleSearchInput(e.target.value)}
-                aria-label="Search businesses"
-                placeholder="What do you need help with?"
-                className="w-full border border-gray-200 rounded-lg pl-3 pr-24 min-h-11 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-              />
-              {searchInput.length > 0 && <button type="button" onClick={clearSearch} aria-label="Clear search text" title="Clear search text" className="absolute right-11 top-1/2 min-h-11 min-w-11 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"><span aria-hidden="true">✕</span></button>}
-              <button
-                type="submit"
-                aria-label="Search"
-                className="absolute right-0 top-1/2 min-h-11 min-w-11 inline-flex items-center justify-center -translate-y-1/2 text-gray-400 hover:text-blue-700 transition"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1 0 6.5 6.5a7.5 7.5 0 0 0 10.15 10.15z" />
-                </svg>
-              </button>
-            </form>
-          </div>
-
           {/* Sort — hidden when query is active (relevance sort is automatic) */}
           {!query && (
             <div>
@@ -488,7 +363,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
                     href={sortUrl(value)}
                     className={`inline-flex min-h-11 items-center text-sm px-3 py-1.5 rounded-lg transition font-medium ${
                       sortBy === value
-                        ? 'bg-blue-700 text-white'
+                        ? 'bg-[#1e3a5f] text-white'
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
@@ -509,7 +384,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
                   href={filterUrl(c, category)}
                   className={`inline-flex min-h-11 items-center text-sm px-3 py-1.5 rounded-lg transition font-medium ${
                     city === c
-                      ? 'bg-blue-700 text-white'
+                      ? 'bg-[#1e3a5f] text-white'
                       : 'text-gray-600 hover:bg-gray-100'
                   }`}
                 >
@@ -529,7 +404,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
                   href={filterUrl(city, key)}
                   className={`inline-flex min-h-11 items-center text-sm px-3 py-1.5 rounded-lg transition font-medium ${
                     category === key
-                      ? 'bg-blue-700 text-white'
+                      ? 'bg-[#1e3a5f] text-white'
                       : 'text-gray-600 hover:bg-gray-100'
                   }`}
                 >
@@ -614,8 +489,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
               </Link>
               <Link
                 href="/submit-business"
-                className="flex min-h-11 items-center gap-1.5 text-sm font-bold px-3 sm:px-4 py-2 rounded-xl transition-all whitespace-nowrap"
-                style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
+                className="flex min-h-11 items-center gap-1.5 text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl border border-slate-300 bg-white text-[#1e3a5f] hover:border-[#1e3a5f] transition whitespace-nowrap"
               >
                 + <span className="hidden sm:inline">Submit a Business</span><span className="sm:hidden">Add Listing</span>
               </Link>
@@ -650,7 +524,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             <>
               <div className="space-y-3">
                 {businesses.map((biz) => (
-                  <BusinessCard key={biz.id} biz={biz} activeCategory={category} city={understood?.city ?? city} service={service?.key} returnTo={directoryHref(filters)} showApprovalDate={!query && sortBy === 'newest'} />
+                  <BusinessCard key={biz.id} biz={biz} highlightCategory={category !== 'All' && biz.category === category} city={understood?.city ?? city} service={service?.key} returnTo={directoryHref(filters)} note={!query && sortBy === 'newest' ? biz.verified_at ? `Recorded approval · ${checkDate(biz.verified_at)}` : `Record created · ${checkDate(biz.created_at)} (approval date unavailable)` : undefined} />
                 ))}
               </div>
 

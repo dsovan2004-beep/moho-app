@@ -1,5 +1,4 @@
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
-import BusinessSummary from '@/app/components/BusinessSummary'
 import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
 import {buildBusinessJsonLd} from '@/lib/business-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
@@ -308,7 +307,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
       <Link href={returnHref} className="mb-3 inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-[#19352d] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">← Back to {returnLabel} results</Link>
 
       {/* Breadcrumb */}
-      <nav className="text-sm text-gray-400 mb-5 flex items-center gap-2 flex-wrap">
+      <nav aria-label="Breadcrumb" className="hidden sm:flex text-sm text-slate-500 mb-5 items-center gap-2 flex-wrap">
         <Link href="/" className="hover:text-blue-600 transition">Home</Link>
         <span>›</span>
         <Link
@@ -330,7 +329,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
       {/* ── Hero Banner ── */}
       <div
-        className="rounded-2xl p-6 sm:p-8 mb-8"
+        className="rounded-2xl p-5 sm:p-8 mb-6"
         style={{ background: city.gradient }}
       >
         {/* Hero layout:
@@ -339,7 +338,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
 
           {/* Icon + core info — always paired together */}
-          <div className="flex flex-col min-[400px]:flex-row items-start gap-4 flex-1 min-w-0">
+          <div className={`flex ${logoId ? 'flex-col min-[400px]:flex-row' : 'flex-row'} items-start gap-4 flex-1 min-w-0`}>
 
             {/* Logo / icon */}
             <BusinessLogo id={logoId} name={biz.name} fallback={catEmoji} />
@@ -364,7 +363,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 {biz.name}
               </h1>
 
-              {biz.description && <BusinessSummary description={biz.description}/>}
+              {biz.description && <p className="mb-3 line-clamp-2 break-words text-sm leading-relaxed text-white/90">{biz.description}</p>}
 
               <div className="flex flex-wrap gap-2 mb-3">
                 <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">
@@ -412,7 +411,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         </div>
       </div>
 
-      <ListingEvidence check={biz.listing_checks} />
+      <div className="mb-6"><ListingEvidence check={biz.listing_checks} /></div>
 
       {/* ── Photo Gallery ── only verified Google Places / owner / admin images */}
       {verifiedImages.length > 0 && (
@@ -651,8 +650,8 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                   {r.name} →
                 </BusinessLink>
                 <p className="mt-1 text-xs text-slate-500">{r.city === 'Service area only' ? 'Office location not listed' : `Based in ${r.city}`}</p>
-                <ListingEvidence check={r.listing_checks} />
-                <BusinessContactActions businessId={r.id} city={context.city} businessName={r.name} phone={r.phone} website={r.website} />
+                <BusinessContactActions businessId={r.id} city={context.city} businessName={r.name} phone={r.phone} website={r.website} compact />
+                <ListingEvidence check={r.listing_checks} compact />
               </article>
             ))}
           </div>
