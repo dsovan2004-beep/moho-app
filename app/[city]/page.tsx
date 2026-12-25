@@ -84,7 +84,7 @@ export default async function CityPage({ params }: PageProps) {
         <h3 className="font-bold text-lg"><BusinessLink id={biz.id} city={city.name} className="text-[#19352d] underline underline-offset-4 break-words">{biz.name}</BusinessLink></h3>
         <p className="mt-2 text-sm text-slate-600">{biz.city === 'Service area only' ? 'Office location not listed' : `Based in ${biz.city}`} </p>
         <BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} compact />
-        <ListingEvidence check={biz.listing_checks} compact />
+        <ListingEvidence check={biz.listing_checks} basedIn={biz.city} compact />
       </article>)}</div> : <div className="mt-5 border border-dashed border-slate-300 rounded-2xl p-6 text-slate-700">{served.error ? 'Checked providers could not load right now.' : 'No website-checked providers are ready for this city yet.'} <Link href={directoryUrl} className="underline font-semibold">Browse existing listings</Link> and check details directly.</div>}
     </section>
 
@@ -98,7 +98,7 @@ export default async function CityPage({ params }: PageProps) {
       <h2 id="browse-heading" className="text-2xl font-bold text-slate-900">Browse the wider directory</h2>
       <p className="mt-2 text-sm text-slate-600">Older approved listings may still need a fresh information check.</p>
       <div className="flex flex-wrap gap-2 mt-4">{Object.entries(CATEGORY_BY_SLUG).map(([categorySlug, category]) => <Link key={categorySlug} href={`/${slug}/${categorySlug}`} className="rounded-full px-4 py-2 border border-slate-300 bg-white text-sm text-slate-700 hover:border-[#19352d]">{category}</Link>)}</div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{((local.data ?? []) as CheckedBusiness[]).map(biz => <article key={biz.id} className="p-5 border border-slate-200 rounded-xl bg-white min-w-0"><h3 className="font-semibold break-words"><BusinessLink id={biz.id} city={city.name} className="underline underline-offset-4">{biz.name}</BusinessLink></h3><p className="text-sm text-slate-600 mt-2">{biz.category} · {biz.city}</p><ListingEvidence check={biz.listing_checks} compact /></article>)}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{((local.data ?? []) as CheckedBusiness[]).map(biz => <article key={biz.id} className="p-5 border border-slate-200 rounded-xl bg-white min-w-0"><h3 className="font-semibold break-words"><BusinessLink id={biz.id} city={city.name} className="underline underline-offset-4">{biz.name}</BusinessLink></h3><p className="text-sm text-slate-600 mt-2">{biz.category} · {biz.city}</p><ListingEvidence check={biz.listing_checks} basedIn={biz.city} compact /></article>)}</div>
       <Link href={directoryUrl} className="inline-block mt-5 font-semibold text-[#19352d] underline underline-offset-4">Browse all {city.name} listings →</Link>
     </section>
     <footer className="mt-10 pt-6 border-t border-slate-200 text-sm text-slate-600"><Link href="/submit-business" className="underline">Suggest or add a business</Link><span className="mx-3">·</span><Link href="/discover" className="underline">Explore nearby cities</Link></footer>

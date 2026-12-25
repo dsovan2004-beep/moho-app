@@ -3,6 +3,7 @@ import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/Direct
 import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
 import {buildBusinessJsonLd} from '@/lib/business-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
+import HoursText from '@/app/components/HoursText'
 import ListingEvidence from '@/app/components/ListingEvidence'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 import { discoveryContext, directoryReturn, latestCheck, textContact } from '@/lib/business-discovery'
@@ -404,7 +405,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
       {hoursList.length > 0 && <section aria-labelledby="hours-heading" className="mb-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
         <h2 id="hours-heading" className="font-bold"><span aria-hidden="true">🕐 </span>Hours</h2>
-        <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words">{line}</li>)}</ul>
+        <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words"><HoursText lines={[line]} /></li>)}</ul>
         <p className="mt-2 text-xs text-slate-600">Hours can change, so check with the business before you go.</p>
       </section>}
       <div className="mb-6"><ListingEvidence check={biz.listing_checks} /></div>
@@ -632,7 +633,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 </BusinessLink>
                 <p className="mt-1 text-xs text-slate-500">{r.city === 'Service area only' ? 'Office location not listed' : `Based in ${r.city}`}</p>
                 <BusinessContactActions businessId={r.id} city={context.city} businessName={r.name} phone={r.phone} website={r.website} compact />
-                <ListingEvidence check={r.listing_checks} compact />
+                <ListingEvidence check={r.listing_checks} basedIn={r.city} compact />
               </article>
             ))}
           </div>

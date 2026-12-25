@@ -232,7 +232,7 @@ export default async function EventsPage({ searchParams }: PageProps) {
           {/* Past */}
           {past.length > 0 && (
             <details className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-              <summary className="min-h-11 cursor-pointer font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">Past events · {past.length} — open archive</summary>
+              <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">Past events · {past.length} — open archive</summary>
               <p className="mt-2 mb-4 text-sm text-slate-500">These dates have passed. Check the organizer for any new occurrence.</p>
               <div className="space-y-3">
                 {past.map((event) => (
