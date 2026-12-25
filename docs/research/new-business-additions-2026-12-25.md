@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Two hundred nineteen businesses that were missing from the directory were added in seven guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Two hundred sixty-two businesses that were missing from the directory were added in eight guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,616 public records** across all cities, **777 listings** in the four-city directory and **629 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,659 public records** across all cities, **820 listings** in the four-city directory and **672 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -229,6 +229,49 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | BMS Moving & Storage | Manteca, Tracy, Lathrop | [Operator page](https://movebms.com/service-areas/manteca-movers/) |
 | Experienced Movers | Manteca | [Operator page](https://experienced-movers.com/pages/manteca) |
 | Smartfit Solutions | Manteca, Tracy, Lathrop | [Operator page](https://snap-fit-solutions.b12sites.com/) |
+| Domino's Pizza Mountain House | Mountain House | [Operator page](https://pizza.dominos.com/california/mountain-house/18095-w-grant-line-rd) |
+| Domino's Pizza Lathrop | Lathrop | [Operator page](https://pizza.dominos.com/california/lathrop/16605-s-harlan-rd) |
+| Domino's Pizza Tracy | Tracy | [Operator page](https://pizza.dominos.com/california/tracy/708-w-11th-st) |
+| Domino's Pizza W North St | Manteca | [Operator page](https://pizza.dominos.com/california/manteca/107-w-north-st-suite-101) |
+| Domino's Pizza S Main St | Manteca | [Operator page](https://pizza.dominos.com/california/manteca/1205-s-main-st) |
+| Domino's Pizza W Lathrop Rd | Manteca | [Operator page](https://pizza.dominos.com/california/manteca/1248-w-lathrop-road) |
+| Little Caesars Lathrop | Lathrop | [Operator page](https://littlecaesars.com/en-us/store/8439/) |
+| Little Caesars E 11th St | Tracy | [Operator page](https://littlecaesars.com/en-us/store/1076/) |
+| Little Caesars Grant Line Rd | Tracy | [Operator page](https://littlecaesars.com/en-us/store/20993/) |
+| Little Caesars Manteca | Manteca | [Operator page](https://littlecaesars.com/en-us/store/2341/) |
+| Jack in the Box W Grant Line Rd | Tracy | [Operator page](https://locations.jackinthebox.com/us/ca/tracy/611-w-grant-line-rd) |
+| Jack in the Box MacArthur Dr | Tracy | [Operator page](https://locations.jackinthebox.com/us/ca/tracy/3400-macarthur-dr) |
+| Jack in the Box W 11th St | Tracy | [Operator page](https://locations.jackinthebox.com/us/ca/tracy/1935-w-11th-st) |
+| Jack in the Box E Yosemite Ave | Manteca | [Operator page](https://locations.jackinthebox.com/us/ca/manteca/1310-e-yosemite-ave) |
+| Jack in the Box S Main St | Manteca | [Operator page](https://locations.jackinthebox.com/us/ca/manteca/1081-s-main-st) |
+| Jack in the Box N Main St | Manteca | [Operator page](https://locations.jackinthebox.com/us/ca/manteca/1105-n-main-st) |
+| Wendy's Tracy | Tracy | [Operator page](https://locations.wendys.com/united-states/ca/tracy/725-w-clover-st) |
+| Wendy's Manteca | Manteca | [Operator page](https://locations.wendys.com/united-states/ca/manteca/1630-e-yosemite-avenue) |
+| Pizza Hut Tracy | Tracy | [Operator page](https://locations.pizzahut.com/ca/tracy/720-w-11th-st) |
+| Pizza Hut Manteca | Manteca | [Operator page](https://locations.pizzahut.com/ca/manteca/920-n-main-st) |
+| Ono Hawaiian BBQ Daniels St | Manteca | [Operator page](https://onohawaiianbbq.com/stores/manteca/) |
+| Ono Hawaiian BBQ Commerce Ave | Manteca | [Operator page](https://onohawaiianbbq.com/stores/manteca-2/) |
+| Dutch Bros S Airport Way | Manteca | [Operator page](https://www.dutchbros.com/locations/ca/manteca/1413-s-airport-way) |
+| Dutch Bros W Yosemite Ave | Manteca | [Operator page](https://www.dutchbros.com/locations/ca/manteca/1105-w-yosemite-ave) |
+| Häagen-Dazs Mountain House | Mountain House | [Operator page](https://haagendazsmh.com/) |
+| Nekter Juice Bar Mountain House | Mountain House | [Operator page](https://locations.nekterjuicebar.com/ll/us/ca/mountain-house/18047-w-grant-line-rd/) |
+| Resunga Momo & Curry | Lathrop | [Operator page](https://resungamomos.com/lathrop/) |
+| VJ's Kitchen Tracy | Tracy | [Operator page](https://www.vjskitchenca.com/) |
+| Massage Envy Tracy Pavilion | Tracy | [Operator page](https://locations.massageenvy.com/california/tracy/2463-naglee-rd.html) |
+| Mattress Firm Tracy | Tracy | [Operator page](https://www.mattressfirm.com/en-us/stores/ca/tracy/504020) |
+| Mattress Firm Manteca | Manteca | [Operator page](https://www.mattressfirm.com/en-us/stores/ca/manteca/504023) |
+| Tracy Mini Storage | Tracy | [Operator page](https://tracystorage.com/) |
+| JT Storage | Tracy | [Operator page](https://www.jtstorage.com/) |
+| ZipSpace Storage | Tracy | [Operator page](https://www.zipspacestorage.com/) |
+| Tender Base PreSchool and Child Care | Lathrop | [Operator page](https://www.tenderbasepreschool.com/) |
+| Tender Loving Care Traina | Tracy | [Operator page](https://tenderlovingcaretracy.com/) |
+| Mountain House Tutoring | Mountain House, Tracy | [Operator page](https://www.mtnhousetutoring.com/) |
+| A1 Handyman Services | Manteca | [Operator page](https://www.a1handymanservices.net/) |
+| Castillo & Sons Handyman Service | Manteca, Lathrop, Tracy | [Operator page](https://mantecabathroomremodeler.com/) |
+| Wrigley's Pool Co | Tracy, Mountain House, Lathrop | [Operator page](https://wrigleyspoolco.com/) |
+| Frayer Electric | Tracy, Lathrop, Manteca, Mountain House | [Operator page](https://frayerelectricinc.com/locations/tracy-ca/) |
+| Fast Action Pest Control Tracy | Mountain House, Tracy, Manteca | [Operator page](https://www.fastactionpestcontrol.com/areas-we-serve/mountain-house-ca/) |
+| Curry Pizza House Manteca | Manteca | [Operator page](https://currypizzahouse.com/locations/manteca/) |
 
 ## Accuracy and scope decisions
 
@@ -241,4 +284,4 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 219 detail pages, fetched without credentials, return the expected name, phone and operator link. Two businesses, Tiny Blossom Child Care Center and Migliore Motorwerks, print no phone number, so none is shown. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 262 detail pages, fetched without credentials, return the expected name, phone and operator link. Six listings show no phone because their pages print none: Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House and Nekter Juice Bar Mountain House. Checks use measurement=test and contacted no business.
