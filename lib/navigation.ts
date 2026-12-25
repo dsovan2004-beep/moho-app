@@ -7,7 +7,7 @@ const SECTIONS: Record<string, NavSection> = {
   ask: 'ask',
   discover: 'explore', classes: 'explore', best: 'explore',
   events: 'events',
-  community: 'community', activity: 'community', 'lost-and-found': 'community', 'post-lost-found': 'community', 'new-resident': 'community', 'free-help': 'community', messages: 'community',
+  community: 'community', activity: 'community', 'lost-and-found': 'community', 'post-lost-found': 'community', 'new-resident': 'community', 'free-help': 'community', 'school-kids': 'community', messages: 'community',
   'for-business': 'business', 'submit-business': 'business', 'suggest-business': 'business',
 }
 
@@ -22,7 +22,7 @@ export function navSection(pathname: string): NavSection {
 }
 
 // Pages that show the city in ?city=, plus forms that would lose what was typed if we moved away.
-const KEEPS_PAGE = new Set(['/', '/directory', '/ask', '/discover', '/classes', '/free-help', '/events', '/community', '/activity',
+const KEEPS_PAGE = new Set(['/', '/directory', '/ask', '/discover', '/classes', '/free-help', '/school-kids', '/events', '/community', '/activity',
   '/lost-and-found', '/submit', '/submit-business', '/suggest-business', '/post-lost-found', '/share-pet-report', '/login', '/register', '/profile'])
 
 // Where the city picker leads from a page without its own city handling: always somewhere that shows the city.
@@ -46,6 +46,7 @@ export function communityLinks(name: string) {
     { href: `/lost-and-found?${query}`, label: 'Lost & Found', emoji: '🐾' },
     { href: guide, label: 'New Residents', emoji: '🏡' },
     { href: `/free-help?${query}`, label: 'Free Help', emoji: '🤝' },
+    { href: `/school-kids?${query}`, label: 'School & Kids', emoji: '🎒' },
   ]
 }
 
@@ -58,6 +59,7 @@ export function phoneMoreLinks(name: string) {
     links[1],
     links[3],
     links[4],
+    links[5],
     { href: `/classes?${query}`, label: 'Classes', emoji: '📚' },
     { href: '/for-business', label: 'For Business', emoji: '🏪' },
   ]
