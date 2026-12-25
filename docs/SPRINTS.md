@@ -27,11 +27,21 @@ This section is the current status. Dated entries below are retained history; ol
 | Events / openings freshness | ON REQUEST. The founder decided on December 24 not to restart the Tuesday/Friday schedule; checks are run by hand when the founder asks. The last scheduled period was November 27. A manual check on December 24 rechecked all 14 upcoming events and added 12, so 26 were listed through January 26; one more was added on December 25. Local openings are back with six places. Next due: recheck them by January 24, 2027, or they hide themselves. ARCO stays hidden until its source can be confirmed. [Details](REFRESH_LOG.md) |
 | Resident outcomes / local SEO | City service pages and clearer Google titles LIVE, PR 29 (source 7e9713f); 89 service pages have the three checked providers needed to be offered to Google. No result claimed yet: compare Search Console around January 21, 2027. [Details](marketing/local-service-pages-2026-12-24.md). 72 more everyday-need pages and a live sitemap LIVE, PR 62 (source 89e3e21), and pages for 13 further needs in PR 86 (source d63befa). [Details](marketing/everyday-need-pages-2026-12-24.md). First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals LIVE accepted, source f2c7714; honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
-| Photos / physical-device QA | OPEN; exact location/date/reuse evidence. Mountain House now shows a labeled photo of the nearby Altamont hills instead of the satellite view (PR 89); a real 2026 photo taken in the city is still needed |
+| Photos / physical-device QA | OPEN; exact location/date/reuse evidence. City photos REPLACED at the founder's request on December 25 (PRs 89 and 94): all four cities show a real, credited, reusable photo with an honest caption. Three are from 2014 to 2023, and Mountain House shows the nearby hills. A real 2026 photo taken in each city would still be welcome but blocks nothing |
 
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 25, early morning — city photos, city services and updated policies LIVE
+
+PR 94 (0fbe52d), confirmed by build-info. At the founder's request, Tracy, Lathrop and Manteca have new photos on the homepage and new resident guides: Tracy City Hall plaza at sunset (2014, CC BY-SA 4.0), the San Joaquin River near Mossdale (2017, public domain) and a Manteca farm stand (2023, CC BY 4.0). Manteca had none before. They are older than the earlier 2026-only rule asked for, so each caption shows its year and the credits page gives the source. [Photo source record](research/photo-sources/city-photos-20261225.json).
+
+PR 91 (1020e6c) adds "City services and who to call" to the Mountain House guide: 14 links to city pages and six tap-to-call numbers for urgent problems after hours, each reported read on its live page on December 25. The section says MoHoLocal is not the city. [Sources](research/mountain-house-city-help-2026-12-25.md).
+
+PR 93 (e84a184) brings Privacy and Terms up to date with what the site does, dated December 25, 2026; no lawyer has reviewed them. It also fixes a privacy problem: a new review or community reply from an account with no name showed the first part of its email and now shows "Neighbor". Existing rows were not changed. OPEN follow-ups: remove location metadata from community post photos, which are stored publicly as sent, then update the Privacy text; and check whether any existing review or reply still shows part of an email.
+
+Tests, typecheck and builds reported passing for all three; no database change.
 
 ## December 25, early morning — one event added, hours on 501 listings LIVE
 

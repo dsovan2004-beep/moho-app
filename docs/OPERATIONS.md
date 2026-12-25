@@ -151,7 +151,7 @@ Use the existing authorized URL-prefix property `https://www.moholocal.com/`. Th
 - A website information check does not verify credentials, insurance, workmanship, reviews, prices or availability. Keep that scope visible.
 - Review featured local-opening updates monthly; hide them after their review window if they have not been refreshed. Do not call every business permanently “new.”
 - No outreach or permission requests: the user has prohibited messages. Public social visibility alone is not permission to reuse photographs.
-- Mountain House’s real 2026 street-photo task remains open. At the founder's request, the satellite view was replaced on December 25, 2026 by a reusable photo of the Altamont hills just west of the city ([source record](research/photo-sources/mountain-house-altamont-sunrise-20261225.json)). Keep its caption, which says it shows the hills and not the city, and its credit. Replace it only with an exact-location image that has capture-date and existing reuse-rights evidence, or when the founder asks. Tracy’s accepted licensed photo remains usable with its credits.
+- City photos: at the founder's request, all four cities got new homepage photos on December 25, 2026. Mountain House shows the Altamont hills just west of the city ([source record](research/photo-sources/mountain-house-altamont-sunrise-20261225.json)); Tracy (2014), Lathrop (2017) and Manteca (2023) are older than 2026 ([source record](research/photo-sources/city-photos-20261225.json)). The earlier 2026-only rule does not apply to these. Keep each caption, year and credit. Any replacement must still be a real photo with proven place and reuse rights and an honest date; do not use AI-made city pictures.
 
 ## Engineering and release
 
