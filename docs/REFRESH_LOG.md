@@ -1,5 +1,17 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — manual events and openings check, not a scheduled period
+
+Run by hand at about 4:40 PM Pacific. The founder then chose checks on request instead of restarting the Tuesday/Friday schedule; the last scheduled period recorded is still November 27.
+
+**Events:** all 14 upcoming events were rechecked on organizer pages, with no changes found. 12 were added from library, Grand Theatre and City of Tracy pages, for December 28 to January 22: Mountain House 4, Tracy 3, Manteca 3, Lathrop 2. Approved events went from 119 to 131. All 12 detail pages load with the right Pacific start time and a source link, and the public events page was read back with 26 upcoming. 15 past events stay approved, and the page shows them separately as past. Library branches close December 25; Lathrop also closed December 24.
+
+**Openings:** the "Local places & openings" section has been hidden since December 7, when its monthly review window ended. Official pages for 6 of its 7 places still list the store, but Sprouts, Sam's Club and Cold Stone were read from older saved copies, and ARCO was not rechecked. The section stays hidden and `lib/local-openings.ts` is unchanged.
+
+**Listings:** only public descriptions that mention dates, holidays or openings were read, and none held an expired notice. This was not a full listing recheck.
+
+**Not covered:** Facebook groups, photo sourcing, service gaps, and City of Mountain House events, whose calendar page showed no details. Data only, no app change.
+
 ## December 24 — owner-supplied logo and one approved submission LIVE
 
 The owner-supplied Liquid Solutions Inc logo was reviewed and published; the live page shows it with all six gallery photos. One waiting business submission, Mortgage Seth in Tracy, was approved after its details matched [the business's own site](https://mortgageseth.com/about/) and no duplicate was found; this was a website check, and licence numbers were not checked with a regulator. Two out-of-area submissions remain pending and private. The regional count of 555 was read at batch 19 and was not re-read after this approval. This is not completion of a scheduled freshness period: the last one recorded is November 27.
