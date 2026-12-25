@@ -47,7 +47,8 @@ Out of date in those three files: hosting is a Cloudflare Worker, not Pages; pag
 - Choose "Gallery photos" (up to six) or "Business logo" (one file). Record the permission evidence. Nothing is public until an admin approves it.
 - A newer approved logo retires the earlier one. Withdrawing a logo brings back the category icon.
 - Permission covers that listing only. Never commit owner files, permission emails or contact details to this public repository.
-- Business submissions: compare the details with the business's own site, check for duplicates and confirm it serves one of the four cities. An approval can be unpublished later; the admin page cannot reopen a rejection.
+- Business submissions: compare the details with the business's own site, check for duplicates and confirm it serves one of the four cities. An approval can be unpublished later; the admin page cannot reopen a rejected submission.
+- Listing decisions (approve, reject, restore, unpublish) open a form on the admin page. Each needs a note of at least 10 characters, and an approval also needs an evidence link. A rejected listing, unlike a submission, can be restored.
 
 ## Accounts and launch
 
