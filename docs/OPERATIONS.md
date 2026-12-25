@@ -164,7 +164,7 @@ Continue deeper Mountain House/Tracy verification and extend service/category an
 
 ## Twice-weekly freshness cycle
 
-**Status December 24: do not assume this is running.** It was attached to the Codex chat, Codex is out of usage, and the last scheduled period recorded in the refresh log is November 27. The founder decides whether Claude takes over the schedule. The original setup follows.
+**Status December 24: not running.** The founder chose checks on request instead of a Tuesday/Friday schedule, so do not create one. Run a check by hand when the founder asks, and log it as a manual check. The last scheduled period was November 27. The original setup below is history, but its rules on sources and evidence still apply to manual checks.
 
 FRESH-01 is active as `moholocal-twice-weekly-freshness-refresh`, Tuesdays and Fridays at 9 AM America/Los_Angeles, attached to this chat. Next scheduled run after setup is November 10, 2026. Each run reads current planning, researches current primary sources, checks stale event/opening details and useful service gaps, continues rights-cleared imagery sourcing, and publishes justified changes through existing evidence/release gates. Record the completed period in [REFRESH_LOG.md](REFRESH_LOG.md) to avoid duplicates. Stay quiet on unchanged non-actionable state; report meaningful updates, failures or precise owner-only blockers. No outreach, purchases or new access grants. This explicit instruction supersedes historical no-recurring-job notes.
 
