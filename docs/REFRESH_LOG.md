@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — local openings section restored
+
+Six places were checked on official pages and are public again: Wingstop and Domino's (Mountain House), Sprouts (Tracy), Sam's Club and Cold Stone (Lathrop) and Jersey Mike's (Manteca). This replaces the "stays hidden" note in the manual check below. ARCO (Mountain House) stays hidden because its source could not be opened. An unsupported opening date for Jersey Mike's was removed. Next check due by January 24, 2027, when these six hide themselves unless rechecked. App change in PR 19 (d7ac925).
+
 ## December 24 — admin queue reviewed
 
 Follows the entry on the owner-supplied logo below: the two out-of-area business submissions listed there as pending were later rejected. Ten never-reviewed pending listings were also rejected as spam or out of area. Reasons are saved privately and nothing was deleted. The admin page then showed 1,465 approved, 646 pending and 10 rejected listings across all cities, which is wider than the four-city regional count. No public listing changed.
