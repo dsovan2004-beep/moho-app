@@ -7,11 +7,13 @@ export class ActivityReadError extends Error {
 export function activityFailureSummary(error:unknown) {
   return error instanceof ActivityReadError
     ? {stage:error.stage,status:error.status,code:error.code}
-    : {stage:'transport',status:null,code:null}
+    : {stage:'transport',status:null,code:null,name:error instanceof Error ? error.name : typeof error}
 }
 export function isTransientActivityFailure(error:unknown) {
-  if(error instanceof ActivityReadError)return [0,408,502,503,504].includes(error.status)
+  // 520-524 are Cloudflare's codes for an unreachable or slow database origin.
+  if(error instanceof ActivityReadError)return [0,408,502,503,504,520,521,522,523,524].includes(error.status)
   return error instanceof TypeError && /fetch failed|failed to fetch|networkerror|network request failed/i.test(error.message)
+    || error instanceof Error && error.message==='Network connection lost.' // Workers runtime
 }
 export async function recoverActivityRead<T>(read:()=>Promise<T>,onRetry:(error:unknown)=>void=()=>{}):Promise<T> {
   try {return await read()} catch(error) {

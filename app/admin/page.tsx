@@ -11,6 +11,7 @@ import PetModeration from '@/app/components/PetModeration'
 import PetShareInbox from '@/app/components/PetShareInbox'
 import BusinessRequestInbox from '@/app/components/BusinessRequestInbox'
 import BusinessPhotoInbox from '@/app/components/BusinessPhotoInbox'
+import OpeningsReviewNotice from '@/app/components/OpeningsReviewNotice'
 import { reviewBusiness } from '@/lib/review-business'
 
 
@@ -268,6 +269,7 @@ export default function AdminPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-8">
+        <OpeningsReviewNotice />
 
         <DirectoryInteractionSummary />
         <ResidentOutcomeSummary />

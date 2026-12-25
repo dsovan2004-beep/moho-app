@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { requestPasswordReset } from '@/lib/supabase'
+import { resetErrorMessage } from '@/lib/auth-messages'
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
@@ -16,7 +17,7 @@ export default function ForgotPasswordPage() {
     setError('')
     try {
       const { error } = await requestPasswordReset(email.trim())
-      if (error) setError(error.status === 429 ? 'Too many requests. Please wait a few minutes and try again.' : 'We could not send the email. Please try again.')
+      if (error) setError(resetErrorMessage(error))
       else setSent(true)
     } catch { setError('We could not send the email. Check your connection and try again.') }
     finally { setSending(false) }

@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { signInWithGoogle, signInWithFacebook, signUpWithEmail } from '@/lib/supabase'
+import { signUpErrorMessage } from '@/lib/auth-messages'
 
 // ── Facebook F SVG icon ───────────────────────────────────────────────────────
 function FacebookIcon() {
@@ -100,7 +101,7 @@ export default function RegisterPage() {
     setError(null)
     const { data, error } = await signUpWithEmail(email, password, fullName)
     if (error) {
-      setError(error.message)
+      setError(signUpErrorMessage(error))
       setLoading(false)
     } else if (data.session) {
       router.push(returnTo)
