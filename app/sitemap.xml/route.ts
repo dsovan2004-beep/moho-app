@@ -1,3 +1,4 @@
+import {isItemReport} from '@/lib/lost-items'
 export const runtime='nodejs'
 // Without this the build stores one copy, and listings added later stay out until the next release.
 export const dynamic='force-dynamic'
@@ -38,9 +39,9 @@ export async function GET() {
     }
     // Pet report eligibility is enforced by its public-read RLS policy.
     for(let from=0;;from+=pageSize) {
-      const {data:pets,error:petError}=await db.from('lost_and_found').select('id').in('city',[...RELAUNCH_CITY_NAMES]).order('id').range(from,from+pageSize-1)
+      const {data:pets,error:petError}=await db.from('lost_and_found').select('id,title').in('city',[...RELAUNCH_CITY_NAMES]).order('id').range(from,from+pageSize-1)
       if(petError) throw petError
-      for(const row of pets??[]) if(/^[0-9a-f-]{36}$/i.test(row.id)) entries.push({path:`/lost-and-found/${row.id}`})
+      for(const row of pets??[]) if(!isItemReport(row)&&/^[0-9a-f-]{36}$/i.test(row.id)) entries.push({path:`/lost-and-found/${row.id}`})
       if((pets??[]).length<pageSize) break
     }
     return new Response(sitemapXml(entries),{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300, s-maxage=300'}})

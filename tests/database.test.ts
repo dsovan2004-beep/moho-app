@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
+import { ITEM_PREFIX, itemReport } from '../lib/lost-items'
 
 // This harness only connects to the disposable local cluster on this fixed port.
 const args = ['-h', '127.0.0.1', '-p', '55439', '-d', 'moho_security_test', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1']
@@ -861,4 +862,22 @@ test('local feedback is write-only for visitors, capped, private and never chang
     assert.throws(() => anon(`select public.${call};`), /permission denied/)
     assert.throws(() => sql(`begin; ${as(alice)} select public.${call}; rollback;`), /Administrator required/)
   }
+})
+
+test('an item report uses the pet intake, stays private until reviewed, and takes private messages', () => {
+  const item = itemReport({ kind: 'wallet', label: 'Small brown wallet', where: 'Near Lincoln Park', date: '2026-12-24', details: '' })
+  const payload = JSON.stringify({ ...item, city: 'Tracy', submission_type: 'lost_pet', pet_status: 'found' }).replaceAll("'", "''")
+  const id = '00000000-0000-4000-8000-0000000000a1'
+  const result = sql(`begin; ${as(alice)} select public.create_community_signal('${payload}'::jsonb) is not null; reset role;
+    set local role anon; select count(*) from public.lost_and_found; reset role;
+    insert into public.lost_and_found(id,title,description,city,type,status,contact_name,reporter_id,source,needs_review)
+      select '${id}',title,description,city,'pet',pet_status,'Community Submission',submitted_by,'community',false from public.community_submissions where submitted_by='${alice}';
+    set local role anon; select status from public.lost_and_found where title like '${ITEM_PREFIX}%'; reset role;
+    ${as(bob)} select public.pet_social_action('start_chat','{"pet_id":"${id}","body":"It has a zipper","display_name":"Bob"}'::jsonb) ? 'conversation_id';
+    ${as(alice)} select body from public.pet_messages;
+    select public.pet_activity_action('report_status','{"pet_id":"${id}","status":"reunited","revision":0}'::jsonb)->>'status';
+    ${as(admin)} select count(*) from public.pet_messages; rollback;`).split('\n')
+  assert.deepEqual(result, ['t', '0', 'found', 't', 'It has a zipper', 'reunited', '0'])
+  assert.throws(() => sql(`begin; insert into public.lost_and_found(id,title,description,city,type,status,reporter_id,needs_review) values('${id}','${ITEM_PREFIX}Keys - Car key','Where: Park','Tracy','pet','found','${alice}',false);
+    ${as(bob)} select reporter_id from public.lost_and_found; rollback;`), /permission denied/)
 })

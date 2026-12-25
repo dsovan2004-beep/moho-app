@@ -6,6 +6,7 @@ import { ActivityCard, type ActivityItem } from '@/app/components/ActivityCard'
 
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { outsideCoverage, regionalDirectoryFilter } from '@/lib/directory-scope'
+import { ITEM_STATUS_LABEL, isItemReport, readItem } from '@/lib/lost-items'
 import { mergeActivity } from '@/lib/activity-feed'
 import { isUpcomingEvent } from '@/lib/event-dates'
 import { ACTIVITY_STREAMS, activityStream, activityHref, type ActivityStream } from '@/lib/activity-filters'
@@ -35,7 +36,7 @@ async function fetchActivityFeed(city: string | undefined, stream: ActivityStrea
   const [posts, events, pets, listed, checked] = await Promise.all([
     stream==='all' || stream==='discussions' ? db.from('community_posts').select('id,title,content,city,created_at').in('city',cities).neq('status','flagged').neq('status','removed').not('title','ilike','%facebook%').not('content','ilike','%facebook.com/groups%').order('created_at',{ascending:false}).limit(40) : empty,
     stream==='all' || stream==='events' ? db.from('events').select('id,title,description,city,created_at,start_date,end_date,location').eq('status','approved').in('city',cities).or(`end_date.gte.${now.toISOString()},and(end_date.is.null,start_date.gte.${earliestUnknown})`).order('created_at',{ascending:false}).limit(40) : empty,
-    stream==='all' || stream==='pets' ? db.from('lost_and_found').select('id,title,description,city,created_at').in('city',cities).in('status',['lost','found']).order('created_at',{ascending:false}).limit(40) : empty,
+    stream==='all' || stream==='pets' ? db.from('lost_and_found').select('id,title,description,city,status,created_at').in('city',cities).in('status',['lost','found']).order('created_at',{ascending:false}).limit(40) : empty,
     wantsListings ? businesses : empty, wantsListings ? checks : empty,
   ])
   for (const [index,result] of [posts,events,pets,listed,checked].entries()) {
@@ -46,7 +47,8 @@ async function fetchActivityFeed(city: string | undefined, stream: ActivityStrea
   return mergeActivity([
     ...(posts.data ?? []).map(p=>({id:p.id,type:'community' as const,title:p.title ?? '',description:p.content ?? '',city:p.city ?? '',created_at:p.created_at})),
     ...(events.data ?? []).filter(e=>isUpcomingEvent(e,now)).map(e=>({id:e.id,type:'event' as const,title:e.title ?? '',description:e.description ?? '',city:e.city ?? '',created_at:e.created_at,start_date:e.start_date,end_date:e.end_date,location:e.location})),
-    ...(pets.data ?? []).map(p=>({id:p.id,type:'lost_pet' as const,title:p.title ?? '',description:p.description ?? '',city:p.city ?? '',created_at:p.created_at})),
+    ...(pets.data ?? []).filter(p=>!isItemReport(p)).map(p=>({id:p.id,type:'lost_pet' as const,title:p.title ?? '',description:p.description ?? '',city:p.city ?? '',created_at:p.created_at})),
+    ...(stream==='all' ? pets.data ?? [] : []).filter(isItemReport).map(p=>{const item=readItem(p);return {id:p.id,type:'lost_item' as const,title:`${ITEM_STATUS_LABEL[p.status] ?? 'Reported'}: ${item.name}`,description:item.where,city:p.city ?? '',created_at:p.created_at}}),
     ...additions,...refreshes,
   ])
 }

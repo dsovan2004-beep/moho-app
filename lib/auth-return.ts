@@ -21,6 +21,13 @@ export function safeReturnTo(value: string | null): string {
   if (value && /^\/business\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}#write-review$/i.test(value)) return value
   if (value === '/community' || value === '/profile' || value === '/submit' || value === '/submit-business' || value === '/my-requests' || value === '/my-businesses' || value === '/messages' || value === '/my-pet-reports') return value
   if (value && /^\/my-businesses\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) return value
-  if (value && /^\/(?:claim-listing|community|lost-and-found)\/[0-9a-f-]{36}$/i.test(value)) return value
+  if (value === '/lost-items/post' || (value?.startsWith('/lost-items/post?') && value.length < 200)) {
+    const from = new URL(value, 'https://www.moholocal.com').searchParams
+    const city = RELAUNCH_CITY_NAMES.find(name => name === from.get('city'))
+    const status = ['lost', 'found'].find(name => name === from.get('status'))
+    const params = new URLSearchParams({ ...(city ? { city } : {}), ...(status ? { status } : {}) })
+    return `/lost-items/post${params.size ? `?${params}` : ''}`
+  }
+  if (value && /^\/(?:claim-listing|community|lost-and-found|lost-items)\/[0-9a-f-]{36}$/i.test(value)) return value
   return '/'
 }

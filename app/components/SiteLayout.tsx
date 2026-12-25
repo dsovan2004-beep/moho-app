@@ -546,7 +546,7 @@ function NavContent() {
                         Profile
                       </Link>
                       <Link href="/messages" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">Private messages<MessageBadge/></Link>
-                      <Link href="/my-pet-reports" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">My pet reports</Link>
+                      <Link href="/my-pet-reports" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">My lost &amp; found reports</Link>
                       <Link href="/my-requests" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">My business requests</Link>
                       <Link href="/my-businesses" onClick={() => setProfileOpen(false)} className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50">Manage my businesses</Link>
                       <button
