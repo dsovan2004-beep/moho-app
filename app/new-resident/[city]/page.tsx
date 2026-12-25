@@ -9,6 +9,7 @@ import {
 import { CITY_HELP } from "@/lib/city-help";
 import CityHelpSection from "@/app/components/CityHelpSection";
 import { freeHelpPath } from "@/lib/free-help";
+import { schoolKidsPath } from "@/lib/school-kids";
 import MoveInChecklist from "@/app/components/MoveInChecklist";
 import ResidentCityVisual from "@/app/components/ResidentCityVisual";
 export const runtime = "nodejs";
@@ -147,6 +148,7 @@ export default async function ResidentGuide({ params }: Props) {
             { label: "Events", href: links.events },
             { label: "Cultural classes", href: links.classes },
             { label: "Community", href: links.community },
+            { label: "School & kids", href: schoolKidsPath(city.name) },
             { label: "Free food & clothes", href: freeHelpPath(city.name) },
             { label: "Lost & found pets", href: links.pets },
           ].map((item) => (
