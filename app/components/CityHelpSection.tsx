@@ -16,10 +16,7 @@ export default function CityHelpSection({
       aria-labelledby="city-help-heading"
       className="mt-7 scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 sm:p-8"
     >
-      <h2
-        id="city-help-heading"
-        className="text-2xl font-bold text-[#18324f]"
-      >
+      <h2 id="city-help-heading" className="text-2xl font-bold text-[#18324f]">
         City services and who to call
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
@@ -60,14 +57,15 @@ export default function CityHelpSection({
       </div>
       <div className="mt-7 rounded-2xl bg-[#f6f3eb] p-5">
         <h3 className="text-lg font-bold text-slate-900">
-          Something urgent after hours?
+          {help.phones.title}
         </h3>
         <p className="mt-2 text-slate-800">
-          If anyone is in danger,{" "}
+          If someone is in danger, you smell gas or a power line is down, get to
+          safety and{" "}
           <a href="tel:911" className="font-bold underline">
             call 911
-          </a>
-          .
+          </a>{" "}
+          first.
         </p>
         <p className="mt-1 text-sm leading-relaxed text-slate-700">
           {help.phones.note}
@@ -95,7 +93,7 @@ export default function CityHelpSection({
           rel="noopener noreferrer"
           className="mt-2 inline-flex min-h-11 items-center text-sm underline"
         >
-          City’s emergency contact list ↗
+          {help.phones.sourceLabel} ↗
         </a>
       </div>
     </section>
