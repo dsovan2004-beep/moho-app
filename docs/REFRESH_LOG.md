@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 25, just after midnight — 16 more businesses added, 709 in total
+
+16 new listings bring the total to 709. All 709 pages were reported opening with the right name and link, and the right phone for the 668 that publish one. Contact details were corrected on three other listings from their operators' own pages; record IDs were kept. Listings with hours went from 418 to 437. Now 2,077 public records across all cities, 1,238 in the four-city directory and 1,152 dated checks. The review count and images are unchanged. Data only. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 24 evening — 60 more businesses added, 693 in total
 
 Executed December 25 UTC. 60 new listings bring the total to 693: lawyers, funeral homes, clinics, eye care, counseling, driving schools, smog checks, home improvement and shops. All 693 pages were reported opening with the right name and link, and the right phone for the 651 that publish one. Big O Tires Manteca and Intero in Tracy, listed before, got links to their own branch pages and first dated checks. 41 listings gained service labels. Listings with hours went from 388 to 418. Now 2,061 public records across all cities, 1,222 in the four-city directory and 1,136 dated checks. The review count and images are unchanged. Data only. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
