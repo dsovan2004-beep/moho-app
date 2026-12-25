@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 evening — archive step and batches 22 to 25 accepted
+
+Executed December 25 UTC. 616 already hidden records archived with the founder's approval: 558 with no supporting source, 52 duplicates and 6 closed businesses. Identifiers and history are kept, and 26 hidden records that could be real stay pending. 64 public listings corrected from operator pages; 2 hidden, one unsupported and one duplicate. Now 1,397 public records across all cities, 558 in the four-city directory, 529 recovery-queue rows and 410 dated listing checks; the review count is unchanged at 4. Guarded local-PG negative/positive tests, database read-back and production detail checks passed. Data only, no app/schema/deployment changes. About 130 public listings still have no recorded source. [Sources, scope and limits](research/batch-listing-recovery-2026-12-25-batches22-25.md). This is not completion of a scheduled freshness period.
+
 ## December 24 — recovery batch 21 accepted
 
 4 held listings corrected and restored from operator pages; nothing hidden or deleted. Cumulative 74 restores / 85 canonical corrections; 560 listings in the public directory, 529 in the recovery queue, 346 dated listing checks. 642 hidden listings are pending: the 529 held plus 113 hidden earlier. The rise from 555 is these four plus the submission approved earlier the same day. Guarded local-PG negative/positive tests, database read-back and production detail/Newest/Activity checks passed; the review count is unchanged at 4. Data only, no app/schema/deployment changes. A reversible step to move 616 unsupported rows out of the pending queue is prepared but not run. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch21.md). This is recovery work, not completion of a scheduled freshness period.
