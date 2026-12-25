@@ -16,6 +16,8 @@ import { serviceAndCity, understandRequest, wholeNeed, type LocalRequest } from 
 import BusinessCard from '@/app/components/BusinessCard'
 import DirectoryServices from '@/app/components/DirectoryServices'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
+import FacebookShare from '@/app/components/FacebookShare'
+import { directoryShareUrl } from '@/lib/share-links'
 import ShortlistShare from '@/app/components/ShortlistShare'
 import DirectoryEmptyState from '@/app/components/DirectoryEmptyState'
 import OrderNote from '@/app/components/OrderNote'
@@ -335,7 +337,10 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <div className="mb-2 sm:mb-6">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 break-words">{service ? `${service.label}${city === 'All Cities' ? ' across our four cities' : ` in ${city}`}` : 'Find your local help'}</h1>
+        <div className="flex items-start justify-between gap-3">
+        <h1 className="min-w-0 pt-1.5 sm:pt-0 text-[1.375rem] leading-8 tracking-tight sm:tracking-normal sm:text-3xl font-extrabold text-gray-900 break-words">{service ? `${service.label}${city === 'All Cities' ? ' across our four cities' : ` in ${city}`}` : 'Find your local help'}</h1>
+        <FacebookShare url={directoryShareUrl(city, service?.key)} what={`${service ? service.label : 'local directory'} for ${city === 'All Cities' ? 'our four cities' : city}`} label="Share" tone="outline" className="shrink-0" />
+        </div>
         <p className="hidden sm:block text-base text-gray-500 mt-1">Find services across our four cities. Confirm your exact job and service address directly.</p>
       </div>
 

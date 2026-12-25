@@ -1,3 +1,4 @@
+import { shareImage } from './share-image'
 import type {Metadata} from 'next'
 import {RELAUNCH_CITY_NAMES} from './cities'
 import {serviceForCategory} from './services'
@@ -24,5 +25,5 @@ export function directoryMetadata(params:DirectorySearch):Metadata {
   // A city's service or category has its own page; filtered directory views point to it.
   const ownPage=!validCity ? null : service ? servicePagePath(city,service.key) : categoryPagePath(city,category)
   const canonical=`https://www.moholocal.com${ownPage??`/directory${canonicalParams.size?'?'+canonicalParams:''}`}`
-  return {title,description,...(valid&&!searching?{alternates:{canonical}}:{}),...(!valid||searching?{robots:{index:false,follow:true}}:{}),openGraph:{title,description,type:'website',siteName:'MoHoLocal'}}
+  return {title,description,...(valid&&!searching?{alternates:{canonical}}:{}),...(!valid||searching?{robots:{index:false,follow:true}}:{}),openGraph:{title,description,url:`https://www.moholocal.com/directory${canonicalParams.size?'?'+canonicalParams:''}`,type:'website',siteName:'MoHoLocal',images:[shareImage(city)]}}
 }

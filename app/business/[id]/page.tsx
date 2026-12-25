@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { listingHours } from '@/lib/listing-hours'
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
 import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
@@ -51,7 +52,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       type: 'website',
       url: `https://www.moholocal.com/business/${id}`,
-      ...(biz.image_url && { images: [{ url: biz.image_url }] }),
+      siteName: 'MoHoLocal',
+      // Not image_url: older rows hold unverified pictures, and a city photo could pass for the business.
+      images: [shareImage()],
     },
     twitter: {
       card: 'summary_large_image',

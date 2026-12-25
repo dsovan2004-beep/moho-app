@@ -1,3 +1,4 @@
+import { shareImage } from './share-image'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { CITIES, RELAUNCH_CITY_NAMES, type CityConfig } from './cities'
 import { SERVICE_CHOICES } from './services'
@@ -171,7 +172,7 @@ export function servicePageMetadata(city: CityConfig, service: ServiceChoice, co
     title, description,
     alternates: { canonical: url },
     ...(count !== null && !many ? { robots: { index: false, follow: true } } : {}),
-    openGraph: { title, description, url, type: 'website' as const, siteName: 'MoHoLocal', locale: 'en_US' },
+    openGraph: { title, description, url, type: 'website' as const, siteName: 'MoHoLocal', locale: 'en_US', images: [shareImage(city.name)] },
   }
 }
 

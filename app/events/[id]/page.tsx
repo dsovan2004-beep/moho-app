@@ -2,6 +2,7 @@ export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
+import FacebookShare from '@/app/components/FacebookShare'
 import {cache} from 'react'
 import {eventDetailMetadata} from '@/lib/event-metadata'
 import { buildEventJsonLd } from '@/lib/event-json-ld'
@@ -135,6 +136,8 @@ export default async function EventDetailPage({ params }: PageProps) {
       </div>
 
       {upcoming && <div className="mb-5 flex flex-wrap gap-3 items-center"><a href={`/events/${event.id}/calendar`} className="inline-flex min-h-11 items-center rounded-xl bg-[#1e3a5f] text-white font-semibold px-5 py-3">Add to calendar ↓</a><span className="text-xs text-slate-500">Download an .ics file. Check the organizer for later changes.</span></div>}
+
+      <FacebookShare url={`https://www.moholocal.com/events/${event.id}`} what={event.title} tone="outline" className="mb-5" />
 
       {/* Description */}
       {event.description && (

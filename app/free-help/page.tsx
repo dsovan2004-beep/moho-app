@@ -1,3 +1,5 @@
+import { shareImage } from '@/lib/share-image'
+import FacebookShare from '@/app/components/FacebookShare'
 import Link from 'next/link'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { OPERATOR_CONTACT } from '@/lib/site-policy'
@@ -8,11 +10,21 @@ export const runtime = 'nodejs'
 const title = 'Free Food, Clothes & School Help in Tracy, Manteca, Lathrop & Mountain House | MoHoLocal'
 const description = 'Where to get free groceries, meals, clothes and school help near Mountain House, Tracy, Lathrop and Manteca: who can go, when, and what to bring.'
 const url = 'https://www.moholocal.com/free-help'
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: 'MoHoLocal' },
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ city?: string | string[] }> }) {
+  const city = freeHelpCity((await searchParams).city)
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    // A shared city view keeps its city; search engines still get the one main page.
+    openGraph: {
+      title: city ? `Free Food, Clothes & School Help near ${city} | MoHoLocal` : title,
+      description: city ? `Where to get free groceries, meals, clothes and school help in or close to ${city}: who can go, when, and what to bring.` : description,
+      url: `https://www.moholocal.com${freeHelpPath(city ?? undefined)}`,
+      siteName: 'MoHoLocal',
+      images: [shareImage(city)],
+    },
+  }
 }
 
 const linkClass = 'inline-flex min-h-11 items-center font-semibold text-emerald-800 underline underline-offset-4'
@@ -55,6 +67,7 @@ export default async function FreeHelpPage({ searchParams }: { searchParams: Pro
       <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">Free food, clothes and school help{city ? ` in or close to ${city}` : ''}. See who can go, when, and what to bring.</p>
       <nav aria-label="Choose a city" className="mt-5 flex flex-wrap gap-2">{[null, ...RELAUNCH_CITY_NAMES].map(name => <Link key={name ?? 'all'} href={freeHelpPath(name ?? undefined)} aria-current={city === name ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold ${city === name ? 'border-[#18324f] bg-[#18324f] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{name ?? 'All four cities'}</Link>)}</nav>
       <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-x-5">{groups.map(group => <a key={group.key} href={`#${group.key}`} className={linkClass}>{group.title}</a>)}</nav>
+      <FacebookShare url={`https://www.moholocal.com${freeHelpPath(city ?? undefined)}`} what={city ? `free help near ${city}` : 'free help'} tone="outline" className="mt-3" />
     </header>
 
     {notices.map(notice => <p key={notice.text} className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950">{notice.text} <a href={notice.source} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Food bank notice ↗</a></p>)}
