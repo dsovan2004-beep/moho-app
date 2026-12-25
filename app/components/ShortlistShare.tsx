@@ -11,8 +11,8 @@ export default function ShortlistShare({city,service}: {city:string;service?:str
   const [canShare,setCanShare]=useState(false)
   useEffect(()=>{setCanShare(typeof navigator.share === 'function')},[])
   if(!share)return null
-  return <details className="mb-5 rounded-2xl border border-slate-200 bg-white p-4">
-    <summary className="min-h-11 cursor-pointer font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service ? 'Share this service shortlist' : 'Share this city directory'}</summary>
+  return <details className="mb-5 rounded-2xl border border-slate-200 bg-white px-4 py-1 open:pb-4">
+    <summary className="min-h-11 py-2.5 cursor-pointer font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service ? 'Share this service shortlist' : 'Share this city directory'}</summary>
     <h2 className="mt-3 text-lg font-bold text-[#19352d]">{share.title}</h2>
     <p className="mt-2 text-sm text-slate-600">This link opens current listings. Search text, sort order and account details are left out. Nothing is posted automatically.</p>
     <label htmlFor="shortlist-share-url" className="mt-4 block text-sm font-semibold">Share link</label>
