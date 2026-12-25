@@ -1,6 +1,59 @@
 # MoHoLocal — Operations Guide
 
-**Recovery coordination:** independent review completed. Follow current ownership in `.private-refresh/CLAUDE-CODEX-HANDOFF.md`; Codex owns production writes, Claude performs read-only source research. Founder authorized individual correction/restoration December24. Private review details stay outside Git.
+**Last updated:** December 24, 2026. The sections from here to "November 19" are current and win over anything later in this file. Later sections are dated guidance: their rules still apply unless a newer one replaces them.
+
+## Who does what — December 24
+
+Codex is out of usage, and the founder asked Claude to lead the project. Older lines that name Codex as owner or production writer describe the past. The responsibilities table below still applies; the work is split by thread:
+
+| Thread | Owns |
+|---|---|
+| Site and launch | App code, launch checks, search, Activity reliability, releases |
+| Listing data | Listing research and corrections, and every production database write |
+| Owners and submissions | Owner photos and logos, the admin submission queue |
+| Project docs | This guide, backlog, roadmap, sprints, refresh log, playbook |
+
+Only one thread writes production data at a time. Read live state again before every change, because earlier counts go stale.
+
+## What Claude may do without asking
+
+- Merge and release tested, reversible fixes to the MoHoLocal site, and docs-only changes.
+- Research listings from public sources and record results.
+
+The founder still decides on: spending, permanent deletion, outreach or email to anyone, new accounts, credentials, and anything that weakens security. Facebook drafts stay unpublished. Applied migrations and executed recovery batches are never rerun.
+
+## Which document to trust
+
+| Document | Use |
+|---|---|
+| [OPERATIONS.md](OPERATIONS.md) | How the project runs today |
+| [BACKLOG.md](BACKLOG.md), [ROADMAP.md](ROADMAP.md), [SPRINTS.md](SPRINTS.md) | Current queue at the top, history below |
+| [REFRESH_LOG.md](REFRESH_LOG.md) | What changed in the directory, by date |
+| [PLAYBOOK.md](../PLAYBOOK.md) | Short daily routine at the top, March 2026 archive below |
+| `CLAUDE.md`, `BIBLE.md`, [PRODUCT_BIBLE.md](PRODUCT_BIBLE.md) | March 2026. Only the founder edits these. Where they conflict with this guide, this guide wins |
+
+Out of date in those three files: hosting is a Cloudflare Worker, not Pages; pages use `runtime = 'nodejs'`, not `edge`; the public scope is four cities, without Brentwood or South Bay; Google ratings, reviews and photos are not imported; bulk seeding is not allowed; the Mac push scripts are not used.
+
+## Release steps
+
+1. Branch from current `main`. Run `npm test`, `npm run typecheck` and `npm run cf:build` for app changes. The database tests need PostgreSQL 16 on 127.0.0.1:55439; without it they fail for that reason alone.
+2. If there is a migration, test it on a disposable database, get the founder's OK, have the listing data thread apply it to production once, then merge.
+3. Merge to `main`. Cloudflare builds and deploys `moho-web` by itself. Docs-only changes do not trigger a build.
+4. Check that https://www.moholocal.com/build-info.json shows the merged commit, then check the changed pages. Add `measurement=test` to listing pages you open.
+
+## Photos, logos and submissions
+
+- Owners use `/my-businesses` after an approved claim. Admins use the photo panel on `/admin` when a business emailed its files and permission.
+- Choose "Gallery photos" (up to six) or "Business logo" (one file). Record the permission evidence. Nothing is public until an admin approves it.
+- A newer approved logo retires the earlier one. Withdrawing a logo brings back the category icon.
+- Permission covers that listing only. Never commit owner files, permission emails or contact details to this public repository.
+- Business submissions: compare the details with the business's own site, check for duplicates and confirm it serves one of the four cities. An approval can be unpublished later; the admin page cannot reopen a rejection.
+
+## Accounts and launch
+
+The site is ready for browsing. Password reset is live at `/forgot-password` and `/reset-password`. Sign-up emails arrive and get confirmed. Not yet proven with a real person: a reset email end to end, a fresh Facebook sign-in, and a claim or photo from a real owner. Do not describe these as tested until someone completes them.
+
+Known limit: account emails use Supabase's default sender, which allows very few an hour for the whole site. Set up a proper sender before announcing the site widely. That changes credentials, so it needs the founder.
 
 ## November 19 — priority reset and continuous improvement
 
@@ -41,7 +94,7 @@ Founder direction, November 6: MoHoLocal is a living directory for locals. Maint
 
 ## Execution mandate — November 9
 
-This chat is the MoHoLocal implementation owner for Mountain House, Tracy, Lathrop and Manteca. The roles below remain active as one accountable team, not separate chats. Keep the Next.js/Cloudflare/Supabase stack. Lead product decisions and finish reviewable increments autonomously.
+Claude is the MoHoLocal implementation owner (since December 24; previously the Codex chat) for Mountain House, Tracy, Lathrop and Manteca. The roles below remain active as one accountable team; see "Who does what" above for the threads. Keep the Next.js/Cloudflare/Supabase stack. Lead product decisions and finish reviewable increments autonomously.
 
 Prioritize a concrete resident directory outcome over repeated status passes or automatic feature additions. Verified provider/service coverage, current events/openings, stale-information corrections and directory-wide find/contact usability are first-class deliverables. Choose the highest-impact evidenced gap, finish a useful batch or blocking fix, verify the affected public surfaces, and update plans once. Application builds are needed only for application changes, not editorial data updates or operating documentation. Do not turn unchanged Search Console processing, a healthy deployment or unchanged photo gaps or pet QA items into repeated work. Check those at meaningful intervals or when new evidence requires it.
 
@@ -111,6 +164,8 @@ Continue deeper Mountain House/Tracy verification and extend service/category an
 
 ## Twice-weekly freshness cycle
 
+**Status December 24: do not assume this is running.** It was attached to the Codex chat, Codex is out of usage, and the last scheduled period recorded in the refresh log is November 27. The founder decides whether Claude takes over the schedule. The original setup follows.
+
 FRESH-01 is active as `moholocal-twice-weekly-freshness-refresh`, Tuesdays and Fridays at 9 AM America/Los_Angeles, attached to this chat. Next scheduled run after setup is November 10, 2026. Each run reads current planning, researches current primary sources, checks stale event/opening details and useful service gaps, continues rights-cleared imagery sourcing, and publishes justified changes through existing evidence/release gates. Record the completed period in [REFRESH_LOG.md](REFRESH_LOG.md) to avoid duplicates. Stay quiet on unchanged non-actionable state; report meaningful updates, failures or precise owner-only blockers. No outreach, purchases or new access grants. This explicit instruction supersedes historical no-recurring-job notes.
 
 ## Facebook resident-needs research — November6 scope addition
@@ -158,7 +213,7 @@ Known limit: the web Worker holds only the public key, so anonymous callers can 
 
 Use minimal private Worker events only as best-effort interactions, not unique residents, inquiries, bookings or revenue. Validated Cloudflare query: `kind = "directory_interaction" AND test = false`; event/version/businessId/city are root fields. Test=true positive control returned4 and test=false excluded all4 on December23. Recheck controls if logging format changes. All QA detail URLs must include measurement=test; founder signed-in sessions skip. DNT/GPC honored. Logs have bounded retention up to7days and possible ingestion/sampling gaps; no historical backfill or persistent dashboard claim. Keep actual voluntary outcomes and attributable inquiries separately evidenced; no fabricated conversions. [Implementation and acceptance](research/directory-measurement-2026-12-23.md).
 
-During existing twice-weekly refreshes, review the available non-test interaction window and optional resident outcome totals separately; record the exact time window, ingestion/quota limits and any actual counts in the private measurement ledger. Never turn an empty or unvalidated query into a zero-resident conclusion. Persistent aggregate reporting remains queued; this does not create a new automation or outreach permission.
+During existing twice-weekly refreshes, review the available non-test interaction window and optional resident outcome totals separately; record the exact time window, ingestion/quota limits and any actual counts in the private measurement ledger. Never turn an empty or unvalidated query into a zero-resident conclusion. Persistent daily totals have been live since December 23 (see above); this does not create a new automation or outreach permission.
 
 ## Individual listing recovery — December24
 

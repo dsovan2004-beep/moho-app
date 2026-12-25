@@ -1,4 +1,8 @@
 # MoHo Local — Bulk Business Import: Data Sources & Workflow
+
+> **March 2026 document, kept as history.** Some of it is out of date. Today the site is one Next.js app on a Cloudflare Worker (`moho-web`, built with OpenNext), pages use the `nodejs` runtime, and the public scope is Mountain House, Tracy, Lathrop and Manteca. Follow [OPERATIONS.md](OPERATIONS.md).
+>
+> **Do not run these imports.** Bulk seeding is not authorized. Listings are added or corrected one at a time from the business's own sources.
 **Last updated:** March 2026
 **Goal:** Expand directory from ~800 → 5,000–10,000 listings using open public data
 
