@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 evening — 7 more businesses added, 633 in total; one practice restored
+
+Executed December 25 UTC. 7 new listings bring the total to 633. Splash Dental & Orthodontics in Mountain House, already on record but hidden, is public again after its own page showed the same name, phone and address; it is not counted as an addition. Opening hours batch 11 brings listings with hours from 343 to 388, and a fifth description batch is live. Now 2,001 public records across all cities, 1,162 in the four-city directory and 1,074 dated checks. The review count and images are unchanged. Recheck the Hattrick Sports Club link: its server returns an error code although the pages display. Data only. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 24 evening — 28 more businesses added, 626 in total; one dentist renamed
 
 Executed December 25 UTC. 28 new listings: 15 restaurants, 6 real estate, 5 pet sitters, a cookie baker and a kids' technology program. All 28 pages were reported checked live. The Mountain House dentist formerly called Plume Dental now shows as Blue Petal Dental on the same record, because its own page says so. Now 1,993 public records across all cities, 1,154 in the four-city directory and 1,066 dated checks. 343 listings show hours. No other listing changed. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). Data only. This is not completion of a scheduled freshness period.
