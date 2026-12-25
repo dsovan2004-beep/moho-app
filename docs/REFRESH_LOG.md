@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 evening — 60 more businesses added, 693 in total
+
+Executed December 25 UTC. 60 new listings bring the total to 693: lawyers, funeral homes, clinics, eye care, counseling, driving schools, smog checks, home improvement and shops. All 693 pages were reported opening with the right name and link, and the right phone for the 651 that publish one. Big O Tires Manteca and Intero in Tracy, listed before, got links to their own branch pages and first dated checks. 41 listings gained service labels. Listings with hours went from 388 to 418. Now 2,061 public records across all cities, 1,222 in the four-city directory and 1,136 dated checks. The review count and images are unchanged. Data only. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 24 evening — 7 more businesses added, 633 in total; one practice restored
 
 Executed December 25 UTC. 7 new listings bring the total to 633. Splash Dental & Orthodontics in Mountain House, already on record but hidden, is public again after its own page showed the same name, phone and address; it is not counted as an addition. Opening hours batch 11 brings listings with hours from 343 to 388, and a fifth description batch is live. Now 2,001 public records across all cities, 1,162 in the four-city directory and 1,074 dated checks. The review count and images are unchanged. Recheck the Hattrick Sports Club link: its server returns an error code although the pages display. Data only. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
