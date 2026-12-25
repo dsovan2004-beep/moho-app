@@ -55,6 +55,10 @@ Out of date in those three files: hosting is a Cloudflare Worker, not Pages; pag
 
 Places live in `lib/local-openings.ts`. Each one hides 31 days after its own `checkedAt` date, and Administration lists it a week before. Change that date only after a real recheck of the source. The six public places were checked December 24, so they are due by January 24, 2027.
 
+## City service pages
+
+Pages such as `/tracy/plumbing` list approved providers whose dated check names both the city and the service. They are readable with any number, but offered to Google only with three or more. Lists are A-Z, not rankings. When a listing is hidden as a duplicate, `lib/moved-listings.ts` can redirect it to the public one, but only after the listing data thread confirms the match.
+
 ## Accounts and launch
 
 The site is ready for browsing. Password reset is live at `/forgot-password` and `/reset-password`. Sign-up emails arrive and get confirmed. Not yet proven with a real person: a reset email end to end, a fresh Facebook sign-in, and a claim or photo from a real owner. Do not describe these as tested until someone completes them.
