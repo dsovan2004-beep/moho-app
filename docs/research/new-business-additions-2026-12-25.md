@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Four hundred forty-seven businesses that were missing from the directory were added in fourteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Four hundred eighty-eight businesses that were missing from the directory were added in fifteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,832 public records** across all cities, **993 listings** in the four-city directory and **873 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,873 public records** across all cities, **1,034 listings** in the four-city directory and **914 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -457,6 +457,47 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Freedom Smog | Manteca | [Operator page](https://www.smogcheckmantecaca.com/) |
 | Gould Tax & Business Service | Manteca | [Operator page](https://www.gouldtax.com/) |
 | El Dorado Tax and Accounting | Manteca | [Operator page](https://www.eldoradotax.com/) |
+| Remedios Corpuz - Farmers Insurance | Lathrop | [Operator page](https://agents.farmers.com/ca/lathrop/remedios-corpuz) |
+| Ramandeep Kaur - Farmers Insurance | Lathrop | [Operator page](https://agents.farmers.com/ca/lathrop/ramandeep-kaur) |
+| Navneet Kaur - Farmers Insurance | Lathrop | [Operator page](https://agents.farmers.com/ca/lathrop/navneet-kaur) |
+| Anamarie Emery - Farmers Insurance | Tracy | [Operator page](https://agents.farmers.com/ca/tracy/anamarie-emery) |
+| Sherry Neyman - Farmers Insurance | Tracy | [Operator page](https://agents.farmers.com/ca/tracy/sherry-neyman) |
+| Soni Walia - Farmers Insurance | Tracy | [Operator page](https://agents.farmers.com/ca/tracy/soni-walia) |
+| Brenda Osorio - Farmers Insurance | Tracy | [Operator page](https://agents.farmers.com/ca/tracy/brenda-osorio) |
+| Akmal Qadir - Farmers Insurance | Tracy | [Operator page](https://agents.farmers.com/ca/tracy/akmal-qadir) |
+| Sheila Freiberg - Farmers Insurance | Manteca | [Operator page](https://agents.farmers.com/ca/manteca/sheila-freiberg) |
+| Kulwinder Kahlon - Farmers Insurance | Manteca | [Operator page](https://agents.farmers.com/ca/manteca/kulwinder-kahlon) |
+| Jenifer Smith - State Farm | Lathrop | [Operator page](https://www.statefarm.com/agent/us/ca/lathrop/jenifer-smith-l62ss44t000) |
+| Katie Brazil - State Farm | Tracy | [Operator page](https://www.statefarm.com/agent/us/ca/tracy/katie-brazil-r5fzh3bp000) |
+| Renee Davidson - State Farm | Tracy | [Operator page](https://www.statefarm.com/agent/us/ca/tracy/renee-davidson-sl3dr30n000) |
+| Omar Ziad - State Farm | Tracy | [Operator page](https://www.statefarm.com/agent/us/ca/tracy/omar-ziad-husein-d3vtk76qgal) |
+| Damon Millar - State Farm | Tracy | [Operator page](https://www.statefarm.com/agent/us/ca/tracy/damon-millar-000gf9rwpak) |
+| Steven Sanchez - State Farm | Tracy | [Operator page](https://www.statefarm.com/agent/us/ca/tracy/steven-sanchez-hncq765rqal) |
+| Lucy Moreno - State Farm | Manteca | [Operator page](https://www.statefarm.com/agent/us/ca/manteca/lucy-moreno-vnr489ycbal) |
+| Jacob Naven - State Farm | Manteca | [Operator page](https://www.statefarm.com/agent/us/ca/manteca/jacob-naven-n14103f7000) |
+| Marisol Sarabia - State Farm | Manteca | [Operator page](https://www.statefarm.com/agent/us/ca/manteca/marisol-sarabia-c2pt99ycqal) |
+| Osagie Matthew - Allstate Insurance | Tracy | [Operator page](https://agents.allstate.com/osagie-matthew-tracy-ca.html) |
+| CarePath NEMT | Serves Tracy, Manteca, Lathrop | [Operator page](https://carepathnemt.com/) |
+| Alems Care Transport | Manteca | [Operator page](https://www.alemstransport.com/) |
+| Trusted Medical Transportation | Serves Tracy | [Operator page](https://trustedmedicaltransportation.com/ca/tracy/) |
+| Heart of Gold Medical Transportation | Serves Tracy, Manteca | [Operator page](https://heartofgoldmedtransport.com/areas/san-joaquin/) |
+| Stockton Mobile Mechanic | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.stocktonmobilemechanic.com/our-services/) |
+| JDI Auto Detailing | Serves Mountain House | [Operator page](https://jdidetailing.com/mobile-detailing-mountain-house) |
+| Central Valley K9 | Serves Lathrop | [Operator page](https://www.centralvalley-k9.com/dog-boarding/lathrop-ca) |
+| California Rehabilitation and Sports Therapy - Manteca | Manteca | [Operator page](https://calirehab.com/location/physical-therapy-clinic-manteca-ca/) |
+| California Rehabilitation and Sports Therapy - Tracy | Tracy | [Operator page](https://calirehab.com/location/physical-therapy-clinic-tracy-ca/) |
+| BioSport Physical Therapy - Manteca | Manteca | [Operator page](https://biosportphysicaltherapy.com/location/biosport-physical-therapy-in-manteca-ca/) |
+| VisualEyes Optometry | Manteca | [Operator page](https://www.visualeyesmanteca.com/) |
+| Birch Pain & Spine | Tracy | [Operator page](https://birchpainandspinegroup.com/) |
+| FadeCo. Barber Shop | Lathrop | [Operator page](https://booksy.com/en-us/1554526_fadeco_barber-shop_103598_lathrop) |
+| Fadezbyj | Lathrop | [Operator page](https://booksy.com/en-us/1088038_fadezbyj_barber-shop_103598_lathrop) |
+| K Amour Lash & Hair | Lathrop | [Operator page](https://kamourlash.glossgenius.com/about) |
+| Hair By Mila | Mountain House | [Operator page](https://hairbymilasampa.glossgenius.com/about) |
+| Beautify Me By De | Mountain House | [Operator page](https://www.vagaro.com/us02/beautifymebyde) |
+| Art Classes for Kids by Rajni Sehgal | Mountain House | [Operator page](https://rajnisartclasses.wixsite.com/4kids) |
+| Macha Swag Dance - Mountain House | Mountain House | [Operator page](https://machaswagdance.com/mountain-house/) |
+| Nrityabhakti Dance Academy | Mountain House | [Operator page](https://www.nrityabhakti.com/) |
+| Riar Academy of Performing Arts | Mountain House | [Operator page](https://riaracademy.com/) |
 
 ## Accuracy and scope decisions
 
@@ -469,7 +510,7 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 447 detail pages, fetched without credentials, return the expected name, phone and operator link. Twenty listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental and Twisted Revolution Photo Booths. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 488 detail pages, fetched without credentials, return the expected name, phone and operator link. Twenty-seven listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal and Nrityabhakti Dance Academy. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -477,7 +518,7 @@ Sixteen listings that were already public but had no recorded source were checke
 
 ## Service page tags
 
-City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. After TWO MEN AND A TRUCK and Southbay Moving were given the moving labor tag from their own labor-only pages, moving labor and daycare in Lathrop also reach three.
+City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. After TWO MEN AND A TRUCK and Southbay Moving were given the moving labor tag from their own labor-only pages, moving labor and daycare in Lathrop also reach three. Reliable Mobile Auto Care now records all four cities its home page names, instead of Tracy only, which with Stockton Mobile Mechanic brings mobile mechanics to three in Tracy and Lathrop.
 
 ## Twelve closed-looking listings hidden
 
