@@ -2,6 +2,7 @@ import type {Metadata} from 'next'
 import {RELAUNCH_CITY_NAMES} from './cities'
 import {serviceForCategory} from './services'
 import {servicePagePath} from './service-pages'
+import {categoryPagePath} from './category-pages'
 export type DirectorySearch = Record<string,string|string[]|undefined>
 const categories=['All','Restaurants','Health & Wellness','Home Services','Pet Services','Beauty & Spa','Automotive','Education','Real Estate','Retail']
 export function directoryMetadata(params:DirectorySearch):Metadata {
@@ -20,8 +21,8 @@ export function directoryMetadata(params:DirectorySearch):Metadata {
   if(city!=='All Cities'&&validCity) canonicalParams.set('city',city)
   if(category!=='All'&&categories.includes(category)) canonicalParams.set('category',category)
   if(service) canonicalParams.set('service',service.key)
-  // A city service has its own page; filtered directory views point to it.
-  const servicePath=service&&validCity ? servicePagePath(city,service.key) : null
-  const canonical=`https://www.moholocal.com${servicePath??`/directory${canonicalParams.size?'?'+canonicalParams:''}`}`
+  // A city's service or category has its own page; filtered directory views point to it.
+  const ownPage=!validCity ? null : service ? servicePagePath(city,service.key) : categoryPagePath(city,category)
+  const canonical=`https://www.moholocal.com${ownPage??`/directory${canonicalParams.size?'?'+canonicalParams:''}`}`
   return {title,description,...(valid&&!searching?{alternates:{canonical}}:{}),...(!valid||searching?{robots:{index:false,follow:true}}:{}),openGraph:{title,description,type:'website',siteName:'MoHoLocal'}}
 }

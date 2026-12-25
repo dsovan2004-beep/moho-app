@@ -153,8 +153,8 @@ export default async function EventsPage({ searchParams }: PageProps) {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
       <div className="mb-3 sm:mb-6">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{seasonal ? 'Seasonal celebrations 2026' : 'Community Events'}</h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-1">Gatherings, celebrations and things to do close to home. Times shown in Pacific Time.</p>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{seasonal ? 'Seasonal celebrations 2026' : 'Community Events'}{city !== 'All Cities' && ` in ${city}`}</h1>
+        <p className="text-sm sm:text-base text-slate-600 mt-1">Gatherings, classes and things to do {city === 'All Cities' ? 'close to home' : `in ${city}`}. Times shown in Pacific Time.</p>
       </div>
 
       <nav aria-label="Event views" className={`${CHIP_ROW} mb-2 sm:mb-4`}><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${!seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}`} aria-current={!seasonal ? 'page' : undefined}>All events</Link><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}&season=2026`} aria-current={seasonal ? 'page' : undefined}>Thanksgiving & holidays 2026</Link></nav>

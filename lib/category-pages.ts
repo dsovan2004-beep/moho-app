@@ -1,3 +1,5 @@
+import { CITIES, RELAUNCH_CITY_NAMES } from './cities'
+
 // One address per city and category. Older spellings redirect to it, so the same
 // list is not offered to search engines several times.
 export const CATEGORY_BY_SLUG: Record<string, string> = {
@@ -24,6 +26,12 @@ const ALIASES: Record<string, string> = {
 
 const own = (map: Record<string, string>, key: string) => Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null
 export const categoryFromSlug = (slug: string) => own(CATEGORY_BY_SLUG, slug)
+
+export function categoryPagePath(cityName: string, category: string): string | null {
+  const city = CITIES.find(item => item.name === cityName && RELAUNCH_CITY_NAMES.some(name => name === cityName))
+  const slug = Object.keys(CATEGORY_BY_SLUG).find(key => CATEGORY_BY_SLUG[key] === category)
+  return city && slug ? `/${city.slug}/${slug}` : null
+}
 
 // Service pages exist only for the four current cities; elsewhere keep the category.
 export function categoryRedirect(slug: string, localCity: boolean): string | null {

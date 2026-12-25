@@ -7,6 +7,7 @@ test('sitemap static URLs cover four current cities and exclude retired/utility 
   const paths=sitemapStaticPaths()
   for(const city of SITEMAP_CITY_SLUGS) assert.ok(paths.includes(`/${city}/home-services`))
   assert.ok(paths.includes('/classes'));assert.ok(paths.includes('/discover'))
+  assert.ok(paths.includes('/events?city=Mountain+House'));assert.ok(paths.includes('/lathrop/pet-services'))
   assert.ok(paths.every(p=>!/^\/best|brentwood|san-jose|santa-clara|sunnyvale|submit|admin|messages|my-requests/.test(p)))
 })
 test('sitemap escapes XML, deduplicates and only emits date-shaped lastmod',()=>{

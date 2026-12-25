@@ -18,3 +18,10 @@ test('invalid duplicated and incompatible filters cannot claim canonical service
  const a=directoryMetadata(p);assert.equal(a.alternates,undefined);assert.deepEqual(a.robots,{index:false,follow:true})
  }
 })
+test('a city category view points to that category page; wider views keep their own address',()=>{
+ const canonical=(p:Record<string,string>)=>directoryMetadata(p).alternates?.canonical
+ assert.equal(canonical({city:'Tracy',category:'Restaurants',sort:'name'}),'https://www.moholocal.com/tracy/restaurants')
+ assert.equal(canonical({city:'Mountain House',category:'Health & Wellness'}),'https://www.moholocal.com/mountain-house/health-wellness')
+ assert.equal(canonical({city:'Tracy'}),'https://www.moholocal.com/directory?city=Tracy')
+ assert.equal(canonical({category:'Restaurants'}),'https://www.moholocal.com/directory?category=Restaurants')
+})
