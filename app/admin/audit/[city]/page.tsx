@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { getSupabaseClient } from '@/lib/supabase'
 import Link from 'next/link'
-import { reviewBusiness } from '@/lib/review-business'
+import BusinessDecisionForm from '@/app/components/BusinessDecisionForm'
 
 
 
@@ -51,7 +51,7 @@ export default function CityAuditPage() {
   const [filter,      setFilter]      = useState<FilterMode>('all')
   const [sort,        setSort]        = useState<SortMode>('name')
   const [search,      setSearch]      = useState('')
-  const [togglingId,  setTogglingId]  = useState<string | null>(null)
+  const [decidingId,  setDecidingId]  = useState<string | null>(null)
   const [toast,       setToast]       = useState<{ msg: string; ok: boolean } | null>(null)
   const [selected,    setSelected]    = useState<Set<string>>(new Set())
 
@@ -87,16 +87,10 @@ export default function CityAuditPage() {
     if (authorized) loadBusinesses()
   }, [authorized, loadBusinesses])
 
-  // ── Toggle single verified ────────────────────────────────────────────────
-  // Approving a business requires BOTH status='approved' AND verified=true.
-  // The public directory filters on both fields — setting only one is a no-op.
-  async function toggleVerified(id: string, currentlyVerified: boolean) {
-    setTogglingId(id)
-    try {
-      const saved = await reviewBusiness(id, currentlyVerified ? 'unpublish' : 'approve')
-      if (saved) { await loadBusinesses(); showToast('Review saved with evidence', true) }
-    } catch (err) { showToast(err instanceof Error ? err.message : 'Review failed', false) }
-    finally { setTogglingId(null) }
+  async function decisionSaved() {
+    setDecidingId(null)
+    showToast('Review saved with evidence', true)
+    await loadBusinesses()
   }
 
   async function bulkVerify() {
@@ -364,23 +358,23 @@ export default function CityAuditPage() {
 
                     {/* Verify toggle */}
                     <button
-                      onClick={() => toggleVerified(biz.id, biz.verified)}
-                      disabled={togglingId === biz.id}
-                      className={`px-4 py-1.5 rounded-lg text-xs font-medium transition disabled:opacity-50 ${
+                      onClick={() => setDecidingId(biz.id)}
+                      className={`px-4 py-1.5 rounded-lg text-xs font-medium transition ${
                         biz.verified
                           ? 'bg-green-100 text-green-700 hover:bg-red-50 hover:text-red-600'
                           : 'bg-gray-100 text-gray-700 hover:bg-green-50 hover:text-green-700'
                       }`}
                     >
-                      {togglingId === biz.id
-                        ? '…'
-                        : biz.verified
-                          ? '✓ Approved'
-                          : 'Approve'
-                      }
+                      {biz.verified ? '✓ Approved' : 'Approve'}
                     </button>
                   </div>
                 </div>
+                {decidingId === biz.id && (
+                  <div className="px-4 pb-4">
+                    <BusinessDecisionForm id={biz.id} name={biz.name} action={biz.verified ? 'unpublish' : 'approve'}
+                      onSaved={decisionSaved} onCancel={() => setDecidingId(null)} />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -410,10 +404,9 @@ export default function CityAuditPage() {
               </button>
               <button
                 onClick={bulkVerify}
-                disabled={togglingId === 'bulk'}
                 className="px-6 py-2 rounded-lg text-sm font-bold bg-green-600 text-white hover:bg-green-700 transition disabled:opacity-50"
               >
-                {togglingId === 'bulk' ? 'Approving…' : `✓ Approve ${selected.size} Business${selected.size > 1 ? 'es' : ''}`}
+                {`✓ Approve ${selected.size} Business${selected.size > 1 ? 'es' : ''}`}
               </button>
             </div>
           </div>
