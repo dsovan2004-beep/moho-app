@@ -16,3 +16,9 @@ test('signed-in navigation retains unread feedback and six distinct named action
  for(const name of ['Find help','Explore','Events','Pets','Community','Messages'])assert.match(html,new RegExp(`<span>${name}</span>`))
  assert.doesNotMatch(html,/href="\/login"/)
 })
+test('the phone menu never wraps onto a second row',()=>{
+ for(const signedIn of [true,false]){
+  const html=renderToStaticMarkup(React.createElement(MobileNavigation,{city:'Tracy',signedIn}))
+  assert.match(html,/overflow-x-auto/);assert.match(html,/whitespace-nowrap/);assert.doesNotMatch(html,/flex-wrap/)
+ }
+})

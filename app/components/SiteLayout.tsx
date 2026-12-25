@@ -609,7 +609,7 @@ function NavContent() {
       <MessageAlertSummary/>
       {/* City Banner */}
       <div
-        className="py-2 px-2 text-center text-xs sm:text-sm font-medium text-slate-700 border-b border-slate-200"
+        className={`${explicitCity ? 'hidden sm:block ' : ''}py-2 px-2 text-center text-xs sm:text-sm font-medium text-slate-700 border-b border-slate-200`}
         style={{ backgroundColor: '#f6f3eb' }}
       >
         {explicitCity ? <>Browsing <strong>{explicitCity}</strong> · {theme.county}</> : 'Local help across Mountain House, Tracy, Lathrop & Manteca'}
