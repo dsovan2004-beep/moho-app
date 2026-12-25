@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Five hundred twenty-seven businesses that were missing from the directory were added in seventeen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Five hundred forty-seven businesses that were missing from the directory were added in eighteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,912 public records** across all cities, **1,073 listings** in the four-city directory and **953 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,932 public records** across all cities, **1,093 listings** in the four-city directory and **973 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -537,6 +537,26 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Pearl Pediatrics Primary and Urgent Care | Manteca | [Operator page](https://www.hillphysicians.com/doctor/naga-vijaya-swathi-chitta-md) |
 | Anderson's Mower & Bike | Manteca | [Operator page](https://www.andersonsmowerandbike.com/bicycle-repair) |
 | The Glass Guru of Stockton | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.theglassguru.com/locations/stockton-ca/area-served/lathrop-ca/?loc_set=1) |
+| SweetE's Microbakery | Mountain House | [Operator page](https://www.sweetesmicrobakery.com/) |
+| Gujarati Bites | Tracy | [Operator page](https://gujaratibites.com/) |
+| Mountain House Bicycles | Mountain House | [Operator page](https://mountainhousebicycles.com/) |
+| S&F Cleaning Co | Serves Lathrop, Tracy | [Operator page](https://sfcleaningco.com/service-areas/reliable-janitorial-office-and-residential-cleaning-in-lathrop) |
+| Flow Pro Plumbing | Serves Mountain House, Lathrop, Manteca, Tracy | [Operator page](https://flowpro-plumbing.com/service-areas/mountain-house-ca) |
+| Precision Plumbing & Contracting | Serves Mountain House, Tracy | [Operator page](https://www.precisionplumbingcc.com/my-service-areas/sanramon) |
+| Tyndall HVAC | Serves Mountain House | [Operator page](https://tyndallhvac.com/service-areas/mountain-house) |
+| AC Services Elite | Tracy | [Operator page](https://acserviceshvac.com/service-areas/san-joaquin-county/mountain-house/) |
+| Huft Home Services | Serves Lathrop, Manteca, Tracy | [Operator page](https://hufthomeservices.com/lathrop-ca/) |
+| DeHart Plumbing, Heating & Air | Serves Lathrop | [Operator page](https://www.dehartinc.com/service-areas/lathrop-ca-hvac) |
+| Derek Sawyer's Cooling, Heating & Plumbing | Serves Lathrop, Manteca, Tracy | [Operator page](https://dereksawyers.com/lathrop/) |
+| B & A Construction | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.bandaconstructioncoinc.com/lathrop-ca) |
+| Alpha1 Builders | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.alpha1builders.com/lathrop-ca) |
+| J.C. Drywall & Handyman Services | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.handyman209.com/newpagef2cc5119) |
+| Integrity Construction and Remodeling | Serves Lathrop | [Operator page](https://integrityconstructionandremodeling.com/areas-of-service/lathrop-remodeling-contractor/) |
+| KHB Construction | Serves Lathrop, Tracy | [Operator page](https://kitchenhomeandbath.com/general-contractor/lathrop/) |
+| Simply Solar | Serves Lathrop | [Operator page](https://simplysolar.com/areas-served/lathrop-ca/) |
+| Always Best Care Senior Services Modesto | Serves Lathrop, Manteca | [Operator page](https://alwaysbestcare.com/modesto/home-care/lathrop/) |
+| J. Dhillon Photography | Mountain House | [Operator page](https://www.jdhillonphoto.com/) |
+| Aaria's Blue Elephant | Mountain House | [Operator page](https://aariasblueelephant.org/) |
 
 ## Accuracy and scope decisions
 
@@ -546,12 +566,14 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 - The UPS Store on Mountain House Parkway and the Subway on South Harlan Road are new records. Older records with similar names but other addresses keep their own identity and were not reused.
 - Tracy Veterinary Hospital & Urgent Care has a different name and phone from the older clinic record at the same address, so it is a new record. The older record keeps its own identity.
 - Pearl Pediatrics is sourced from its medical group's page, not a site of its own.
+- Mountain House Bicycles invites calls and texts; its number comes from the business details published in the page's code.
+- KHB Construction (Modesto) and KHB Flooring (Ripon) have separate sites, phones and bases, so they stay separate records.
 
 ## Validation
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 527 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats and Marti Party and Event Rentals. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 547 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-two listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery and J. Dhillon Photography. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
