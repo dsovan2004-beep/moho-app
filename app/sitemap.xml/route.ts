@@ -2,6 +2,7 @@ export const runtime='nodejs'
 import {getSupabaseClient} from '@/lib/supabase'
 import {RELAUNCH_CITY_NAMES} from '@/lib/cities'
 import {outsideCoverage} from '@/lib/directory-scope'
+import {MIN_INDEXED_PROVIDERS,loadServiceCounts} from '@/lib/service-pages'
 import {sitemapStaticPaths,sitemapXml} from '@/lib/sitemap'
 
 export async function GET() {
@@ -9,6 +10,7 @@ export async function GET() {
   const entries:Array<{path:string;updated_at?:string|null}>=sitemapStaticPaths().map(path=>({path}))
   // Fail the sitemap request rather than silently publishing a truncated/empty catalog.
   try {
+    for(const [path,count] of await loadServiceCounts(db)) if(count>=MIN_INDEXED_PROVIDERS) entries.push({path})
     const ids:string[]=[]
     for(let from=0;;from+=500) {
       const {data:checks,error:checkError}=await outsideCoverage(db,RELAUNCH_CITY_NAMES).order('business_id').range(from,from+499)

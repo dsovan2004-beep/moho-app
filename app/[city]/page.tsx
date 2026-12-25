@@ -2,10 +2,12 @@ import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 import { SERVICE_CHOICES } from '@/lib/services'
+import { loadServiceCounts, servicePagePath } from '@/lib/service-pages'
+import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
 import { CHECK_COLUMNS, type ListingCheck } from '@/lib/listing-evidence'
 import LocalOpenings from '@/app/components/LocalOpenings'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
-import { businessHref } from '@/lib/business-discovery'
+import BusinessLink from '@/app/components/BusinessLink'
 import ListingEvidence from '@/app/components/ListingEvidence'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -13,13 +15,12 @@ import { notFound } from 'next/navigation'
 export const runtime = 'nodejs'
 interface PageProps { params: Promise<{ city: string }> }
 type CheckedBusiness = Business & { listing_checks: ListingCheck | ListingCheck[] | null }
-const CATEGORIES = ['Restaurants', 'Home Services', 'Health & Wellness', 'Automotive', 'Beauty & Spa', 'Pet Services', 'Education', 'Real Estate', 'Retail']
 
 export async function generateMetadata({ params }: PageProps) {
   const { city: slug } = await params
   const city = CITIES.find(c => c.slug === slug)
   if (!city) return { title: 'MoHoLocal' }
-  const title = `${city.name} Local Businesses & Services | MoHoLocal`
+  const title = `${city.name}, CA Businesses, Services & Events | MoHoLocal`
   const description = `Find services for your home and businesses in ${city.name}, California. Compare dated information checks, service areas and contact details.`
   const url = `https://www.moholocal.com/${slug}`
   const image = {url:'https://www.moholocal.com/icons/moho-512.png',width:512,height:512,alt:'MoHoLocal logo'}
@@ -38,10 +39,11 @@ export default async function CityPage({ params }: PageProps) {
   const city = CITIES.find(c => c.slug === slug)
   if (!city) notFound()
   const db = getSupabaseClient()
-  const [count, local, served] = await Promise.all([
+  const [count, local, served, services] = await Promise.all([
     db.from('businesses').select('id', { count: 'exact', head: true }).eq('city', city.name).eq('status', 'approved').eq('verified', true),
     db.from('businesses').select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks(${CHECK_COLUMNS})`).eq('city', city.name).eq('status', 'approved').eq('verified', true).order('name').limit(6),
     db.from('businesses').select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`).contains('listing_checks.service_areas', [city.name]).eq('category', 'Home Services').eq('status', 'approved').eq('verified', true).order('name').limit(12),
+    loadServiceCounts(db, [city.name]).catch(() => null),
   ])
   const checked = (served.data ?? []) as CheckedBusiness[]
   const directoryUrl = `/directory?city=${encodeURIComponent(city.name)}`
@@ -68,14 +70,18 @@ export default async function CityPage({ params }: PageProps) {
     <section className="mt-10" aria-labelledby="service-heading">
       <h2 id="service-heading" className="text-2xl font-bold text-slate-900">What needs doing?</h2>
       <p className="mt-2 text-sm text-slate-600">These shortlists use website-checked service information. We are still building coverage.</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">{SERVICE_CHOICES.map(service => <Link key={service.key} href={`/directory?${new URLSearchParams({city:city.name,category:service.category,service:service.key})}`} className="rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service.label}<span className="block mt-3 text-sm font-normal">See checked options →</span></Link>)}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">{SERVICE_CHOICES.map(service => {
+        const providers = services?.get(servicePagePath(city.name, service.key) ?? '') ?? 0
+        const href = servicePagePath(city.name, service.key) ?? `/directory?${new URLSearchParams({city:city.name,category:service.category,service:service.key})}`
+        return services && !providers ? null : <Link key={service.key} href={href} className="rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service.label}<span className="block mt-3 text-sm font-normal">{services ? `${providers} checked ${providers === 1 ? 'option' : 'options'}` : 'See checked options'} →</span></Link>
+      })}</div>
     </section>
 
     <section className="mt-10" aria-labelledby="checked-heading">
       <h2 id="checked-heading" className="text-2xl font-bold text-slate-900">Website-checked providers serving {city.name}</h2>
       <p className="mt-2 text-sm text-slate-600">An information check confirms the fields described below. Confirm pricing, availability and suitability directly with each provider.</p>
       {checked.length ? <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">{checked.map(biz => <article key={biz.id} className="rounded-2xl border border-slate-200 bg-white p-5 min-w-0">
-        <h3 className="font-bold text-lg"><Link href={businessHref(biz.id, city.name)} className="text-[#19352d] underline underline-offset-4 break-words">{biz.name}</Link></h3>
+        <h3 className="font-bold text-lg"><BusinessLink id={biz.id} city={city.name} className="text-[#19352d] underline underline-offset-4 break-words">{biz.name}</BusinessLink></h3>
         <p className="mt-2 text-sm text-slate-600">{biz.city === 'Service area only' ? 'Office location not listed' : `Based in ${biz.city}`} </p>
         <ListingEvidence check={biz.listing_checks} />
         <div className="mt-4"><BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} /></div>
@@ -91,8 +97,8 @@ export default async function CityPage({ params }: PageProps) {
     <section className="mt-10" aria-labelledby="browse-heading">
       <h2 id="browse-heading" className="text-2xl font-bold text-slate-900">Browse the wider directory</h2>
       <p className="mt-2 text-sm text-slate-600">Older approved listings may still need a fresh information check.</p>
-      <div className="flex flex-wrap gap-2 mt-4">{CATEGORIES.map(category => <Link key={category} href={`${directoryUrl}&category=${encodeURIComponent(category)}`} className="rounded-full px-4 py-2 border border-slate-300 bg-white text-sm text-slate-700 hover:border-[#19352d]">{category}</Link>)}</div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{((local.data ?? []) as CheckedBusiness[]).map(biz => <article key={biz.id} className="p-5 border border-slate-200 rounded-xl bg-white min-w-0"><h3 className="font-semibold break-words"><Link href={businessHref(biz.id, city.name)} className="underline underline-offset-4">{biz.name}</Link></h3><p className="text-sm text-slate-600 mt-2">{biz.category} · {biz.city}</p><ListingEvidence check={biz.listing_checks} /></article>)}</div>
+      <div className="flex flex-wrap gap-2 mt-4">{Object.entries(CATEGORY_BY_SLUG).map(([categorySlug, category]) => <Link key={categorySlug} href={`/${slug}/${categorySlug}`} className="rounded-full px-4 py-2 border border-slate-300 bg-white text-sm text-slate-700 hover:border-[#19352d]">{category}</Link>)}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{((local.data ?? []) as CheckedBusiness[]).map(biz => <article key={biz.id} className="p-5 border border-slate-200 rounded-xl bg-white min-w-0"><h3 className="font-semibold break-words"><BusinessLink id={biz.id} city={city.name} className="underline underline-offset-4">{biz.name}</BusinessLink></h3><p className="text-sm text-slate-600 mt-2">{biz.category} · {biz.city}</p><ListingEvidence check={biz.listing_checks} /></article>)}</div>
       <Link href={directoryUrl} className="inline-block mt-5 font-semibold text-[#19352d] underline underline-offset-4">Browse all {city.name} listings →</Link>
     </section>
     <footer className="mt-10 pt-6 border-t border-slate-200 text-sm text-slate-600"><Link href="/submit-business" className="underline">Suggest or add a business</Link><span className="mx-3">·</span><Link href="/discover" className="underline">Explore nearby cities</Link></footer>
