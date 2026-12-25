@@ -3,7 +3,7 @@ import React, {useState} from 'react'
 import Link from 'next/link'
 import {phoneMoreLinks} from '@/lib/navigation'
 
-const ITEM='relative shrink-0 min-h-11 min-w-10 flex items-center justify-center whitespace-nowrap rounded-md px-0.5 min-[350px]:px-1 min-[420px]:px-1.5 py-2 text-center text-[11px] min-[350px]:text-xs leading-4 font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300'
+const ITEM='relative shrink-0 min-h-11 min-w-10 flex items-center justify-center whitespace-nowrap rounded-md px-0.5 min-[372px]:px-1 min-[420px]:px-1.5 py-2 text-center text-[11px] min-[350px]:text-xs leading-4 font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300'
 
 export function MobileNavigation({city,signedIn,messageBadge}:{city:string;signedIn:boolean;messageBadge?:React.ReactNode}) {
   const [moreOpen,setMoreOpen]=useState(false)
@@ -14,7 +14,7 @@ export function MobileNavigation({city,signedIn,messageBadge}:{city:string;signe
     {href:`/events?${query}`,label:'Events'},
     {href:`/lost-and-found?${query}`,label:'Pets'},
     {href:`/community?${query}`,label:'Community'},
-    {href:signedIn?'/messages':'/login',label:signedIn?'Messages':'Sign in'},
+    {href:signedIn?'/messages':'/login',label:signedIn?'Inbox':'Sign in'},
   ]
   const close=()=>setMoreOpen(false)
   // Always one row: with very large text it slides sideways instead of wrapping over the page. "More" stays in view.

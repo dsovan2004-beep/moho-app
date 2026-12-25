@@ -13,7 +13,7 @@ test('mobile destinations retain city context and expose events without leaking 
 test('signed-in navigation retains unread feedback and six distinct named actions',()=>{
  const html=renderToStaticMarkup(React.createElement(MobileNavigation,{city:'Manteca',signedIn:true,messageBadge:React.createElement('span',{'aria-label':'3 unread messages'},'3')}))
  assert.match(html,/href="\/messages"/);assert.match(html,/3 unread messages/)
- for(const name of ['Find help','Explore','Events','Pets','Community','Messages'])assert.match(html,new RegExp(`<span>${name}</span>`))
+ for(const name of ['Find help','Explore','Events','Pets','Community','Inbox'])assert.match(html,new RegExp(`<span>${name}</span>`))
  assert.doesNotMatch(html,/href="\/login"/)
 })
 test('the phone menu never wraps onto a second row',()=>{
