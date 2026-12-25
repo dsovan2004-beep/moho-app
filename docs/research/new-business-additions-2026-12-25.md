@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Five hundred ninety-eight businesses that were missing from the directory were added in twenty-one guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Six hundred twenty-six businesses that were missing from the directory were added in twenty-two guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,965 public records** across all cities, **1,126 listings** in the four-city directory and **1,038 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,993 public records** across all cities, **1,154 listings** in the four-city directory and **1,066 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -608,6 +608,34 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Sycamore Restorative Massage | Manteca | [Operator page](https://srm.amtamembers.com/) |
 | Parklane Cleaners | Manteca | [Operator page](https://www.parklanecleaners.us/) |
 | Megawash Laundry | Manteca | [Operator page](https://www.megawash.org/locations/megawash-manteca/) |
+| Paws on Puente | Mountain House | [Rover profile](https://www.rover.com/members/cheridyn-gil-d-vip-treatment-for-your-fur-baby/) |
+| Margi P. - Pet Sitting | Mountain House | [Rover profile](https://www.rover.com/members/margi-p-pets-new-bestfriend-local-mh/) |
+| Gabriela C. - Pet Sitting | Mountain House | [Rover profile](https://www.rover.com/members/gabriela-c-passionate-and-dedicated/) |
+| Preetika P. - Dog Boarding | Mountain House | [Rover profile](https://www.rover.com/members/preetika-p-where-pets-feel-at-home/) |
+| Justine V. - Pet Sitting | Lathrop | [Rover profile](https://www.rover.com/members/justine-v-happy-paws-peace-of-mind/) |
+| Lindsey's Cookie Jar | Mountain House | [Operator page](https://www.lindseyscookiejar.com/cookie-events) |
+| CompuChild of Mountain House, Lathrop and Manteca | Mountain House, Lathrop, Manteca | [Operator page](https://compuchild.com/mountain-house-lathrop-manteca/) |
+| Mike Samawi, Realtor | Mountain House, Tracy | [Operator page](https://teamsamawi.com/) |
+| Roy Garcia - Realty One Group | Mountain House, Tracy, Lathrop | [Operator page](https://www.roygarciahomes.com/mountain-house-ca-homes-for-sale/) |
+| Agent4Life Realty - Emad Basma | Tracy | [Operator page](https://agent4liferealty.com/contact/) |
+| Home Buyers Realty | Tracy | [Operator page](https://www.homebuyersrealty.com/) |
+| The Aguilera Real Estate Team | Tracy | [Operator page](https://www.carealestatetoday.com/) |
+| Perla Perez - Ms. Tracy Real Estate | Tracy | [Operator page](https://mstracyrealestate.com/) |
+| Junoon Indian Cuisine & Bar | Manteca | [Operator page](https://junoonindiancuisine.com/) |
+| King Pho | Manteca | [Operator page](https://www.kingphoca.com/) |
+| The Pho Manteca | Manteca | [Operator page](https://thephovietrestaurant.com/location/manteca/) |
+| Pho Viet Kitchen | Manteca | [Operator page](https://phovietkitchens.com/) |
+| Pho Island II | Manteca | [Operator page](https://phoislandmanteca.com/) |
+| Ernie's Food & Spirits | Manteca | [Operator page](https://erniesfs.com/) |
+| Milano Pizza | Tracy | [Operator page](https://www.milanospizzatracy.com/) |
+| Fortune Garden | Tracy | [Operator page](https://fortunegardentracy.weebly.com/) |
+| Tracy Thai Restaurant | Tracy | [Operator page](https://www.tracythairestaurant209.com/contact-us) |
+| Happy Dragon | Tracy | [Operator page](https://order.happydragontracyca.com/) |
+| Four Corners Restaurant | Tracy | [Operator page](https://fourcornerstracy.com/) |
+| El Bistro by Salt & Pepper | Tracy | [Operator page](https://elbistrobysaltandpepper.com/) |
+| Tacos Aldiamante | Tracy | [Operator page](https://www.tacosaldiamante.com/) |
+| Manna Biryanizz | Tracy | [Operator page](https://www.mannabiryanizz.com/) |
+| Doaba Sweets & Restaurant | Tracy | [Operator page](https://doabafoodstracy.com/pages/contact) |
 
 ## Accuracy and scope decisions
 
@@ -629,7 +657,7 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 598 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-four listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner and Melt By Lacee. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 626 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner and Melt By Lacee. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -662,3 +690,9 @@ With the founder's approval, twelve older public listings were hidden in one rev
 With the founder's approval, one closed veterinary clinic and then seventeen older listings were hidden in two reversible transactions. Nothing was deleted, and both undo scripts were tested. None had a review, owner, request or dated check.
 
 The strength of the evidence differs. Seven of the seventeen were closed on their own company's page or had been replaced by another business at the same place: Five Guys Tracy, Quiznos Lathrop, Prime Shine Car Wash Manteca, Siena Italian Lathrop, Angel's Beauty Salon Lathrop, Johnny's Manteca and M&M Automotive Tracy. The other ten rest on one map directory's closed marker, which is not proof of closure: Diva Nails Lathrop; Fantastic Sams, Fit Republic, Rookies, Saigon Town Pho and Peace Love Shave Ice in Manteca; Ahii Sushi, Polaris Ice Cream Rolls, Sansei and Ten Perfect Nails in Tracy. Any of them can be restored if the operator shows it is open.
+
+## Pet sitter profiles and one renamed practice
+
+The last batch includes five pet sitters whose only public page is their own Rover profile. They are listed as they appear there, without a phone, street or rating, and visitors book through Rover. A profile shows what the sitter advertises; it is not proof of identity, background or quality.
+
+Plume Dental Mountain House was renamed Blue Petal Dental on the same record in a separate correction. [Its own page](https://bluepetaldental.com/) carries the label "Formerly Plume Dental" and shows the same phone and street address. The record ID and creation date were kept.
