@@ -1,12 +1,12 @@
 # December 25 new business additions
 
-Six hundred ninety-three businesses that were missing from the directory were added in twenty-four guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Seven hundred nine businesses that were missing from the directory were added in twenty-five guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,061 public records** across all cities, **1,222 listings** in the four-city directory and **1,136 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,077 public records** across all cities, **1,238 listings** in the four-city directory and **1,152 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
-Each row was read December 24, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 2026 (Pacific), some just after midnight, on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
@@ -703,6 +703,22 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | The Emory Hall | Manteca | [Operator page](https://www.theemoryhall.com/Contact) |
 | Modern Wedding DJs | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://www.modernweddingdjs.com/tracy-wedding-dj) |
 | RDM Entertainment | Tracy | [Operator page](https://www.rdmentertainment.com/contact) |
+| White Lotus Banquet Hall | Tracy | [Operator page](https://whitelotustracy.com/) |
+| Spin Cycle Laundry Lounge | Tracy | [Operator page](https://spincycletracy.com/) |
+| Tracy Top Soil | Tracy | [Operator page](https://www.tracytopsoil.com/) |
+| Valley Drywall, Inc. | Tracy | [Operator page](https://www.valleydrywall.net/) |
+| Drago Inc. | Tracy, Lathrop, Manteca | [Operator page](https://www.dragoincconstruction.com/) |
+| Lara's Concrete Solutions | Tracy | [Operator page](https://www.larasconcretesolutions.com/tracy) |
+| FGS Concrete Services | Tracy | [Operator page](https://fgsconcrete.com/services/concrete/tracy) |
+| Olympus Custom Homes | Tracy, Manteca | [Operator page](https://mantecaremodeling.com/) |
+| Lauren Goodall's Piano Studio | Tracy | [Operator page](https://laurens88.weebly.com/contact.html) |
+| Tracy Trim | Tracy | [Operator page](https://tracytrim.net/contact) |
+| Helm Upholstery | Tracy | [Operator page](https://helmupholstery.com/) |
+| Debs Custom Upholstery | Manteca | [Operator page](https://debscustomupholstery.square.site/) |
+| House of Granite | Manteca | [Operator page](https://www.houseofgranitecounters.com/) |
+| Barbosa Cabinets and Countertops | Tracy | [Operator page](https://barcab.com/) |
+| Hello Luv Gift Shop | Manteca | [Operator page](https://www.helloluvgiftshop.com/) |
+| Tracy's Nursery & Gardens | Tracy | [Operator page](https://tracysnurseryandgarden.com/) |
 
 ## Accuracy and scope decisions
 
@@ -724,7 +740,7 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 693 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty-two listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT and The Vintage Barber Co. Tracy. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 709 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty-one listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT and The Vintage Barber Co. Tracy. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -777,3 +793,9 @@ Hattrick Sports Club's site shows its pages in full, although the server reports
 The last batch covers lawyers, funeral homes, clinics, eye care, counseling, driving schools, smog checks, home improvement and shops. In a separate correction, Big O Tires Manteca and Intero Real Estate in Tracy, both listed before, received their first dated checks and links to their own branch pages. Opening hours for twenty-nine of the new listings were added separately from each business's own page.
 
 British Swim School's Tracy and Manteca locations share a phone, as do the two Wesson Hearing Aid Center offices. Their pages show separate locations.
+
+## Contact details corrected on three listings
+
+Three records were updated from their operators' own pages in a separate correction; record IDs and creation dates were kept. Tracy WellBeing Retreat & Salon, first recorded from one stylist's booking page, is now [Tracy Well-Being Retreat & Spa](https://tracywellbeing.com/) with its own site and phone; the street address and the stylist are the same on both pages. [Lathrop Quick Smog](https://lathropquicksmog.com/) now links to its own site, with the same phone and street. [Fresh Pup Pet Grooming](https://freshpuppetgrooming.com/) has the phone its site shows now.
+
+Valley Drywall prints a street address with a mailbox-style suite number at a building that also holds a UPS Store, so its listing shows only the city.
