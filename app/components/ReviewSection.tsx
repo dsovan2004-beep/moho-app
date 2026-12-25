@@ -17,6 +17,7 @@ interface Props {
   businessName: string
   initialRating?: number
   initialCount?: number
+  googleHref: string
 }
 
 function StarPicker({ value, onChange }: { value: number; onChange: (n: number) => void }) {
@@ -54,7 +55,7 @@ function timeAgo(dateStr: string) {
   return `${Math.floor(months / 12)} year${Math.floor(months / 12) > 1 ? 's' : ''} ago`
 }
 
-export default function ReviewSection({ businessId, businessName, initialRating, initialCount }: Props) {
+export default function ReviewSection({ businessId, businessName, initialRating, initialCount, googleHref }: Props) {
   const [reviews, setReviews] = useState<Review[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
@@ -235,6 +236,21 @@ export default function ReviewSection({ businessId, businessName, initialRating,
           ))}
         </div>
       )}
+
+      <div className="mt-5 border-t border-gray-100 pt-3">
+        <a
+          href={googleHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`See reviews on Google for ${businessName} (opens in a new tab)`}
+          className="inline-flex min-h-11 items-center rounded-md text-sm font-semibold text-[#19352d] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          See reviews on Google ↗
+        </a>
+        <p className="text-xs text-gray-500">
+          Opens a Google Maps search for this business. Check the name and address match. Google reviews are separate from MoHoLocal reviews.
+        </p>
+      </div>
     </div>
   )
 }

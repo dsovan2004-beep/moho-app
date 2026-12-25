@@ -10,3 +10,11 @@ export function businessMapQuery(address:string,city:string) {
  if(/\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/.test(value))return value
  return `${value}, ${city.trim()}, CA`
 }
+
+// Outbound link only: nothing is read from Google. Searches by name and place
+// because stored Google place IDs do not prove the match is the right business.
+export function googleReviewsHref(name:string,address:string|null|undefined,officeCity:string,shownCity:string) {
+ const city=officeCity==='Service area only'?shownCity:officeCity
+ const place=businessMapQuery(address??'',city)||`${city.trim()}, CA`
+ return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name.trim()}, ${place}`)}`
+}
