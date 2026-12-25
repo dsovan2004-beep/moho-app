@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Four hundred eighty-eight businesses that were missing from the directory were added in fifteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Five hundred twenty-seven businesses that were missing from the directory were added in seventeen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,873 public records** across all cities, **1,034 listings** in the four-city directory and **914 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,912 public records** across all cities, **1,073 listings** in the four-city directory and **953 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -498,6 +498,45 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Macha Swag Dance - Mountain House | Mountain House | [Operator page](https://machaswagdance.com/mountain-house/) |
 | Nrityabhakti Dance Academy | Mountain House | [Operator page](https://www.nrityabhakti.com/) |
 | Riar Academy of Performing Arts | Mountain House | [Operator page](https://riaracademy.com/) |
+| K9 Development | Tracy | [Operator page](https://k9development.com/boarding/) |
+| The Canine Culture | Serves Tracy, Manteca | [Operator page](https://canineculture.com/) |
+| Bark Busters Home Dog Training Central Valley | Serves Tracy, Manteca, Lathrop | [Operator page](https://www.barkbusters.com/dog-training/stockton-centralvalley) |
+| Nikki's Paw Spaw Mobile Grooming | Manteca | [Operator page](https://nikkispawspawmobilegrooming.com/) |
+| Seaport Mobile Mechanic | Serves Manteca | [Operator page](https://seaportmobilemechanic.com/) |
+| AutoNation Mobile Service Manteca | Serves Manteca | [Operator page](https://www.autonationmobileservice.com/i/locations/california/manteca-ca/) |
+| Extreme Car Audio | Manteca | [Operator page](https://extremecaraudioca.com/) |
+| Black Diamond Services | Serves Tracy, Manteca | [Operator page](https://bdservices209.com/service-areas/manteca/dryer-vent-cleaning/) |
+| McDonald Chimney Services | Serves Tracy, Manteca | [Operator page](https://mcdonaldchimneyservice.com/) |
+| AdvantaClean of Central Valley | Tracy | [Operator page](https://www.advantaclean.com/tracy-ca/about-us/) |
+| Dryer Vent Wizard of Greater Modesto | Serves Tracy, Manteca | [Operator page](https://www.dryerventwizard.com/locations/greater-modesto/dryer-vent-cleaning/dryer-vent-line-sanitizing) |
+| Garage Door Doctor'Z | Serves Tracy, Manteca, Lathrop | [Operator page](https://doctorzgaragedoor.com/service-areas/stockton-tracy/) |
+| Rudolph's Holiday Lights | Serves Tracy, Manteca, Lathrop | [Operator page](https://rudolphsholidaylight.com/manteca/) |
+| Twilight Zone Permanent Lighting | Serves Manteca | [Operator page](https://twilightzonepermanentlighting.com/permanent-christmas-lights-manteca) |
+| Washburn Solar Cleaning Plus | Serves Lathrop | [Operator page](https://www.washburncleans.com/services/critter-guard-installation/) |
+| Tri Valley Airporter | Tracy | [Operator page](https://www.trivalleyairporter.com/) |
+| Tracy Airport Shuttle | Tracy | [Operator page](https://www.tracyairportshuttle.net/) |
+| Pediatrics For You | Tracy | [Operator page](https://www.peds4u.com/) |
+| Tooo Sweet Desserts | Tracy | [Operator page](https://tooosweetdesserts.com/) |
+| SweetArts Bakery | Tracy | [Operator page](https://www.sweetartsbakery.com/) |
+| Afghan Kabob Cafe Tracy | Tracy | [Operator page](https://afghankabobcafe.com/tracy/catering/) |
+| Riasat Sweets | Tracy | [Operator page](https://www.riasatsweets.com/) |
+| Paradise Biryani Pointe Tracy | Tracy | [Operator page](https://cabiryani.com/tracy-menu.html) |
+| India 4 U Restaurant and Barfi Sweetshop | Manteca | [Operator page](https://india4umanteca.wixsite.com/india4umanteca/bakery) |
+| Tracy Veterinary Hospital & Urgent Care | Tracy | [Operator page](https://www.tracyvethospital.com/kennels-boarding) |
+| Leslie's Cookies & Treats | Tracy | [Operator page](https://l-treats.com/pages/custom-cookies) |
+| Jump Realm | Manteca | [Operator page](https://jumprealm.com/) |
+| Fiesta Place Party Rentals | Manteca | [Operator page](https://fiestaplacemanteca.com/rentals) |
+| TinyTanks Jumpers | Manteca | [Operator page](https://tinytanksjumpers.com/) |
+| The Party Spot CA | Serves Tracy, Manteca | [Operator page](https://thepartyspotca.com/table-and-chairs-rental-in-tracy-ca/) |
+| Marti Party and Event Rentals | Serves Manteca | [Operator page](https://martieventrentals.com/pages/party-rentals-manteca-ca) |
+| Tri-Valley Airport Shuttle | Serves Lathrop, Mountain House, Tracy, Manteca | [Operator page](https://trivalleyairportshuttle.com/airport-shuttle-lathrop/) |
+| Royal Shuttle Service | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.royalshuttleservice.com/airport-shuttle-service-lathrop) |
+| Hayer Limos | Serves Lathrop | [Operator page](https://hayerlimos.com/service/airport-transportation-lathrop/) |
+| Veterans Airporter | Serves Manteca | [Operator page](https://veteransairporter.com/manteca-airport-shuttle) |
+| Stanford Medicine Children's Health Pediatrics Tracy | Tracy | [Operator page](https://stanfordhealthcare.org/content/shc/en-tools/maps/clinics/bayside-medical-group-tracy.html) |
+| Pearl Pediatrics Primary and Urgent Care | Manteca | [Operator page](https://www.hillphysicians.com/doctor/naga-vijaya-swathi-chitta-md) |
+| Anderson's Mower & Bike | Manteca | [Operator page](https://www.andersonsmowerandbike.com/bicycle-repair) |
+| The Glass Guru of Stockton | Serves Lathrop, Manteca, Tracy | [Operator page](https://www.theglassguru.com/locations/stockton-ca/area-served/lathrop-ca/?loc_set=1) |
 
 ## Accuracy and scope decisions
 
@@ -505,12 +544,14 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 - Service businesses that publish no street address are listed by the cities their own pages name. Muddy Paws Spa prints no street for its Tracy salon, so none is shown.
 - Four chain locations found in the same pass were already listed and were left alone, as was Splash Dental & Orthodontics.
 - The UPS Store on Mountain House Parkway and the Subway on South Harlan Road are new records. Older records with similar names but other addresses keep their own identity and were not reused.
+- Tracy Veterinary Hospital & Urgent Care has a different name and phone from the older clinic record at the same address, so it is a new record. The older record keeps its own identity.
+- Pearl Pediatrics is sourced from its medical group's page, not a site of its own.
 
 ## Validation
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 488 detail pages, fetched without credentials, return the expected name, phone and operator link. Twenty-seven listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal and Nrityabhakti Dance Academy. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 527 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats and Marti Party and Event Rentals. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -518,7 +559,7 @@ Sixteen listings that were already public but had no recorded source were checke
 
 ## Service page tags
 
-City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. After TWO MEN AND A TRUCK and Southbay Moving were given the moving labor tag from their own labor-only pages, moving labor and daycare in Lathrop also reach three. Reliable Mobile Auto Care now records all four cities its home page names, instead of Tracy only, which with Stockton Mobile Mechanic brings mobile mechanics to three in Tracy and Lathrop.
+City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. After TWO MEN AND A TRUCK and Southbay Moving were given the moving labor tag from their own labor-only pages, moving labor and daycare in Lathrop also reach three. Reliable Mobile Auto Care now records all four cities its home page names, instead of Tracy only, which with Stockton Mobile Mechanic brings mobile mechanics to three in Tracy and Lathrop. VJ Pressure Washing, Assure Primary and Urgent Care and Don's Mobile Glass Manteca each gained one service named on a page read the same day.
 
 ## Twelve closed-looking listings hidden
 
