@@ -15,6 +15,8 @@ const TYPE_BY_TAG: Record<string, string> = {
   'roof repair': 'RoofingContractor', moving: 'MovingCompany', painting: 'HousePainter', locksmith: 'Locksmith',
   'auto repair': 'AutoRepair', 'hair salon': 'HairSalon', 'nail salon': 'NailSalon', dentist: 'Dentist',
   daycare: 'ChildCare', preschool: 'Preschool', bakery: 'Bakery',
+  lawyer: 'Attorney', insurance: 'InsuranceAgency', 'tax preparation': 'AccountingService', accountant: 'AccountingService',
+  florist: 'Florist', tattoo: 'TattooParlor', gym: 'ExerciseGym', 'funeral home': 'LocalBusiness',
 }
 
 // A precise type only when the checked services point to exactly one; otherwise the category's.

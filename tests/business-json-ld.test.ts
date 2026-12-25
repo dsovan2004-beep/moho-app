@@ -37,6 +37,8 @@ test('a precise business type needs one matching checked service',()=>{
  assert.equal(type('Home Services',['plumbing','heating and air conditioning']),'HomeAndConstructionBusiness')
  assert.equal(type('Education',['tutoring']),'LocalBusiness')
  assert.equal(type('Restaurants',[]),'Restaurant')
+ assert.equal(type('Retail',['lawyer','attorney','family law']),'Attorney')
+ assert.equal(type('Retail',['funeral home','cremation']),'LocalBusiness')
 })
 test('only plainly stated hours reach search engines',()=>{
  const spec=(days:string[],opens:string,closes:string)=>({'@type':'OpeningHoursSpecification',dayOfWeek:days,opens,closes})

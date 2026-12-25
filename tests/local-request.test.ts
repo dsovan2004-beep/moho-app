@@ -62,3 +62,7 @@ test('Ask MoHo reads a sentence as one need', () => {
   assert.deepEqual([request.serviceTag, request.city, request.terms, request.label], ['plumbing', 'Tracy', [], 'Plumbing'])
   assert.equal(readAsRequest(parseQuery('halal restaurants')), null)
 })
+
+test('newer needs reach their own businesses',()=>{
+  for(const [text,label] of [['Need a divorce lawyer in Tracy','Lawyers'],['drivers ed for my teen','Driving schools'],['looking for a marriage counselor','Therapists & counseling'],['skin doctor Manteca','Skin doctors'],['physical therapist','Physical therapy']] as const) assert.equal(understandRequest(text)?.label,label,text)
+})
