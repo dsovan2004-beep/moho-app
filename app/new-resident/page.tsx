@@ -56,9 +56,8 @@ export default function NewResidentPage() {
         </div>
       </section>
       <p className="mt-7 text-sm leading-relaxed text-slate-600">
-        Photos show their labeled location and capture date. Mountain House
-        currently uses a labeled 2026 satellite view; a street photo is still
-        being researched.{" "}
+        Photos show their labeled location. The Mountain House photo shows the
+        hills just west of the city.{" "}
         <Link href="/photo-credits" className="underline">
           Photo credits and reuse details
         </Link>
