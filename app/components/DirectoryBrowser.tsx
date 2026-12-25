@@ -238,8 +238,12 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       if (whole?.terms) {
         // "vet" or "eye doctor": go by the meaning, because the letters alone match the wrong names.
         page = await load(where, whole)
-        if (page && found(page)) reading = whole
-        else if (page) page = await load(city, null)
+        if (page && !found(page) && where !== 'All Cities') {
+          // The right business in the next city beats a stray word match in this one.
+          page = await load('All Cities', whole)
+          if (page && !page.error && page.count > 0) { reading = { ...whole, city: where }; elsewhere = true }
+        } else if (page && found(page)) reading = whole
+        if (page && !found(page)) page = await load(city, null)
       } else {
         const category = whole ? SERVICE_CHOICES.find(item => item.key === whole.service)?.category : undefined
         page = await loadListings(from, requestId, where, query, exact?.tag, category)
