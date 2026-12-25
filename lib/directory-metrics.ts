@@ -1,6 +1,6 @@
 import {UUID} from './directory-requests'
 import {RELAUNCH_CITY_NAMES} from './cities'
-export const DIRECTORY_EVENTS=['listing_view','call_click','website_click','sms_click'] as const
+export const DIRECTORY_EVENTS=['listing_view','call_click','website_click','sms_click','directions_click'] as const
 export function directoryMetric(body:unknown) {
   if(!body||typeof body!=='object'||Array.isArray(body))return null
   const b=body as Record<string,unknown>

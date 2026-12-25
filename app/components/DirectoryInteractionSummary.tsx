@@ -30,7 +30,7 @@ export default function DirectoryInteractionSummary() {
         <button onClick={load} disabled={loading} className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-semibold disabled:opacity-50">Refresh interactions</button>
       </div>
     </div>
-    <p className="mt-2 text-sm text-slate-600">Private operator view · Pacific calendar days. These are page views and contact-link taps, not unique residents, inquiries, completed calls or bookings. Repeat visits and bots can inflate them. Tests, your signed-in browsing and visitors who send a do-not-track signal are not counted.</p>
+    <p className="mt-2 text-sm text-slate-600">Private operator view · Pacific calendar days. These are page views and contact-link taps, not unique residents, inquiries, completed calls or bookings. Repeat visits and bots can inflate them. Tests, your signed-in browsing, owners’ signed-in visits to their own listing and visitors who send a do-not-track signal are not counted.</p>
     {loading&&<p role="status" className="mt-4 text-sm">Loading interaction totals…</p>}
     {error&&<p role="alert" className="mt-4 text-sm text-amber-800">Interaction totals are unavailable. Check admin access and try Refresh interactions. No zero totals have been assumed.</p>}
     {report&&<>
@@ -41,8 +41,8 @@ export default function DirectoryInteractionSummary() {
         <dl className="mt-3 space-y-2 text-sm">{LABELS.map(([event,label])=><div key={event} className="flex items-start justify-between gap-3"><dt>{label}</dt><dd className="font-bold tabular-nums">{report.cities.find(r=>r.city===city&&r.event===event)![span]}</dd></div>)}</dl>
       </article>)}</div>
       {businesses.length>0&&<div className="mt-5">
-        <h3 className="font-semibold text-[#19352d]">Listings, most contact taps first</h3>
-        <p className="mt-1 text-sm text-slate-600">Limited to the 25 most active listings of the past 30 days.</p>
+        <h3 className="font-semibold text-[#19352d]">Listings, most taps first</h3>
+        <p className="mt-1 text-sm text-slate-600">Limited to the 25 most active listings of the past 30 days. Taps here include Get Directions, which the city totals above leave out.</p>
         <ul className="mt-2 divide-y divide-slate-200 text-sm">{businesses.map(b=><li key={b.id} className="flex items-start justify-between gap-3 py-3"><a href={`/business/${b.id}`} className="min-w-0 break-words underline">{b.name}</a><span className="shrink-0 tabular-nums">{week?b.contacts7:b.contacts30} taps · {week?b.views7:b.views30} views</span></li>)}</ul>
       </div>}
     </>}

@@ -36,7 +36,7 @@ export default function ForBusinessPage() {
         <article className="rounded-2xl border border-slate-200 bg-white p-6">
           <p className="text-sm font-semibold text-emerald-800">02 · Claim</p>
           <h3 className="mt-2 text-xl font-bold text-[#18324f]">Request ownership review</h3>
-          <p className="mt-3 leading-relaxed text-slate-600">Find your existing listing and choose Claim This Business. Ownership is assigned after review. An owner claim and a website information check have different meanings.</p>
+          <p className="mt-3 leading-relaxed text-slate-600">Find your existing listing and choose Claim This Business. Ownership is assigned after review. After that, sign in to add photos and see your listing’s views and taps. An owner claim and a website information check have different meanings.</p>
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-6">
           <p className="text-sm font-semibold text-emerald-800">03 · Keep current</p>
