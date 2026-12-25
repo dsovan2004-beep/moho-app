@@ -33,6 +33,12 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 
 ## Historical delivery entries
 
+## December 24 evening — local-first order and hours on listings LIVE
+
+PR 57 (6fead33), confirmed by build-info. Directory, category and city service pages now open "Local first": businesses based in the chosen city, then ones with a phone or website, then ones with fuller, recently checked details; similar listings take turns daily. Ratings, sponsorship and payment are not inputs, and the page says so. A to Z, Newest and Top Rated remain choices. Search puts the closest matches first across every page of results. Cards and business pages show hours as written and never claim a place is open now. PR 56 before it keeps the phone menu on one row and lifts results onto the first screen. Typecheck, 318 tests and the Cloudflare build reported passing; no schema change.
+
+Opening hours were added to 14 existing listings from each business's own page (urgent care, vets, towing, plumbers and a locksmith), and 6 of them got a clearer description. All 14 pages were reported checked live, earlier values are saved and an undo is tested. 15 public listings now show hours. Directory totals are unchanged at 1,126.
+
 ## December 24 evening — clearer listing cards and phone header LIVE
 
 PR 53 (55fff92), confirmed by build-info. The directory, category and city service pages share one listing card: name, place, two lines of description, then Call with the number and Website. The dated check stays visible in one line and opens for its scope, source, correction and claim links. On phones only the 64px top bar stays on screen. Business pages no longer repeat the description, and category pages show no empty gray box when a listing has no photo. No data, schema, search or sorting change. Typecheck, 311 tests, the Cloudflare build and sample pages at 320, 375 and 1280px reported passing.
