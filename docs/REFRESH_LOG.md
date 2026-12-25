@@ -1,8 +1,8 @@
 # MoHoLocal living-directory refresh ledger
 
-## December 24 evening — 114 more local businesses added, 447 in total; 12 listings hidden
+## December 24 evening — 214 more local businesses added, 547 in total; 12 listings hidden
 
-Four more add-only batches executed December 25 UTC. Separately, twelve older public listings that looked closed were hidden with the founder's approval in one reversible transaction; none had a review, owner, request or dated check, and nothing was deleted. Two moving companies were given the moving labor tag from their own pages. Now 1,832 public records across all cities, 993 in the four-city directory and 873 dated listing checks; the review count is unchanged at 4. Guarded local-PG tests, database read-back and production detail pages passed. Twenty of the 447 new businesses print no phone number, so none is shown. Data only, no app/schema/deployment changes. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+Eight more add-only batches executed December 25 UTC. Separately, twelve older public listings that looked closed were hidden with the founder's approval in one reversible transaction; none had a review, owner, request or dated check, and nothing was deleted. Two moving companies were given the moving labor tag from their own pages, and four listings gained services or cities named on their operators' pages. Now 1,932 public records across all cities, 1,093 in the four-city directory and 973 dated listing checks; the review count is unchanged at 4. Guarded local-PG tests, database read-back and production detail pages passed. Thirty-two of the 547 new businesses print no phone number, so none is shown. Data only, no app/schema/deployment changes. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
 
 ## December 24 evening — 198 more local businesses added, 333 in total
 
