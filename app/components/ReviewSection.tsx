@@ -98,8 +98,7 @@ export default function ReviewSection({ businessId, businessName, initialRating,
     const reviewerName =
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
-      user.email?.split('@')[0] ||
-      'Anonymous'
+      'Neighbor' // Never publish part of an email address.
 
     const { error } = await supabase.from('reviews').insert({
       business_id: businessId,
