@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Six hundred thirty-three businesses that were missing from the directory were added in twenty-three guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Six hundred ninety-three businesses that were missing from the directory were added in twenty-four guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,001 public records** across all cities, **1,162 listings** in the four-city directory and **1,074 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,061 public records** across all cities, **1,222 listings** in the four-city directory and **1,136 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -643,6 +643,66 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Ultimate Sport Academy | Mountain House | [Operator page](https://tenniscoachdinesh.com/contact/) |
 | Hattrick Sports Club | Tracy | [Operator page](https://www.hattricksportsclub.com/contact-us-2/) |
 | Ryan Baker, Realtor | Service area only | [Operator page](https://www.captainryanrealestate.com/) |
+| Willbanks & Wood PLC | Tracy | [Operator page](https://www.whw-law.com/) |
+| D'Angelo Law, Inc. | Tracy | [Operator page](https://dangelolawinc.com/) |
+| Law Office of Kenneth G. Nielsen | Tracy | [Operator page](https://nielsenesq.com/) |
+| Bakerink, McCusker & Belden | Tracy | [Operator page](https://www.tracyattorneys.com/contact-us/) |
+| Taylor Solano & Associates | Tracy | [Operator page](https://taylorsolanolaw.com/index.html) |
+| Law Office of Michael K. Moore | Manteca | [Operator page](https://mkmoorelaw.com/) |
+| Coenenberg Family Law | Manteca | [Operator page](https://coenenberglaw.com/) |
+| P.L. Fry & Son Funeral Home | Manteca | [Operator page](https://www.plfryandson.com/) |
+| Park View Funeral Home | Manteca | [Operator page](https://www.parkviewmortuary.com/) |
+| Fry Memorial Chapel | Tracy | [Operator page](https://www.frymemorialchapel.com/) |
+| Tracy Memorial Chapel | Tracy | [Operator page](https://www.tracymemorialchapel.com/contact/contact-us) |
+| Wesson Hearing Aid Center Manteca | Manteca | [Operator page](https://wessonhearing.com/) |
+| Wesson Hearing Aid Center Tracy | Tracy | [Operator page](https://wessonhearing.com/) |
+| Equilibrate Acupuncture | Tracy | [Operator page](https://www.equilibrate-acupuncture.com/) |
+| Golden State Dermatology Manteca | Manteca | [Operator page](https://www.goldenstatedermatology.com/manteca/) |
+| LUX Dermatology Manteca | Manteca | [Operator page](https://luxdermatologists.com/locations/manteca-ca) |
+| Gladstone Clinic Manteca | Manteca | [Operator page](https://www.gladstoneclinic.com/gladstone-manteca-ca-location) |
+| San Joaquin Foot & Ankle | Manteca | [Operator page](https://www.sjpodiatry.com/podiatry-office) |
+| PremierCare Physicians | Tracy | [Operator page](https://premiercarephysicians.com/contact-and-locate-us) |
+| Tracy Medical Group | Tracy | [Operator page](https://www.tracymedicalgroup.net/) |
+| Eaton Optometric Group | Tracy | [Operator page](https://www.eatonopt.com/contact-us/) |
+| iCare Family Optometry | Manteca | [Operator page](https://www.icarefamilyoptometry.com/) |
+| Central Valley Eye Medical Group Manteca | Manteca | [Operator page](https://cvemg.com/contact/) |
+| Tanya Reyes, LMFT | Manteca | [Operator page](https://www.tanyareyeslmft.com/) |
+| Meek Marriage and Family Therapy | Manteca | [Operator page](https://www.kmeektherapy.com/) |
+| Counseling and More | Tracy | [Operator page](https://counselingandmore.org/our-therapists/) |
+| Sarah Rose, LMFT | Tracy | [Operator page](https://www.sarahroselmft.com/) |
+| Valley Community Counseling Services Tracy | Tracy | [Operator page](https://www.valleycommunitycounselingservices.org/contact/) |
+| Valley Community Counseling Services Manteca | Manteca | [Operator page](https://www.valleycommunitycounselingservices.org/contact/) |
+| Ready Set Go! Driving School | Tracy | [Operator page](https://rsgodrivingschool.com/tracy) |
+| Vitty Driving School | Tracy | [Operator page](https://vittydrivingschoolcv.com/) |
+| VIP Driving School | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://www.vipdrivingschools.com/location2) |
+| Mission Valley Driving School | Mountain House, Tracy | [Operator page](https://www.mvdrivingschool.com/) |
+| ArtQuest Tracy | Tracy | [Operator page](https://oamstudios.com/artQuest/home/tracy/) |
+| GK Music | Manteca | [Operator page](https://www.gkmusic.org/) |
+| British Swim School Tracy | Tracy | [Operator page](https://britishswimschool.com/tri-valley-castro-valley/location/tracy/) |
+| Nemo Swim School | Tracy, Lathrop | [Operator page](https://nemoswimschool.com/tracy-ca-swimming-lessons/) |
+| Fast Shine Car Wash | Tracy | [Operator page](https://www.fastshinetracy.com/) |
+| Tracy Smog Center | Tracy | [Operator page](https://tracysmogcenter.com/) |
+| 6th St. & MacArthur Smog | Tracy | [Operator page](https://www.smogchecktracy.com/) |
+| Valley SmogTech | Tracy | [Operator page](https://www.smogtracyca.com/) |
+| Henle Construction | Manteca | [Operator page](https://www.henleconstruction.com/contact/) |
+| Gabbert Construction | Tracy | [Operator page](https://www.gabbertconstruction.com/contact/) |
+| Hudson Painting | Tracy | [Operator page](https://hudson-painting.com/) |
+| Aquos Pools | Manteca | [Operator page](https://aquospools.com/contact-us/) |
+| Aquatic Pool & Spa | Manteca | [Operator page](https://www.aquaticpoolandspa.com/contact-us) |
+| Elite Shutters, Shadings & Flooring | Manteca | [Operator page](https://eliteshadings.com/location/manteca-showroom/) |
+| Blinds Etc | Tracy | [Operator page](https://www.tracyblindsetc.com/) |
+| Once Upon A Child Tracy | Tracy | [Operator page](https://onceuponachild.com/locations/tracy-ca/) |
+| Hope Chest Thrift Store Manteca | Manteca | [Operator page](https://hopechestthrift.org/locations/) |
+| My Best Friend's Closet | Tracy | [Operator page](https://mbfctracy.com/pages/contact-us) |
+| Poor Honey's Too | Tracy | [Operator page](https://ph2furniture.com/) |
+| Mizuno CPA | Tracy | [Operator page](https://www.mizunocpa.com/) |
+| Kemper CPA Group Tracy | Tracy | [Operator page](https://www.kempercpa.com/locations/california/tracy) |
+| The Vintage Barber Co. Tracy | Tracy | [Operator page](https://thevintagebarberco.com/) |
+| Lucky You Tattoo | Manteca | [Operator page](https://www.luckyyoutattoo.net/contact.html) |
+| Flying Crow Tattoo | Manteca | [Operator page](https://www.flyingcrowtattoo.com/) |
+| The Emory Hall | Manteca | [Operator page](https://www.theemoryhall.com/Contact) |
+| Modern Wedding DJs | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://www.modernweddingdjs.com/tracy-wedding-dj) |
+| RDM Entertainment | Tracy | [Operator page](https://www.rdmentertainment.com/contact) |
 
 ## Accuracy and scope decisions
 
@@ -664,7 +724,7 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 633 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner and Melt By Lacee. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 693 detail pages, fetched without credentials, return the expected name, phone and operator link. Forty-two listings show no phone because their pages print none: the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT and The Vintage Barber Co. Tracy. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -711,3 +771,9 @@ Splash Dental & Orthodontics in Mountain House was already on record but not pub
 Barbecue Nation in Lathrop was left out as a separate listing. It has the same phone, street address and operator as Rasoi Indian Kitchen, so the Rasoi listing now mentions it instead.
 
 Hattrick Sports Club's site shows its pages in full, although the server reports an error code with them. Its link should be looked at again.
+
+## Two older listings given exact branch pages
+
+The last batch covers lawyers, funeral homes, clinics, eye care, counseling, driving schools, smog checks, home improvement and shops. In a separate correction, Big O Tires Manteca and Intero Real Estate in Tracy, both listed before, received their first dated checks and links to their own branch pages. Opening hours for twenty-nine of the new listings were added separately from each business's own page.
+
+British Swim School's Tracy and Manteca locations share a phone, as do the two Wesson Hearing Aid Center offices. Their pages show separate locations.
