@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 evening — opening hours added to 14 listings
+
+Executed December 25 UTC. 14 existing listings gained opening hours read from each business's own page (urgent care, vets, towing, plumbers and a locksmith), and 6 of them a clearer description. All 14 pages were reported checked live; earlier values are saved and an undo is tested. 15 public listings now show hours; directory totals are unchanged at 1,126. Hours are shown as written and can change, so they are not a promise a place is open. Data only. This is not completion of a scheduled freshness period.
+
 ## December 24 evening — older listing lookup finished, 598 new businesses in total
 
 Executed December 25 UTC: 51 more new businesses (598 in total), batch 27 correcting 14 older public listings from their official pages, and one closed clinic hidden with the founder's approval, reversibly. All 14 corrected pages were reported checked live. Seventeen older listings that look closed were also hidden with the founder's approval: seven are closed or replaced on the evidence of a company page or the new occupant, and ten rest only on one map directory's closed marker, which is not proof. Any can be restored if the operator shows it is open; nothing was deleted. Now 1,965 public records across all cities, 1,126 in the four-city directory and 1,038 dated checks. Data only, no app/schema/deployment changes. [New business sources and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
