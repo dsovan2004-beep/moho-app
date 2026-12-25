@@ -1,8 +1,8 @@
 # MoHoLocal living-directory refresh ledger
 
-## December 24 evening — older listing lookup finished, 563 new businesses in total
+## December 24 evening — older listing lookup finished, 598 new businesses in total
 
-Executed December 25 UTC: 16 more new businesses (563 in total), batch 27 correcting 14 older public listings from their official pages, and one closed clinic hidden with the founder's approval, reversibly. All 14 corrected pages were reported checked live. Seventeen older listings that look closed were also hidden with the founder's approval: seven are closed or replaced on the evidence of a company page or the new occupant, and ten rest only on one map directory's closed marker, which is not proof. Any can be restored if the operator shows it is open; nothing was deleted. Now 1,930 public records across all cities, 1,091 in the four-city directory and 1,003 dated checks. Data only, no app/schema/deployment changes. [New business sources and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+Executed December 25 UTC: 51 more new businesses (598 in total), batch 27 correcting 14 older public listings from their official pages, and one closed clinic hidden with the founder's approval, reversibly. All 14 corrected pages were reported checked live. Seventeen older listings that look closed were also hidden with the founder's approval: seven are closed or replaced on the evidence of a company page or the new occupant, and ten rest only on one map directory's closed marker, which is not proof. Any can be restored if the operator shows it is open; nothing was deleted. Now 1,965 public records across all cities, 1,126 in the four-city directory and 1,038 dated checks. Data only, no app/schema/deployment changes. [New business sources and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
 
 ## December 24 evening — 214 more local businesses added, 547 in total; 12 listings hidden
 
