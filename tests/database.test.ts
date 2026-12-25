@@ -826,3 +826,39 @@ test('daily interaction totals are write-only for visitors, validated, capped an
   assert.throws(() => sql(`begin; ${as(alice)} select public.admin_directory_interaction_summary(); rollback;`), /Administrator required/)
   assert.match(sql(`begin; insert into directory_private.directory_interaction_daily values((now() at time zone 'America/Los_Angeles')::date,'${business}','Tracy','call_click',5000); set local role anon; ${record()} reset role; select interactions from directory_private.directory_interaction_daily; rollback;`), /5000$/)
 })
+
+test('local feedback is write-only for visitors, capped, private and never changes a listing', () => {
+  const pending = '00000000-0000-4000-8000-000000000011'
+  const anon = (query: string) => sql(`begin; set local role anon; ${query} rollback;`)
+  const say = (answer = 'closed', id = business) => `select public.record_listing_feedback('${id}','${answer}');`
+  const suggest = (name: string, service = '', city = 'Tracy') => `select public.suggest_missing_business('${name}','${city}','${service}');`
+  const before = sql(`select to_jsonb(b) from public.businesses b where id='${business}'`)
+  const lines = sql(`begin; set local role anon; ${say()} ${say()} ${say('helpful')} ${suggest('Fixture  Tacos')} ${suggest('fixture tacos', 'Tacos')} ${suggest('Fixture Tacos', '', 'Lathrop')} reset role;
+    ${as(admin)} select public.admin_local_feedback(); select public.admin_close_local_feedback('listing','${business}');
+    select public.admin_local_feedback(); reset role; select to_jsonb(b) from public.businesses b where id='${business}'; rollback;`).split('\n').filter(Boolean)
+  const first = JSON.parse(lines[0])
+  assert.deepEqual(first.totals, { helpful: 1, problems: 2 })
+  assert.deepEqual(first.listings.map((r: any) => [r.name, r.waiting, r.closed, r.wrong_phone]), [['Fixture Public', 2, 2, 0]])
+  assert.deepEqual(first.suggestions.map((r: any) => [r.name, r.city, r.service, r.times]), [['Fixture Tacos', 'Tracy', 'Tacos', 2], ['Fixture Tacos', 'Lathrop', null, 1]])
+  assert.equal(lines[1], 't')
+  assert.deepEqual([JSON.parse(lines[2]).listings, JSON.parse(lines[2]).totals.problems], [[], 2])
+  assert.equal(lines[3], before)
+
+  assert.throws(() => anon(say('closed', pending)), /not available/)
+  assert.throws(() => anon(say('spam')), /Invalid feedback/)
+  for (const bad of ['see https://x.test', 'www.x.test', 'me@x.test', 'Call 209 555 0100']) assert.throws(() => anon(suggest('Good name', bad)), /not accepted/, bad)
+  assert.throws(() => anon(suggest('x')), /Invalid suggestion/)
+  assert.throws(() => anon(suggest('Good name', '', 'San Jose')), /Invalid suggestion/)
+  assert.throws(() => anon(`select public.suggest_missing_business(null,null,null);`), /Invalid suggestion/)
+  assert.throws(() => anon(`do $$ begin for i in 1..61 loop perform public.suggest_missing_business('Flood '||i,'Tracy',''); end loop; end $$;`), /limit reached/)
+  assert.match(sql(`begin; set local role anon; do $$ begin for i in 1..40 loop perform public.record_listing_feedback('${business}','closed'); end loop; end $$; reset role; select answers from directory_private.listing_feedback_daily; rollback;`), /25$/)
+
+  for (const table of ['listing_feedback_daily', 'quick_suggestions']) {
+    assert.throws(() => anon(`select * from directory_private.${table};`), /permission denied/)
+    assert.throws(() => sql(`begin; ${as(alice)} select * from directory_private.${table}; rollback;`), /permission denied/)
+  }
+  for (const call of ['admin_local_feedback()', `admin_close_local_feedback('listing','${business}')`]) {
+    assert.throws(() => anon(`select public.${call};`), /permission denied/)
+    assert.throws(() => sql(`begin; ${as(alice)} select public.${call}; rollback;`), /Administrator required/)
+  }
+})

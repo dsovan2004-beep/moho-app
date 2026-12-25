@@ -3,6 +3,7 @@ import {useEffect} from 'react'
 import type {AnchorHTMLAttributes} from 'react'
 import {getSupabaseClient} from '@/lib/supabase'
 import {RELAUNCH_CITY_NAMES} from '@/lib/cities'
+import {noteContact} from '@/lib/contact-follow-up'
 import type {DIRECTORY_EVENTS} from '@/lib/directory-metrics'
 export async function recordDirectoryInteraction(businessId:string,event:typeof DIRECTORY_EVENTS[number],city?:string) {
   try {
@@ -25,6 +26,11 @@ export default function DirectoryMeasurement({businessId,city}:{businessId:strin
   return null
 }
 
-export function MeasuredContactLink({businessId,city,event,...props}:AnchorHTMLAttributes<HTMLAnchorElement>&{businessId?:string;city?:string;event?:typeof DIRECTORY_EVENTS[number]}) {
-  return <a {...props} onClick={()=>{if(businessId&&event)void recordDirectoryInteraction(businessId,event,city)}} />
+// One contact tap: counted for the directory, and remembered in this tab for the follow-up question.
+export function contactTapped(businessId:string,event:typeof DIRECTORY_EVENTS[number],city?:string,businessName?:string) {
+  void recordDirectoryInteraction(businessId,event,city)
+  if(businessName)try {noteContact(sessionStorage,businessId,businessName)} catch {/* Storage can be blocked. */}
+}
+export function MeasuredContactLink({businessId,businessName,city,event,...props}:AnchorHTMLAttributes<HTMLAnchorElement>&{businessId?:string;businessName?:string;city?:string;event?:typeof DIRECTORY_EVENTS[number]}) {
+  return <a {...props} onClick={()=>{if(businessId&&event)contactTapped(businessId,event,city,businessName)}} />
 }

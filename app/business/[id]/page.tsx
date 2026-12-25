@@ -23,6 +23,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import ReviewSection from '@/app/components/ReviewSection'
 import BusinessLogo from '@/app/components/BusinessLogo'
 import ImageGallery from '@/app/components/ImageGallery'
+import ListingFeedback from '@/app/components/ListingFeedback'
 import ShareButton from '@/app/components/ShareButton'
 
 import type { Metadata } from 'next'
@@ -212,9 +213,9 @@ function StarRating({ rating, reviewCount }: { rating?: number; reviewCount?: nu
 
 // ── Info row ──────────────────────────────────────────────────────────────────
 function InfoRow({
-  icon, label, value, href, internalHref, businessId, city, event,
+  icon, label, value, href, internalHref, businessId, businessName, city, event,
 }: {
-  icon: string; label: string; value: string; href?: string; internalHref?: string; businessId?:string; city?:string; event?:'call_click'|'sms_click'|'website_click'
+  icon: string; label: string; value: string; href?: string; internalHref?: string; businessId?:string; businessName?:string; city?:string; event?:'call_click'|'sms_click'|'website_click'
 }) {
   return (
     <div className="flex items-start gap-3 py-3 border-b border-gray-100 last:border-0">
@@ -222,7 +223,7 @@ function InfoRow({
       <div className="min-w-0 flex-1">
         <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider mb-0.5">{label}</p>
         {href ? (
-          <MeasuredContactLink businessId={businessId} city={city} event={event}
+          <MeasuredContactLink businessId={businessId} businessName={businessName} city={city} event={event}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
@@ -411,7 +412,8 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words"><HoursText lines={[line]} /></li>)}</ul>
         <p className="mt-2 text-xs text-slate-600">Hours can change, so check with the business before you go.</p>
       </section>}
-      <div className="mb-6"><ListingEvidence check={biz.listing_checks} /></div>
+      <div className="mb-4"><ListingEvidence check={biz.listing_checks} /></div>
+      <ListingFeedback key={biz.id} businessId={biz.id} businessName={biz.name} reportHref={`/report-listing/${biz.id}?${new URLSearchParams({city:context.city})}`} />
 
       {/* ── Photo Gallery ── only verified Google Places / owner / admin images */}
       {verifiedImages.length > 0 && (
@@ -488,13 +490,13 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
               />
             )}
             {phoneHref && (
-              <InfoRow businessId={biz.id} city={context.city} event={textChannel?'sms_click':'call_click'} icon="📞" label={textChannel ? "Text" : "Phone"} value={biz.phone!} href={textChannel?.href ?? phoneHref} />
+              <InfoRow businessId={biz.id} businessName={biz.name} city={context.city} event={textChannel?'sms_click':'call_click'} icon="📞" label={textChannel ? "Text" : "Phone"} value={biz.phone!} href={textChannel?.href ?? phoneHref} />
             )}
             {websiteHref && (
               <InfoRow
                 icon="🌐"
                 label="Website"
-                businessId={biz.id} city={context.city} event="website_click"
+                businessId={biz.id} businessName={biz.name} city={context.city} event="website_click"
                 value={websiteHref.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                 href={websiteHref}
               />

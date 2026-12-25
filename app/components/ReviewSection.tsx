@@ -23,7 +23,7 @@ interface Props {
 function StarPicker({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   const [hover, setHover] = useState(0)
   return (
-    <div className="flex gap-1">
+    <div className="flex flex-wrap">
       {[1, 2, 3, 4, 5].map((n) => (
         <button
           key={n}
@@ -31,14 +31,15 @@ function StarPicker({ value, onChange }: { value: number; onChange: (n: number) 
           onClick={() => onChange(n)}
           onMouseEnter={() => setHover(n)}
           onMouseLeave={() => setHover(0)}
-          className="text-2xl leading-none focus:outline-none transition"
-          aria-label={`${n} star`}
+          className="min-h-11 min-w-11 text-2xl leading-none transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"
+          aria-pressed={value === n}
+          aria-label={`${n} ${n === 1 ? 'star' : 'stars'}`}
         >
           <span className={(hover || value) >= n ? 'text-amber-400' : 'text-gray-300'}>★</span>
         </button>
       ))}
       <span className="ml-2 text-sm text-gray-500 self-center">
-        {['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][hover || value]}
+        {['Tap a star', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][hover || value]}
       </span>
     </div>
   )
@@ -61,7 +62,7 @@ export default function ReviewSection({ businessId, businessName, initialRating,
   const [showForm, setShowForm] = useState(false)
   const [user, setUser] = useState<any>(null)
   const [authChecked, setAuthChecked] = useState(false)
-  const [rating, setRating] = useState(5)
+  const [rating, setRating] = useState(0) // Never suggest a score.
   const [comment, setComment] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -74,6 +75,14 @@ export default function ReviewSection({ businessId, businessName, initialRating,
       setAuthChecked(true)
     })
     loadReviews()
+  }, [])
+
+  // The follow-up question and sign-in both return here, ready to write.
+  useEffect(() => {
+    const open = () => { if (window.location.hash === '#write-review') setShowForm(true) }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
   }, [])
 
   async function loadReviews() {
@@ -91,7 +100,7 @@ export default function ReviewSection({ businessId, businessName, initialRating,
   async function handleSubmit(e: React.FormEvent) {
     const supabase = getSupabaseClient()
     e.preventDefault()
-    if (!user) return
+    if (!user || !rating) return
     setSubmitting(true)
     setSubmitError('')
 
@@ -115,7 +124,7 @@ export default function ReviewSection({ businessId, businessName, initialRating,
       setSubmitted(true)
       setShowForm(false)
       setComment('')
-      setRating(5)
+      setRating(0)
       setSubmitting(false)
       loadReviews()
     }
@@ -128,7 +137,7 @@ export default function ReviewSection({ businessId, businessName, initialRating,
   const reviewCount = reviews.length || initialCount || 0
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-6">
+    <div id="write-review" className="scroll-mt-24 bg-white rounded-2xl border border-gray-200 p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-base font-bold text-gray-900">Reviews</h2>
@@ -147,11 +156,11 @@ export default function ReviewSection({ businessId, businessName, initialRating,
       )}
 
       {/* Write a Review button */}
-      {!showForm && (
+      {(!showForm || !user) && (
         <div className="mb-5">
           {authChecked && !user ? (
             <p className="text-sm text-gray-500">
-              <Link href="/login" className="text-blue-600 font-semibold hover:underline">
+              <Link href={`/login?next=${encodeURIComponent(`/business/${businessId}#write-review`)}`} className="text-blue-600 font-semibold hover:underline">
                 Sign in
               </Link>{' '}
               to write a review for {businessName}.
@@ -188,7 +197,7 @@ export default function ReviewSection({ businessId, businessName, initialRating,
           <div className="flex gap-2 mt-3">
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || !rating}
               className="text-sm font-bold px-5 py-2 rounded-xl text-white transition hover:opacity-90 disabled:opacity-60"
               style={{ backgroundColor: '#1e3a5f' }}
             >

@@ -7,6 +7,7 @@ import {MobileNavigation} from './MobileNavigation'
 import {MessageBadge,MessageAlertSummary} from './MessageAlerts'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { useState, useEffect, useRef, Suspense } from 'react'
+import ContactFollowUp from '@/app/components/ContactFollowUp'
 import { getSupabaseClient, signOut } from '@/lib/supabase'
 import { CITIES as CITY_CONFIG, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { exploreLinks } from '@/lib/explore-links'
@@ -604,6 +605,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <NavContent />
         </Suspense>
         <main id="main-content" tabIndex={-1}>{children}</main>
+        <ContactFollowUp />
         <footer className="bg-gray-900 text-gray-400 text-sm mt-16">
           {/* ── Main 4-column grid ── */}
           <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-10">

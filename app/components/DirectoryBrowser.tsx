@@ -550,7 +550,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             </p>
             <div className="flex gap-2 shrink-0">
               <Link
-                href="/suggest-business"
+                href={`/suggest-business${city === 'All Cities' ? '' : `?${new URLSearchParams({city})}`}`}
                 className="hidden sm:flex min-h-11 items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-xl border border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-800 transition-all"
               >
                 💡 Suggest
@@ -621,6 +621,8 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
               {query && !nearby && city !== 'All Cities' && !understood?.city && total < FEW_RESULTS && (
                 <Link href={directoryHref(filters, {city:'All Cities'})} className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d] sm:w-auto">Look in all four cities →</Link>
               )}
+
+              {!hasMore && !loadMoreError && <p className="mt-6 text-sm text-slate-600">Someone missing from this list? <Link href={`/suggest-business${city === 'All Cities' ? '' : `?${new URLSearchParams({city})}`}`} className="inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">Suggest a business</Link></p>}
 
               {/* All loaded */}
               {!hasMore && total > PAGE_SIZE && (
