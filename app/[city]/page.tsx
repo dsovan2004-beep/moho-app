@@ -97,7 +97,7 @@ export default async function CityPage({ params }: PageProps) {
 
     {CITY_HELP[slug] && <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="city-help-heading">
       <h2 id="city-help-heading" className="text-xl font-bold text-[#19352d]">Need the city instead?</h2>
-      <p className="mt-2 text-slate-700 text-sm">Pay a water bill, report a problem, check road closures, book a park or find an after-hours number.</p>
+      <p className="mt-2 text-slate-700 text-sm">Pay a water bill, report a problem, book a park or find who to call.</p>
       <Link href={`/new-resident/${slug}#city-help`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">City services and who to call →</Link>
     </section>}
 
