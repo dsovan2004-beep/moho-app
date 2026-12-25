@@ -1,4 +1,5 @@
 import OrderNote from '@/app/components/OrderNote'
+import WeekendHours from '@/app/components/WeekendHours'
 import { localOrder } from '@/lib/listing-order'
 import { cache } from 'react'
 import Link from 'next/link'
@@ -7,14 +8,14 @@ import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import { RELAUNCH_CITY_NAMES, type CityConfig } from '@/lib/cities'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
-import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, serviceDirectoryHref, serviceHeading, servicePagePath, serviceProviders, serviceTags, type ServiceChoice } from '@/lib/service-pages'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, serviceCategories, serviceDirectoryHref, serviceHeading, servicePagePath, serviceProviders, serviceTags, type ServiceChoice } from '@/lib/service-pages'
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 
 // Listings whose dated check names this city and service. Null means the read failed.
 export const getServiceProviders = cache(async (city: string, service: ServiceChoice): Promise<Business[] | null> => {
   const { data, error } = await getSupabaseClient().from('businesses')
     .select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`)
-    .eq('status', 'approved').eq('verified', true).eq('category', service.category)
+    .eq('status', 'approved').eq('verified', true).in('category', serviceCategories(service))
     .contains('listing_checks.service_areas', [city]).overlaps('listing_checks.service_tags', serviceTags(service))
     .order('name').order('id')
   return error ? null : localOrder((data ?? []) as unknown as Business[], city)
@@ -24,7 +25,7 @@ export const getServiceProviders = cache(async (city: string, service: ServiceCh
 async function getElsewhere(city: string, service: ServiceChoice): Promise<Business[]> {
   const { data } = await getSupabaseClient().from('businesses')
     .select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`)
-    .eq('status', 'approved').eq('verified', true).eq('category', service.category)
+    .eq('status', 'approved').eq('verified', true).in('category', serviceCategories(service))
     .in('city', RELAUNCH_CITY_NAMES.filter(name => name !== city)).overlaps('listing_checks.service_tags', serviceTags(service))
     .order('id')
   return localOrder((data ?? []) as unknown as Business[], 'All Cities')
@@ -70,6 +71,8 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{group.title}</h2>
       <div className="mt-4 space-y-3">{group.list.map(biz => <BusinessCard key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>
     </section>)}
+
+    {providers && <WeekendHours places={providers} city={city.name} service={service.key} />}
 
     {others.length > 0 && <section className="mt-6 sm:mt-8">
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900">In nearby cities</h2>

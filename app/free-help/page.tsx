@@ -9,18 +9,20 @@ export const runtime = 'nodejs'
 
 const title = 'Free Food, Clothes & School Help in Tracy, Manteca, Lathrop & Mountain House | MoHoLocal'
 const description = 'Where to get free groceries, meals, clothes and school help near Mountain House, Tracy, Lathrop and Manteca: who can go, when, and what to bring.'
-const url = 'https://www.moholocal.com/free-help'
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ city?: string | string[] }> }) {
   const city = freeHelpCity((await searchParams).city)
+  // Each city lists its own places, so each is its own page in search results.
+  const pageUrl = `https://www.moholocal.com${freeHelpPath(city ?? undefined)}`
+  const pageTitle = city ? `Free Food, Clothes & School Help near ${city}, CA | MoHoLocal` : title
+  const pageDescription = city ? `Where to get free groceries, meals, clothes and school help in or close to ${city}: who can go, when, and what to bring.` : description
   return {
-    title,
-    description,
-    alternates: { canonical: url },
-    // A shared city view keeps its city; search engines still get the one main page.
+    title: pageTitle,
+    description: pageDescription,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      title: city ? `Free Food, Clothes & School Help near ${city} | MoHoLocal` : title,
-      description: city ? `Where to get free groceries, meals, clothes and school help in or close to ${city}: who can go, when, and what to bring.` : description,
-      url: `https://www.moholocal.com${freeHelpPath(city ?? undefined)}`,
+      title: pageTitle,
+      description: pageDescription,
+      url: pageUrl,
       siteName: 'MoHoLocal',
       images: [shareImage(city)],
     },

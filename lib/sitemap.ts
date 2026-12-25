@@ -1,10 +1,13 @@
 import {CITIES,RELAUNCH_CITY_NAMES} from './cities'
 import {CATEGORY_BY_SLUG} from './category-pages'
+import {freeHelpPath} from './free-help'
+import {schoolKidsPath} from './school-kids'
 export const SITEMAP_BASE='https://www.moholocal.com'
 export const SITEMAP_CITY_SLUGS=CITIES.filter(c=>RELAUNCH_CITY_NAMES.some(name=>name===c.name)).map(c=>c.slug)
 export function sitemapStaticPaths() {
-  return ['/', '/directory','/discover','/events','/community','/lost-and-found','/lost-items','/new-resident','/free-help','/school-kids','/classes','/for-business',
+  return ['/', '/directory','/discover','/events','/new-resident','/free-help','/school-kids','/classes','/local-numbers','/for-business',
     ...RELAUNCH_CITY_NAMES.map(city=>`/events?${new URLSearchParams({city})}`),
+    ...RELAUNCH_CITY_NAMES.flatMap(city=>[freeHelpPath(city),schoolKidsPath(city)]),
     ...SITEMAP_CITY_SLUGS.flatMap(city=>[`/${city}`,`/new-resident/${city}`,...Object.keys(CATEGORY_BY_SLUG).map(cat=>`/${city}/${cat}`)])]
 }
 export function xmlEscape(value:string) {return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}

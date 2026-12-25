@@ -4,6 +4,7 @@ import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient } from '@/lib/supabase'
 import { ITEM_PREFIX, ITEM_STATUS_LABEL, itemCity, itemDate, itemPath, readItem } from '@/lib/lost-items'
+import { boardIsEmpty } from '@/lib/empty-boards'
 import ItemSafety from '@/app/components/ItemSafety'
 
 export const runtime = 'nodejs'
@@ -17,6 +18,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return {
     title, description,
     alternates: { canonical: 'https://www.moholocal.com/lost-items' },
+    ...(await boardIsEmpty(getSupabaseClient(), 'items') ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title, description, url: `https://www.moholocal.com${itemPath(city)}`, siteName: 'MoHoLocal', images: [shareImage(city)] },
   }
 }

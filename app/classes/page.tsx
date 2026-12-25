@@ -6,7 +6,7 @@ import {CLASS_TOPICS,classTopic,classesHref,matchesClassTopic,classCoverage} fro
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 
 export const runtime='nodejs'
-export const metadata={title:'Cultural classes, dance & music near you | MoHoLocal',description:'Find source-checked language, dance and music programs serving Mountain House, Tracy, Lathrop and Manteca.',alternates:{canonical:'https://www.moholocal.com/classes'}}
+export const metadata={title:'Dance, Music & Language Classes: Tracy, Manteca, Lathrop & Mountain House | MoHoLocal',description:'Find source-checked language, dance and music programs serving Mountain House, Tracy, Lathrop and Manteca.',alternates:{canonical:'https://www.moholocal.com/classes'}}
 type Program={checked_at:string;source_url:string;service_areas:string[];service_tags:string[];businesses:{id:string;name:string;city:string;description:string;phone:string;website:string}}
 export default async function ClassesPage({searchParams}:{searchParams:Promise<{city?:string;topic?:string}>}) {
   const params=await searchParams

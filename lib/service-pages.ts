@@ -45,18 +45,37 @@ const MORE_SERVICES = [
   { key: 'insurance', label: 'Insurance agents', category: 'Retail', tag: 'insurance', also: ['auto insurance', 'home insurance'] },
   { key: 'tax-accounting', label: 'Taxes & accounting', category: 'Retail', tag: 'tax preparation', also: ['accountant', 'accounting', 'bookkeeping', 'CPA'] },
   { key: 'florists', label: 'Florists', category: 'Retail', tag: 'florist' },
+  { key: 'massage', label: 'Massage', category: 'Health & Wellness', alsoIn: 'Beauty & Spa', tag: 'massage' },
+  { key: 'orthodontists', label: 'Braces & orthodontists', category: 'Health & Wellness', tag: 'orthodontist' },
+  { key: 'pharmacies', label: 'Pharmacies', category: 'Retail', alsoIn: 'Health & Wellness', tag: 'pharmacy' },
+  { key: 'med-spas', label: 'Med spas', category: 'Beauty & Spa', tag: 'med spa' },
+  { key: 'real-estate-agents', label: 'Real estate agents', category: 'Real Estate', tag: 'real estate agent', also: ['realtor', 'real estate', 'real estate brokerage'] },
+  { key: 'car-dealers', label: 'Car dealers', category: 'Automotive', tag: 'car dealer' },
+  { key: 'car-washes', label: 'Car washes', category: 'Automotive', tag: 'car wash' },
+  { key: 'window-tinting', label: 'Window tinting', category: 'Automotive', tag: 'window tinting' },
+  { key: 'concrete', label: 'Concrete work', category: 'Home Services', tag: 'concrete' },
+  { key: 'sprinkler-repair', label: 'Sprinklers & irrigation', category: 'Home Services', tag: 'sprinkler repair', also: ['irrigation'] },
+  { key: 'self-storage', label: 'Self storage', category: 'Home Services', tag: 'self storage' },
+  { key: 'shipping-printing', label: 'Shipping & printing', category: 'Retail', tag: 'shipping', also: ['printing'] },
+  { key: 'clothing-stores', label: 'Clothing stores', category: 'Retail', tag: 'clothing' },
+  { key: 'furniture-stores', label: 'Furniture stores', category: 'Retail', tag: 'furniture' },
+  { key: 'photographers', label: 'Photographers', category: 'Retail', tag: 'photography' },
+  { key: 'music-lessons', label: 'Music lessons', category: 'Education', alsoIn: 'Retail', tag: 'music lessons' },
+  { key: 'martial-arts', label: 'Martial arts', category: 'Education', tag: 'martial arts' },
 ] as const
 
 type ServiceKey = typeof SERVICE_CHOICES[number]['key'] | typeof MORE_SERVICES[number]['key']
-export type ServiceChoice = { key: ServiceKey; label: string; category: string; tag: string; also?: readonly string[] }
+export type ServiceChoice = { key: ServiceKey; label: string; category: string; tag: string; also?: readonly string[]; alsoIn?: string }
 export const SERVICE_PAGES: readonly ServiceChoice[] = [...SERVICE_CHOICES, ...MORE_SERVICES]
 
 export const serviceTags = (service: ServiceChoice): string[] => [service.tag, ...(service.also ?? [])]
+// Some needs are filed under two categories, such as massage in a clinic or a spa.
+export const serviceCategories = (service: ServiceChoice): string[] => [service.category, ...(service.alsoIn ? [service.alsoIn] : [])]
 export const inServiceFilter = (service: ServiceChoice) => SERVICE_CHOICES.some(item => item.key === service.key)
 
 // The same list in the directory: its checked filter, or a search that also finds older listings.
 export function serviceDirectoryHref(service: ServiceChoice, cityName: string): string {
-  return `/directory?${new URLSearchParams({ city: cityName, category: service.category,
+  return `/directory?${new URLSearchParams({ city: cityName, ...(service.alsoIn ? {} : { category: service.category }),
     ...(inServiceFilter(service) ? { service: service.key } : { q: service.tag }) })}`
 }
 
@@ -137,6 +156,23 @@ const PROVIDERS: Record<ServiceKey, string> = {
   insurance: 'Insurance Agents',
   'tax-accounting': 'Tax Preparers & Accountants',
   florists: 'Florists',
+  massage: 'Massage Therapists',
+  orthodontists: 'Orthodontists',
+  pharmacies: 'Pharmacies',
+  'med-spas': 'Med Spas',
+  'real-estate-agents': 'Real Estate Agents',
+  'car-dealers': 'Car Dealers',
+  'car-washes': 'Car Washes',
+  'window-tinting': 'Window Tinting Shops',
+  concrete: 'Concrete Contractors',
+  'sprinkler-repair': 'Sprinkler & Irrigation Companies',
+  'self-storage': 'Self Storage',
+  'shipping-printing': 'Shipping & Printing Stores',
+  'clothing-stores': 'Clothing Stores',
+  'furniture-stores': 'Furniture Stores',
+  photographers: 'Photographers',
+  'music-lessons': 'Music Lessons',
+  'martial-arts': 'Martial Arts Classes',
 }
 
 export function serviceProviders(service: ServiceChoice): string {
@@ -146,7 +182,7 @@ export function serviceProviders(service: ServiceChoice): string {
 // "Handyman Services Serving Lathrop" repeats itself; people and companies serve, services are for a city.
 export function serviceHeading(service: ServiceChoice, cityName: string, titleCase = false): string {
   const providers = serviceProviders(service)
-  return `${providers} ${/(Services|Help|Care|Boarding|Classes|Rentals)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
+  return `${providers} ${/(Services|Help|Care|Boarding|Classes|Rentals|Lessons|Storage)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
 }
 
 export function servicePagePath(cityName: string, serviceKey: string): string | null {
@@ -185,7 +221,7 @@ export function countServiceProviders(rows: CoverageRow[]) {
     for (const city of RELAUNCH_CITY_NAMES) {
       if (!row.service_areas?.includes(city)) continue
       for (const service of SERVICE_PAGES) {
-        if (row.businesses?.category !== service.category || !serviceTags(service).some(tag => row.service_tags?.includes(tag))) continue
+        if (!serviceCategories(service).includes(row.businesses?.category) || !serviceTags(service).some(tag => row.service_tags?.includes(tag))) continue
         const path = servicePagePath(city, service.key)!
         found.set(path, (found.get(path) ?? new Set()).add(row.business_id))
       }

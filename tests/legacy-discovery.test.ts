@@ -16,7 +16,8 @@ test('plumber bookmark opens a checked exact-service shortlist rather than all h
   assert.equal(p.get('category'),'Home Services')
 })
 test('subcategory bookmarks use visible text filters rather than silently broadening the category',()=>{
-  assert.equal(params(legacyBestDestination('pizza','lathrop')).get('q'),'pizza')
+  assert.equal(legacyBestDestination('pizza','lathrop'),'/lathrop/pizza')
+  assert.equal(params(legacyBestDestination('pizza','brentwood')).get('q'),'pizza')
   assert.equal(params(legacyBestDestination('doctors','manteca')).get('q'),'doctor')
   assert.equal(params(legacyBestDestination('dentists','brentwood')).get('q'),'dentist')
 })

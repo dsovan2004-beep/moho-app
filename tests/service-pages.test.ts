@@ -71,3 +71,8 @@ test('everyday needs count each business once and keep older listings reachable'
   assert.equal(serviceDirectoryHref(page('dentists'),'Tracy'),'/directory?city=Tracy&category=Health+%26+Wellness&q=dentist')
   assert.equal(serviceDirectoryHref(page('plumbing'),'Tracy'),'/directory?city=Tracy&category=Home+Services&service=plumbing')
 })
+test('a need filed under two categories counts both and searches across them',()=>{
+  const row=(id:string,category:string)=>({business_id:id,service_areas:['Manteca'],service_tags:['massage'],businesses:{category}})
+  assert.equal(countServiceProviders([row('a','Health & Wellness'),row('b','Beauty & Spa'),row('c','Retail')]).get('/manteca/massage'),2)
+  assert.equal(serviceDirectoryHref(servicePageFromSlugs('manteca','massage')!.service,'Manteca'),'/directory?city=Manteca&q=massage')
+})
