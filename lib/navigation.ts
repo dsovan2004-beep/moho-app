@@ -8,7 +8,7 @@ const SECTIONS: Record<string, NavSection> = {
   discover: 'explore', classes: 'explore', best: 'explore',
   events: 'events',
   community: 'community', activity: 'community', 'lost-and-found': 'community', 'post-lost-found': 'community', 'new-resident': 'community', 'free-help': 'community', 'school-kids': 'community', messages: 'community',
-  'for-business': 'business', 'submit-business': 'business', 'suggest-business': 'business',
+  'for-business': 'business', 'submit-business': 'business', 'suggest-business': 'business', 'listing-badge': 'business',
 }
 
 const cityOf = (name: string) => CITIES.find(city => city.name === name)

@@ -47,6 +47,12 @@ export default function ForBusinessPage() {
       </div>
     </section>
 
+    <section aria-labelledby="business-badge" className="mt-9 rounded-2xl border border-slate-200 bg-white p-6">
+      <h2 id="business-badge" className="text-2xl font-bold text-[#18324f]">Already listed? Show it on your website</h2>
+      <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">Add a free “Listed on MoHoLocal” badge that links to your page here. Open your listing and choose Get a badge for your website. No account is needed, and the badge does not track your visitors.</p>
+      <Link href="/directory" className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">Find your listing →</Link>
+    </section>
+
     <section aria-labelledby="business-sponsorship" className="mt-9 rounded-3xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8">
       <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">Sponsorship enquiries</p>
       <h2 id="business-sponsorship" className="mt-3 text-2xl font-bold text-[#18324f]">Interested in supporting the local directory?</h2>
