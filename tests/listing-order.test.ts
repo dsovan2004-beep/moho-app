@@ -48,6 +48,12 @@ test('search closeness comes before local order', () => {
   assert.deepEqual(ids(localOrder(rows, 'Tracy', 'Piano  tuning', now)), ['away-name', 'local-name', 'local-mention'])
 })
 
+test('a named or checked provider comes before a passing mention of a need', () => {
+  const rows = [row('mention', { hours: 'Mon-Fri 9-5' }), row('name', { name: 'Tracy Optometry', city: 'Lathrop' }), row('checked', { city: 'Lathrop' })]
+  const order = ids(localOrder(rows, 'Tracy', '', now, { terms: ['optometr'], checked: new Set(['checked']) }))
+  assert.equal(order[2], 'mention')
+})
+
 test('hours show as written, one line per day group, and nothing when missing', () => {
   assert.deepEqual(listingHours('Mon-Fri 9am-6pm, Sat 10am-4pm; Sun closed'), ['Mon-Fri 9am-6pm', 'Sat 10am-4pm', 'Sun closed'])
   assert.deepEqual(listingHours('Mon-Fri 9am-12pm, 1pm-5pm'), ['Mon-Fri 9am-12pm, 1pm-5pm'])

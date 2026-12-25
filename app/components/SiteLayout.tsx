@@ -591,7 +591,7 @@ function NavContent() {
                   </Link>
                   <Link
                     href="/register"
-                    className="text-sm font-semibold px-4 py-1.5 rounded-full transition whitespace-nowrap"
+                    className="text-sm font-semibold px-3 sm:px-4 py-1.5 rounded-full transition whitespace-nowrap"
                     style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
                   >
                     Join Free

@@ -20,11 +20,23 @@ export const getServiceProviders = cache(async (city: string, service: ServiceCh
   return error ? null : localOrder((data ?? []) as unknown as Business[], city)
 })
 
+// Shown only when a city has few providers. These are in our other cities and do not say they serve this one.
+async function getElsewhere(city: string, service: ServiceChoice): Promise<Business[]> {
+  const { data } = await getSupabaseClient().from('businesses')
+    .select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`)
+    .eq('status', 'approved').eq('verified', true).eq('category', service.category)
+    .in('city', RELAUNCH_CITY_NAMES.filter(name => name !== city)).overlaps('listing_checks.service_tags', serviceTags(service))
+    .order('id')
+  return localOrder((data ?? []) as unknown as Business[], 'All Cities')
+}
+
 export default async function ServicePage({ city, service }: { city: CityConfig; service: ServiceChoice }) {
   const [providers, counts] = await Promise.all([
     getServiceProviders(city.name, service),
     loadServiceCounts(getSupabaseClient()).catch(() => null),
   ])
+  const listed = new Set((providers ?? []).map(biz => biz.id))
+  const others = providers && providers.length < MIN_INDEXED_PROVIDERS ? (await getElsewhere(city.name, service)).filter(biz => !listed.has(biz.id)).slice(0, 5) : []
   const label = serviceProviders(service)
   const path = servicePagePath(city.name, service.key)!
   const directory = serviceDirectoryHref(service, city.name)
@@ -49,7 +61,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     </header>
 
     {!providers && <p role="status" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">These listings could not load. <Link href={path} className="font-semibold underline">Try again</Link> or <Link href={directory} className="font-semibold underline">open the directory</Link>.</p>}
-    {providers?.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-slate-700">We have not checked a provider for this service in {city.name} yet. <Link href={`/${city.slug}`} className="font-semibold underline">See other {city.name} services</Link> or <Link href="/submit-business" className="font-semibold underline">suggest a business</Link>.</p>}
+    {providers?.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-slate-700">We have not checked a provider for this service in {city.name} yet. {others.length > 0 && 'The ones below are in nearby cities. '}<Link href={`/${city.slug}`} className="font-semibold underline">See other {city.name} services</Link> or <Link href="/submit-business" className="font-semibold underline">suggest a business</Link>.</p>}
 
     {providers && providers.length > 1 && <div className="mt-2"><OrderNote city={city.name} /></div>}
     <div className="mt-2 sm:mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
@@ -57,6 +69,12 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{group.title}</h2>
       <div className="mt-4 space-y-3">{group.list.map(biz => <BusinessCard key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>
     </section>)}
+
+    {others.length > 0 && <section className="mt-6 sm:mt-8">
+      <h2 className="text-xl sm:text-2xl font-bold text-slate-900">In nearby cities</h2>
+      <p className="mt-1 text-sm text-slate-600">These do not say they serve {city.name}. Visit them, or ask if they can come to you.</p>
+      <div className="mt-4 space-y-3">{others.map(biz => <BusinessCard key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>
+    </section>}
 
     {siblings.length > 0 && <section className="mt-10"><h2 className="text-xl font-bold text-slate-900">More help in {city.name}</h2>
       <div className="mt-4 flex flex-wrap gap-2">{siblings.map(item => <Link key={item.key} href={servicePagePath(city.name, item.key)!} className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 hover:border-[#19352d]">{item.label}</Link>)}</div></section>}

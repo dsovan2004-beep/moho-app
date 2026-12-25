@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { requestHref, serviceAndCity, understandRequest } from '../lib/local-request'
+import { requestHref, serviceAndCity, understandRequest, wholeNeed } from '../lib/local-request'
 import { parseQuery, readAsRequest } from '../lib/ask'
 
 const read = (text: string) => { const r = understandRequest(text); return r && [r.service ?? r.search, r.city] }
@@ -26,6 +26,19 @@ test('unclear, unrelated and emergency text is left alone', () => {
   for (const text of ['', 'moving to Tracy soon', 'Mountain House cleaning', 'I smell gas', 'gas leak plumber', 'lost dog near the vet',
     'IKEA dresser for sale', 'best sushi', 'space for rent', 'back pain', 'plants', 'Tracy or Manteca'])
     assert.equal(understandRequest(text), null, text)
+})
+
+test('a search that is only one need is read by its meaning', () => {
+  for (const [text, label, city] of [
+    ['vet', 'Veterinary care', null], ['Eye doctor', 'Eye doctors', null], ['tax preparer near me', 'Tax & accounting', null],
+    ['best dentist in Tracy', 'Dentists', 'Tracy'], ['doctor', 'Doctors & clinics', null], ['mechanics', 'Car repair', null],
+    ['roofer', 'Roof repair', null], ['dog sitter manteca', 'Pet sitting', 'Manteca'], ['nails', 'Nail salons', null],
+  ] as const) { const need = wholeNeed(text); assert.deepEqual([need?.label, need?.city], [label, city], text) }
+  // Names and longer sentences keep their literal words.
+  for (const text of ['', 'The Lock Doctors', 'Taqueria Yvette', "Yolie's Towing", 'Manteca Floral', 'near me', 'moving to Tracy', 'Tracy'])
+    assert.equal(wholeNeed(text), null, text)
+  // Loose words stay out of sentences: these are not requests for a salon or an optician.
+  for (const text of ['nails in my tire', 'found glasses at the park']) assert.notEqual(understandRequest(text)?.label, text.includes('nails') ? 'Nail salons' : 'Eye doctors', text)
 })
 
 test('two cities are not narrowed to one', () => {

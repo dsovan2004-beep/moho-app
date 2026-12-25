@@ -26,9 +26,14 @@ function turn(id: string, day: string) {
   return (hash ^ (hash >>> 13)) >>> 0
 }
 
-function searchTier(row: OrderRow, query: string) {
-  if (!query) return 0
+// A need such as "eye doctor" arrives as the words listings use. A name with one of them, or a dated
+// check for that service, comes before a passing mention.
+export type NeedMatch = { terms: readonly string[]; checked: ReadonlySet<string> }
+
+function searchTier(row: OrderRow, query: string, need?: NeedMatch) {
   const name = normalizeSearchApostrophes(row.name).toLowerCase()
+  if (need) return need.checked.has(row.id) || need.terms.some(term => name.includes(term)) ? 0 : 1
+  if (!query) return 0
   if (name.startsWith(query)) return 0
   if (name.includes(query)) return 1
   if (row.category.toLowerCase().includes(query)) return 2
@@ -40,7 +45,7 @@ function searchTier(row: OrderRow, query: string) {
  * then fuller and recently checked details. Equal listings take turns by day.
  * Ratings, sponsorship and "featured" are deliberately not inputs.
  */
-export function localOrder<T extends OrderRow>(rows: T[], city: string, query = '', now = new Date()): T[] {
+export function localOrder<T extends OrderRow>(rows: T[], city: string, query = '', now = new Date(), need?: NeedMatch): T[] {
   const text = normalizeSearchApostrophes(query).toLowerCase().replace(/\s+/g, ' ').trim()
   const day = orderDay(now)
   const home: readonly string[] = city === 'All Cities' ? RELAUNCH_CITY_NAMES : [city]
@@ -50,7 +55,7 @@ export function localOrder<T extends OrderRow>(rows: T[], city: string, query = 
     const check = latestCheck(row.listing_checks as ListingCheck | ListingCheck[] | null | undefined)
     const recent = Boolean(check && Date.parse(check.checked_at) >= since)
     return { row, key: [
-      searchTier(row, text), home.includes(row.city) ? 0 : 1, phone || website ? 0 : 1,
+      searchTier(row, text, need), home.includes(row.city) ? 0 : 1, phone || website ? 0 : 1,
       -[phone, website, listingHours(row.hours).length > 0, recent].filter(Boolean).length, turn(row.id, day),
     ] }
   }).sort((a, b) => {
