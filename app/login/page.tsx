@@ -172,9 +172,9 @@ export default function LoginPage() {
                 <label className="block text-sm font-medium text-gray-700" htmlFor="password">
                   Password
                 </label>
-                <a href="#" className="text-xs font-medium" style={{ color: '#1e3a5f' }}>
+                <Link href="/forgot-password" className="text-xs font-medium underline underline-offset-2" style={{ color: '#1e3a5f' }}>
                   Forgot password?
-                </a>
+                </Link>
               </div>
               <input
                 id="password"

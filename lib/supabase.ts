@@ -80,6 +80,16 @@ export async function signUpWithEmail(email: string, password: string, fullName?
   return { data, error }
 }
 
+// Reuses the allowlisted callback URL; the callback routes recovery links to
+// /reset-password. The link must open in the browser that requested it (PKCE).
+export async function requestPasswordReset(email: string) {
+  const supabase = getSupabaseClient()
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/auth/callback`,
+  })
+  return { error }
+}
+
 export async function signOut() {
   const supabase = getSupabaseClient()
   const { error } = await supabase.auth.signOut()

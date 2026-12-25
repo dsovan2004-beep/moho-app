@@ -5,6 +5,7 @@ import {
   fetchAskResults,
   eventHeading,
   bizHeading,
+  askDirectoryHref,
   communityHeading,
   type AskResult,
   type AskBusiness,
@@ -24,21 +25,21 @@ export async function generateMetadata({ searchParams }: PageProps) {
   return {
     title: q
       ? `"${q}" — Ask MoHo | MoHoLocal`
-      : 'Ask MoHo — Your Local AI Guide | MoHoLocal',
+      : 'Ask MoHo — Search local businesses & events | MoHoLocal',
     description:
-      'Ask anything about Mountain House, Tracy, Lathrop, Manteca, and Brentwood. Find businesses, upcoming events, and what your neighbors are talking about.',
+      'Search local businesses, upcoming events and community posts in Mountain House, Tracy, Lathrop and Manteca.',
   }
 }
 
 // ── Example queries ───────────────────────────────────────────────────────────
 
 const EXAMPLES = [
-  'Best bars to watch FIFA near me',
-  'Dentist open today in Tracy',
-  'Weekend events near me',
-  'Best halal restaurants in Mountain House',
+  'Plumber in Lathrop',
+  'Dentist in Tracy',
+  'Pizza in Manteca',
   'Things to do in Manteca with kids',
-  'Farmers market near Tracy',
+  'Upcoming events in Tracy',
+  'Daycare in Mountain House',
 ]
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -247,7 +248,7 @@ function Results({ result }: { result: AskResult }) {
             : <EmptySection label="businesses" />}
           {businesses.length > 0 && (
             <Link
-              href={`/directory${parsed.city ? `?city=${encodeURIComponent(parsed.city)}` : ''}${parsed.category ? `&category=${encodeURIComponent(parsed.category)}` : ''}`}
+              href={askDirectoryHref(parsed)}
               className="inline-block mt-3 text-xs font-semibold text-blue-600 hover:underline"
             >
               See full directory →
@@ -297,7 +298,7 @@ export default async function AskPage({ searchParams }: PageProps) {
         <div className="text-5xl mb-3">🤖</div>
         <h1 className="text-3xl font-extrabold text-gray-900 mb-2">Ask MoHo</h1>
         <p className="text-gray-500 text-sm">
-          Ask anything about the 209 — businesses, events, and what your neighbors are talking about.
+          Search local businesses, events and community posts in one place.
         </p>
       </div>
 
@@ -308,7 +309,8 @@ export default async function AskPage({ searchParams }: PageProps) {
             name="q"
             type="text"
             defaultValue={query}
-            placeholder="Search businesses OR ask anything..."
+            placeholder="Try: dentist in Tracy"
+            aria-label="What are you looking for?"
             autoFocus={!query}
             autoComplete="off"
             className="flex-1 text-sm border border-gray-300 rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
@@ -345,7 +347,7 @@ export default async function AskPage({ searchParams }: PageProps) {
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               { icon: '🏢', label: 'Businesses', desc: 'Local business listings across the 209' },
-              { icon: '📅', label: 'Events',     desc: 'Upcoming community events from 8 live sources' },
+              { icon: '📅', label: 'Events',     desc: 'Upcoming events with organizer links' },
               { icon: '💬', label: 'Community',  desc: 'Real posts from your neighbors' },
             ].map(({ icon, label, desc }) => (
               <div key={label} className="bg-white rounded-xl border border-gray-100 p-4 text-center shadow-sm">

@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   manifest:'/manifest.webmanifest',
   appleWebApp:{capable:true,title:'MoHoLocal',statusBarStyle:'default'},
-  icons:{apple:'/icons/moho-180.png'},
+  icons:{icon:'/icons/moho-192.png',apple:'/icons/moho-180.png'},
   title: 'MoHoLocal — Local Community Directory',
   description: 'Local directory, events, and community for Mountain House, Tracy, Lathrop and Manteca.',
 }

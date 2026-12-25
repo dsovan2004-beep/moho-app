@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: MetaProps) {
 
   const description = city
     ? `Join the ${city} community on MoHoLocal. Ask questions, share recommendations, post for sale items, and connect with your neighbors.`
-    : 'Local conversations from Mountain House, Tracy, Lathrop, Manteca, and Brentwood. Recommendations, questions, jobs, for sale, and more from your neighbors.'
+    : 'Local conversations from Mountain House, Tracy, Lathrop and Manteca. Recommendations, questions, jobs, for sale, and more from your neighbors.'
 
   return {
     title,
@@ -36,7 +36,7 @@ export async function generateMetadata({ searchParams }: MetaProps) {
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-const CITIES = ['All Cities', 'Mountain House', 'Tracy', 'Lathrop', 'Manteca', 'Brentwood']
+const CITIES = ['All Cities', 'Mountain House', 'Tracy', 'Lathrop', 'Manteca']
 
 const CATEGORIES = [
   'All', 'General', 'Recommendations', 'For Sale', 'Free Items',

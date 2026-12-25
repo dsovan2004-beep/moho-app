@@ -51,8 +51,8 @@ function Spinner() {
 const BENEFITS = [
   { icon: '📅', text: 'Discover local events and neighborhood updates' },
   { icon: '🐾', text: 'Track lost & found pets across nearby cities' },
-  { icon: '⭐', text: 'Save and review your favorite local businesses' },
-  { icon: '🏘️', text: 'Connect with neighbors in Mountain House, Tracy, Lathrop, Manteca & Brentwood' },
+  { icon: '⭐', text: 'Review local businesses you have used' },
+  { icon: '🏘️', text: 'Connect with neighbors in Mountain House, Tracy, Lathrop & Manteca' },
 ]
 
 export default function RegisterPage() {
@@ -157,7 +157,7 @@ export default function RegisterPage() {
           </Link>
           <h1 className="mt-4 text-2xl font-bold text-gray-900">Join MoHoLocal — it&apos;s free</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Your community hub for Mountain House, Tracy, Lathrop, Manteca &amp; Brentwood
+            Your community hub for Mountain House, Tracy, Lathrop &amp; Manteca
           </p>
         </div>
 
