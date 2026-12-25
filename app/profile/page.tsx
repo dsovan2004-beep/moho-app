@@ -44,7 +44,7 @@ export default function ProfilePage() {
     // Initial session check — redirect immediately if not authenticated
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) {
-        router.replace('/login')
+        router.replace('/login?next=/profile')
         return
       }
       setUser(user)

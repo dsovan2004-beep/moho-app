@@ -189,12 +189,14 @@ export default async function CommunityPage({ searchParams }: PageProps) {
   const category = params.category ?? 'All'
 
   let posts: CommunityPost[] = []
+  let failed = false
   let reactionCounts: Record<string, number> = {}
   try {
     posts = await getPosts(city, category)
     reactionCounts = await getReactionCounts(posts.map((p) => p.id))
   } catch (err) {
     console.error('CommunityPage fetch failed:', err)
+    failed = true
   }
 
   return (
@@ -260,8 +262,8 @@ export default async function CommunityPage({ searchParams }: PageProps) {
       {posts.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
           <p className="text-4xl mb-3">💬</p>
-          <p className="font-medium">No posts yet</p>
-          <p className="text-sm mt-1">Be the first to post in this community!</p>
+          <p className="font-medium">{failed ? 'Posts couldn’t load' : 'No posts yet'}</p>
+          <p className="text-sm mt-1">{failed ? 'Please refresh the page to try again.' : 'Be the first to post in this community!'}</p>
         </div>
       ) : (
         <div className="space-y-3">

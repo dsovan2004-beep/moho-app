@@ -6,7 +6,9 @@ import { safeReturnTo } from '@/lib/auth-return'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { signInWithGoogle, signInWithFacebook, signInWithEmail } from '@/lib/supabase'
+import { signInWithGoogle, signInWithFacebook, signInWithEmail, resendConfirmation } from '@/lib/supabase'
+import { needsConfirmation, resetErrorMessage, signInErrorMessage } from '@/lib/auth-messages'
+import { useAuthPage } from '@/app/components/useAuthPage'
 
 // ── Facebook F SVG icon ───────────────────────────────────────────────────────
 function FacebookIcon() {
@@ -27,6 +29,16 @@ export default function LoginPage() {
   const [googleLoading, setGoogleLoading]   = useState(false)
   const [facebookLoading, setFacebookLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [unconfirmed, setUnconfirmed] = useState(false)
+  const [resent, setResent] = useState(false)
+  useAuthPage(() => { setGoogleLoading(false); setFacebookLoading(false) })
+
+  async function handleResend() {
+    setError(null)
+    const { error } = await resendConfirmation(email)
+    if (error) setError(resetErrorMessage(error))
+    else { setUnconfirmed(false); setResent(true) }
+  }
 
   async function handleGoogleLogin() {
     setGoogleLoading(true)
@@ -54,9 +66,11 @@ export default function LoginPage() {
     e.preventDefault()
     setLoading(true)
     setError(null)
+    setResent(false)
     const { error } = await signInWithEmail(email, password)
+    setUnconfirmed(Boolean(error && needsConfirmation(error)))
     if (error) {
-      setError(error.message)
+      setError(signInErrorMessage(error))
       setLoading(false)
     } else {
       router.push(safeReturnTo(new URLSearchParams(window.location.search).get('next')))
@@ -143,10 +157,15 @@ export default function LoginPage() {
 
           {/* Error */}
           {error && (
-            <div className="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+            <div role="alert" className="mb-4 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
               {error}
             </div>
           )}
+
+          {unconfirmed && (
+            <button type="button" onClick={handleResend} className="mb-4 min-h-11 w-full rounded-xl border border-gray-300 px-4 text-sm font-semibold text-[#1e3a5f]">Send a new confirmation link</button>
+          )}
+          {resent && <p role="status" className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">A new link is on its way to {email}. Check your spam folder too.</p>}
 
           {/* Email / Password Form */}
           <form onSubmit={handleEmailLogin} className="space-y-4">
@@ -157,6 +176,7 @@ export default function LoginPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -179,6 +199,7 @@ export default function LoginPage() {
               <input
                 id="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
