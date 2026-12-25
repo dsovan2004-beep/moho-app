@@ -71,8 +71,7 @@ export default function CommunityReplySection({ postId, initialReplyCount }: Pro
     const authorName =
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
-      user.email?.split('@')[0] ||
-      'Anonymous'
+      'Neighbor' // Never publish part of an email address.
 
     const { error } = await supabase.from('community_replies').insert({
       post_id: postId,
