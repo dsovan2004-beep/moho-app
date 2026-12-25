@@ -7,33 +7,33 @@ import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import { RELAUNCH_CITY_NAMES, type CityConfig } from '@/lib/cities'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
-import { loadServiceCounts, serviceHeading, servicePagePath, serviceProviders, type ServiceChoice } from '@/lib/service-pages'
-import { SERVICE_CHOICES } from '@/lib/services'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, serviceDirectoryHref, serviceHeading, servicePagePath, serviceProviders, serviceTags, type ServiceChoice } from '@/lib/service-pages'
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 
-// Same rules as the directory's service filter. Null means the read failed.
-export const getServiceProviders = cache(async (city: string, tag: string, category: string): Promise<Business[] | null> => {
+// Listings whose dated check names this city and service. Null means the read failed.
+export const getServiceProviders = cache(async (city: string, service: ServiceChoice): Promise<Business[] | null> => {
   const { data, error } = await getSupabaseClient().from('businesses')
     .select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`)
-    .eq('status', 'approved').eq('verified', true).eq('category', category)
-    .contains('listing_checks.service_areas', [city]).contains('listing_checks.service_tags', [tag])
+    .eq('status', 'approved').eq('verified', true).eq('category', service.category)
+    .contains('listing_checks.service_areas', [city]).overlaps('listing_checks.service_tags', serviceTags(service))
     .order('name').order('id')
   return error ? null : localOrder((data ?? []) as unknown as Business[], city)
 })
 
 export default async function ServicePage({ city, service }: { city: CityConfig; service: ServiceChoice }) {
   const [providers, counts] = await Promise.all([
-    getServiceProviders(city.name, service.tag, service.category),
+    getServiceProviders(city.name, service),
     loadServiceCounts(getSupabaseClient()).catch(() => null),
   ])
   const label = serviceProviders(service)
   const path = servicePagePath(city.name, service.key)!
-  const directory = `/directory?${new URLSearchParams({ city: city.name, category: service.category, service: service.key })}`
+  const directory = serviceDirectoryHref(service, city.name)
   const inCity = (providers ?? []).filter(biz => biz.city === city.name)
   const nearby = (providers ?? []).filter(biz => biz.city !== city.name)
-  const siblings = SERVICE_CHOICES.filter(item => item.category === service.category && item.key !== service.key
-    && (counts?.get(servicePagePath(city.name, item.key)!) ?? 0) > 0)
-  const elsewhere = RELAUNCH_CITY_NAMES.filter(name => name !== city.name && (counts?.get(servicePagePath(name, service.key)!) ?? 0) > 0)
+  // Newer needs are linked only once their page has enough to compare.
+  const worthLinking = (cityName: string, item: ServiceChoice) => (counts?.get(servicePagePath(cityName, item.key)!) ?? 0) >= (inServiceFilter(item) ? 1 : MIN_INDEXED_PROVIDERS)
+  const siblings = SERVICE_PAGES.filter(item => item.category === service.category && item.key !== service.key && worthLinking(city.name, item))
+  const elsewhere = RELAUNCH_CITY_NAMES.filter(name => name !== city.name && worthLinking(name, service))
   const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.moholocal.com' },
     { '@type': 'ListItem', position: 2, name: city.name, item: `https://www.moholocal.com/${city.slug}` },

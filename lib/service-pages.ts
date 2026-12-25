@@ -2,14 +2,56 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { CITIES, RELAUNCH_CITY_NAMES, type CityConfig } from './cities'
 import { SERVICE_CHOICES } from './services'
 
-export type ServiceChoice = typeof SERVICE_CHOICES[number]
+// Everyday needs with their own page. They stay out of the directory's service filter, because
+// that filter hides listings without a dated check, such as older dentists. `also` holds
+// other checked tags that mean the same need.
+const MORE_SERVICES = [
+  { key: 'painting', label: 'Painting', category: 'Home Services', tag: 'painting' },
+  { key: 'fencing', label: 'Fences', category: 'Home Services', tag: 'fencing', also: ['fence installation', 'fence repair'] },
+  { key: 'locksmiths', label: 'Locksmiths', category: 'Home Services', tag: 'locksmith' },
+  { key: 'tree-service', label: 'Tree service', category: 'Home Services', tag: 'tree service' },
+  { key: 'appliance-repair', label: 'Appliance repair', category: 'Home Services', tag: 'appliance repair' },
+  { key: 'pool-service', label: 'Pool service', category: 'Home Services', tag: 'pool service', also: ['pool cleaning'] },
+  { key: 'solar-panel-cleaning', label: 'Solar panel cleaning', category: 'Home Services', tag: 'solar panel cleaning' },
+  { key: 'auto-repair', label: 'Auto repair', category: 'Automotive', tag: 'auto repair' },
+  { key: 'oil-change', label: 'Oil changes', category: 'Automotive', tag: 'oil change' },
+  { key: 'smog-check', label: 'Smog checks', category: 'Automotive', tag: 'smog check' },
+  { key: 'towing', label: 'Towing', category: 'Automotive', tag: 'towing' },
+  { key: 'airport-shuttles', label: 'Airport rides', category: 'Automotive', tag: 'airport shuttle' },
+  { key: 'dog-grooming', label: 'Dog grooming', category: 'Pet Services', tag: 'dog grooming' },
+  { key: 'veterinarians', label: 'Veterinarians', category: 'Pet Services', tag: 'veterinarian', also: ['veterinary care'] },
+  { key: 'haircuts', label: 'Haircuts & hair salons', category: 'Beauty & Spa', tag: 'haircuts', also: ['hair salon', 'barber'] },
+  { key: 'barbers', label: 'Barbers', category: 'Beauty & Spa', tag: 'barber' },
+  { key: 'nail-salons', label: 'Nail salons', category: 'Beauty & Spa', tag: 'nail salon', also: ['nails'] },
+  { key: 'dentists', label: 'Dentists', category: 'Health & Wellness', tag: 'dentist', also: ['pediatric dentist', 'kids dentist'] },
+  { key: 'senior-care', label: 'Senior & home care', category: 'Health & Wellness', tag: 'senior care', also: ['home care'] },
+  { key: 'preschools', label: 'Preschools', category: 'Education', tag: 'preschool' },
+  { key: 'tutors', label: 'Tutoring', category: 'Education', tag: 'tutoring', also: ['math tutoring'] },
+  { key: 'dance-classes', label: 'Dance classes', category: 'Education', tag: 'dance classes' },
+  { key: 'catering', label: 'Catering', category: 'Restaurants', tag: 'catering' },
+  { key: 'bakeries', label: 'Bakeries', category: 'Restaurants', tag: 'bakery', also: ['home baker', 'custom cakes', 'custom cookies'] },
+  { key: 'party-rentals', label: 'Party rentals', category: 'Retail', tag: 'party rentals', also: ['bounce house rental', 'table and chair rental'] },
+] as const
+
+type ServiceKey = typeof SERVICE_CHOICES[number]['key'] | typeof MORE_SERVICES[number]['key']
+export type ServiceChoice = { key: ServiceKey; label: string; category: string; tag: string; also?: readonly string[] }
+export const SERVICE_PAGES: readonly ServiceChoice[] = [...SERVICE_CHOICES, ...MORE_SERVICES]
+
+export const serviceTags = (service: ServiceChoice): string[] => [service.tag, ...(service.also ?? [])]
+export const inServiceFilter = (service: ServiceChoice) => SERVICE_CHOICES.some(item => item.key === service.key)
+
+// The same list in the directory: its checked filter, or a search that also finds older listings.
+export function serviceDirectoryHref(service: ServiceChoice, cityName: string): string {
+  return `/directory?${new URLSearchParams({ city: cityName, category: service.category,
+    ...(inServiceFilter(service) ? { service: service.key } : { q: service.tag }) })}`
+}
 
 // Below this, a page adds little over the directory. It stays readable, but is
 // kept out of search results and the sitemap until more providers are checked.
 export const MIN_INDEXED_PROVIDERS = 3
 
 // The words residents use for the provider, not the job. Used in headings and titles.
-const PROVIDERS: Record<ServiceChoice['key'], string> = {
+const PROVIDERS: Record<ServiceKey, string> = {
   moving: 'Movers',
   'moving-labor': 'Moving Labor Help',
   'tv-mounting': 'TV Mounting Services',
@@ -43,6 +85,31 @@ const PROVIDERS: Record<ServiceChoice['key'], string> = {
   babysitting: 'Babysitters',
   'nanny-care': 'Nanny Care',
   daycare: 'Daycares',
+  painting: 'Painters',
+  fencing: 'Fence Companies',
+  locksmiths: 'Locksmiths',
+  'tree-service': 'Tree Services',
+  'appliance-repair': 'Appliance Repair Companies',
+  'pool-service': 'Pool Services',
+  'solar-panel-cleaning': 'Solar Panel Cleaning Services',
+  'auto-repair': 'Auto Repair Shops',
+  'oil-change': 'Oil Change Shops',
+  'smog-check': 'Smog Check Stations',
+  towing: 'Towing Companies',
+  'airport-shuttles': 'Airport Shuttles & Rides',
+  'dog-grooming': 'Dog Groomers',
+  veterinarians: 'Veterinarians',
+  haircuts: 'Haircuts & Hair Salons',
+  barbers: 'Barbers',
+  'nail-salons': 'Nail Salons',
+  dentists: 'Dentists',
+  'senior-care': 'Senior & Home Care',
+  preschools: 'Preschools',
+  tutors: 'Tutors',
+  'dance-classes': 'Dance Classes',
+  catering: 'Caterers',
+  bakeries: 'Bakeries & Home Bakers',
+  'party-rentals': 'Party Rentals',
 }
 
 export function serviceProviders(service: ServiceChoice): string {
@@ -52,17 +119,17 @@ export function serviceProviders(service: ServiceChoice): string {
 // "Handyman Services Serving Lathrop" repeats itself; people and companies serve, services are for a city.
 export function serviceHeading(service: ServiceChoice, cityName: string, titleCase = false): string {
   const providers = serviceProviders(service)
-  return `${providers} ${/(Services|Help|Care|Boarding)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
+  return `${providers} ${/(Services|Help|Care|Boarding|Classes|Rentals)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
 }
 
 export function servicePagePath(cityName: string, serviceKey: string): string | null {
   const city = CITIES.find(item => item.name === cityName && RELAUNCH_CITY_NAMES.some(name => name === cityName))
-  return city && SERVICE_CHOICES.some(item => item.key === serviceKey) ? `/${city.slug}/${serviceKey}` : null
+  return city && SERVICE_PAGES.some(item => item.key === serviceKey) ? `/${city.slug}/${serviceKey}` : null
 }
 
 export function servicePageFromSlugs(citySlug: string, serviceSlug: string): { city: CityConfig; service: ServiceChoice } | null {
   const city = CITIES.find(item => item.slug === citySlug && RELAUNCH_CITY_NAMES.some(name => name === item.name))
-  const service = SERVICE_CHOICES.find(item => item.key === serviceSlug)
+  const service = SERVICE_PAGES.find(item => item.key === serviceSlug)
   return city && service ? { city, service } : null
 }
 
@@ -84,14 +151,14 @@ export function servicePageMetadata(city: CityConfig, service: ServiceChoice, co
 
 export type CoverageRow = { business_id: string; service_areas: string[]; service_tags: string[]; businesses: { category: string } }
 
-// Distinct approved providers per city and service, matching the directory's service filter.
+// Distinct approved providers per city and service, matching what each page lists.
 export function countServiceProviders(rows: CoverageRow[]) {
   const found = new Map<string, Set<string>>()
   for (const row of rows) {
     for (const city of RELAUNCH_CITY_NAMES) {
       if (!row.service_areas?.includes(city)) continue
-      for (const service of SERVICE_CHOICES) {
-        if (row.businesses?.category !== service.category || !row.service_tags?.includes(service.tag)) continue
+      for (const service of SERVICE_PAGES) {
+        if (row.businesses?.category !== service.category || !serviceTags(service).some(tag => row.service_tags?.includes(tag))) continue
         const path = servicePagePath(city, service.key)!
         found.set(path, (found.get(path) ?? new Set()).add(row.business_id))
       }

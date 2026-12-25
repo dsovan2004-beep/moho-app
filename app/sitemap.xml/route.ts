@@ -1,4 +1,6 @@
 export const runtime='nodejs'
+// Without this the build stores one copy, and listings added later stay out until the next release.
+export const dynamic='force-dynamic'
 import {getSupabaseClient} from '@/lib/supabase'
 import {RELAUNCH_CITY_NAMES} from '@/lib/cities'
 import {outsideCoverage} from '@/lib/directory-scope'

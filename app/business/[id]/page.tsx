@@ -11,8 +11,7 @@ import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
 import { businessDescription, businessTitle } from '@/lib/business-metadata'
 import { movedListing } from '@/lib/moved-listings'
-import { servicePagePath } from '@/lib/service-pages'
-import { SERVICE_CHOICES } from '@/lib/services'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, servicePagePath, serviceTags } from '@/lib/service-pages'
 import BusinessLink from '@/app/components/BusinessLink'
 import { isLocalDiscoveryBusiness } from '@/lib/local-discovery'
 export const runtime = 'nodejs'
@@ -267,8 +266,12 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const servicePath = context.service ? servicePagePath(context.city, context.service.key) : null
   const cityHref = citySlug ? `/${citySlug}` : `/directory?${returnQuery}`
   const categoryHref = servicePath ?? (citySlug && CAT_TO_SLUG[biz.category] ? `/${citySlug}/${CAT_TO_SLUG[biz.category]}` : `/directory?${returnQuery}`)
-  const checkedServices = SERVICE_CHOICES.filter(item => item.category === biz.category
-    && latestCheck(biz.listing_checks)?.service_tags.includes(item.tag) && latestCheck(biz.listing_checks)?.service_areas.includes(context.city))
+  const check = latestCheck(biz.listing_checks)
+  const lists = (item: Business, tags: string[]) => latestCheck(item.listing_checks)?.service_tags.some(tag => tags.includes(tag))
+  // Newer needs are linked only when at least two other listings here share them, so the page has something to compare.
+  const checkedServices = SERVICE_PAGES.filter(item => item.category === biz.category
+    && check?.service_areas.includes(context.city) && lists(biz, serviceTags(item))
+    && (inServiceFilter(item) || related.filter(other => lists(other, serviceTags(item))).length >= MIN_INDEXED_PROVIDERS - 1))
   const returnCity = new URL(returnHref, 'https://www.moholocal.com').searchParams.get('city')
   const returnLabel = returnCity === 'All Cities' ? 'all cities' : context.city
   const city = CITY_CFG[context.city] ?? CITY_CFG['Mountain House']

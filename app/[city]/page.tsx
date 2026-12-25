@@ -2,7 +2,7 @@ import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 import { SERVICE_CHOICES } from '@/lib/services'
-import { loadServiceCounts, servicePagePath } from '@/lib/service-pages'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
 import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
 import { CHECK_COLUMNS, type ListingCheck } from '@/lib/listing-evidence'
 import LocalOpenings from '@/app/components/LocalOpenings'
@@ -45,6 +45,8 @@ export default async function CityPage({ params }: PageProps) {
     db.from('businesses').select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`).contains('listing_checks.service_areas', [city.name]).eq('category', 'Home Services').eq('status', 'approved').eq('verified', true).order('name').limit(12),
     loadServiceCounts(db, [city.name]).catch(() => null),
   ])
+  const everyday = SERVICE_PAGES.filter(item => !inServiceFilter(item)).map(item => ({ ...item, path: servicePagePath(city.name, item.key) ?? '' }))
+    .filter(item => (services?.get(item.path) ?? 0) >= MIN_INDEXED_PROVIDERS)
   const checked = (served.data ?? []) as CheckedBusiness[]
   const directoryUrl = `/directory?city=${encodeURIComponent(city.name)}`
   const loadFailed = Boolean(count.error || local.error || served.error)
@@ -75,6 +77,10 @@ export default async function CityPage({ params }: PageProps) {
         const href = servicePagePath(city.name, service.key) ?? `/directory?${new URLSearchParams({city:city.name,category:service.category,service:service.key})}`
         return services && !providers ? null : <Link key={service.key} href={href} className="rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service.label}<span className="block mt-3 text-sm font-normal">{services ? `${providers} checked ${providers === 1 ? 'option' : 'options'}` : 'See checked options'} →</span></Link>
       })}</div>
+      {everyday.length > 0 && <>
+        <h3 className="mt-8 text-lg font-bold text-slate-900">More everyday needs</h3>
+        <div className="mt-3 flex flex-wrap gap-2">{everyday.map(item => <Link key={item.key} href={item.path} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{item.label}<span className="font-normal text-slate-600">({services!.get(item.path)})</span></Link>)}</div>
+      </>}
     </section>
 
     <section className="mt-10" aria-labelledby="checked-heading">

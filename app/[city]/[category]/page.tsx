@@ -181,7 +181,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const servicePage = servicePageFromSlugs(citySlug, categorySlug)
   if (servicePage) {
     const { city, service } = servicePage
-    const providers = await getServiceProviders(city.name, service.tag, service.category)
+    const providers = await getServiceProviders(city.name, service)
     return servicePageMetadata(city, service, providers?.length ?? null, providers?.map(biz => biz.name))
   }
   const city     = CITY_MAP[citySlug]
