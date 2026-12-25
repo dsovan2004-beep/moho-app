@@ -54,7 +54,7 @@ const SERVICE_SEARCH_ALIASES:Record<string,readonly string[]> = {
   'dryer-vent-cleaning':['dryer vent','dryer vents'],
   'junk-removal':['junk hauling'],
   'heating-air-conditioning':['hvac','heating and cooling','air conditioning','air conditioning repair','ac repair','ac technician'],
-  'pet-sitting':['pet sitter','pet sitters'],
+  'pet-sitting':['pet sitter','pet sitters','dog sitter','dog sitters','dog sitting','cat sitter','cat sitters','cat sitting'],
   'dog-walking':['dog walker','dog walkers'],
   'dog-training':['dog trainer','dog trainers'],
   landscaping:['landscaper','landscapers','gardener','gardeners','lawn service','lawn care'],
