@@ -1,7 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {SERVICE_CHOICES} from '../lib/services'
-import {MIN_INDEXED_PROVIDERS,countServiceProviders,servicePageFromSlugs,servicePageMetadata,servicePagePath,serviceHeading,serviceProviders} from '../lib/service-pages'
+import {MIN_INDEXED_PROVIDERS,SERVICE_PAGES,serviceDirectoryHref,countServiceProviders,servicePageFromSlugs,servicePageMetadata,servicePagePath,serviceHeading,serviceProviders} from '../lib/service-pages'
 import {CATEGORY_BY_SLUG,categoryFromSlug,categoryMetadata,categoryRedirect} from '../lib/category-pages'
 import {directoryMetadata} from '../lib/directory-metadata'
 
@@ -13,7 +12,8 @@ test('service pages exist only for the four current cities and known services',(
   assert.equal(servicePagePath('Brentwood','plumbing'),null)
 })
 test('every service has a heading and no service address collides with a category',()=>{
-  for(const service of SERVICE_CHOICES) {
+  assert.equal(new Set(SERVICE_PAGES.map(item=>item.key)).size,SERVICE_PAGES.length)
+  for(const service of SERVICE_PAGES) {
     assert.ok(serviceProviders(service).length>3)
     assert.equal(categoryFromSlug(service.key),null)
     assert.equal(categoryRedirect(service.key,true),null)
@@ -61,4 +61,13 @@ test('headings read naturally for services and for people',()=>{
   assert.equal(heading('handyman'),'Handyman Services for Lathrop')
   assert.equal(heading('plumbing'),'Plumbers serving Lathrop')
   assert.equal(heading('pet-boarding'),'Pet Boarding for Lathrop')
+})
+test('everyday needs count each business once and keep older listings reachable',()=>{
+  const row=(id:string,service_tags:string[],category='Beauty & Spa')=>({business_id:id,service_areas:['Tracy'],service_tags,businesses:{category}})
+  const counts=countServiceProviders([row('a',['haircuts','hair salon']),row('b',['barber']),row('c',['haircuts'],'Pet Services')])
+  assert.equal(counts.get('/tracy/haircuts'),2)
+  assert.equal(counts.get('/tracy/barbers'),1)
+  const page=(key:string)=>servicePageFromSlugs('tracy',key)!.service
+  assert.equal(serviceDirectoryHref(page('dentists'),'Tracy'),'/directory?city=Tracy&category=Health+%26+Wellness&q=dentist')
+  assert.equal(serviceDirectoryHref(page('plumbing'),'Tracy'),'/directory?city=Tracy&category=Home+Services&service=plumbing')
 })

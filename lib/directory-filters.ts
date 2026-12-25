@@ -11,6 +11,6 @@ export function directoryHref(current: DirectoryFilters, patch: FilterPatch = {}
   const validService = serviceForCategory(next.service, next.category ?? 'All')
   if (validService) params.set('service', next.service!)
   if (next.query?.trim()) params.set('q', next.query.trim())
-  if (next.sort && ['name', 'rating', 'newest'].includes(next.sort)) params.set('sort', next.sort)
+  if (next.sort && ['local', 'name', 'rating', 'newest'].includes(next.sort)) params.set('sort', next.sort)
   return `/directory?${params}`
 }

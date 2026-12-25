@@ -1,7 +1,7 @@
 import { serializeJsonLd } from '@/lib/json-ld'
 import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
-import { SERVICE_CHOICES } from '@/lib/services'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
 import Link from 'next/link'
 import { exploreLinks } from '@/lib/explore-links'
 import { checkDate } from '@/lib/listing-evidence'
@@ -68,7 +68,10 @@ async function getFreshContent(city: string) {
 export default async function DiscoverPage({searchParams}:{searchParams:Promise<{city?:string}>}) {
   const params=await searchParams
   const city=RELAUNCH_CITY_NAMES.some(name=>name===params.city) ? params.city! : 'All Cities'
-  const [counts,content]=await Promise.all([getBusinessCounts().catch(()=>null),getFreshContent(city)])
+  const [counts,content,services]=await Promise.all([getBusinessCounts().catch(()=>null),getFreshContent(city),loadServiceCounts(getSupabaseClient()).catch(()=>null)])
+  // If the counts cannot be read, the original service links still show.
+  const cityServices=(name:string)=>SERVICE_PAGES.filter(item=>services
+    ? (services.get(servicePagePath(name,item.key)!)??0)>=(inServiceFilter(item)?1:MIN_INDEXED_PROVIDERS) : inServiceFilter(item))
   const discoverHref=(name:string)=>`/discover?${new URLSearchParams({city:name})}`
   const schema={'@context':'https://schema.org','@type':'ItemList',name:'MoHoLocal relaunch cities',itemListElement:LOCAL_CITIES.map((city,index)=>({'@type':'ListItem',position:index+1,name:`${city.name}, CA`,url:`https://www.moholocal.com/${city.slug}`}))}
   return <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -116,7 +119,7 @@ export default async function DiscoverPage({searchParams}:{searchParams:Promise<
       <div className="mt-5 grid md:grid-cols-2 gap-5">{LOCAL_CITIES.map(city => <article key={city.slug} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 min-w-0">
         <h3 className="text-xl font-bold text-[#19352d]"><Link href={`/${city.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{city.name} →</Link></h3>
         <p className="text-sm text-slate-600 mt-1">{counts ? `${counts.totals[city.name]??0} approved listings based here` : 'Listing count unavailable'}</p>
-        <div className="mt-4 grid sm:grid-cols-2 gap-2" aria-label={`Checked services serving ${city.name}`}>{SERVICE_CHOICES.map(service => <Link key={service.key} href={`/${city.slug}/${service.key}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#dce5d5] bg-[#f0f4ec] px-3 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d]">{service.label} →</Link>)}</div>
+        <div className="mt-4 grid sm:grid-cols-2 gap-2" aria-label={`Checked services serving ${city.name}`}>{cityServices(city.name).map(service => <Link key={service.key} href={`/${city.slug}/${service.key}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#dce5d5] bg-[#f0f4ec] px-3 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d]">{service.label} →</Link>)}</div>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#1e3a5f]">
           <Link className="inline-flex min-h-11 items-center underline" href={`/${city.slug}`}>Places & city guide</Link>
           <Link className="inline-flex min-h-11 items-center underline" href={`/events?${new URLSearchParams({city:city.name})}`}>Local events</Link>

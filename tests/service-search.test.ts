@@ -17,6 +17,11 @@ test('ambiguous jobs, company names and filter-like text do not infer a service'
   for(const query of ['cleaning','solar','pet care','Electrician Brothers','electrician,city.eq.Tracy','']) assert.equal(serviceSearchTag(query),undefined)
 })
 
+test('asking for a dog or cat sitter finds checked pet sitters',()=>{
+ for(const q of ['dog sitter','Dog sitters','dog sitting','cat sitter'])assert.equal(serviceSearchTag(q),'pet sitting')
+ for(const q of ['sitter','dog','pet sitter agency'])assert.equal(serviceSearchTag(q),undefined)
+})
+
 test('dog training discovery accepts exact resident terms without broadening general training or businesses',()=>{
  for(const q of ['dog training',' Dog Trainer ','DOG TRAINERS'])assert.equal(serviceSearchTag(q),'dog training')
  for(const q of ['training','trainer','K9 Courage Dog Training','dog boarding','aggressive dog'])assert.equal(serviceSearchTag(q),undefined)

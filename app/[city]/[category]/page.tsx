@@ -1,3 +1,5 @@
+import OrderNote from '@/app/components/OrderNote'
+import { localOrder } from '@/lib/listing-order'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
@@ -179,7 +181,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const servicePage = servicePageFromSlugs(citySlug, categorySlug)
   if (servicePage) {
     const { city, service } = servicePage
-    const providers = await getServiceProviders(city.name, service.tag, service.category)
+    const providers = await getServiceProviders(city.name, service)
     return servicePageMetadata(city, service, providers?.length ?? null, providers?.map(biz => biz.name))
   }
   const city     = CITY_MAP[citySlug]
@@ -213,7 +215,7 @@ const getBusinesses = cache(async (city: string, category: string): Promise<Busi
     .eq('verified', true)
   const { data, error } = await (ids.length ? query.or(`city.eq."${city}",id.in.(${ids.join(',')})`) : query.eq('city', city)).order('name')
   if (error) throw new Error('Category listings unavailable')
-  return (data ?? []) as Business[]
+  return localOrder((data ?? []) as Business[], city)
 })
 
 /** Returns the first verified Google Places image for a business card */
@@ -273,10 +275,10 @@ export default async function CityLandingPage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
 
         {/* ── Breadcrumb ── */}
-        <nav className="text-sm text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
+        <nav className="text-sm text-slate-500 mb-3 sm:mb-6 flex items-center gap-2 flex-wrap">
           <Link href="/" className="hover:text-blue-600 transition">Home</Link>
           <span>›</span>
           <Link href={`/${citySlug}`} className="hover:text-blue-600 transition">
@@ -288,16 +290,16 @@ export default async function CityLandingPage({ params }: PageProps) {
 
         {/* ── Hero banner ── */}
         <div
-          className="rounded-2xl p-8 mb-6 text-white"
+          className="rounded-2xl p-5 sm:p-8 mb-4 sm:mb-6 text-white"
           style={{ background: cfg.gradient }}
         >
           <div className="flex items-center gap-4">
-            <div className="text-5xl">{catEmoji}</div>
+            <div className="text-4xl sm:text-5xl">{catEmoji}</div>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest opacity-70 mb-1">
                 {county} · Local Directory
               </p>
-              <h1 className="text-3xl font-extrabold mb-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">
                 {category} in {city}
               </h1>
               <p className="text-white/80 text-sm">
@@ -311,11 +313,6 @@ export default async function CityLandingPage({ params }: PageProps) {
 
         {category === 'Home Services' && <Link href={`/${citySlug}#service-heading`} className="block bg-[#f6f3eb] border border-[#e8e3d7] rounded-xl p-5 mb-6 text-[#19352d] font-semibold">Find providers serving {city} — choose a specific job and see website-checked service areas →</Link>}
         {!result && <p role="status" className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300">Listings could not load. <Link href={`/${citySlug}/${categorySlug}`} className="underline">Try again</Link> or <Link href={`/directory?city=${encodeURIComponent(city)}`} className="underline">open the directory</Link>.</p>}
-        {/* ── SEO intro paragraph ── */}
-        <p className="text-gray-600 text-sm leading-relaxed mb-8">
-          {getIntroCopy(category, city, cfg, county)}
-        </p>
-
         {/* ── Business list or empty state ── */}
         {!result ? null : businesses.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl border border-gray-200">
@@ -336,6 +333,7 @@ export default async function CityLandingPage({ params }: PageProps) {
           </div>
         ) : (
           <>
+            <OrderNote city={city} />
             <div className="space-y-3 mb-10">
               {businesses.map((biz) => (
                 <BusinessCard key={biz.id} biz={biz} city={city} image={getCardImage(biz)} />
@@ -378,6 +376,11 @@ export default async function CityLandingPage({ params }: PageProps) {
             </div>
           </>
         )}
+
+        {/* ── SEO intro paragraph ── */}
+        <p className="text-gray-600 text-sm leading-relaxed mt-8">
+          {getIntroCopy(category, city, cfg, county)}
+        </p>
 
         {/* ── Browse more ── */}
         <div className="mt-8 pt-6 border-t border-gray-200">

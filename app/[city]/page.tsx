@@ -2,7 +2,7 @@ import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
 import { SERVICE_CHOICES } from '@/lib/services'
-import { loadServiceCounts, servicePagePath } from '@/lib/service-pages'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, servicePagePath } from '@/lib/service-pages'
 import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
 import { CHECK_COLUMNS, type ListingCheck } from '@/lib/listing-evidence'
 import LocalOpenings from '@/app/components/LocalOpenings'
@@ -45,6 +45,8 @@ export default async function CityPage({ params }: PageProps) {
     db.from('businesses').select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks!inner(${CHECK_COLUMNS})`).contains('listing_checks.service_areas', [city.name]).eq('category', 'Home Services').eq('status', 'approved').eq('verified', true).order('name').limit(12),
     loadServiceCounts(db, [city.name]).catch(() => null),
   ])
+  const everyday = SERVICE_PAGES.filter(item => !inServiceFilter(item)).map(item => ({ ...item, path: servicePagePath(city.name, item.key) ?? '' }))
+    .filter(item => (services?.get(item.path) ?? 0) >= MIN_INDEXED_PROVIDERS)
   const checked = (served.data ?? []) as CheckedBusiness[]
   const directoryUrl = `/directory?city=${encodeURIComponent(city.name)}`
   const loadFailed = Boolean(count.error || local.error || served.error)
@@ -67,14 +69,18 @@ export default async function CityPage({ params }: PageProps) {
 
     <div className="mt-8"><LocalOpenings city={city.name} /></div>
 
-    <section className="mt-10" aria-labelledby="service-heading">
+    <section id="services" className="mt-10 scroll-mt-20" aria-labelledby="service-heading">
       <h2 id="service-heading" className="text-2xl font-bold text-slate-900">What needs doing?</h2>
       <p className="mt-2 text-sm text-slate-600">These shortlists use website-checked service information. We are still building coverage.</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">{SERVICE_CHOICES.map(service => {
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">{SERVICE_CHOICES.map(service => {
         const providers = services?.get(servicePagePath(city.name, service.key) ?? '') ?? 0
         const href = servicePagePath(city.name, service.key) ?? `/directory?${new URLSearchParams({city:city.name,category:service.category,service:service.key})}`
-        return services && !providers ? null : <Link key={service.key} href={href} className="rounded-2xl border border-slate-200 bg-white p-5 font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service.label}<span className="block mt-3 text-sm font-normal">{services ? `${providers} checked ${providers === 1 ? 'option' : 'options'}` : 'See checked options'} →</span></Link>
+        return services && !providers ? null : <Link key={service.key} href={href} className="min-w-0 break-words rounded-2xl border border-slate-200 bg-white p-3 text-sm sm:p-5 sm:text-base font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{service.label}<span className="block mt-1 sm:mt-3 text-sm font-normal">{services ? `${providers} checked ${providers === 1 ? 'option' : 'options'}` : 'See checked options'}<span aria-hidden="true" className="hidden sm:inline"> →</span></span></Link>
       })}</div>
+      {everyday.length > 0 && <>
+        <h3 className="mt-8 text-lg font-bold text-slate-900">More everyday needs</h3>
+        <div className="mt-3 flex flex-wrap gap-2">{everyday.map(item => <Link key={item.key} href={item.path} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{item.label}<span className="font-normal text-slate-600">({services!.get(item.path)})</span></Link>)}</div>
+      </>}
     </section>
 
     <section className="mt-10" aria-labelledby="checked-heading">
@@ -84,7 +90,7 @@ export default async function CityPage({ params }: PageProps) {
         <h3 className="font-bold text-lg"><BusinessLink id={biz.id} city={city.name} className="text-[#19352d] underline underline-offset-4 break-words">{biz.name}</BusinessLink></h3>
         <p className="mt-2 text-sm text-slate-600">{biz.city === 'Service area only' ? 'Office location not listed' : `Based in ${biz.city}`} </p>
         <BusinessContactActions businessName={biz.name} phone={biz.phone} website={biz.website} compact />
-        <ListingEvidence check={biz.listing_checks} compact />
+        <ListingEvidence check={biz.listing_checks} basedIn={biz.city} compact />
       </article>)}</div> : <div className="mt-5 border border-dashed border-slate-300 rounded-2xl p-6 text-slate-700">{served.error ? 'Checked providers could not load right now.' : 'No website-checked providers are ready for this city yet.'} <Link href={directoryUrl} className="underline font-semibold">Browse existing listings</Link> and check details directly.</div>}
     </section>
 
@@ -98,7 +104,7 @@ export default async function CityPage({ params }: PageProps) {
       <h2 id="browse-heading" className="text-2xl font-bold text-slate-900">Browse the wider directory</h2>
       <p className="mt-2 text-sm text-slate-600">Older approved listings may still need a fresh information check.</p>
       <div className="flex flex-wrap gap-2 mt-4">{Object.entries(CATEGORY_BY_SLUG).map(([categorySlug, category]) => <Link key={categorySlug} href={`/${slug}/${categorySlug}`} className="rounded-full px-4 py-2 border border-slate-300 bg-white text-sm text-slate-700 hover:border-[#19352d]">{category}</Link>)}</div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{((local.data ?? []) as CheckedBusiness[]).map(biz => <article key={biz.id} className="p-5 border border-slate-200 rounded-xl bg-white min-w-0"><h3 className="font-semibold break-words"><BusinessLink id={biz.id} city={city.name} className="underline underline-offset-4">{biz.name}</BusinessLink></h3><p className="text-sm text-slate-600 mt-2">{biz.category} · {biz.city}</p><ListingEvidence check={biz.listing_checks} compact /></article>)}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{((local.data ?? []) as CheckedBusiness[]).map(biz => <article key={biz.id} className="p-5 border border-slate-200 rounded-xl bg-white min-w-0"><h3 className="font-semibold break-words"><BusinessLink id={biz.id} city={city.name} className="underline underline-offset-4">{biz.name}</BusinessLink></h3><p className="text-sm text-slate-600 mt-2">{biz.category} · {biz.city}</p><ListingEvidence check={biz.listing_checks} basedIn={biz.city} compact /></article>)}</div>
       <Link href={directoryUrl} className="inline-block mt-5 font-semibold text-[#19352d] underline underline-offset-4">Browse all {city.name} listings →</Link>
     </section>
     <footer className="mt-10 pt-6 border-t border-slate-200 text-sm text-slate-600"><Link href="/submit-business" className="underline">Suggest or add a business</Link><span className="mx-3">·</span><Link href="/discover" className="underline">Explore nearby cities</Link></footer>

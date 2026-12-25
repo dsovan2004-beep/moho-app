@@ -1,4 +1,4 @@
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {sitemapStaticPaths,sitemapXml,SITEMAP_CITY_SLUGS} from '../lib/sitemap'
@@ -17,4 +17,8 @@ test('sitemap escapes XML, deduplicates and only emits date-shaped lastmod',()=>
 
 test('no static sitemap asset shadows the live catalog route',()=>{
   assert.equal(existsSync(new URL('../public/sitemap.xml',import.meta.url)),false)
+})
+
+test('the sitemap is read live, so new listings do not wait for a release',()=>{
+  assert.match(readFileSync(new URL('../app/sitemap.xml/route.ts',import.meta.url),'utf8'),/^export const dynamic='force-dynamic'$/m)
 })

@@ -1,6 +1,7 @@
+import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
-import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
+import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import LocalOpenings from '@/app/components/LocalOpenings'
 import CityPhoto from '@/app/components/CityPhoto'
 import { servicePagePath } from '@/lib/service-pages'
@@ -12,13 +13,15 @@ export const metadata = {
   description: 'Find plumbers, house cleaners, restaurants, pet care and community events in Mountain House, Tracy, Lathrop and Manteca. Free to browse, with phone numbers and websites.',
   alternates: { canonical: 'https://www.moholocal.com/' },
 }
+const cityPath = (name: string) => `/${CITIES.find(item => item.name === name)!.slug}`
 const FOCUS: readonly string[] = RELAUNCH_CITY_NAMES
-// The first six come from what neighbors ask for in local groups
+// Most of the first seven come from what neighbors ask for in local groups
 // (docs/research/fb-resident-requests-2026-12-24.md); plumbing and car repair were kept as everyday needs.
 const TASKS: { name: string; icon: string; note: string; service?: string; search?: string; category?: string }[] = [
   { name: 'House cleaning', service: 'house-cleaning', icon: '🧹', note: 'Regular, deep and move-out cleaning' },
   { name: 'Handyman', service: 'handyman', icon: '🔧', note: 'Small repairs and odd jobs' },
   { name: 'Babysitters', service: 'babysitting', icon: '🧸', note: 'Sitters to contact and check yourself' },
+  { name: 'Dog & pet sitters', service: 'pet-sitting', icon: '🐶', note: 'Visits or a stay while you’re away' },
   { name: 'Yard care', service: 'landscaping', icon: '🌿', note: 'Lawns, cleanups and landscaping' },
   { name: 'Haircuts', search: 'haircut', category: 'Beauty & Spa', icon: '💇', note: 'Barbers and salons, kids too' },
   { name: 'Heating & AC', service: 'heating-air-conditioning', icon: '🌡️', note: 'Repairs, service and new systems' },
@@ -41,18 +44,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const seasonal = (seasonalData ?? []).filter(event => isUpcomingEvent(event)).slice(0, 6)
   const photoCity = city === 'Mountain House' || city === 'Tracy' ? city : null
   return <div className="bg-[#faf9f6]">
-    <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
-      <div className="flex flex-wrap items-center gap-2 mb-8" aria-label="Choose your city">
-        <span className="text-xs font-bold uppercase tracking-widest text-slate-500 mr-2">Your neighborhood</span>
+    <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 sm:pt-12 pb-6 sm:pb-12">
+      <div className={`${CHIP_ROW} items-center mb-4 sm:mb-8`} aria-label="Choose your city">
+        <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-slate-500 mr-2">Your neighborhood</span>
         {FOCUS.map(name => <Link key={name} href={`/?city=${encodeURIComponent(name)}`} aria-current={city === name ? 'page' : undefined}
-          className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
+          className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
       </div>
       <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">
         <div>
-          <p className="text-sm text-amber-800 font-bold tracking-wide mb-4">YOUR PEOPLE. YOUR PLACES. YOUR NEIGHBORHOOD.</p>
+          <p className="hidden sm:block text-sm text-amber-800 font-bold tracking-wide mb-4">YOUR PEOPLE. YOUR PLACES. YOUR NEIGHBORHOOD.</p>
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#18324f] leading-[1.08] max-w-2xl">A little closer<br />to <span className="text-[#59715d]">home.</span></h1>
-          <p className="text-lg text-slate-600 mt-6 max-w-xl leading-relaxed">Find everyday help in {city}, discover local celebrations and stay connected to the people around you.</p>
-          <form action="/directory" className="mt-8 bg-white rounded-2xl border border-slate-300 shadow-sm p-2 flex flex-col sm:flex-row gap-2">
+          <p className="text-base sm:text-lg text-slate-600 mt-3 sm:mt-6 max-w-xl leading-relaxed">Find everyday help in {city}, discover local celebrations and stay connected to the people around you.</p>
+          <form action="/directory" className="mt-4 sm:mt-8 bg-white rounded-2xl border border-slate-300 shadow-sm p-2 flex flex-col sm:flex-row gap-2">
             <input type="hidden" name="city" value={city} />
             <label className="flex-1 px-3 py-2 text-xs font-semibold text-slate-500">What do you need?
               <input name="q" type="search" maxLength={100} placeholder="An honest plumber, a kids haircut…" className="block w-full text-base font-normal text-slate-900 mt-1 bg-transparent outline-none focus:ring-2 focus:ring-blue-600 rounded" />
@@ -61,18 +64,22 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </form>
           <p className="mt-3 text-xs text-slate-500">Free to browse · Contact businesses directly</p>
         </div>
-        <div className="min-w-0 relative">
+        <div className="hidden min-w-0 relative sm:block">
           {photoCity ? <CityPhoto city={photoCity} priority className="h-80 sm:h-[27rem] shadow-xl shadow-[#18324f]/10 lg:rounded-tr-[5rem]" /> : <aside className="rounded-3xl bg-[#e9eee5] p-8"><p className="text-xs font-bold uppercase tracking-widest text-[#59715d]">Around our communities</p><h2 className="text-2xl font-bold text-[#18324f] mt-4">Start close to home.</h2><p className="text-slate-600 mt-3 leading-relaxed">Find nearby help, check local pet reports and explore upcoming gatherings.</p><Link className="inline-flex min-h-11 items-center font-bold text-[#1e3a5f] underline mt-5" href={`/events?city=${encodeURIComponent(city)}`}>See {city} events →</Link></aside>}
           <p className="mt-3 text-xs text-slate-500">Local views, with capture dates and credits. <Link href="/photo-credits" className="underline underline-offset-2">Image dates & credits →</Link></p>
         </div>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-10">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`/directory?city=${encodeURIComponent(city)}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">Browse everything →</Link></div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{TASKS.map(task => <Link key={task.name} href={task.service ? servicePagePath(city, task.service)! : `/directory?${new URLSearchParams({ city, category: task.category!, q: task.search! })}`}
-        className="min-w-0 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`${cityPath(city)}#services`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">See all services →</Link></div>
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">{TASKS.map(task => <Link key={task.name} href={task.service ? servicePagePath(city, task.service)! : `/directory?${new URLSearchParams({ city, category: task.category!, q: task.search! })}`}
+        className="min-w-0 bg-white rounded-2xl border border-slate-200 p-3 sm:p-5 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
         <span aria-hidden="true" className="text-2xl">{task.icon}</span><h3 className="font-bold text-[#18324f] mt-2">{task.name}</h3><p className="text-sm text-slate-600 mt-1 leading-snug">{task.note}</p>
-      </Link>)}</div>
+      </Link>)}
+        <Link href={`${cityPath(city)}#services`} className="min-w-0 rounded-2xl border border-[#18324f] bg-[#18324f] p-3 sm:p-5 text-white transition hover:bg-[#1e3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <span aria-hidden="true" className="text-2xl">📋</span><h3 className="font-bold mt-2">See all services</h3><p className="text-sm text-slate-200 mt-1 leading-snug">Pick from a list, no typing needed</p>
+        </Link>
+      </div>
       <p className="text-xs text-slate-500 mt-4">Listings are not endorsements. Ask each business to confirm your exact job, price and address.</p>
     </section>
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-10"><LocalOpenings city={city} /></div>

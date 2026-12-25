@@ -30,7 +30,7 @@ export function directoryReturn(value: unknown): string | null {
   const query = p.get('q') ?? ''
   if (query.length > 200 || /[\x00-\x1f\x7f]/.test(query)) return null
   const service = serviceForCategory(p.get('service'), category)?.key
-  return directoryHref({city,category,service,query,sort:p.get('sort') ?? 'name'})
+  return directoryHref({city,category,service,query,sort:p.get('sort') ?? 'local'})
 }
 export function businessHref(id: string, city?: string, service?: string, returnTo?: string) {
   const query = new URLSearchParams()
