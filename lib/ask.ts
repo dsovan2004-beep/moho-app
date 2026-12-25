@@ -14,6 +14,7 @@ import { directoryTextSearch } from './directory-search'
 import { directoryHref } from './directory-filters'
 import { outsideCoverage, regionalDirectoryFilter } from './directory-scope'
 import { serviceSearchTag } from './services'
+import { understandRequest } from './local-request'
 
 // ── City detection ────────────────────────────────────────────────────────────
 
@@ -107,6 +108,7 @@ export interface ParsedQuery {
   category:   string | null      // canonical business category
   terms:      string[]           // specific words a listing must match
   serviceTag: string | null      // exact checked service, e.g. "plumbing"
+  label?:     string             // set when a full sentence was read as one need
   timeRange:  { start: string; end: string }
   timeLabel:  string             // human-readable: "this weekend", "today", "next 30 days"
 }
@@ -185,7 +187,24 @@ export interface AskResult {
 
 // ── Retrieval ─────────────────────────────────────────────────────────────────
 
+// A sentence such as "anyone know an honest plumber" has words no listing contains.
+// Read it as one need, but only after its literal words found no business.
+export function readAsRequest(parsed: ParsedQuery): ParsedQuery | null {
+  const need = parsed.serviceTag ? null : understandRequest(parsed.original)
+  return need && { ...parsed, city: need.city ?? parsed.city, category: need.category ?? null, label: need.label,
+    serviceTag: need.tag ?? null, terms: need.search ? [need.search] : [] }
+}
+
 export async function fetchAskResults(parsed: ParsedQuery): Promise<AskResult> {
+  const result = await fetchParsed(parsed)
+  if (result.businesses.length || (parsed.intent !== 'businesses' && parsed.intent !== 'mixed')) return result
+  const request = readAsRequest(parsed)
+  if (!request) return result
+  const reread = await fetchParsed({ ...request, intent: 'businesses' })
+  return reread.businesses.length ? { ...result, businesses: reread.businesses, parsed: request } : result
+}
+
+async function fetchParsed(parsed: ParsedQuery): Promise<AskResult> {
   const supabase = getSupabaseClient()
   const { city, intent, category, terms, serviceTag, timeRange } = parsed
 
@@ -278,7 +297,7 @@ export function eventHeading(parsed: ParsedQuery): string {
 
 export function bizHeading(parsed: ParsedQuery): string {
   const city = parsed.city ?? 'the 209'
-  const what = parsed.serviceTag ?? ([...parsed.terms, parsed.category?.toLowerCase()].filter(Boolean).join(' ') || 'local businesses')
+  const what = parsed.label ?? parsed.serviceTag ?? ([...parsed.terms, parsed.category?.toLowerCase()].filter(Boolean).join(' ') || 'local businesses')
   return `🏢 ${what.charAt(0).toUpperCase()}${what.slice(1)} in ${city}`
 }
 

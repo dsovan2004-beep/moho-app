@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {SERVICE_CHOICES} from '../lib/services'
-import {MIN_INDEXED_PROVIDERS,countServiceProviders,servicePageFromSlugs,servicePageMetadata,servicePagePath,serviceProviders} from '../lib/service-pages'
+import {MIN_INDEXED_PROVIDERS,countServiceProviders,servicePageFromSlugs,servicePageMetadata,servicePagePath,serviceHeading,serviceProviders} from '../lib/service-pages'
 import {CATEGORY_BY_SLUG,categoryFromSlug,categoryMetadata,categoryRedirect} from '../lib/category-pages'
 import {directoryMetadata} from '../lib/directory-metadata'
 
@@ -55,4 +55,10 @@ test('category titles state a real count and fall back when listings are few or 
 test('a filtered directory view points to the matching service page',()=>{
   assert.equal(directoryMetadata({city:'Tracy',category:'Home Services',service:'plumbing',sort:'name'}).alternates?.canonical,'https://www.moholocal.com/tracy/plumbing')
   assert.equal(directoryMetadata({service:'plumbing'}).alternates?.canonical,'https://www.moholocal.com/directory?service=plumbing')
+})
+test('headings read naturally for services and for people',()=>{
+  const heading=(key:string)=>serviceHeading(servicePageFromSlugs('lathrop',key)!.service,'Lathrop')
+  assert.equal(heading('handyman'),'Handyman Services for Lathrop')
+  assert.equal(heading('plumbing'),'Plumbers serving Lathrop')
+  assert.equal(heading('pet-boarding'),'Pet Boarding for Lathrop')
 })

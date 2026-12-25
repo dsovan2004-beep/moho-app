@@ -49,6 +49,12 @@ export function serviceProviders(service: ServiceChoice): string {
   return PROVIDERS[service.key]
 }
 
+// "Handyman Services Serving Lathrop" repeats itself; people and companies serve, services are for a city.
+export function serviceHeading(service: ServiceChoice, cityName: string, titleCase = false): string {
+  const providers = serviceProviders(service)
+  return `${providers} ${/(Services|Help|Care|Boarding)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
+}
+
 export function servicePagePath(cityName: string, serviceKey: string): string | null {
   const city = CITIES.find(item => item.name === cityName && RELAUNCH_CITY_NAMES.some(name => name === cityName))
   return city && SERVICE_CHOICES.some(item => item.key === serviceKey) ? `/${city.slug}/${serviceKey}` : null
@@ -62,9 +68,8 @@ export function servicePageFromSlugs(citySlug: string, serviceSlug: string): { c
 
 // `count` is null when the listings could not be read; that must not remove a page from Google.
 export function servicePageMetadata(city: CityConfig, service: ServiceChoice, count: number | null, names: string[] = []) {
-  const providers = serviceProviders(service)
   const many = count !== null && count >= MIN_INDEXED_PROVIDERS
-  const title = `${providers} Serving ${city.name}, CA${many ? `: ${count} to Compare` : ''} | MoHoLocal`
+  const title = `${serviceHeading(service, city.name, true)}, CA${many ? `: ${count} to Compare` : ''} | MoHoLocal`
   const description = many
     ? `Compare ${count} options serving ${city.name}, including ${names.slice(0, 2).join(' and ')}. See phone numbers, websites, areas served and the date we checked each one.`
     : `Find ${service.label.toLowerCase()} serving ${city.name}, CA. See phone numbers, websites, areas served and the date we checked each one.`

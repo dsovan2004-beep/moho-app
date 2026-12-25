@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { getSupabaseClient } from '@/lib/supabase'
+import RequestMatch from '@/app/components/RequestMatch'
 
 const CATEGORIES = [
   'General', 'Recommendations', 'For Sale', 'Free Items',
@@ -216,6 +217,8 @@ export default function CommunityNewPost({ currentCity }: Props) {
                   className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 resize-none focus:outline-none focus:ring-2 focus:ring-blue-300"
                 />
               </div>
+
+              {!['For Sale', 'Free Items', 'Jobs', 'Safety'].includes(category) && <RequestMatch text={`${title} ${content}`} city={city} newTab />}
 
               {/* Photo upload */}
               <div>
