@@ -14,7 +14,7 @@ This section is the current status. Dated entries below are retained history; ol
 | SEARCH-TYPO-01 misspelled and split words | CLOSED LIVE, PR 19 (source d7ac925): an empty directory search now suggests the likely word; "plumer" and "handy man" checked live |
 | SUBMISSIONS-01 business submission and listing queue | Review queues CLEARED December 24 for submissions, claims, photos, pet reports and community items: of three waiting business submissions, one approved (Mortgage Seth, Tracy; website check only, licence numbers not checked) and two rejected as out of area. Ten never-reviewed pending listings were also rejected as spam or out of area; none deleted. The admin page then showed 1,465 approved, 646 pending and 10 rejected listings across all cities; later batches and the archive step changed these counts, see the P0 row. Pending listings stay hidden until official proof turns up |
 | P0 listing accuracy and recovery | Batches 1-25 and the archive step are executed; never rerun them. They ended at 1,397 public records, 558 in the four-city directory and 410 dated checks; current counts are in the next row. The founder approved archiving 616 unsupported hidden records; nothing was deleted and a tested reversal exists. 26 hidden records that could be real stay pending. The recovery queue still holds 529 rows as history. IN PROGRESS: about 130 public listings have no recorded source. They stay public, because a missing source alone is not a reason to hide one. [Evidence](research/batch-listing-recovery-2026-12-25-batches22-25.md) |
-| NEW-BUSINESS-01 add real local businesses | IN PROGRESS. 135 added in five batches on the evening of December 24, each from the business's own page for that location. The homepage then counted 40 listings in Mountain House, 240 in Tracy, 96 in Lathrop and 225 in Manteca. Now 1,532 public records across all cities, 693 in the four-city directory and 545 dated checks. A further batch, mostly Tracy, is being researched. The listing data thread checks duplicates, tests and publishes. No ratings, reviews or photos imported, and no bulk seeding. These batches are executed; never rerun them. [Evidence](research/new-business-additions-2026-12-25.md) |
+| NEW-BUSINESS-01 add real local businesses | IN PROGRESS. 219 added in seven batches on the evening of December 24, each from the business's own page for that location. The homepage then counted 40 listings in Mountain House, 290 in Tracy, 98 in Lathrop and 253 in Manteca. Now 1,616 public records across all cities, 777 in the four-city directory and 629 dated checks. Mountain House and Lathrop remain the thinnest. The listing data thread checks duplicates, tests and publishes. No ratings, reviews or photos imported, and no bulk seeding. These batches are executed; never rerun them. [Evidence](research/new-business-additions-2026-12-25.md) |
 | Moving / labor / TV / furniture discovery | CLOSED LIVE; source00b6d527,242tests and mobile production accepted |
 | Childcare discovery and first individual offers | CLOSED first increment; supply depth remains continuous, no caregiver screening claimed |
 | Anonymous public read-back tooling | CLOSED; permitted columns/current enabled public configuration, earlier3caregivers and current3recordsHTTP200 |
@@ -36,12 +36,16 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 | Stage | Items |
 |---|---|
 | Done | Four-city directory with dated listing checks, compact mobile search, saved interaction totals, listing recovery, owner photos and logos, password reset, search suggestions, city service pages |
-| Now | Prove accounts end to end and set up a proper sender for account emails (LAUNCH-01); keep adding real local businesses, Tracy next (NEW-BUSINESS-01); find sources for about 130 public listings; watch Activity reliability |
+| Now | Prove accounts end to end and set up a proper sender for account emails (LAUNCH-01); keep adding real local businesses, Mountain House and Lathrop are thinnest (NEW-BUSINESS-01); find sources for about 130 public listings; watch Activity reliability |
 | Next | Recheck local openings by January 24, provider depth in thin services, more checked events and openings, real resident outcomes, and a Search Console comparison around January 21 |
 | Waiting on outside evidence | Sponsorship activation (merchant path, terms, a real buyer), real 2026 city photos with reuse rights, physical-phone checks |
 | Not planned | New cities, bulk seeding, Google rating/review/photo imports, stack change |
 
 ## Historical delivery entries
+
+## December 24 evening — 84 more local businesses, 219 in total LIVE
+
+Two more add-only batches followed the 135 below: 44, then 40. No earlier listing was changed or hidden. Now 1,616 public records across all cities, 777 in the four-city directory and 629 dated checks. All 219 pages were reported opening with the right name and link, and the right phone for the 217 that publish one. Data only, no app or schema change. [Sources, scope and limits](research/new-business-additions-2026-12-25.md).
 
 ## December 24 evening — city service pages and clearer Google titles LIVE
 
