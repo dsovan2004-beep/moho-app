@@ -37,21 +37,21 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     { '@type': 'ListItem', position: 2, name: city.name, item: `https://www.moholocal.com/${city.slug}` },
     { '@type': 'ListItem', position: 3, name: label },
   ] }
-  return <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+  return <div className="mx-auto max-w-5xl px-4 py-2 sm:px-6 sm:py-12">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />
-    <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-600"><Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href={`/${city.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{city.name}</Link><span className="mx-2" aria-hidden="true">/</span>{service.label}</nav>
-    <header className="rounded-3xl border border-[#e8e3d7] bg-[#f6f3eb] p-6 sm:p-10">
-      <h1 className="text-3xl font-bold tracking-tight text-[#19352d] sm:text-4xl">{serviceHeading(service, city.name)}</h1>
-      {providers && providers.length > 0 && <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">{providers.length === 1 ? 'One provider lists' : `${providers.length} providers list`} {city.name} in the area they serve{inCity.length > 0 ? `, including ${inCity.length} based in the city` : ''}. Each listing links to its official source and shows the date we checked it.</p>}
-      <p className="mt-3 max-w-2xl text-sm text-slate-600">This list is in A–Z order, not a ranking. Confirm price, availability and any license your job needs with the provider.</p>
+    <nav aria-label="Breadcrumb" className="mb-1 sm:mb-5 text-sm text-slate-600"><Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href={`/${city.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{city.name}</Link><span className="mx-2" aria-hidden="true">/</span>{service.label}</nav>
+    <header className="rounded-3xl border border-[#e8e3d7] bg-[#f6f3eb] p-4 sm:p-10">
+      <h1 className="text-2xl font-bold tracking-tight text-[#19352d] sm:text-4xl">{serviceHeading(service, city.name)}</h1>
+      {providers && providers.length > 0 && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 sm:mt-4 sm:text-base">{providers.length === 1 ? 'One provider lists' : `${providers.length} providers list`} {city.name} in the area they serve{inCity.length > 0 ? `, including ${inCity.length} based in the city` : ''}. Each listing links to its official source and shows the date we checked it.</p>}
+      <p className="mt-2 max-w-2xl text-sm text-slate-600">This list is in A–Z order, not a ranking. Confirm price, availability and any license your job needs with the provider.</p>
     </header>
 
     {!providers && <p role="status" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">These listings could not load. <Link href={path} className="font-semibold underline">Try again</Link> or <Link href={directory} className="font-semibold underline">open the directory</Link>.</p>}
     {providers?.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-slate-700">We have not checked a provider for this service in {city.name} yet. <Link href={`/${city.slug}`} className="font-semibold underline">See other {city.name} services</Link> or <Link href="/submit-business" className="font-semibold underline">suggest a business</Link>.</p>}
 
-    <div className="mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
-    {[{ title: `Based in ${city.name}`, list: inCity }, { title: `Also serving ${city.name}`, list: nearby }].map(group => group.list.length > 0 && <section key={group.title} className="mt-8">
-      <h2 className="text-2xl font-bold text-slate-900">{group.title}</h2>
+    <div className="mt-4 sm:mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
+    {[{ title: `Based in ${city.name}`, list: inCity }, { title: `Also serving ${city.name}`, list: nearby }].map(group => group.list.length > 0 && <section key={group.title} className="mt-4 sm:mt-8">
+      <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{group.title}</h2>
       <div className="mt-4 space-y-3">{group.list.map(biz => <BusinessCard key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>
     </section>)}
 

@@ -268,16 +268,16 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const hasMore = businesses.length < total
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-      <div className="mb-4 sm:mb-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <div className="mb-2 sm:mb-6">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 break-words">{service ? `${service.label}${city === 'All Cities' ? ' across our four cities' : ` in ${city}`}` : 'Find your local help'}</h1>
-        <p className="text-sm sm:text-base text-gray-500 mt-1">Find services across our four cities. Confirm your exact job and service address directly.</p>
+        <p className="hidden sm:block text-base text-gray-500 mt-1">Find services across our four cities. Confirm your exact job and service address directly.</p>
       </div>
 
       {loadError && <p role="alert" className="mb-5 bg-amber-50 border border-amber-300 p-4 rounded-xl">We couldn't load these listings. <button onClick={() => fetchPage(0, true)} className="inline-flex min-h-11 items-center font-bold underline">Try again</button></p>}
       {/* ── Search at every size; filters fold away below lg ── */}
-      <div className="mb-4 space-y-3">
-        <form onSubmit={handleSearch} className="relative max-w-3xl">
+      <div className="mb-2 lg:mb-5">
+        <form onSubmit={handleSearch} className="relative max-w-3xl mb-3 lg:mb-4">
           <input
             type="search"
             enterKeyHint="search"
@@ -286,7 +286,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             onChange={(e) => handleSearchInput(e.target.value)}
             aria-label="Search businesses"
             placeholder="What do you need help with?"
-            className="[&::-webkit-search-cancel-button]:hidden w-full border border-slate-300 bg-white rounded-xl pl-4 pr-24 min-h-12 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className={`[&::-webkit-search-cancel-button]:hidden w-full border border-slate-300 bg-white rounded-xl pl-4 ${searchInput ? 'pr-24' : 'pr-12'} min-h-12 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-400`}
           />
           {searchInput.length > 0 && <button type="button" onClick={clearSearch} aria-label="Clear search text" title="Clear search text" className="absolute right-11 top-1/2 min-h-11 min-w-11 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-slate-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"><span aria-hidden="true">✕</span></button>}
           <button
@@ -300,8 +300,10 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           </button>
         </form>
 
-        <details className="lg:hidden rounded-xl border border-slate-200 bg-white px-3">
-          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">
+        {/* Below lg, Filters and All services share a row; whichever opens takes the full width */}
+        <div className="grid grid-cols-2 items-start gap-2 lg:block">
+        <details className="min-w-0 open:col-span-2 lg:hidden rounded-xl border border-slate-200 bg-white px-3">
+          <summary className="min-h-11 cursor-pointer truncate py-3 text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">
             Filters · {city === 'All Cities' ? 'All four cities' : city}{category !== 'All' ? ` · ${category}` : ''}{!query && sortBy === 'newest' ? ' · Newest' : ''}
           </summary>
           <div className="space-y-3 border-t border-slate-100 py-3">
@@ -327,11 +329,12 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             </div>}
           </div>
         </details>
+        <DirectoryServices city={city} selected={service?.key} />
+        </div>
       </div>
 
       {!query && sortBy === 'newest' && <p className="mb-4 text-sm text-slate-600">Newest uses recorded approval dates. Legacy listings without that date follow by record creation date. A website recheck does not change this order.</p>}
 
-      <DirectoryServices city={city} selected={service?.key} />
       {service && <div className="bg-[#f0f4ec] border border-[#dce5d5] p-4 rounded-xl mb-5"><p className="font-semibold">{service.label} · website-checked shortlist</p><p className="text-sm text-slate-600 mt-1">Dated website checks for this service and city. Confirm your job and availability directly; this is not a quality endorsement.</p><Link className="inline-flex min-h-11 items-center mt-2 text-sm underline" href={`/directory?${new URLSearchParams({city,category:service.category})}`}>Browse all {service.category.toLowerCase()} listings →</Link></div>}
 
       {(service?.key === 'pet-sitting' || service?.key === 'dog-walking') && <details className="mb-5 rounded-xl border border-slate-200 bg-white px-4">
@@ -460,7 +463,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
 
           {/* Header row — stacks on mobile, side-by-side on sm+ */}
           <SponsoredSpotlight city={city} category={category} serviceKey={service?.key} query={query} />
-          <div className="flex flex-row items-center justify-between gap-2 mb-4">
+          <div className="flex flex-row items-center justify-between gap-2 mb-1 sm:mb-4">
             <p role="status" aria-live="polite" className="min-w-0 text-sm text-gray-500">
               {loadError ? <span>Results unavailable</span> : loading ? (
                 <span className="text-gray-400">Loading…</span>
@@ -489,7 +492,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
               </Link>
               <Link
                 href="/submit-business"
-                className="flex min-h-11 items-center gap-1.5 text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl border border-slate-300 bg-white text-[#1e3a5f] hover:border-[#1e3a5f] transition whitespace-nowrap"
+                className="flex min-h-11 items-center gap-1.5 text-sm font-semibold px-1 sm:px-4 py-2 rounded-xl sm:border border-slate-300 sm:bg-white text-[#1e3a5f] hover:border-[#1e3a5f] transition whitespace-nowrap"
               >
                 + <span className="hidden sm:inline">Submit a Business</span><span className="sm:hidden">Add Listing</span>
               </Link>
@@ -559,6 +562,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           )}
         </div>
       </div>
+      <p className="mt-6 text-sm text-slate-600 sm:hidden">Confirm your exact job and service address directly with each business.</p>
       <div className="mt-6"><ShortlistShare city={city} service={service?.key} /></div>
       <a href="#resident-outcome" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-[#19352d] underline">Already used the directory? Share an optional outcome</a>
       <ResidentOutcome city={city} />

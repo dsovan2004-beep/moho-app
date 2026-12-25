@@ -11,10 +11,10 @@ export default function DirectoryServices({city, selected}: {city: string; selec
   const [expanded, setExpanded] = useState(false)
   const active = SERVICE_CHOICES.find(item => item.key === selected)
   const serviceLink = (item: typeof SERVICE_CHOICES[number]) => <Link key={item.key} aria-current={selected === item.key ? 'page' : undefined} onClick={() => setExpanded(false)} className={`inline-flex min-h-11 items-center px-3 py-2 rounded-xl text-sm border focus-visible:ring-2 focus-visible:ring-[#19352d] ${selected === item.key ? 'bg-[#19352d] text-white border-[#19352d]' : 'border-slate-200 bg-white text-slate-700 hover:border-[#19352d]'}`} href={`/directory?${new URLSearchParams({city,category:item.category,service:item.key})}`}>{item.label}</Link>
-  return <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 mb-5" aria-labelledby="service-shortcuts-heading">
+  return <section className={`min-w-0 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 ${expanded ? 'col-span-2 rounded-2xl border border-slate-200 bg-white p-4' : ''}`} aria-labelledby="service-shortcuts-heading">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 id="service-shortcuts-heading" className="text-lg font-bold text-[#19352d]">Find a service</h2>
-      <button type="button" aria-expanded={expanded} aria-controls="directory-service-options" onClick={() => setExpanded(value => !value)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#19352d] px-3 py-2 text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">
+      <h2 id="service-shortcuts-heading" className={`text-lg font-bold text-[#19352d] ${expanded ? '' : 'sr-only lg:not-sr-only'}`}>Find a service</h2>
+      <button type="button" aria-expanded={expanded} aria-controls="directory-service-options" onClick={() => setExpanded(value => !value)} className={`inline-flex min-h-11 items-center justify-between gap-2 whitespace-nowrap rounded-xl border px-3 bg-white lg:w-auto lg:border-[#19352d] ${expanded ? 'border-[#19352d]' : 'w-full border-slate-200'} py-2 text-sm font-semibold text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]`}>
         {expanded ? 'Hide services' : active ? 'Change service' : 'All services'} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
       </button>
     </div>
