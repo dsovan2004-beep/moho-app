@@ -2,7 +2,7 @@
 
 ## December 24 evening — 28 more businesses added, 626 in total; one dentist renamed
 
-Executed December 25 UTC. 28 new listings: 15 restaurants, 6 real estate, 5 pet sitters, a cookie baker and a kids' technology program. All 28 pages were reported checked live. The Mountain House dentist formerly called Plume Dental now shows as Blue Petal Dental on the same record, because its own page says so. Now 1,993 public records across all cities, 1,154 in the four-city directory and 1,066 dated checks. 343 listings show hours. No other listing changed. The public evidence page does not list these 28 yet. Data only. This is not completion of a scheduled freshness period.
+Executed December 25 UTC. 28 new listings: 15 restaurants, 6 real estate, 5 pet sitters, a cookie baker and a kids' technology program. All 28 pages were reported checked live. The Mountain House dentist formerly called Plume Dental now shows as Blue Petal Dental on the same record, because its own page says so. Now 1,993 public records across all cities, 1,154 in the four-city directory and 1,066 dated checks. 343 listings show hours. No other listing changed. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). Data only. This is not completion of a scheduled freshness period.
 
 ## December 24 evening — opening hours added to 342 listings, 1,006 descriptions shortened
 
