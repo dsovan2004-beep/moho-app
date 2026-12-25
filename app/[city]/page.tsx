@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 import { CITIES } from '@/lib/cities'
 import { isLocalDiscoveryCity } from '@/lib/local-discovery'
@@ -27,14 +28,14 @@ export async function generateMetadata({ params }: PageProps) {
   const title = `${city.name}, CA Businesses, Services & Events | MoHoLocal`
   const description = `Find services for your home and businesses in ${city.name}, California. Compare dated information checks, service areas and contact details.`
   const url = `https://www.moholocal.com/${slug}`
-  const image = {url:'https://www.moholocal.com/icons/moho-512.png',width:512,height:512,alt:'MoHoLocal logo'}
+  const image = shareImage(city.name)
   return {
     title,
     description,
     alternates: { canonical: url },
     ...(!isLocalDiscoveryCity(city.name) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {title,description,url,type:'website',siteName:'MoHoLocal',locale:'en_US',images:[image]},
-    twitter: {card:'summary',title,description,images:[image]},
+    twitter: {card:'summary_large_image',title,description,images:[image]},
   }
 }
 

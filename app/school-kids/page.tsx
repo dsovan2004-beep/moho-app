@@ -1,3 +1,5 @@
+import { shareImage } from '@/lib/share-image'
+import FacebookShare from '@/app/components/FacebookShare'
 import Link from 'next/link'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { freeHelpPath } from '@/lib/free-help'
@@ -11,11 +13,21 @@ export const runtime = 'nodejs'
 const title = 'School Sign-Up, Buses, Child Care & Kids’ Sports: Tracy, Manteca, Lathrop & Mountain House | MoHoLocal'
 const description = 'How to sign up for school, get a bus pass, find child care and join kids’ sports in Mountain House, Tracy, Lathrop and Manteca, with dates and phone numbers.'
 const url = 'https://www.moholocal.com/school-kids'
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, siteName: 'MoHoLocal' },
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ city?: string | string[] }> }) {
+  const city = schoolKidsCity((await searchParams).city)
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    // A shared city view keeps its city; search engines still get the one main page.
+    openGraph: {
+      title: city ? `School Sign-Up, Buses, Child Care & Kids’ Sports near ${city} | MoHoLocal` : title,
+      description: city ? `How to sign up for school, get a bus pass, find child care and join kids’ sports in or close to ${city}, with dates and phone numbers.` : description,
+      url: `https://www.moholocal.com${schoolKidsPath(city ?? undefined)}`,
+      siteName: 'MoHoLocal',
+      images: [shareImage(city)],
+    },
+  }
 }
 
 const linkClass = 'inline-flex min-h-11 items-center font-semibold text-emerald-800 underline underline-offset-4'
@@ -49,6 +61,7 @@ export default async function SchoolKidsPage({ searchParams }: { searchParams: P
       <p className="mt-4 max-w-2xl leading-relaxed text-slate-700">Sign up for school, get a ride there, and find child care and kids’ sports{city ? ` in or close to ${city}` : ''}.</p>
       <nav aria-label="Choose a city" className="mt-5 flex flex-wrap gap-2">{[null, ...RELAUNCH_CITY_NAMES].map(name => <Link key={name ?? 'all'} href={schoolKidsPath(name ?? undefined)} aria-current={city === name ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold ${city === name ? 'border-[#18324f] bg-[#18324f] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{name ?? 'All four cities'}</Link>)}</nav>
       <nav aria-label="On this page" className="mt-3 flex flex-wrap gap-x-5">{groups.map(group => <a key={group.key} href={`#${group.key}`} className={linkClass}>{group.title}</a>)}</nav>
+      <FacebookShare url={`https://www.moholocal.com${schoolKidsPath(city ?? undefined)}`} what={city ? `school and kids help near ${city}` : 'school and kids help'} tone="outline" className="mt-3" />
     </header>
 
     {dates.length > 0 && <section aria-labelledby="dates-heading" className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">

@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { serializeJsonLd } from '@/lib/json-ld'
 export const runtime = 'nodejs'
 
@@ -15,6 +16,7 @@ export const metadata = {
     description:
       "Best restaurants near Levi's Stadium for FIFA World Cup 2026. Tracy and Mountain House are 45–55 min away with hundreds of local spots.",
     url: 'https://www.moholocal.com/restaurants-near-levis-stadium',
+    images: [shareImage()],
   },
 }
 

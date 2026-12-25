@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
+import FacebookShare from '@/app/components/FacebookShare'
 import CardCityPhoto from '@/app/components/CardCityPhoto'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { eventsMetadata } from '@/lib/event-metadata'
@@ -155,6 +156,7 @@ export default async function EventsPage({ searchParams }: PageProps) {
       <div className="mb-3 sm:mb-6">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{seasonal ? 'Seasonal celebrations 2026' : 'Community Events'}{city !== 'All Cities' && ` in ${city}`}</h1>
         <p className="text-sm sm:text-base text-slate-600 mt-1">Gatherings, classes and things to do {city === 'All Cities' ? 'close to home' : `in ${city}`}. Times shown in Pacific Time.</p>
+        <FacebookShare url={`https://www.moholocal.com/events${city === 'All Cities' ? '' : `?${new URLSearchParams({ city })}`}`} what={city === 'All Cities' ? 'local events' : `events in ${city}`} tone="outline" className="mt-3" />
       </div>
 
       <nav aria-label="Event views" className={`${CHIP_ROW} mb-2 sm:mb-4`}><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${!seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}`} aria-current={!seasonal ? 'page' : undefined}>All events</Link><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}&season=2026`} aria-current={seasonal ? 'page' : undefined}>Thanksgiving & holidays 2026</Link></nav>

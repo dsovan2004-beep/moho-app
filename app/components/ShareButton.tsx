@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { businessShareUrl } from '@/lib/share-links'
+import FacebookShare from './FacebookShare'
 import { useShareFeedback } from './useShareFeedback'
 
 interface ShareButtonProps {
@@ -18,8 +19,9 @@ export default function ShareButton({ businessName, businessId, city }: ShareBut
   useEffect(()=>{setCanShare(typeof navigator.share === 'function')},[])
   if (!url) return null
   const inputId=`business-share-${businessId}`
-  return <details className="min-w-0 w-full rounded-xl border border-white/30 bg-white/10 px-3 text-white open:pb-3 sm:max-w-sm">
-    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center text-sm [&::-webkit-details-marker]:hidden font-semibold focus-visible:ring-2 focus-visible:ring-white">Share this business</summary>
+  return <><FacebookShare url={url} what={businessName} tone="dark" />
+  <details className="min-w-0 w-full rounded-xl border border-white/30 bg-white/10 px-3 text-white open:pb-3 sm:max-w-sm">
+    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center text-sm [&::-webkit-details-marker]:hidden font-semibold focus-visible:ring-2 focus-visible:ring-white">More ways to share</summary>
     <p className="mt-2 text-xs leading-5 text-white/90">Only this listing and the selected city are included. Search and return-navigation details stay out.</p>
     <div className="mt-3 flex flex-wrap gap-2" aria-busy={feedback.busy}>
       <button type="button" disabled={feedback.busy} onClick={()=>void feedback.copy(url,'link')} className="min-h-11 w-full sm:w-auto rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#19352d] disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-white">{feedback.action === 'link' ? 'Copying…' : 'Copy business link'}</button>
@@ -30,5 +32,5 @@ export default function ShareButton({ businessName, businessId, city }: ShareBut
     <input ref={linkField} aria-describedby={`${inputId}-status`} id={inputId} readOnly value={url} onFocus={event=>event.currentTarget.select()} className="mt-2 min-h-11 w-full min-w-0 rounded-lg bg-white px-3 py-2 text-base sm:text-sm text-slate-900" />
     {feedback.manual && <button type="button" onClick={()=>{linkField.current?.focus();linkField.current?.select()}} className="mt-2 min-h-11 w-full rounded-lg border border-white/50 px-3 py-2 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-white">Select link</button>}
     <p className="mt-2 text-xs text-white/90">Nothing is posted automatically.</p>
-  </details>
+  </details></>
 }
