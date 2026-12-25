@@ -43,7 +43,7 @@ test('only plainly stated hours reach search engines',()=>{
  assert.deepEqual(openingHours('Thu-Sat 9am-5:30pm; Sun closed'),[spec(['Thursday','Friday','Saturday'],'09:00','17:30'),spec(['Sunday'],'00:00','00:00')])
  assert.deepEqual(openingHours('Mon 7:30am-12pm and 1pm-5pm'),[spec(['Monday'],'07:30','12:00'),spec(['Monday'],'13:00','17:00')])
  assert.deepEqual(openingHours('Mon-Tue 7am-7pm; Says it takes emergency calls 24 hours every day'),[spec(['Monday','Tuesday'],'07:00','19:00')])
- for(const text of ['',null,'Says it is open 24 hours every day','Office Mon-Fri 8am-5pm','Sat 8am-5pm by appointment only','Mon-Fri 9-5','Mon-Fri 9am-5pm; Fri 9am-3pm','Mon 13am-5pm','Fri 6pm-2am','Sat-Mon 9am-5pm']) assert.deepEqual(openingHours(text),[],String(text))
+ for(const text of ['',null,'Says it is open 24 hours every day','Office Mon-Fri 8am-5pm','Sat 8am-5pm by appointment only','Mon-Fri 9-5','Mon-Fri 9am-5pm; Fri 9am-3pm','Mon 13am-5pm','Fri 6pm-9am','Fri 9am-9am','Fri 11am-1am and 5pm-10pm','Sat-Mon 9am-5pm']) assert.deepEqual(openingHours(text),[],String(text))
  assert.ok(!('openingHoursSpecification' in buildBusinessJsonLd(business)))
 })
 
@@ -51,4 +51,11 @@ test('hours are left out when an unreadable part covers a missing day, and extra
  for(const text of ['Open nonstop from Mon 5am to Fri 9pm; Sat-Sun 6am-9pm','Mon-Fri 9am-5pm; Sat open 24 hours','Takeout Tue-Sun 11am-8:30pm; Mon closed','Mon-Thu 9am-5pm; Fridays 9am-midnight']) assert.deepEqual(openingHours(text),[],text)
  for(const extra of ['Sat by appointment','Sat 10am-2pm by appointment only','Closed 12pm-1pm for lunch','Walk-in vaccines Mon-Fri 12pm-3pm','Says it takes calls 24 hours every day','Jan 30 to Apr 15: Mon-Fri 8am-8pm and Sat 8am-5pm']) assert.deepEqual(openingHours(`Mon-Fri 9am-5pm; ${extra}`),openingHours('Mon-Fri 9am-5pm'),extra)
  assert.equal(openingHours('Mon-Fri 9am-5pm').length,1)
+})
+
+test('closing at or after midnight follows the late-night form Google documents',()=>{
+ const spec=(days:string[],opens:string,closes:string)=>({'@type':'OpeningHoursSpecification',dayOfWeek:days,opens,closes})
+ assert.deepEqual(openingHours('Sat 12pm-12am'),[spec(['Saturday'],'12:00','00:00')])
+ assert.deepEqual(openingHours('Fri-Sat 6pm-2am'),[spec(['Friday','Saturday'],'18:00','02:00')])
+ assert.deepEqual(openingHours('Fri 11am-2:30pm and 4:30pm-midnight'),[spec(['Friday'],'11:00','14:30'),spec(['Friday'],'16:30','00:00')])
 })
