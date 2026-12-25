@@ -109,7 +109,9 @@ function getCityFromPath(path: string): string | null {
   // Extract first segment: '/san-jose/restaurants' → 'san-jose'
   const parts = path.split('/')
   const segment = parts[1] === 'shortlists' || parts[1] === 'new-resident' ? parts[2] ?? '' : parts[1] ?? ''
-  return SLUG_TO_CITY[segment] ?? null
+  // Meal guides name their city at the end: '/best-brunch-manteca' → 'manteca'
+  const guideCity = segment.startsWith('best-') ? Object.keys(SLUG_TO_CITY).find(slug => segment.endsWith(`-${slug}`)) : undefined
+  return SLUG_TO_CITY[guideCity ?? segment] ?? null
 }
 
 function getUserDisplayName(user: User): string {

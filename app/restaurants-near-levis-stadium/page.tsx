@@ -270,21 +270,17 @@ export default async function RestaurantsNearLevisPage() {
               className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-amber-300 hover:text-amber-800 transition">
               🗂️ Full Business Directory
             </Link>
-            <Link href="/best-restaurants-tracy"
+            <Link href="/tracy/restaurants"
               className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-green-300 hover:text-green-800 transition">
-              🍽️ Best Restaurants in Tracy
+              🍽️ Restaurants in Tracy
             </Link>
             <Link href="/best-pizza-tracy"
               className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-green-300 hover:text-green-800 transition">
-              🍕 Best Pizza in Tracy
-            </Link>
-            <Link href="/best-family-restaurants-tracy"
-              className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-green-300 hover:text-green-800 transition">
-              👨‍👩‍👧 Family Restaurants in Tracy
+              🍕 Pizza in Tracy
             </Link>
             <Link href="/best-coffee-tracy"
               className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-green-300 hover:text-green-800 transition">
-              ☕ Best Coffee in Tracy
+              ☕ Coffee in Tracy
             </Link>
           </div>
         </div>

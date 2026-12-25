@@ -1,3 +1,7 @@
+import {categoryPagePath} from './category-pages'
+import {cityMealGuides} from './meal-guides'
+import {servicePagePath} from './service-pages'
+
 const CITIES: Record<string,string> = {'mountain-house':'Mountain House',tracy:'Tracy',lathrop:'Lathrop',manteca:'Manteca',brentwood:'Brentwood'}
 const CATEGORIES: Record<string,{category:string;query?:string;service?:string}> = {
   restaurants:{category:'Restaurants'}, 'health-and-wellness':{category:'Health & Wellness'},
@@ -13,10 +17,18 @@ const CATEGORIES: Record<string,{category:string;query?:string;service?:string}>
   'real-estate-agents':{category:'Real Estate',query:'agent'},
 }
 
+// Needs that now have a page of their own in the four current cities.
+const SERVICE_PAGE: Record<string,string> = {dentists:'dentists',gyms:'gyms','hair-salons':'haircuts','nail-salons':'nail-salons',plumbers:'plumbing',electricians:'electrical-services',tutors:'tutors'}
+
 // Preserve old bookmarks while retiring unsupported quality/ranking claims.
 export function legacyBestDestination(categorySlug:string,citySlug:string) {
   if(!Object.prototype.hasOwnProperty.call(CITIES,citySlug) || !Object.prototype.hasOwnProperty.call(CATEGORIES,categorySlug)) return null
   const category=CATEGORIES[categorySlug]
+  const guide=cityMealGuides(CITIES[citySlug]).find(item=>item.meal===categorySlug)
+  if(guide) return guide.path
+  const page=SERVICE_PAGE[categorySlug] ? servicePagePath(CITIES[citySlug],SERVICE_PAGE[categorySlug])
+    : category.query||category.service ? null : categoryPagePath(CITIES[citySlug],category.category)
+  if(page) return page
   const query=new URLSearchParams({city:CITIES[citySlug],category:category.category})
   if(category.service) query.set('service',category.service)
   if(category.query) query.set('q',category.query)

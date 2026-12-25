@@ -7,6 +7,7 @@ import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCount
 import { CATEGORY_BY_SLUG } from '@/lib/category-pages'
 import { CHECK_COLUMNS, type ListingCheck } from '@/lib/listing-evidence'
 import LocalOpenings from '@/app/components/LocalOpenings'
+import UpcomingEvents from '@/app/components/UpcomingEvents'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 import BusinessLink from '@/app/components/BusinessLink'
 import ListingEvidence from '@/app/components/ListingEvidence'
@@ -83,6 +84,8 @@ export default async function CityPage({ params }: PageProps) {
         <div className="mt-3 flex flex-wrap gap-2">{everyday.map(item => <Link key={item.key} href={item.path} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]">{item.label}<span className="font-normal text-slate-600">({services!.get(item.path)})</span></Link>)}</div>
       </>}
     </section>
+
+    <UpcomingEvents city={city.name} />
 
     <section className="mt-10" aria-labelledby="checked-heading">
       <h2 id="checked-heading" className="text-2xl font-bold text-slate-900">Website-checked providers serving {city.name}</h2>

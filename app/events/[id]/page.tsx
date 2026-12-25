@@ -4,6 +4,8 @@ import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
 import {cache} from 'react'
 import {eventDetailMetadata} from '@/lib/event-metadata'
+import { buildEventJsonLd } from '@/lib/event-json-ld'
+import { serializeJsonLd } from '@/lib/json-ld'
 import { eventDateParts, isUpcomingEvent } from '@/lib/event-dates'
 import { notFound } from 'next/navigation'
 
@@ -44,10 +46,12 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   const { weekday, date, time, month, day } = eventDateParts(event.start_date)
   const upcoming = isUpcomingEvent(event)
+  const schema = buildEventJsonLd(event)
   const theme = CITY_THEMES[event.city] ?? CITY_THEMES['Mountain House']
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />}
 
       {/* Back link */}
       <Link

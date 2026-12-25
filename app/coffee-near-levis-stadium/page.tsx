@@ -202,11 +202,11 @@ export default async function CoffeeNearLevisPage() {
             </Link>
             <Link href="/best-coffee-tracy"
               className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-green-300 hover:text-green-800 transition">
-              ☕ Best Coffee in Tracy
+              ☕ Coffee in Tracy
             </Link>
             <Link href="/best-breakfast-tracy"
               className="bg-white rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-green-300 hover:text-green-800 transition">
-              🍳 Best Breakfast in Tracy
+              🍳 Breakfast in Tracy
             </Link>
           </div>
         </div>
