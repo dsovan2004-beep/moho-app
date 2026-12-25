@@ -1,3 +1,4 @@
+import { shareImage } from './share-image'
 import { CITIES, RELAUNCH_CITY_NAMES } from './cities'
 
 // One address per city and category. Older spellings redirect to it, so the same
@@ -52,5 +53,5 @@ export function categoryMetadata(city: string, citySlug: string, category: strin
     ? `See ${count} listings for ${city}, from ${names![0]} to ${names![count - 1]}. Addresses, phone numbers and websites in one A–Z list.`
     : `Browse ${category.toLowerCase()} listings for ${city}, CA. Compare contact details and dated information checks. Confirm services directly.`
   const url = `https://www.moholocal.com/${citySlug}/${slug}`
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: 'MoHoLocal' } }
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: 'MoHoLocal', images: [shareImage(city)] } }
 }

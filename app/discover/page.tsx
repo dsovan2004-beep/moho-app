@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
@@ -20,7 +21,7 @@ export const metadata = {
   title:'Discover Mountain House, Tracy, Lathrop & Manteca | MoHoLocal',
   description:'Explore local businesses, checked service shortlists and community updates in Mountain House, Tracy, Lathrop and Manteca.',
   alternates:{canonical:'https://www.moholocal.com/discover'},
-  openGraph:{title:'Your nearby cities | MoHoLocal',description:'Find everyday help in Mountain House, Tracy, Lathrop and Manteca.',url:'https://www.moholocal.com/discover',siteName:'MoHoLocal'},
+  openGraph:{title:'Your nearby cities | MoHoLocal',description:'Find everyday help in Mountain House, Tracy, Lathrop and Manteca.',url:'https://www.moholocal.com/discover',siteName:'MoHoLocal',images:[shareImage()]},
 }
 
 async function getBusinessCounts() {

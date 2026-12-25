@@ -1,3 +1,4 @@
+import { shareImage } from './share-image'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { latestCheck } from './business-discovery'
 import { CITIES, type CityConfig } from './cities'
@@ -60,7 +61,7 @@ export function mealGuideMetadata(slug: MealGuideSlug, count: number | null, nam
   return {
     title, description, alternates: { canonical: url },
     ...(count !== null && !many ? { robots: { index: false, follow: true } } : {}),
-    openGraph: { title, description, url, type: 'website' as const, siteName: 'MoHoLocal' },
+    openGraph: { title, description, url, type: 'website' as const, siteName: 'MoHoLocal', images: [shareImage(guide.city.name)] },
   }
 }
 

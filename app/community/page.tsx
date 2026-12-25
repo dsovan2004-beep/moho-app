@@ -1,5 +1,6 @@
 export const runtime = 'nodejs'
 
+import { shareImage } from '@/lib/share-image'
 import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient, type CommunityPost } from '@/lib/supabase'
 import Link from 'next/link'
@@ -31,6 +32,7 @@ export async function generateMetadata({ searchParams }: MetaProps) {
       description,
       url: `https://www.moholocal.com/community${city ? `?city=${encodeURIComponent(city)}` : ''}`,
       siteName: 'MoHoLocal',
+      images: [shareImage(city)],
     },
   }
 }

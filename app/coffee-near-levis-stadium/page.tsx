@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { serializeJsonLd } from '@/lib/json-ld'
 export const runtime = 'nodejs'
 
@@ -13,6 +14,7 @@ export const metadata = {
     description:
       "Skip the stadium lines. Best coffee near Levi's Stadium in Tracy, Mountain House, and the 209 corridor for FIFA World Cup 2026.",
     url: 'https://www.moholocal.com/coffee-near-levis-stadium',
+    images: [shareImage()],
   },
 }
 

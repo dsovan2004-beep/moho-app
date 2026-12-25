@@ -3,7 +3,7 @@ import {CATEGORY_BY_SLUG} from './category-pages'
 export const SITEMAP_BASE='https://www.moholocal.com'
 export const SITEMAP_CITY_SLUGS=CITIES.filter(c=>RELAUNCH_CITY_NAMES.some(name=>name===c.name)).map(c=>c.slug)
 export function sitemapStaticPaths() {
-  return ['/', '/directory','/discover','/events','/community','/lost-and-found','/new-resident','/classes','/for-business',
+  return ['/', '/directory','/discover','/events','/community','/lost-and-found','/new-resident','/free-help','/school-kids','/classes','/for-business',
     ...RELAUNCH_CITY_NAMES.map(city=>`/events?${new URLSearchParams({city})}`),
     ...SITEMAP_CITY_SLUGS.flatMap(city=>[`/${city}`,`/new-resident/${city}`,...Object.keys(CATEGORY_BY_SLUG).map(cat=>`/${city}/${cat}`)])]
 }

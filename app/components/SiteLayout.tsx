@@ -12,6 +12,7 @@ import { getSupabaseClient, signOut } from '@/lib/supabase'
 import { CITIES as CITY_CONFIG, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { exploreLinks } from '@/lib/explore-links'
 import { cityDestination, communityLinks, navSection } from '@/lib/navigation'
+import FacebookShare from './FacebookShare'
 import { shortlistShare } from '@/lib/shortlist-share'
 import { OPERATOR_CONTACT } from '@/lib/site-policy'
 import type { User } from '@supabase/supabase-js'
@@ -634,6 +635,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                     </Link>
                   ))}
                 </nav>
+                <FacebookShare url="https://www.moholocal.com/" what="MoHoLocal" className="mt-4" />
               </div>
 
               {/* Col 2 — Directory */}

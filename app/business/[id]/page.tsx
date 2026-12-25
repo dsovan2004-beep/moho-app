@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/share-image'
 import { listingHours } from '@/lib/listing-hours'
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
 import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
@@ -52,7 +53,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       type: 'website',
       url: `https://www.moholocal.com/business/${id}`,
-      ...(biz.image_url && { images: [{ url: biz.image_url }] }),
+      siteName: 'MoHoLocal',
+      // Not image_url: older rows hold unverified pictures, and a city photo could pass for the business.
+      images: [shareImage()],
     },
     twitter: {
       card: 'summary_large_image',
@@ -596,6 +599,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
           {/* Best Of link */}
           <Link href={`/my-businesses/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Manage logo and photos →</Link>
+          <Link href={`/listing-badge/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Get a badge for your website →</Link>
           {CAT_TO_BEST_SLUG[biz.category] && (
             <Link
               href={`/directory?${returnQuery}`}
