@@ -1,8 +1,8 @@
 # MoHoLocal living-directory refresh ledger
 
-## December 24 evening — opening hours added to 14 listings
+## December 24 evening — opening hours added to 47 listings
 
-Executed December 25 UTC. 14 existing listings gained opening hours read from each business's own page (urgent care, vets, towing, plumbers and a locksmith), and 6 of them a clearer description. All 14 pages were reported checked live; earlier values are saved and an undo is tested. 15 public listings now show hours; directory totals are unchanged at 1,126. Hours are shown as written and can change, so they are not a promise a place is open. Data only. This is not completion of a scheduled freshness period.
+Executed December 25 UTC. 14 existing listings gained opening hours read from each business's own page (urgent care, vets, towing, plumbers and a locksmith), and 6 of them a clearer description. All 14 pages were reported checked live; earlier values are saved and an undo is tested. A second batch added hours to 33 more (hospitals, urgent care, vets, towing, a locksmith, plumbers and garage doors), and one plumber's dead website link was removed while the listing and phone stay; all those pages were also reported checked live. 48 public listings now show hours; directory totals are unchanged at 1,126. Hours are shown as written and can change, so they are not a promise a place is open. Data only. This is not completion of a scheduled freshness period.
 
 ## December 24 evening — older listing lookup finished, 598 new businesses in total
 
