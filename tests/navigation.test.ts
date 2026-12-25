@@ -5,7 +5,7 @@ import {cityDestination,communityLinks,navSection,phoneMoreLinks} from '../lib/n
 test('each page highlights its own menu item, and account pages highlight none',()=>{
   const id='52ae5f42-2b20-4e58-897a-a2a3861fa3bb'
   for(const [path,section] of [['/directory','directory'],['/tracy','directory'],['/tracy/plumbing','directory'],[`/business/${id}`,'directory'],
-    ['/ask','ask'],['/classes','explore'],['/best-coffee-tracy','explore'],[`/events/${id}`,'events'],['/new-resident/tracy','community'],
+    ['/ask','ask'],['/classes','explore'],['/best-coffee-tracy','explore'],[`/events/${id}`,'events'],['/new-resident/tracy','community'],['/free-help','community'],
     [`/lost-and-found/${id}`,'community'],['/submit-business','business'],['/',null],['/login',null],['/forgot-password',null],['/privacy',null],['/submit',null]] as const) assert.equal(navSection(path),section,path)
 })
 test('the city picker always leads somewhere that shows the chosen city',()=>{
@@ -13,9 +13,10 @@ test('the city picker always leads somewhere that shows the chosen city',()=>{
   assert.equal(cityDestination('Tracy','/new-resident/manteca'),'/new-resident/tracy')
   assert.equal(cityDestination('Mountain House','/tracy/plumbing'),'/mountain-house')
   for(const path of ['/privacy','/for-business','/events/abc'])assert.equal(cityDestination('Lathrop',path),'/lathrop')
+  assert.equal(cityDestination('Lathrop','/free-help','city=Tracy'),'/free-help?city=Lathrop')
   assert.equal(cityDestination('Lathrop','/submit-business'),'/submit-business?city=Lathrop')
 })
 test('Community and More links keep the chosen city',()=>{
-  assert.deepEqual(communityLinks('Mountain House').map(link=>link.href),['/community?city=Mountain+House','/activity?city=Mountain+House','/lost-and-found?city=Mountain+House','/new-resident/mountain-house'])
-  assert.deepEqual(phoneMoreLinks('Tracy').map(link=>link.label),['Ask MoHo','Activity Feed','New Residents','Classes','For Business'])
+  assert.deepEqual(communityLinks('Mountain House').map(link=>link.href),['/community?city=Mountain+House','/activity?city=Mountain+House','/lost-and-found?city=Mountain+House','/new-resident/mountain-house','/free-help?city=Mountain+House'])
+  assert.deepEqual(phoneMoreLinks('Tracy').map(link=>link.label),['Ask MoHo','Activity Feed','New Residents','Free Help','Classes','For Business'])
 })
