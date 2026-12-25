@@ -3,9 +3,15 @@ import { getSupabaseClient } from '@/lib/supabase'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import LocalOpenings from '@/app/components/LocalOpenings'
 import CityPhoto from '@/app/components/CityPhoto'
+import { servicePagePath } from '@/lib/service-pages'
 import { eventDateParts, isUpcomingEvent } from '@/lib/event-dates'
 
 export const runtime = 'nodejs'
+export const metadata = {
+  title: 'Mountain House, Tracy, Lathrop & Manteca Local Directory | MoHoLocal',
+  description: 'Find plumbers, house cleaners, restaurants, pet care and community events in Mountain House, Tracy, Lathrop and Manteca. Free to browse, with phone numbers and websites.',
+  alternates: { canonical: 'https://www.moholocal.com/' },
+}
 const FOCUS: readonly string[] = RELAUNCH_CITY_NAMES
 const TASKS = [
   { name: 'Handyman & small repairs', term: 'handyman', icon: '↗', note: 'Assembly, fixes and everyday home projects' },
@@ -76,7 +82,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
     </section>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 py-10 border-t border-slate-200">
       <div className="flex flex-wrap gap-4 justify-between items-end mb-6"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`/directory?city=${encodeURIComponent(city)}`} className="text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">Browse all categories →</Link></div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{TASKS.map(task => <Link key={task.term} href={`/directory?${new URLSearchParams({ city, category: 'Home Services', service: task.term })}`}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{TASKS.map(task => <Link key={task.term} href={servicePagePath(city, task.term)!}
         className="group bg-white rounded-2xl border border-slate-200 p-6 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
         <span aria-hidden="true" className="text-3xl text-[#59715d]">{task.icon}</span><h3 className="text-lg font-bold text-[#18324f] mt-5">{task.name}</h3><p className="text-sm text-slate-600 mt-2 leading-relaxed">{task.note}</p><span className="block mt-5 text-sm font-semibold text-[#1e3a5f]">Explore options →</span>
       </Link>)}</div>

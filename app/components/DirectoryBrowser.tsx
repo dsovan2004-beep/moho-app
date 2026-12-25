@@ -13,7 +13,7 @@ import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
 import { serviceForCategory, serviceSearchTag } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
 import { directoryTextSearch, normalizeSearchApostrophes } from '@/lib/directory-search'
-import { businessHref } from '@/lib/business-discovery'
+import BusinessLink from '@/app/components/BusinessLink'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 import DirectoryServices from '@/app/components/DirectoryServices'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
@@ -110,23 +110,23 @@ function BusinessCard({ biz, activeCategory, city, service, returnTo, showApprov
   return (
     <div className="group flex gap-4 bg-white rounded-xl border border-gray-200 p-4 hover:shadow-md hover:-translate-y-0.5 transition-all">
       {/* Thumbnail — links to detail page */}
-      <Link href={businessHref(biz.id, city, service, returnTo)} className="hidden sm:flex shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-blue-50 items-center justify-center">
+      <BusinessLink id={biz.id} city={city} service={service} returnTo={returnTo} className="hidden sm:flex shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-blue-50 items-center justify-center">
         {biz.image_url ? (
           <img src={biz.image_url} alt={biz.name} className="w-full h-full object-cover" loading="lazy" />
         ) : (
           <span className="text-3xl">{getCategoryEmoji(biz.category)}</span>
         )}
-      </Link>
+      </BusinessLink>
 
       <div className="flex-1 min-w-0">
         {/* Resident name first; owner actions follow contact details */}
         <div className="flex items-start justify-between gap-2">
-          <Link href={businessHref(biz.id, city, service, returnTo)} className="min-w-0 min-h-11 flex flex-1 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <BusinessLink id={biz.id} city={city} service={service} returnTo={returnTo} className="min-w-0 min-h-11 flex flex-1 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
             <span aria-hidden="true" className="sm:hidden flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f0f4ec] text-2xl">{getCategoryEmoji(biz.category)}</span>
             <h3 className="font-bold text-gray-900 group-hover:text-blue-700 transition leading-snug break-words">
               {biz.name}
             </h3>
-          </Link>
+          </BusinessLink>
           <div className="flex items-center gap-1.5 shrink-0">
             {/* Category chip — hidden on xs to prevent squeezing the name; visible sm+ */}
             <span className={`hidden sm:inline text-xs font-medium px-2 py-0.5 rounded-full ${catChip}`}>

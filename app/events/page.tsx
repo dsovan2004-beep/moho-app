@@ -4,17 +4,17 @@ import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
 import CardCityPhoto from '@/app/components/CardCityPhoto'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
+import { eventsMetadata } from '@/lib/event-metadata'
 import { eventDateParts, eventBucket, isUpcomingEvent, eventTimeRange } from '@/lib/event-dates'
 
 const CITIES = ['All Cities', ...RELAUNCH_CITY_NAMES]
 
-export const metadata = {
-  title: 'Community events in Mountain House, Tracy, Lathrop & Manteca | MoHoLocal',
-  description: 'Upcoming community events, classes and family activities in Mountain House, Tracy, Lathrop and Manteca, with dates, times and organizer links.',
-}
-
 interface PageProps {
   searchParams: Promise<{ city?: string; season?: string; month?: string }>
+}
+
+export async function generateMetadata({ searchParams }: PageProps) {
+  return eventsMetadata(await searchParams)
 }
 
 async function getEvents(city?: string, seasonal = false, month?: string) {
