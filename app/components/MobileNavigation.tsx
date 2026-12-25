@@ -11,7 +11,7 @@ export function MobileNavigation({city,signedIn,messageBadge}:{city:string;signe
     {href:`/community?${query}`,label:'Community'},
     {href:signedIn?'/messages':'/login',label:signedIn?'Messages':'Sign in'},
   ]
-  return <div className="xl:hidden grid grid-cols-3 sm:grid-cols-6 gap-1 border-t border-white/15 p-1" aria-label="Mobile navigation">
-    {items.map(item=><Link key={item.label} href={item.href} className="min-h-12 min-w-0 flex flex-wrap items-center justify-center gap-1 rounded-md px-2 py-2 text-center text-xs leading-4 font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"><span>{item.label}</span>{item.href==='/messages'&&messageBadge}</Link>)}
+  return <div className="xl:hidden flex flex-wrap justify-between sm:justify-around border-t border-white/15 px-1" aria-label="Mobile navigation">
+    {items.map(item=><Link key={item.label} href={item.href} className="min-h-11 min-w-11 flex items-center justify-center gap-1 whitespace-nowrap rounded-md px-1.5 py-2 text-center text-xs leading-4 font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"><span>{item.label}</span>{item.href==='/messages'&&messageBadge}</Link>)}
   </div>
 }

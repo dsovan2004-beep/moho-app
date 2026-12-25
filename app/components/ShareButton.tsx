@@ -18,8 +18,8 @@ export default function ShareButton({ businessName, businessId, city }: ShareBut
   useEffect(()=>{setCanShare(typeof navigator.share === 'function')},[])
   if (!url) return null
   const inputId=`business-share-${businessId}`
-  return <details className="min-w-0 w-full rounded-xl border border-white/30 bg-white/10 p-3 text-white sm:max-w-sm">
-    <summary className="min-h-11 cursor-pointer text-center text-sm font-semibold focus-visible:ring-2 focus-visible:ring-white">Share business link</summary>
+  return <details className="min-w-0 w-full rounded-xl border border-white/30 bg-white/10 px-3 text-white open:pb-3 sm:max-w-sm">
+    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center text-sm [&::-webkit-details-marker]:hidden font-semibold focus-visible:ring-2 focus-visible:ring-white">Share this business</summary>
     <p className="mt-2 text-xs leading-5 text-white/90">Only this listing and the selected city are included. Search and return-navigation details stay out.</p>
     <div className="mt-3 flex flex-wrap gap-2" aria-busy={feedback.busy}>
       <button type="button" disabled={feedback.busy} onClick={()=>void feedback.copy(url,'link')} className="min-h-11 w-full sm:w-auto rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#19352d] disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-white">{feedback.action === 'link' ? 'Copying…' : 'Copy business link'}</button>

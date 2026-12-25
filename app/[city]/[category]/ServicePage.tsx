@@ -1,9 +1,7 @@
 import { cache } from 'react'
 import Link from 'next/link'
-import BusinessContactActions from '@/app/components/BusinessContactActions'
-import BusinessLink from '@/app/components/BusinessLink'
+import BusinessCard from '@/app/components/BusinessCard'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
-import ListingEvidence from '@/app/components/ListingEvidence'
 import { RELAUNCH_CITY_NAMES, type CityConfig } from '@/lib/cities'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
@@ -20,16 +18,6 @@ export const getServiceProviders = cache(async (city: string, tag: string, categ
     .order('name').order('id')
   return error ? null : (data ?? []) as unknown as Business[]
 })
-
-function Provider({ biz, city, service }: { biz: Business; city: string; service: string }) {
-  return <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5">
-    <h3 className="text-lg font-bold"><BusinessLink id={biz.id} city={city} service={service} className="break-words text-[#19352d] underline underline-offset-4">{biz.name}</BusinessLink></h3>
-    <p className="mt-1 text-sm text-slate-600">{biz.city === 'Service area only' ? 'Office location not listed' : `Based in ${biz.city}`}</p>
-    {biz.description && <p className="mt-3 text-sm leading-relaxed text-slate-700">{biz.description}</p>}
-    <ListingEvidence check={biz.listing_checks} compact />
-    <BusinessContactActions businessId={biz.id} city={city} businessName={biz.name} phone={biz.phone} website={biz.website} />
-  </article>
-}
 
 export default async function ServicePage({ city, service }: { city: CityConfig; service: ServiceChoice }) {
   const [providers, counts] = await Promise.all([
@@ -64,7 +52,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     <div className="mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
     {[{ title: `Based in ${city.name}`, list: inCity }, { title: `Also serving ${city.name}`, list: nearby }].map(group => group.list.length > 0 && <section key={group.title} className="mt-8">
       <h2 className="text-2xl font-bold text-slate-900">{group.title}</h2>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">{group.list.map(biz => <Provider key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>
+      <div className="mt-4 space-y-3">{group.list.map(biz => <BusinessCard key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>
     </section>)}
 
     {siblings.length > 0 && <section className="mt-10"><h2 className="text-xl font-bold text-slate-900">More help in {city.name}</h2>
