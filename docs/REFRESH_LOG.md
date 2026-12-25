@@ -2,7 +2,7 @@
 
 ## December 24 — manual events and openings check, not a scheduled period
 
-Run by hand at about 4:40 PM Pacific. The Tuesday/Friday schedule is not set up again; the last scheduled period recorded is still November 27.
+Run by hand at about 4:40 PM Pacific. The founder then chose checks on request instead of restarting the Tuesday/Friday schedule; the last scheduled period recorded is still November 27.
 
 **Events:** all 14 upcoming events were rechecked on organizer pages, with no changes found. 12 were added from library, Grand Theatre and City of Tracy pages, for December 28 to January 22: Mountain House 4, Tracy 3, Manteca 3, Lathrop 2. Approved events went from 119 to 131. All 12 detail pages load with the right Pacific start time and a source link, and the public events page was read back with 26 upcoming. 15 past events stay approved, and the page shows them separately as past. Library branches close December 25; Lathrop also closed December 24.
 
