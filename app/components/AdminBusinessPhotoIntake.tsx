@@ -10,11 +10,14 @@ export default function AdminBusinessPhotoIntake({onSubmitted}:{onSubmitted:()=>
  const [purpose,setPurpose]=useState<BusinessPhotoPurpose>('gallery'),logo=purpose==='logo'
  const current=useRef<Draft[]>([])
  useEffect(()=>()=>{for(const p of current.current)URL.revokeObjectURL(p.preview)},[])
+ function describeLogo(caption:string){for(const p of current.current)p.caption=caption;setDrafts([...current.current])}
  async function selectListing(){setBusy(true);setError('');setNotice('')
   try{const id=businessPhotoTarget(target);if(!id)throw new Error('Enter an exact MoHoLocal business URL or listing UUID.')
    const r=await getSupabaseClient().from('businesses').select('id,name,city').eq('id',id).eq('status','approved').eq('verified',true).maybeSingle()
    if(r.error||!r.data)throw new Error('Published listing not found. Check the exact listing link.')
    setListing(r.data);setCredit(r.data.name)
+   // A logo chosen before the listing takes its description from the listing just confirmed.
+   if(logo)describeLogo(businessLogoCaption(r.data.name))
   }catch(e){setListing(null);setError(e instanceof Error?e.message:'Listing unavailable.')}finally{setBusy(false)}
  }
  function changePurpose(next:BusinessPhotoPurpose){for(const p of current.current)URL.revokeObjectURL(p.preview);current.current=[];setDrafts([]);setPermission(false);setError('');setNotice('');setPurpose(next)}
@@ -47,11 +50,11 @@ export default function AdminBusinessPhotoIntake({onSubmitted}:{onSubmitted:()=>
   <p className="text-sm text-slate-600 mb-4">For photos supplied with explicit publication permission. This records admin intake, not ownership or an independent review. Files stay private until a saved review decision.</p>
   <form onSubmit={submit} className="space-y-4">
    <fieldset disabled={busy||locked} className="space-y-4 disabled:opacity-70">
-    <label className="block text-sm">Listing URL or UUID<input value={target} onChange={e=>{setTarget(e.target.value);setListing(null);if(logo)changePurpose('logo');setPermission(false);setEvidence('')}} maxLength={250} className="block w-full border rounded-xl p-3 min-h-11 mt-1"/></label>
+    <label className="block text-sm">Listing URL or UUID<input value={target} onChange={e=>{setTarget(e.target.value);setListing(null);if(logo)describeLogo('');setPermission(false);setEvidence('')}} maxLength={250} className="block w-full border rounded-xl p-3 min-h-11 mt-1"/></label>
     <button type="button" onClick={()=>void selectListing()} className="min-h-11 px-4 rounded-xl border">Check listing</button>
     {listing&&<p className="rounded-lg bg-emerald-50 p-3 text-sm break-words">Selected: <strong>{listing.name}</strong> · {listing.city}<br/>{listing.id}</p>}
     <fieldset className="flex flex-wrap gap-x-6 text-sm"><legend className="font-medium">What are you adding?</legend>{(['gallery','logo'] as const).map(v=><label key={v} className="flex min-h-11 items-center gap-2"><input type="radio" name="admin-photo-purpose" checked={purpose===v} onChange={()=>changePurpose(v)} className="h-5 w-5"/>{v==='logo'?'Business logo':'Gallery photos'}</label>)}</fieldset>
-    <label className="block text-sm">{logo?'Business logo (one file)':'Owner-supplied photos (1–6)'}<input type="file" multiple={!logo} accept="image/jpeg,image/png,image/webp" disabled={!listing} className="mt-1 block min-h-11 min-w-0 w-full border rounded-xl p-2" onChange={e=>{const files=Array.from(e.target.files??[]);e.target.value='';if(files.length)void choose(files)}}/></label>
+    <label className="block text-sm">{logo?'Business logo (one file)':'Owner-supplied photos (1–6)'}<input type="file" multiple={!logo} accept="image/jpeg,image/png,image/webp" className="mt-1 block min-h-11 min-w-0 w-full border rounded-xl p-2" onChange={e=>{const files=Array.from(e.target.files??[]);e.target.value='';if(files.length)void choose(files)}}/></label>
     <p className="text-xs text-slate-500">Up to 10 MB per original; prepared as JPEG up to 1600px/2 MB with location metadata removed.{logo&&' Blank white margins are trimmed. The approved logo replaces the icon at the top of the listing and any earlier logo; it is not added to the gallery.'}</p>
     {drafts.map((p,i)=><div key={p.id} className="space-y-2"><img src={p.preview} alt={logo?'Selected logo':`Admin-selected photo ${i+1}`} className="w-full max-h-56 object-contain rounded-lg bg-slate-50"/><label className="block text-sm">{logo?'Logo':`Photo ${i+1}`} description<input value={p.caption} onChange={e=>{p.caption=e.target.value;setDrafts([...drafts])}} required minLength={5} maxLength={250} className="block w-full min-h-11 border rounded-xl p-3 mt-1"/></label></div>)}
     <label className="block text-sm">Photographer or business credit<input value={credit} onChange={e=>setCredit(e.target.value)} required minLength={2} maxLength={160} className="block w-full min-h-11 border rounded-xl p-3 mt-1"/></label>
@@ -59,7 +62,8 @@ export default function AdminBusinessPhotoIntake({onSubmitted}:{onSubmitted:()=>
     <label className="flex gap-3 text-sm"><input required type="checkbox" checked={permission} onChange={e=>setPermission(e.target.checked)} className="h-5 w-5 shrink-0"/>I checked explicit permission from the {logo?'business to publish this logo':'photo owner to publish these photos'} on this selected business listing.</label>
    </fieldset>
    {error&&<p role="alert" className="text-red-700 text-sm break-words">{error}</p>}{notice&&<p role="status" className="text-emerald-900 text-sm break-words">{notice}</p>}
-   <button type="submit" disabled={busy||!listing||!drafts.length} className="min-h-11 rounded-xl bg-emerald-800 text-white px-4 disabled:opacity-50">{busy?'Saving privately…':locked?(logo?'Retry logo':'Retry remaining photos'):logo?'Save logo to review queue':'Save photos to review queue'}</button>
+   {!locked&&(!listing||!drafts.length)&&<p id="admin-intake-missing" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Before you can save: {[!listing&&'paste the listing link at the top and click Check listing',!drafts.length&&(logo?'choose the logo file':'choose the photos')].filter(Boolean).join(', then ')}.</p>}
+   <button type="submit" aria-describedby="admin-intake-missing" disabled={busy||!listing||!drafts.length} className="min-h-11 rounded-xl bg-emerald-800 text-white px-4 disabled:opacity-50">{busy?'Saving privately…':locked?(logo?'Retry logo':'Retry remaining photos'):logo?'Save logo to review queue':'Save photos to review queue'}</button>
    {drafts.length>0&&<button type="button" disabled={busy} className="min-h-11 rounded-xl border px-4 ml-2 disabled:opacity-50" onClick={()=>{if(locked&&!window.confirm('Clear selection? Saved photos remain in review; incomplete reservations remain private.'))return;for(const p of current.current)URL.revokeObjectURL(p.preview);current.current=[];setDrafts([]);setLocked(false);setError('')}}>Clear selection</button>}
   </form>
  </details>
