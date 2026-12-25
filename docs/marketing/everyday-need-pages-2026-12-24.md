@@ -18,4 +18,6 @@ These needs are deliberately not in the directory's service filter. That filter 
 
 **Also fixed.** Discover no longer links to city services with no listings.
 
+**Second set, December 25.** After more businesses were added: lawyers, driving schools, therapists, eye doctors, skin doctors, taxes and accounting, insurance, tires, remodeling, collision repair, gyms, facials and waxing, and florists. Everyday searches for these reach the same listings. Funeral homes and tattoo shops wait: no city has three yet. Law, insurance, tax and funeral listings are no longer described to search engines as stores.
+
 No search result is proven yet. Compare in January 2027.
