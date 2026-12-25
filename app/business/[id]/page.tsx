@@ -5,16 +5,21 @@ import {buildBusinessJsonLd} from '@/lib/business-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
 import ListingEvidence from '@/app/components/ListingEvidence'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
-import { businessHref, discoveryContext, directoryReturn, textContact } from '@/lib/business-discovery'
+import { discoveryContext, directoryReturn, latestCheck, textContact } from '@/lib/business-discovery'
 import { businessPhoneHref, businessWebsiteHref } from '@/lib/contact-links'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
+import { businessDescription, businessTitle } from '@/lib/business-metadata'
+import { movedListing } from '@/lib/moved-listings'
+import { servicePagePath } from '@/lib/service-pages'
+import { SERVICE_CHOICES } from '@/lib/services'
+import BusinessLink from '@/app/components/BusinessLink'
 import { isLocalDiscoveryBusiness } from '@/lib/local-discovery'
 export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Business, type BusinessImage } from '@/lib/supabase'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import ReviewSection from '@/app/components/ReviewSection'
 import BusinessLogo from '@/app/components/BusinessLogo'
 import ImageGallery from '@/app/components/ImageGallery'
@@ -31,12 +36,10 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params
   const biz = await getBusiness(id)
-  if (!biz) return { title: 'Business Not Found | MoHo Local' }
+  if (!biz) return { title: 'Listing not available | MoHoLocal' }
 
-  const title = `${biz.name} — ${biz.category} ${biz.city === 'Service area only' ? 'serving local cities' : `in ${biz.city}, CA`} | MoHo Local`
-  const description = biz.description
-    ? biz.description.slice(0, 160)
-    : `Find ${biz.name} ${biz.city === 'Service area only' ? 'serving local cities' : `in ${biz.city}, CA`}. Browse ${biz.category.toLowerCase()} listings on MoHo Local — your hyperlocal community directory for the 209.`
+  const title = businessTitle(biz)
+  const description = businessDescription(biz)
 
   return {
     title,
@@ -253,7 +256,11 @@ function InfoRow({
 export default async function BusinessDetailPage({ params, searchParams }: PageProps) {
   const { id } = await params
   const biz = await getBusiness(id)
-  if (!biz) notFound()
+  if (!biz) {
+    const moved = movedListing(id)
+    if (moved) permanentRedirect(moved)
+    notFound()
+  }
 
   const search = await searchParams
   const context = discoveryContext(biz, search.city, search.service)
@@ -266,6 +273,12 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const returnQuery = new URLSearchParams({city: context.city, category: biz.category})
   if (context.service) returnQuery.set('service', context.service.key)
   const returnHref = directoryReturn(search.returnTo) ?? `/directory?${returnQuery}`
+  const citySlug = CITY_TO_SLUG[context.city]
+  const servicePath = context.service ? servicePagePath(context.city, context.service.key) : null
+  const cityHref = citySlug ? `/${citySlug}` : `/directory?${returnQuery}`
+  const categoryHref = servicePath ?? (citySlug && CAT_TO_SLUG[biz.category] ? `/${citySlug}/${CAT_TO_SLUG[biz.category]}` : `/directory?${returnQuery}`)
+  const checkedServices = SERVICE_CHOICES.filter(item => item.category === biz.category
+    && latestCheck(biz.listing_checks)?.service_tags.includes(item.tag) && latestCheck(biz.listing_checks)?.service_areas.includes(context.city))
   const returnCity = new URL(returnHref, 'https://www.moholocal.com').searchParams.get('city')
   const returnLabel = returnCity === 'All Cities' ? 'all cities' : context.city
   const city = CITY_CFG[context.city] ?? CITY_CFG['Mountain House']
@@ -299,17 +312,17 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         <Link href="/" className="hover:text-blue-600 transition">Home</Link>
         <span>›</span>
         <Link
-          href={`/directory?${returnQuery}`}
+          href={cityHref}
           className="hover:text-blue-600 transition"
         >
           {CITY_CFG[context.city]?.emoji ?? '📍'} {context.city}
         </Link>
         <span>›</span>
         <Link
-          href={`/directory?${returnQuery}`}
+          href={categoryHref}
           className="hover:text-blue-600 transition"
         >
-          {biz.category}
+          {servicePath ? context.service!.label : biz.category}
         </Link>
         <span>›</span>
         <span className="text-gray-700 font-medium truncate">{biz.name}</span>
@@ -444,6 +457,10 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 {CITY_CFG[context.city]?.emoji ?? '📍'} {context.city}
               </Link>
             </div>
+            {checkedServices.length > 0 && <p className="mt-4 text-sm text-slate-600">Compare other providers in {context.city}: {checkedServices.map((item, index) => {
+              const href = servicePagePath(context.city, item.key)
+              return href && <span key={item.key}>{index > 0 && ' · '}<Link href={href} className="inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">{item.label}</Link></span>
+            })}</p>}
           </div>
 
           {/* Reviews */}
@@ -629,9 +646,9 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {related.map((r) => (
               <article key={r.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <Link href={businessHref(r.id, context.city, context.service?.key, returnHref)} className="inline-flex min-h-11 items-center text-base font-bold text-[#19352d] underline-offset-4 hover:underline">
+                <BusinessLink id={r.id} city={context.city} service={context.service?.key} returnTo={returnHref} className="inline-flex min-h-11 items-center text-base font-bold text-[#19352d] underline-offset-4 hover:underline">
                   {r.name} →
-                </Link>
+                </BusinessLink>
                 <p className="mt-1 text-xs text-slate-500">{r.city === 'Service area only' ? 'Office location not listed' : `Based in ${r.city}`}</p>
                 <ListingEvidence check={r.listing_checks} />
                 <BusinessContactActions businessId={r.id} city={context.city} businessName={r.name} phone={r.phone} website={r.website} />

@@ -7,7 +7,15 @@ export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Business } from '@/lib/supabase'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { cache } from 'react'
+import type { Metadata } from 'next'
+import BusinessLink from '@/app/components/BusinessLink'
+import { categoryRedirect, categoryFromSlug, categoryMetadata } from '@/lib/category-pages'
+import { UUID } from '@/lib/directory-requests'
+import { outsideCoverage } from '@/lib/directory-scope'
+import { servicePageFromSlugs, servicePageMetadata } from '@/lib/service-pages'
+import ServicePage, { getServiceProviders } from './ServicePage'
 
 // ── Slug maps ─────────────────────────────────────────────────────────────────
 
@@ -32,31 +40,6 @@ const COUNTY_MAP: Record<string, string> = {
   'San Jose':       'Santa Clara County',
   'Santa Clara':    'Santa Clara County',
   'Sunnyvale':      'Santa Clara County',
-}
-
-const CATEGORY_MAP: Record<string, string> = {
-  'restaurants':         'Restaurants',
-  'health-wellness':     'Health & Wellness',
-  'health-and-wellness': 'Health & Wellness',
-  'beauty-spa':          'Beauty & Spa',
-  'beauty-and-spa':      'Beauty & Spa',
-  'salons':              'Beauty & Spa',
-  'retail':              'Retail',
-  'shopping':            'Retail',
-  'education':           'Education',
-  'tutoring':            'Education',
-  'automotive':          'Automotive',
-  'auto-services':       'Automotive',
-  'auto':                'Automotive',
-  'plumbers':            'Home Services',
-  'home-services':       'Home Services',
-  'contractors':         'Home Services',
-  'real-estate':         'Real Estate',
-  'housing':             'Real Estate',
-  'pet-services':        'Pet Services',
-  'vets':                'Pet Services',
-  'childcare':           'Education',
-  'daycares':            'Education',
 }
 
 // ── Discovery page links per city/category ────────────────────────────────────
@@ -183,7 +166,7 @@ function getCategoryEmoji(category: string): string {
 
 function getIntroCopy(category: string, city: string, cfg: { tagline: string }, county: string): string {
   const cat = category.toLowerCase()
-  return `Looking for ${cat} in ${city}, CA? Browse approved listings located in this city. Information checks vary by listing. Compare dates and sources, then confirm service area, availability and pricing directly.`
+  return `Looking for ${cat} in ${city}, CA? Browse approved listings based in this city, plus providers from nearby whose website names it in their service area. Information checks vary by listing. Compare dates and sources, then confirm service area, availability and pricing directly.`
 }
 
 // ── SEO Metadata ──────────────────────────────────────────────────────────────
@@ -192,43 +175,47 @@ interface PageProps {
   params: Promise<{ city: string; category: string }>
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: citySlug, category: categorySlug } = await params
+  const servicePage = servicePageFromSlugs(citySlug, categorySlug)
+  if (servicePage) {
+    const { city, service } = servicePage
+    const providers = await getServiceProviders(city.name, service.tag, service.category)
+    return servicePageMetadata(city, service, providers?.length ?? null, providers?.map(biz => biz.name))
+  }
   const city     = CITY_MAP[citySlug]
-  const category = CATEGORY_MAP[categorySlug]
+  const category = categoryFromSlug(categorySlug)
   if (!city || !category) return { title: 'MoHoLocal' }
 
-  const county = COUNTY_MAP[city] ?? 'San Joaquin County'
-
+  const businesses = await getBusinesses(city, category).catch(() => null)
+  const indexable = isLocalDiscoveryCity(city) && businesses?.length !== 0
   return {
-    title: `${category} in ${city}, CA | MoHoLocal`,
-    description: `Browse ${category.toLowerCase()} listings located in ${city}, CA. Compare contact details and dated information checks. Confirm services directly.`,
-    alternates: { canonical: `https://www.moholocal.com/${citySlug}/${categorySlug}` },
-    ...(!isLocalDiscoveryCity(city) ? { robots: { index: false, follow: true } } : {}),
-    openGraph: {
-      title: `${category} in ${city}, CA | MoHoLocal`,
-      description: `Browse ${category.toLowerCase()} businesses in ${city}, CA. Information checks and sources are shown per listing.`,
-      url: `https://www.moholocal.com/${citySlug}/${categorySlug}`,
-      siteName: 'MoHoLocal',
-    },
+    ...categoryMetadata(city, citySlug, category, categorySlug, businesses?.map(biz => biz.name) ?? null),
+    ...(!indexable ? { robots: { index: false, follow: true } } : {}),
   }
 }
 
 // ── Data fetching ─────────────────────────────────────────────────────────────
 
-async function getBusinesses(city: string, category: string): Promise<Business[]> {
+// Listings based in the city, plus those elsewhere whose dated check names it.
+const getBusinesses = cache(async (city: string, category: string): Promise<Business[]> => {
   const supabase = getSupabaseClient()
-  const { data, error } = await supabase
+  let ids: string[] = []
+  if (isLocalDiscoveryCity(city)) {
+    const { data: checks, error: checkError } = await outsideCoverage(supabase, [city])
+    if (checkError) throw new Error('Category listings unavailable')
+    ids = [...new Set((checks ?? []).map(row => row.business_id as string).filter(id => UUID.test(id)))]
+  }
+  const query = supabase
     .from('businesses')
     .select(`${PUBLIC_BUSINESS_COLUMNS}, business_images(image_url, position, verified, source), listing_checks(${CHECK_COLUMNS})`)
-    .eq('city', city)
     .eq('category', category)
     .eq('status', 'approved')
     .eq('verified', true)
-    .order('name')
+  const { data, error } = await (ids.length ? query.or(`city.eq."${city}",id.in.(${ids.join(',')})`) : query.eq('city', city)).order('name')
   if (error) throw new Error('Category listings unavailable')
   return (data ?? []) as Business[]
-}
+})
 
 /** Returns the first verified Google Places image for a business card */
 function getCardImage(biz: Business): string | null {
@@ -250,8 +237,9 @@ function getCardImage(biz: Business): string | null {
 // Redesigned: image on top, bold name, category chip, rating (hidden if 0),
 // contact details, View Details CTA. Lazy image loading. Mobile-safe layout.
 
-function BusinessCard({ biz, cityCfg, catEmoji }: {
+function BusinessCard({ biz, city, cityCfg, catEmoji }: {
   biz: Business
+  city: string
   cityCfg: { gradient: string; chip: string; emoji: string; tagline: string }
   catEmoji: string
 }) {
@@ -334,15 +322,16 @@ function BusinessCard({ biz, cityCfg, catEmoji }: {
       {/* ── Footer: city chip + CTA ── */}
       <div className="px-5 pb-5 pt-0 border-t border-gray-100 flex items-center justify-between">
         <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${cityCfg.chip}`}>
-          {cityCfg.emoji} {biz.city}
+          {biz.city === city ? `${cityCfg.emoji} ${city}` : biz.city === 'Service area only' ? `Serves ${city}` : `Based in ${biz.city} · serves ${city}`}
         </span>
-        <Link
-          href={`/business/${biz.id}`}
+        <BusinessLink
+          id={biz.id}
+          city={city}
           className="text-xs font-bold px-3 py-1.5 rounded-lg transition hover:opacity-90"
           style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
         >
           View Details →
-        </Link>
+        </BusinessLink>
       </div>
     </div>
   )
@@ -353,8 +342,13 @@ function BusinessCard({ biz, cityCfg, catEmoji }: {
 export default async function CityLandingPage({ params }: PageProps) {
   const { city: citySlug, category: categorySlug } = await params
 
+  const servicePage = servicePageFromSlugs(citySlug, categorySlug)
+  if (servicePage) return <ServicePage {...servicePage} />
+
   const city     = CITY_MAP[citySlug]
-  const category = CATEGORY_MAP[categorySlug]
+  const target   = categoryRedirect(categorySlug, isLocalDiscoveryCity(city))
+  if (city && target) permanentRedirect(`/${citySlug}/${target}`)
+  const category = categoryFromSlug(categorySlug)
 
   if (!city || !category) notFound()
 
@@ -413,14 +407,14 @@ export default async function CityLandingPage({ params }: PageProps) {
               </h1>
               <p className="text-white/80 text-sm">
                 {businesses.length > 0
-                  ? `${businesses.length} local ${category.toLowerCase()} business${businesses.length === 1 ? '' : 'es'} in ${city}, CA`
-                  : result ? `No approved ${category.toLowerCase()} listings located in ${city} yet` : 'Listing information temporarily unavailable'}
+                  ? `${businesses.length} listing${businesses.length === 1 ? '' : 's'} based in or serving ${city}, CA`
+                  : result ? `No approved ${category.toLowerCase()} listings for ${city} yet` : 'Listing information temporarily unavailable'}
               </p>
             </div>
           </div>
         </div>
 
-        {category === 'Home Services' && <Link href={`/directory?city=${encodeURIComponent(city)}&category=Home+Services`} className="block bg-[#f6f3eb] border border-[#e8e3d7] rounded-xl p-5 mb-6 text-[#19352d] font-semibold">Find providers serving {city} — choose a specific job and see website-checked service areas →</Link>}
+        {category === 'Home Services' && <Link href={`/${citySlug}#service-heading`} className="block bg-[#f6f3eb] border border-[#e8e3d7] rounded-xl p-5 mb-6 text-[#19352d] font-semibold">Find providers serving {city} — choose a specific job and see website-checked service areas →</Link>}
         {!result && <p role="status" className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300">Listings could not load. <Link href={`/${citySlug}/${categorySlug}`} className="underline">Try again</Link> or <Link href={`/directory?city=${encodeURIComponent(city)}`} className="underline">open the directory</Link>.</p>}
         {/* ── SEO intro paragraph ── */}
         <p className="text-gray-600 text-sm leading-relaxed mb-8">
@@ -450,7 +444,7 @@ export default async function CityLandingPage({ params }: PageProps) {
             {/* Responsive grid: 1 col mobile → 2 sm → 3 lg (Fix #8, #10) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
               {businesses.map((biz) => (
-                <BusinessCard key={biz.id} biz={biz} cityCfg={cfg} catEmoji={catEmoji} />
+                <BusinessCard key={biz.id} biz={biz} city={city} cityCfg={cfg} catEmoji={catEmoji} />
               ))}
             </div>
 

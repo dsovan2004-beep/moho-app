@@ -5,7 +5,7 @@ test('city service metadata distinguishes local discovery and consolidates sort 
  const a=directoryMetadata({city:'Manteca',service:'dog-walking',sort:'newest'})
  assert.equal(a.title,'Dog walking in Manteca | MoHoLocal')
  assert.deepEqual(a.alternates,directoryMetadata({city:'Manteca',service:'dog-walking',sort:'name'}).alternates)
- assert.equal(a.alternates?.canonical,'https://www.moholocal.com/directory?city=Manteca&service=dog-walking')
+ assert.equal(a.alternates?.canonical,'https://www.moholocal.com/manteca/dog-walking')
 })
 test('search text is not echoed into metadata or promoted as an indexable landing page',()=>{
  const a=directoryMetadata({city:'Tracy',q:'private access code'})

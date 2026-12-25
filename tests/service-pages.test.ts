@@ -1,0 +1,58 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {SERVICE_CHOICES} from '../lib/services'
+import {MIN_INDEXED_PROVIDERS,countServiceProviders,servicePageFromSlugs,servicePageMetadata,servicePagePath,serviceProviders} from '../lib/service-pages'
+import {CATEGORY_BY_SLUG,categoryFromSlug,categoryMetadata,categoryRedirect} from '../lib/category-pages'
+import {directoryMetadata} from '../lib/directory-metadata'
+
+const plumbing=servicePageFromSlugs('tracy','plumbing')!
+test('service pages exist only for the four current cities and known services',()=>{
+  assert.equal(plumbing.city.name,'Tracy')
+  for(const [city,service] of [['brentwood','plumbing'],['san-jose','plumbing'],['tracy','constructor'],['tracy','restaurants'],['nowhere','plumbing']]) assert.equal(servicePageFromSlugs(city,service),null)
+  assert.equal(servicePagePath('Mountain House','pet-sitting'),'/mountain-house/pet-sitting')
+  assert.equal(servicePagePath('Brentwood','plumbing'),null)
+})
+test('every service has a heading and no service address collides with a category',()=>{
+  for(const service of SERVICE_CHOICES) {
+    assert.ok(serviceProviders(service).length>3)
+    assert.equal(categoryFromSlug(service.key),null)
+    assert.equal(categoryRedirect(service.key,true),null)
+  }
+})
+test('thin service pages stay out of Google while a failed read never removes a page',()=>{
+  const names=['A Plumbing','B Plumbing','C Plumbing']
+  const full=servicePageMetadata(plumbing.city,plumbing.service,MIN_INDEXED_PROVIDERS,names)
+  assert.equal(full.title,'Plumbers Serving Tracy, CA: 3 to Compare | MoHoLocal')
+  assert.equal(full.alternates.canonical,'https://www.moholocal.com/tracy/plumbing')
+  assert.ok(!('robots' in full))
+  assert.deepEqual(servicePageMetadata(plumbing.city,plumbing.service,MIN_INDEXED_PROVIDERS-1,names).robots,{index:false,follow:true})
+  const failed=servicePageMetadata(plumbing.city,plumbing.service,null)
+  assert.ok(!('robots' in failed))
+  assert.doesNotMatch(failed.title+failed.description,/null|undefined|\d/)
+})
+test('provider counts need the city, the service tag and the category, once per business',()=>{
+  const row=(id:string,service_areas:string[],service_tags:string[],category='Home Services')=>({business_id:id,service_areas,service_tags,businesses:{category}})
+  const counts=countServiceProviders([row('a',['Tracy','Lathrop'],['plumbing']),row('a',['Tracy'],['plumbing']),row('b',['Tracy'],['plumbing'],'Retail'),row('c',['near Tracy'],['plumbing']),row('d',['Tracy'],['house cleaning'])])
+  assert.equal(counts.get('/tracy/plumbing'),1)
+  assert.equal(counts.get('/lathrop/plumbing'),1)
+  assert.equal(counts.get('/tracy/house-cleaning'),1)
+  assert.equal(counts.has('/manteca/plumbing'),false)
+})
+test('old category spellings lead to one address, without service pages outside the four cities',()=>{
+  assert.equal(categoryRedirect('plumbers',true),'plumbing')
+  assert.equal(categoryRedirect('plumbers',false),'home-services')
+  assert.equal(categoryRedirect('daycares',false),'education')
+  assert.equal(categoryRedirect('health-and-wellness',false),'health-wellness')
+  assert.equal(categoryRedirect('constructor',true),null)
+  for(const slug of Object.keys(CATEGORY_BY_SLUG)) assert.equal(categoryRedirect(slug,true),null)
+})
+test('category titles state a real count and fall back when listings are few or unread',()=>{
+  const m=categoryMetadata('Manteca','manteca','Restaurants','restaurants',['Alpha','Beta','Gamma'])
+  assert.equal(m.title,'Restaurants in Manteca, CA: 3 Local Listings | MoHoLocal')
+  assert.match(m.description,/3 listings for Manteca, from Alpha to Gamma/)
+  for(const names of [null,[],['Alpha']]) assert.equal(categoryMetadata('Manteca','manteca','Restaurants','restaurants',names).title,'Restaurants in Manteca, CA | MoHoLocal')
+})
+test('a filtered directory view points to the matching service page',()=>{
+  assert.equal(directoryMetadata({city:'Tracy',category:'Home Services',service:'plumbing',sort:'name'}).alternates?.canonical,'https://www.moholocal.com/tracy/plumbing')
+  assert.equal(directoryMetadata({service:'plumbing'}).alternates?.canonical,'https://www.moholocal.com/directory?service=plumbing')
+})
