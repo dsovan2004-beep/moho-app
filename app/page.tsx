@@ -1,7 +1,7 @@
 import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
-import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
+import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import LocalOpenings from '@/app/components/LocalOpenings'
 import CityPhoto from '@/app/components/CityPhoto'
 import { servicePagePath } from '@/lib/service-pages'
@@ -13,13 +13,15 @@ export const metadata = {
   description: 'Find plumbers, house cleaners, restaurants, pet care and community events in Mountain House, Tracy, Lathrop and Manteca. Free to browse, with phone numbers and websites.',
   alternates: { canonical: 'https://www.moholocal.com/' },
 }
+const cityPath = (name: string) => `/${CITIES.find(item => item.name === name)!.slug}`
 const FOCUS: readonly string[] = RELAUNCH_CITY_NAMES
-// The first six come from what neighbors ask for in local groups
+// Most of the first seven come from what neighbors ask for in local groups
 // (docs/research/fb-resident-requests-2026-12-24.md); plumbing and car repair were kept as everyday needs.
 const TASKS: { name: string; icon: string; note: string; service?: string; search?: string; category?: string }[] = [
   { name: 'House cleaning', service: 'house-cleaning', icon: '🧹', note: 'Regular, deep and move-out cleaning' },
   { name: 'Handyman', service: 'handyman', icon: '🔧', note: 'Small repairs and odd jobs' },
   { name: 'Babysitters', service: 'babysitting', icon: '🧸', note: 'Sitters to contact and check yourself' },
+  { name: 'Dog & pet sitters', service: 'pet-sitting', icon: '🐶', note: 'Visits or a stay while you’re away' },
   { name: 'Yard care', service: 'landscaping', icon: '🌿', note: 'Lawns, cleanups and landscaping' },
   { name: 'Haircuts', search: 'haircut', category: 'Beauty & Spa', icon: '💇', note: 'Barbers and salons, kids too' },
   { name: 'Heating & AC', service: 'heating-air-conditioning', icon: '🌡️', note: 'Repairs, service and new systems' },
@@ -69,11 +71,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-10">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`/directory?city=${encodeURIComponent(city)}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">Browse everything →</Link></div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{TASKS.map(task => <Link key={task.name} href={task.service ? servicePagePath(city, task.service)! : `/directory?${new URLSearchParams({ city, category: task.category!, q: task.search! })}`}
-        className="min-w-0 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`${cityPath(city)}#services`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">See all services →</Link></div>
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">{TASKS.map(task => <Link key={task.name} href={task.service ? servicePagePath(city, task.service)! : `/directory?${new URLSearchParams({ city, category: task.category!, q: task.search! })}`}
+        className="min-w-0 bg-white rounded-2xl border border-slate-200 p-3 sm:p-5 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
         <span aria-hidden="true" className="text-2xl">{task.icon}</span><h3 className="font-bold text-[#18324f] mt-2">{task.name}</h3><p className="text-sm text-slate-600 mt-1 leading-snug">{task.note}</p>
-      </Link>)}</div>
+      </Link>)}
+        <Link href={`${cityPath(city)}#services`} className="min-w-0 rounded-2xl border border-[#18324f] bg-[#18324f] p-3 sm:p-5 text-white transition hover:bg-[#1e3a5f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <span aria-hidden="true" className="text-2xl">📋</span><h3 className="font-bold mt-2">See all services</h3><p className="text-sm text-slate-200 mt-1 leading-snug">Pick from a list, no typing needed</p>
+        </Link>
+      </div>
       <p className="text-xs text-slate-500 mt-4">Listings are not endorsements. Ask each business to confirm your exact job, price and address.</p>
     </section>
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-10"><LocalOpenings city={city} /></div>
