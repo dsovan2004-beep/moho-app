@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Five hundred sixty businesses that were missing from the directory were added in nineteen guarded, add-only transactions. These transactions changed no earlier listing; the separate hide of twelve closed-looking listings is recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Five hundred sixty-three businesses that were missing from the directory were added in twenty guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,945 public records** across all cities, **1,106 listings** in the four-city directory and **986 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,930 public records** across all cities, **1,091 listings** in the four-city directory and **1,003 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -570,6 +570,9 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Green Technology Windows & Doors | Serves Lathrop, Tracy, Manteca | [Operator page](https://greentechwindows.com/window-replacement-lathrop-ca/) |
 | FG Pavers and Turf | Serves Mountain House, Tracy, Manteca | [Operator page](https://fgpaversandturf.com/city/mountain-house/) |
 | Gutierrez Tree Service | Serves Mountain House | [Operator page](https://gutierreztreeserviceca.com/mountain-house-ca/) |
+| Alimah's Beauty Salon | Lathrop | [Operator page](https://alimahsbeautysalon.com/) |
+| Pho Town | Tracy | [Operator page](https://photowntracy.com/) |
+| Desi Pizza Bite | Lathrop | [Operator page](https://www.desipizzabite.com/locations/) |
 
 ## Accuracy and scope decisions
 
@@ -588,11 +591,11 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 560 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-three listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography and The Meat Corner. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 563 detail pages, fetched without credentials, return the expected name, phone and operator link. Thirty-three listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography and The Meat Corner. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
-Sixteen listings that were already public but had no recorded source were checked against the operator's own page and now carry the exact branch link and a dated check. They are not counted as additions.
+Thirty listings that were already public but had no recorded source (sixteen in batch 26, fourteen in batch 27) were checked against the operator's own site or ordering page and now carry the exact branch link and a dated check. They are not counted as additions.
 
 ## Service page tags
 
@@ -615,3 +618,9 @@ With the founder's approval, twelve older public listings were hidden in one rev
 | MOD Pizza | Tracy | Not on the chain's California list |
 | CVS (3320 N Tracy Blvd) | Tracy | Chain lists two other Tracy stores only |
 | Sears Auto Center | Tracy | News reported the store closing by February 2020 |
+
+## Eighteen more hidden
+
+With the founder's approval, one closed veterinary clinic and then seventeen older listings were hidden in two reversible transactions. Nothing was deleted, and both undo scripts were tested. None had a review, owner, request or dated check.
+
+The strength of the evidence differs. Seven of the seventeen were closed on their own company's page or had been replaced by another business at the same place: Five Guys Tracy, Quiznos Lathrop, Prime Shine Car Wash Manteca, Siena Italian Lathrop, Angel's Beauty Salon Lathrop, Johnny's Manteca and M&M Automotive Tracy. The other ten rest on one map directory's closed marker, which is not proof of closure: Diva Nails Lathrop; Fantastic Sams, Fit Republic, Rookies, Saigon Town Pho and Peace Love Shave Ice in Manteca; Ahii Sushi, Polaris Ice Cream Rolls, Sansei and Ten Perfect Nails in Tracy. Any of them can be restored if the operator shows it is open.
