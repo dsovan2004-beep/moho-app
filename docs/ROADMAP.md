@@ -27,7 +27,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Events / openings freshness | ON REQUEST. The founder decided on December 24 not to restart the Tuesday/Friday schedule; checks are run by hand when the founder asks. The last scheduled period was November 27. A manual check on December 24 rechecked all 14 upcoming events and added 12, so 26 are listed through January 26. Local openings are back with six places. Next due: recheck them by January 24, 2027, or they hide themselves. ARCO stays hidden until its source can be confirmed. [Details](REFRESH_LOG.md) |
 | Resident outcomes / local SEO | City service pages and clearer Google titles LIVE, PR 29 (source 7e9713f); 89 service pages have the three checked providers needed to be offered to Google. No result claimed yet: compare Search Console around January 21, 2027. [Details](marketing/local-service-pages-2026-12-24.md). 72 more everyday-need pages and a live sitemap LIVE, PR 62 (source 89e3e21), and pages for 13 further needs in PR 86 (source d63befa). [Details](marketing/everyday-need-pages-2026-12-24.md). First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals LIVE accepted, source f2c7714; honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
-| Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
+| Photos / physical-device QA | OPEN; exact location/date/reuse evidence. Mountain House now shows a labeled photo of the nearby Altamont hills instead of the satellite view (PR 89); a real 2026 photo taken in the city is still needed |
 
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
@@ -42,6 +42,10 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 | Not planned | New cities, bulk seeding, Google rating/review/photo imports, stack change |
 
 ## Historical delivery entries
+
+## December 25, early morning — new Mountain House photo and holiday greeting LIVE
+
+PR 89 (b9edcf9), confirmed by build-info. At the founder's request, a real photo of sunrise over the Altamont hills just west of Mountain House replaced the satellite view on the homepage. The live caption says it shows the hills, not the city, and credits Zetong Li on Unsplash under the Unsplash License. Its page was published in June 2026 and does not state a capture date, so a real 2026 photo taken in the city is still open. The homepage also wishes the chosen city Happy Holidays; the greeting stops by itself when January 2, 2027 starts in Pacific time. 332 tests, typecheck and the Cloudflare build reported passing; no data change. [Photo source record](research/photo-sources/mountain-house-altamont-sunrise-20261225.json).
 
 ## December 25, just after midnight — 16 more businesses, 709 in total, and 13 more needs with city pages LIVE
 
