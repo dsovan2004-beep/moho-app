@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { getSupabaseClient } from '@/lib/supabase'
 import Link from 'next/link'
 import ResidentOutcomeSummary from '@/app/components/ResidentOutcomeSummary'
+import LocalFeedbackInbox from '@/app/components/LocalFeedbackInbox'
 import DirectoryInteractionSummary from '@/app/components/DirectoryInteractionSummary'
 import PetModeration from '@/app/components/PetModeration'
 import PetShareInbox from '@/app/components/PetShareInbox'
@@ -266,6 +267,7 @@ export default function AdminPage() {
       <div className="max-w-5xl mx-auto px-4 py-8">
         <OpeningsReviewNotice />
 
+        <LocalFeedbackInbox />
         <DirectoryInteractionSummary />
         <ResidentOutcomeSummary />
         <BusinessRequestInbox />

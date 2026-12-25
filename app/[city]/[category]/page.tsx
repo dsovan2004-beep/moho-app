@@ -272,14 +272,14 @@ export default async function CityLandingPage({ params }: PageProps) {
               No {category} listings yet in {city}
             </h2>
             <p className="text-gray-500 text-sm mb-6 max-w-sm mx-auto">
-              Know a great {category.toLowerCase()} business in {city}? Help your community by adding it — it&apos;s free!
+              Know a great {category.toLowerCase()} business in {city}? Tell us its name and we&apos;ll look into it. No sign-up needed.
             </p>
             <Link
-              href="/submit-business"
+              href={`/suggest-business?${new URLSearchParams({ city })}`}
               className="inline-block px-6 py-3 rounded-xl text-sm font-bold transition hover:opacity-90"
               style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
             >
-              + Be the First to List Here
+              Suggest a business
             </Link>
           </div>
         ) : (

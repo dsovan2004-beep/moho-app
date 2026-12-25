@@ -40,6 +40,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
   const label = serviceProviders(service)
   const path = servicePagePath(city.name, service.key)!
   const directory = serviceDirectoryHref(service, city.name)
+  const suggest = `/suggest-business?${new URLSearchParams({ city: city.name })}`
   const inCity = (providers ?? []).filter(biz => biz.city === city.name)
   const nearby = (providers ?? []).filter(biz => biz.city !== city.name)
   // Newer needs are linked only once their page has enough to compare.
@@ -61,7 +62,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     </header>
 
     {!providers && <p role="status" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">These listings could not load. <Link href={path} className="font-semibold underline">Try again</Link> or <Link href={directory} className="font-semibold underline">open the directory</Link>.</p>}
-    {providers?.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-slate-700">We have not checked a provider for this service in {city.name} yet. {others.length > 0 && 'The ones below are in nearby cities. '}<Link href={`/${city.slug}`} className="font-semibold underline">See other {city.name} services</Link> or <Link href="/submit-business" className="font-semibold underline">suggest a business</Link>.</p>}
+    {providers?.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-slate-700">We have not checked a provider for this service in {city.name} yet. {others.length > 0 && 'The ones below are in nearby cities. '}<Link href={`/${city.slug}`} className="font-semibold underline">See other {city.name} services</Link> or <Link href={suggest} className="font-semibold underline">suggest a business</Link>.</p>}
 
     {providers && providers.length > 1 && <div className="mt-2"><OrderNote city={city.name} /></div>}
     <div className="mt-2 sm:mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
@@ -80,6 +81,6 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
       <div className="mt-4 flex flex-wrap gap-2">{siblings.map(item => <Link key={item.key} href={servicePagePath(city.name, item.key)!} className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 hover:border-[#19352d]">{item.label}</Link>)}</div></section>}
     {elsewhere.length > 0 && <section className="mt-8"><h2 className="text-xl font-bold text-slate-900">{service.label} in nearby cities</h2>
       <div className="mt-4 flex flex-wrap gap-2">{elsewhere.map(name => <Link key={name} href={servicePagePath(name, service.key)!} className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 hover:border-[#19352d]">{name}</Link>)}</div></section>}
-    <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-600">Offer this service in {city.name}? <Link href="/submit-business" className="font-semibold underline">Add your business free</Link>. To search or sort, <Link href={directory} className="font-semibold underline">open this list in the directory</Link>.</p>
+    <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-600">Know someone we are missing? <Link href={suggest} className="font-semibold underline">Suggest them</Link>, no sign-up needed. Offer this service in {city.name}? <Link href="/submit-business" className="font-semibold underline">Add your business free</Link>. To search or sort, <Link href={directory} className="font-semibold underline">open this list in the directory</Link>.</p>
   </div>
 }

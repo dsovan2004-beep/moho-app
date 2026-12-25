@@ -18,6 +18,7 @@ export function safeReturnTo(value: string | null): string {
     const params=new URL(value,'https://www.moholocal.com').searchParams
     if ([...params.keys()].every(key=>['submission_type','business_id','city','title'].includes(key))) return `/submit?${params.toString()}`
   }
+  if (value && /^\/business\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}#write-review$/i.test(value)) return value
   if (value === '/community' || value === '/profile' || value === '/submit' || value === '/submit-business' || value === '/my-requests' || value === '/my-businesses' || value === '/messages' || value === '/my-pet-reports') return value
   if (value && /^\/my-businesses\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) return value
   if (value && /^\/(?:claim-listing|community|lost-and-found)\/[0-9a-f-]{36}$/i.test(value)) return value
