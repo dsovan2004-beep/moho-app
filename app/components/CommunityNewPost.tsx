@@ -9,7 +9,7 @@ const CATEGORIES = [
   'Jobs', 'Services', 'Safety', 'Neighbors', 'Question',
 ]
 
-const CITIES = ['Mountain House', 'Tracy', 'Lathrop', 'Manteca', 'Brentwood']
+const CITIES = ['Mountain House', 'Tracy', 'Lathrop', 'Manteca']
 
 // Categories that benefit most from photos
 const PHOTO_CATEGORIES = ['For Sale', 'Free Items', 'Services', 'Recommendations']
@@ -39,7 +39,7 @@ export default function CommunityNewPost({ currentCity }: Props) {
     const supabase = getSupabaseClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
-      router.push('/login')
+      router.push('/login?next=/community')
       return
     }
     setOpen(true)
@@ -89,13 +89,12 @@ export default function CommunityNewPost({ currentCity }: Props) {
     setError('')
 
     const { data: { user } } = await supabase.auth.getUser()
-    if (!user) { router.push('/login'); return }
+    if (!user) { router.push('/login?next=/community'); return }
 
     const authorName =
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
-      user.email?.split('@')[0] ||
-      'Anonymous'
+      'Neighbor'
 
     let imageUrl: string | null = null
     try {

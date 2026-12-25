@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
 import type { User } from '@supabase/supabase-js'
 
-const CITIES = ['Mountain House', 'Tracy', 'Lathrop', 'Manteca', 'Brentwood']
+const CITIES = ['Mountain House', 'Tracy', 'Lathrop', 'Manteca']
 
 function formatMemberSince(dateStr: string) {
   return new Date(dateStr).toLocaleDateString('en-US', {

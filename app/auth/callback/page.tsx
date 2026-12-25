@@ -37,13 +37,16 @@ function CallbackHandler() {
       const supabase = getSupabaseClient()
       supabase.auth
         .exchangeCodeForSession(code)
-        .then(({ error }) => {
+        .then(({ data, error }) => {
           if (error) {
             setErrorMsg('This sign-in link could not be completed. Please start again in the same browser.')
             setStatus('error')
           } else {
             window.sessionStorage.removeItem('moho-auth-return')
-            router.replace(returnTo)
+            // The emailed reset link often opens in a new tab, so rely on the
+            // recovery marker saved with the code, not on this tab's storage.
+            const recovery = (data as { redirectType?: string | null }).redirectType === 'recovery'
+            router.replace(recovery ? '/reset-password' : returnTo)
           }
         })
     } else {

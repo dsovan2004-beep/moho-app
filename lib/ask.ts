@@ -9,6 +9,11 @@
 // Designed so that swapping in an LLM-powered parser in v2 is a one-function change.
 
 import { getSupabaseClient } from './supabase'
+import { RELAUNCH_CITY_NAMES } from './cities'
+import { directoryTextSearch } from './directory-search'
+import { directoryHref } from './directory-filters'
+import { outsideCoverage, regionalDirectoryFilter } from './directory-scope'
+import { serviceSearchTag } from './services'
 
 // ── City detection ────────────────────────────────────────────────────────────
 
@@ -19,83 +24,25 @@ const CITY_KEYWORDS: Array<{ kw: string; city: string }> = [
   { kw: 'tracy',          city: 'Tracy' },
   { kw: 'lathrop',        city: 'Lathrop' },
   { kw: 'manteca',        city: 'Manteca' },
-  { kw: 'brentwood',      city: 'Brentwood' },
 ]
 
-// ── Business category detection ───────────────────────────────────────────────
+// ── What the resident is looking for ─────────────────────────────────────────
 
-const CATEGORY_KEYWORDS: Array<{ kw: string; category: string }> = [
-  // Restaurants
-  { kw: 'restaurant',   category: 'Restaurants' },
-  { kw: 'restaurants',  category: 'Restaurants' },
-  { kw: 'food',         category: 'Restaurants' },
-  { kw: 'eat',          category: 'Restaurants' },
-  { kw: 'dining',       category: 'Restaurants' },
-  { kw: 'cafe',         category: 'Restaurants' },
-  { kw: 'coffee',       category: 'Restaurants' },
-  { kw: 'pizza',        category: 'Restaurants' },
-  { kw: 'burger',       category: 'Restaurants' },
-  { kw: 'halal',        category: 'Restaurants' },
-  { kw: 'sushi',        category: 'Restaurants' },
-  { kw: 'taco',         category: 'Restaurants' },
-  { kw: 'tacos',        category: 'Restaurants' },
-  { kw: 'brunch',       category: 'Restaurants' },
-  // Health & Wellness
-  { kw: 'doctor',       category: 'Health & Wellness' },
-  { kw: 'dentist',      category: 'Health & Wellness' },
-  { kw: 'dental',       category: 'Health & Wellness' },
-  { kw: 'gym',          category: 'Health & Wellness' },
-  { kw: 'fitness',      category: 'Health & Wellness' },
-  { kw: 'medical',      category: 'Health & Wellness' },
-  { kw: 'health',       category: 'Health & Wellness' },
-  { kw: 'urgent care',  category: 'Health & Wellness' },
-  { kw: 'pharmacy',     category: 'Health & Wellness' },
-  { kw: 'yoga',         category: 'Health & Wellness' },
-  { kw: 'chiropractor', category: 'Health & Wellness' },
-  // Beauty & Spa
-  { kw: 'salon',        category: 'Beauty & Spa' },
-  { kw: 'spa',          category: 'Beauty & Spa' },
-  { kw: 'hair',         category: 'Beauty & Spa' },
-  { kw: 'nails',        category: 'Beauty & Spa' },
-  { kw: 'barbershop',   category: 'Beauty & Spa' },
-  { kw: 'beauty',       category: 'Beauty & Spa' },
-  // Automotive
-  { kw: 'mechanic',     category: 'Automotive' },
-  { kw: 'auto repair',  category: 'Automotive' },
-  { kw: 'car wash',     category: 'Automotive' },
-  { kw: 'tire',         category: 'Automotive' },
-  { kw: 'oil change',   category: 'Automotive' },
-  // Education
-  { kw: 'school',       category: 'Education' },
-  { kw: 'tutor',        category: 'Education' },
-  { kw: 'tutoring',     category: 'Education' },
-  { kw: 'daycare',      category: 'Education' },
-  { kw: 'childcare',    category: 'Education' },
-  { kw: 'preschool',    category: 'Education' },
-  // Home Services
-  { kw: 'plumber',      category: 'Home Services' },
-  { kw: 'electrician',  category: 'Home Services' },
-  { kw: 'contractor',   category: 'Home Services' },
-  { kw: 'roofing',      category: 'Home Services' },
-  { kw: 'cleaning',     category: 'Home Services' },
-  { kw: 'hvac',         category: 'Home Services' },
-  { kw: 'landscaping',  category: 'Home Services' },
-  { kw: 'handyman',     category: 'Home Services' },
-  // Real Estate
-  { kw: 'realtor',      category: 'Real Estate' },
-  { kw: 'real estate',  category: 'Real Estate' },
-  { kw: 'mortgage',     category: 'Real Estate' },
-  // Pet Services
-  { kw: 'vet',          category: 'Pet Services' },
-  { kw: 'veterinarian', category: 'Pet Services' },
-  { kw: 'dog grooming', category: 'Pet Services' },
-  { kw: 'pet store',    category: 'Pet Services' },
-  // Retail
-  { kw: 'shop',         category: 'Retail' },
-  { kw: 'store',        category: 'Retail' },
-  { kw: 'grocery',      category: 'Retail' },
-  { kw: 'supermarket',  category: 'Retail' },
-]
+// Only words that mean a whole category select one. Anything more specific
+// ("dentist", "halal") must match the listing itself, so a category's
+// unrelated businesses are never shown as an answer.
+const CATEGORY_WORDS: Record<string, string> = {
+  restaurant: 'Restaurants', food: 'Restaurants', eat: 'Restaurants', dining: 'Restaurants',
+  beauty: 'Beauty & Spa', automotive: 'Automotive', realtor: 'Real Estate', retail: 'Retail',
+  shop: 'Retail', store: 'Retail', shopping: 'Retail',
+}
+
+const FILLER = new Set(('a an and any are around at best business businesses can city do does find for from get good great '
+  + 'have help i in is list listing listings local looking me my near nearby need now of on open or our place places '
+  + 'please provider recommend recommended service services show some that the there to today tonight tomorrow top upcoming want '
+  + 'week weekend what whats where which who with 209').split(' '))
+
+const singular = (word: string) => word.length > 3 && /[^s]s$/.test(word) ? word.slice(0, -1) : word
 
 // ── Event intent signals ──────────────────────────────────────────────────────
 
@@ -158,6 +105,8 @@ export interface ParsedQuery {
   city:       string | null
   intent:     'events' | 'businesses' | 'community' | 'mixed'
   category:   string | null      // canonical business category
+  terms:      string[]           // specific words a listing must match
+  serviceTag: string | null      // exact checked service, e.g. "plumbing"
   timeRange:  { start: string; end: string }
   timeLabel:  string             // human-readable: "this weekend", "today", "next 30 days"
 }
@@ -173,22 +122,25 @@ export function parseQuery(raw: string): ParsedQuery {
     if (lower.includes(kw)) { city = c; break }
   }
 
-  // Category
+  // Subject: what is left once city, event/community phrases and filler are gone
+  let subject = lower
+  for (const phrase of [...CITY_KEYWORDS.map(c => c.kw), ...EVENT_SIGNALS, ...COMMUNITY_SIGNALS].sort((a, b) => b.length - a.length)) {
+    subject = subject.replace(new RegExp(`(^|[^a-z])${phrase}(?=$|[^a-z])`, 'g'), '$1 ')
+  }
+  const words = subject.replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(w => w && !FILLER.has(w))
+  const serviceTag = serviceSearchTag(words.join(' ')) ?? null
   let category: string | null = null
-  for (const { kw, category: cat } of CATEGORY_KEYWORDS) {
-    if (lower.includes(kw)) { category = cat; break }
+  const terms: string[] = []
+  for (const word of words.map(singular)) {
+    if (!serviceTag && !category && Object.hasOwn(CATEGORY_WORDS, word)) category = CATEGORY_WORDS[word]
+    else if (!serviceTag) terms.push(word)
   }
 
   // Intent signals
   const hasEvent     = EVENT_SIGNALS.some(s => lower.includes(s))
   const hasCommunity = COMMUNITY_SIGNALS.some(s => lower.includes(s))
-  const hasBusiness  = category !== null
-    || lower.includes('best')
-    || lower.includes('find')
-    || lower.includes('recommend')
-    || lower.includes('good')
-    || lower.includes('near')
-    || lower.includes('places')
+  // Leftover words next to an event question ("with kids") describe the event.
+  const hasBusiness  = serviceTag !== null || category !== null || (!hasEvent && !hasCommunity)
 
   let intent: ParsedQuery['intent'] = 'mixed'
   if (hasEvent && !hasCommunity && !hasBusiness)      intent = 'events'
@@ -203,7 +155,7 @@ export function parseQuery(raw: string): ParsedQuery {
   else if (lower.includes('next week')) timeLabel = 'next week'
   else if (lower.includes('this week')) timeLabel = 'this week'
 
-  return { original: raw.trim(), city, intent, category, timeRange, timeLabel }
+  return { original: raw.trim(), city, intent, category, terms, serviceTag, timeRange, timeLabel }
 }
 
 // ── Result types ──────────────────────────────────────────────────────────────
@@ -235,7 +187,7 @@ export interface AskResult {
 
 export async function fetchAskResults(parsed: ParsedQuery): Promise<AskResult> {
   const supabase = getSupabaseClient()
-  const { city, intent, category, timeRange } = parsed
+  const { city, intent, category, terms, serviceTag, timeRange } = parsed
 
   const wantEvents    = intent === 'events'    || intent === 'mixed'
   const wantBiz       = intent === 'businesses' || intent === 'mixed'
@@ -254,23 +206,40 @@ export async function fetchAskResults(parsed: ParsedQuery): Promise<AskResult> {
             .lte('start_date', timeRange.end)
             .order('start_date', { ascending: true })
             .limit(5)
-          if (city) q = q.eq('city', city)
+          q = city ? q.eq('city', city) : q.in('city', [...RELAUNCH_CITY_NAMES])
           return q
         })()
       : Promise.resolve({ data: [] as AskEvent[], error: null }),
 
     // ── Businesses ────────────────────────────────────────────────────────────
     wantBiz
-      ? (() => {
+      ? (async () => {
+          const cities = city ? [city] : RELAUNCH_CITY_NAMES
+          const covered = await outsideCoverage(supabase, cities)
+          if (covered.error) throw covered.error
+          const coveredIds = (covered.data ?? []).map(row => row.business_id)
           let q = supabase
             .from('businesses')
             .select('id, name, city, category, rating, review_count, address, phone, description')
             .eq('status', 'approved')
             .eq('verified', true)
-            .order('rating', { ascending: false, nullsFirst: false })
+            .or(city ? [`city.eq."${city}"`, ...(coveredIds.length ? [`id.in.(${coveredIds.join(',')})`] : [])].join(',')
+              : regionalDirectoryFilter(coveredIds))
+            .order('name')
             .limit(5)
-          if (city)     q = q.eq('city', city)
+          if (serviceTag) {
+            let checks = supabase.from('listing_checks').select('business_id').contains('service_tags', [serviceTag])
+            if (city) checks = checks.contains('service_areas', [city])
+            const matching = await checks
+            if (matching.error) throw matching.error
+            const ids = (matching.data ?? []).map(row => row.business_id)
+            q = q.in('id', ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])
+          }
           if (category) q = q.eq('category', category)
+          for (const term of terms) {
+            const { filter } = directoryTextSearch(term)
+            if (filter) q = q.or(filter)
+          }
           return q
         })()
       : Promise.resolve({ data: [] as AskBusiness[], error: null }),
@@ -309,8 +278,13 @@ export function eventHeading(parsed: ParsedQuery): string {
 
 export function bizHeading(parsed: ParsedQuery): string {
   const city = parsed.city ?? 'the 209'
-  const cat  = parsed.category ? parsed.category.toLowerCase() : 'local businesses'
-  return `🏢 ${cat.charAt(0).toUpperCase()}${cat.slice(1)} in ${city}`
+  const what = parsed.serviceTag ?? ([...parsed.terms, parsed.category?.toLowerCase()].filter(Boolean).join(' ') || 'local businesses')
+  return `🏢 ${what.charAt(0).toUpperCase()}${what.slice(1)} in ${city}`
+}
+
+export function askDirectoryHref(parsed: ParsedQuery): string {
+  return directoryHref({ city: parsed.city ?? 'All Cities', category: parsed.category ?? 'All',
+    query: parsed.serviceTag ?? parsed.terms.join(' '), sort: '' })
 }
 
 export function communityHeading(parsed: ParsedQuery): string {
