@@ -51,6 +51,12 @@ Out of date in those three files: hosting is a Cloudflare Worker, not Pages; pag
 - Business submissions: compare the details with the business's own site, check for duplicates and confirm it serves one of the four cities. An approval can be unpublished later; the admin page cannot reopen a rejected submission.
 - Listing decisions (approve, reject, restore, unpublish) open a form on the admin page. Each needs a note of at least 10 characters, and an approval also needs an evidence link. A rejected listing, unlike a submission, can be restored.
 
+## Feedback and suggestions from locals
+
+Answers to "Was this listing helpful?" and names sent through "Suggest a business" appear on `/admin` under "What locals told us". Treat each one as a reason to check an official source, never as proof: anyone can send them, and they never change, hide or publish a listing by themselves. After looking, clear them with "Mark as checked" or "Mark as handled". Correct or add a listing only through the normal evidence steps. Never seed answers or suggestions. Migration `20261225210000_local_feedback.sql` is applied; never rerun it.
+
+The "Listed on MoHoLocal" badge says only that a business is listed. Never add "best", "verified" or a rating to it.
+
 ## Local openings
 
 Places live in `lib/local-openings.ts`. Each one hides 31 days after its own `checkedAt` date, and Administration lists it a week before. Change that date only after a real recheck of the source. The six public places were checked December 24, so they are due by January 24, 2027.
