@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 24 — recovery batch 21 accepted
+
+4 held listings corrected and restored from operator pages; nothing hidden or deleted. Cumulative 74 restores / 85 canonical corrections; 560 listings in the public directory, 529 in the recovery queue, 346 dated listing checks. 642 hidden listings are pending: the 529 held plus 113 hidden earlier. The rise from 555 is these four plus the submission approved earlier the same day. Guarded local-PG negative/positive tests, database read-back and production detail/Newest/Activity checks passed; the review count is unchanged at 4. Data only, no app/schema/deployment changes. A reversible step to move 616 unsupported rows out of the pending queue is prepared but not run. [Sources, scope and limits](research/batch-listing-recovery-2026-12-24-batch21.md). This is recovery work, not completion of a scheduled freshness period.
+
 ## December 24 — local openings section restored
 
 Six places were checked on official pages and are public again: Wingstop and Domino's (Mountain House), Sprouts (Tracy), Sam's Club and Cold Stone (Lathrop) and Jersey Mike's (Manteca). This replaces the "stays hidden" note in the manual check below. ARCO (Mountain House) stays hidden because its source could not be opened. An unsupported opening date for Jersey Mike's was removed. Next check due by January 24, 2027, when these six hide themselves unless rechecked. App change in PR 19 (d7ac925).
