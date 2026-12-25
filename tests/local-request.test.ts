@@ -34,6 +34,7 @@ test('a search that is only one need is read by its meaning', () => {
     ['best dentist in Tracy', 'Dentists', 'Tracy'], ['doctor', 'Doctors & clinics', null], ['mechanics', 'Car repair', null],
     ['roofer', 'Roof repair', null], ['dog sitter manteca', 'Pet sitting', 'Manteca'], ['nails', 'Nail salons', null],
   ] as const) { const need = wholeNeed(text); assert.deepEqual([need?.label, need?.city], [label, city], text) }
+  assert.ok(!wholeNeed('birthday cake')!.terms!.some(term => "baker's heating".includes(term)))
   // Names and longer sentences keep their literal words.
   for (const text of ['', 'The Lock Doctors', 'Taqueria Yvette', "Yolie's Towing", 'Manteca Floral', 'near me', 'moving to Tracy', 'Tracy'])
     assert.equal(wholeNeed(text), null, text)
