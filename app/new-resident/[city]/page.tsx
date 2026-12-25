@@ -6,6 +6,8 @@ import {
   RESIDENT_CHECKED,
   residentLinks,
 } from "@/lib/new-resident";
+import { CITY_HELP } from "@/lib/city-help";
+import CityHelpSection from "@/app/components/CityHelpSection";
 import MoveInChecklist from "@/app/components/MoveInChecklist";
 import ResidentCityVisual from "@/app/components/ResidentCityVisual";
 export const runtime = "nodejs";
@@ -16,7 +18,9 @@ export async function generateMetadata({ params }: Props) {
   return city
     ? {
         title: `Moving to ${city.name} | MoHoLocal`,
-        description: `Official setup resources and a move-in checklist for ${city.name}.`,
+        description: CITY_HELP[slug]
+          ? `Pay a city bill, report a problem, book a park and find who to call in ${city.name}, plus utility, school and move-in help.`
+          : `Official setup resources and a move-in checklist for ${city.name}.`,
       }
     : {};
 }
@@ -26,6 +30,7 @@ export default async function ResidentGuide({ params }: Props) {
   if (!city) notFound();
   const resources = RESIDENT_RESOURCES[slug];
   const links = residentLinks(city.name);
+  const help = CITY_HELP[slug];
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <nav
@@ -67,11 +72,19 @@ export default async function ResidentGuide({ params }: Props) {
           >
             Start your move-in checklist ↓
           </a>
+          {help && (
+            <a
+              href="#city-help"
+              className="mt-2 flex min-h-11 items-center font-semibold text-[#18324f] underline underline-offset-4"
+            >
+              Already live here? City services and who to call ↓
+            </a>
+          )}
         </div>
         <ResidentCityVisual city={city.name} />
       </header>
       <p className="my-5 text-sm text-slate-600">
-        Official resource information checked {RESIDENT_CHECKED}. Confirm
+        Official resource information checked {help?.checked ?? RESIDENT_CHECKED}. Confirm
         service coverage and school placement directly for your address.
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
@@ -116,6 +129,7 @@ export default async function ResidentGuide({ params }: Props) {
           </section>
         ))}
       </div>
+      {help && <CityHelpSection city={city.name} help={help} />}
       <div className="mt-7">
         <MoveInChecklist key={slug} city={city.name} />
       </div>
