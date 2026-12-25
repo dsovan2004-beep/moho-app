@@ -1,6 +1,6 @@
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
 import BusinessSummary from '@/app/components/BusinessSummary'
-import {businessMapQuery} from '@/lib/business-map'
+import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
 import {buildBusinessJsonLd} from '@/lib/business-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
 import ListingEvidence from '@/app/components/ListingEvidence'
@@ -469,6 +469,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
             businessName={biz.name}
             initialRating={biz.rating}
             initialCount={biz.review_count}
+            googleHref={googleReviewsHref(biz.name, biz.address, biz.city, context.city)}
           />
         </div>
 
