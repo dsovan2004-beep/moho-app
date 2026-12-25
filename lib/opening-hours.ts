@@ -35,7 +35,7 @@ export function openingHours(hours?: string | null): OpeningHours[] {
   const skipped = new Set<string>()
   const result: OpeningHours[] = []
   for (const line of listingHours(hours)) {
-    const match = line.trim().match(LINE)
+    const match = line.trim().replace(/\bmidnight\b/gi, '12am').match(LINE)
     if (!match) {
       if (STATES_TIMES.test(line) && !EXTRA.test(line.trim())) daysNamed(line).forEach(day => skipped.add(day))
       continue
@@ -56,7 +56,11 @@ export function openingHours(hours?: string | null): OpeningHours[] {
       if (!match[at]) continue
       const opens = clock(match[at], match[at + 1], match[at + 2])
       const closes = clock(match[at + 3], match[at + 4], match[at + 5])
-      if (!opens || !closes || closes <= opens) return []
+      if (!opens || !closes) return []
+      // Google takes hours past midnight as one entry whose closing time is the earlier one.
+      // A close after 6am, or before a second shift, is more likely a mistake.
+      const lateNight = closes < opens && closes <= '06:00' && !(at === 4 && match[10])
+      if (closes <= opens && !lateNight) return []
       result.push({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes })
     }
   }
