@@ -23,7 +23,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Legacy listing accuracy / provider depth | Latest batch CLOSED: CR Painting garage-floor coating and Care Cura nonmedical care, each explicitly all4cities.2checks/private audits/exact anonymous readback/production4cityNewest+Activity/details accepted. Continue underserved supply and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
-| Events / openings freshness | OPEN, AT RISK. The Tuesday/Friday 9 AM Pacific refresh was set up in the Codex chat. The last scheduled period recorded in [REFRESH_LOG.md](REFRESH_LOG.md) is November 27; December refreshes were separate batches. With Codex out of usage, do not assume it runs. Next: the founder decides whether Claude takes over the schedule |
+| Events / openings freshness | OPEN, AT RISK. A manual check on December 24 rechecked all 14 upcoming events and added 12, so 26 are listed through January 26. The Tuesday/Friday 9 AM Pacific refresh was set up in the Codex chat, its last recorded period is November 27, and no replacement is running: the founder decides. Also open: the "Local places & openings" section has been hidden since December 7, when its monthly review window ended; ARCO needs a recheck and three stores need a fresh source before it returns. [Details](REFRESH_LOG.md) |
 | Resident outcomes / local SEO | First measurement increment CLOSED LIVE: source4d65cd8/native300b4fea success;245tests/TypeScript/build/local+production390px and4test-record/exclusion controls accepted. Rolling7day logs only; persistent daily totals LIVE accepted, source f2c7714; honest baseline and real inquiry evidence remain OPEN |
 | Sponsorship activation | OPEN; established merchant/refund path, final terms and real buyer/payment evidence required |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence; labeled satellite retained |
@@ -41,6 +41,10 @@ FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting
 | Not planned | New cities, bulk seeding, Google rating/review/photo imports, stack change |
 
 ## Historical delivery entries
+
+## December 24 — manual events and openings check LIVE
+
+12 source-checked events added: Mountain House 4, Tracy 3, Manteca 3, Lathrop 2. All 14 already listed were rechecked on organizer pages, with no changes. The public events page lists 26 upcoming. The hidden local openings section and the stopped Tuesday/Friday schedule stay open. Data only, no app change. [Scope and limits](REFRESH_LOG.md).
 
 ## December 24 — business logos, launch fixes and docs reconciliation LIVE
 
