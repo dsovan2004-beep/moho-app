@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Three hundred seven businesses that were missing from the directory were added in nine guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Three hundred thirty-three businesses that were missing from the directory were added in ten guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,704 public records** across all cities, **865 listings** in the four-city directory and **733 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,730 public records** across all cities, **891 listings** in the four-city directory and **759 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -317,6 +317,32 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Taqueria La Mexicana S Tracy Blvd | Tracy | [Operator page](https://taqlamexicana.com/contact-us/) |
 | Great Clips Grantline Commons | Tracy | [Operator page](https://salons.greatclips.com/us/ca/tracy/2108-w-grantline-rd) |
 | Great Clips Village Center | Tracy | [Operator page](https://salons.greatclips.com/us/ca/tracy/2050-ellis-town-dr) |
+| K The Handyman | Tracy, Mountain House, Manteca, Lathrop | [Operator page](https://www.kthehandyman.com/services) |
+| Next Day Fix | Tracy, Mountain House, Manteca | [Operator page](https://ndfix.com/locations/tracy.html) |
+| JC Solutions Handyman | Tracy, Manteca, Lathrop | [Operator page](https://jcsolutionshandyman.com/) |
+| Pack It Up Movers | Manteca, Tracy, Lathrop | [Operator page](https://www.packitupmovers.com/areas-we-serve/manteca-ca/) |
+| Southbay Moving | Manteca, Tracy, Lathrop, Mountain House | [Operator page](https://sbmoving.com/california-area/san-joaquin-county/) |
+| Mover Pros | Tracy, Manteca, Lathrop, Mountain House | [Operator page](https://moverpros.com/service-areas/) |
+| Bunny's Daycare | Manteca | [Operator page](https://bunnysdaycare.com/) |
+| AM-PM Child Daycare and Learning Center | Manteca | [Operator page](https://ampmdaycare.com/contact_us.php) |
+| Servant King Junk Removal & Demolition | Lathrop, Manteca, Tracy, Mountain House | [Operator page](https://www.servantkingdemolition.com/service-areas/lathrop) |
+| Fixit Towing & Road Service | Lathrop, Manteca, Tracy, Mountain House | [Operator page](https://www.fixittowing.com/) |
+| Ruiz Diesel Service | Tracy, Lathrop, Manteca | [Operator page](https://www.ruizdieselservice.com/services/mobile-truck-repair) |
+| Blue Collar Heating and Air | Tracy, Mountain House, Lathrop, Manteca | [Operator page](https://bluecollarheatingandair.com/) |
+| Baker's Heating and Air Conditioning Tracy | Tracy, Mountain House, Lathrop, Manteca | [Operator page](https://bakerhvac.com/local-locations-tracy-ca/) |
+| Gunsch Electric | Manteca, Lathrop, Tracy | [Operator page](https://www.gunschelectric.com/) |
+| Goose Electric | Manteca | [Operator page](https://gooseelectricinc.com/) |
+| Danforth Electric | Tracy, Mountain House | [Operator page](https://danforthelectric.com/) |
+| Mister Sparky of Brentwood and Tracy | Tracy, Mountain House, Lathrop, Manteca | [Operator page](https://www.mistersparky.com/brentwood-tracy/) |
+| Astral Electrical Contractor | Mountain House, Tracy | [Operator page](https://www.astralelectrical.com/service-areas) |
+| Mainline Plumbing | Lathrop, Manteca | [Operator page](https://mainlineplumber.com/areas-we-serve/lathrop/) |
+| VJ Pressure Washing | Tracy, Manteca, Mountain House, Lathrop | [Operator page](https://vjpressurewashing.com/) |
+| Cal Property Pros | Mountain House, Lathrop, Manteca, Tracy | [Operator page](https://www.calpropertypros.com/areas-we-serve/pressure-washing-mountain-house) |
+| Sparkle Wash San Joaquin | Mountain House, Lathrop, Manteca, Tracy | [Operator page](https://sparklewash.com/sanjoaquin/mountain-house/) |
+| Mary's Cleaning SVC | Tracy, Mountain House, Manteca, Lathrop | [Operator page](https://marys-cleaning-svc.com/) |
+| Mr. Bucket Cleaning Company | Manteca, Lathrop, Tracy | [Operator page](https://mrbucketcc.com/contact/) |
+| Squeaky Clean Residential and Commercial | Lathrop, Manteca, Tracy | [Operator page](https://squeakycleanllc.pro/service-areas/lathrop-ca) |
+| Lone Pine Tree Service | Lathrop, Manteca, Tracy | [Operator page](https://lonepinetreeservice.com/lathrop/) |
 
 ## Accuracy and scope decisions
 
@@ -329,8 +355,12 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 307 detail pages, fetched without credentials, return the expected name, phone and operator link. Eleven listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House and Nekter Juice Bar Mountain House. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 333 detail pages, fetched without credentials, return the expected name, phone and operator link. Eleven listings show no phone because their pages print none: The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, Tracy WellBeing Retreat & Salon, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House and Nekter Juice Bar Mountain House. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
 Sixteen listings that were already public but had no recorded source were checked against the operator's own page and now carry the exact branch link and a dated check. They are not counted as additions.
+
+## Service page tags
+
+City service pages count only the exact service names in `lib/services.ts`. Seven new listings used other words, such as "electrician" or "movers", and were corrected. 209 Handyman was widened from gutter cleaning to the services its site now lists, keeping its statement that it is not a licensed contractor. TV mounting now has at least three checked providers in all four cities. Moving labor (all four cities) and daycare in Lathrop remain below three.
