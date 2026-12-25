@@ -1,5 +1,6 @@
 export const runtime = 'nodejs'
 
+import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
 import CardCityPhoto from '@/app/components/CardCityPhoto'
@@ -150,23 +151,23 @@ export default async function EventsPage({ searchParams }: PageProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-6">
-        <h1 className="text-3xl font-extrabold text-gray-900">{seasonal ? 'Seasonal celebrations 2026' : 'Community Events'}</h1>
-        <p className="text-gray-500 mt-1">Gatherings, celebrations and things to do close to home. Times shown in Pacific Time.</p>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <div className="mb-3 sm:mb-6">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{seasonal ? 'Seasonal celebrations 2026' : 'Community Events'}</h1>
+        <p className="text-sm sm:text-base text-slate-600 mt-1">Gatherings, celebrations and things to do close to home. Times shown in Pacific Time.</p>
       </div>
 
-      <nav aria-label="Event views" className="flex flex-wrap gap-3 mb-4"><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${!seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}`} aria-current={!seasonal ? 'page' : undefined}>All events</Link><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}&season=2026`} aria-current={seasonal ? 'page' : undefined}>Thanksgiving & holidays 2026</Link></nav>
+      <nav aria-label="Event views" className={`${CHIP_ROW} mb-2 sm:mb-4`}><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${!seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}`} aria-current={!seasonal ? 'page' : undefined}>All events</Link><Link className={`min-h-11 inline-flex items-center px-4 rounded-full border ${seasonal ? 'bg-[#1e3a5f] text-white' : 'bg-white text-slate-700'}`} href={`/events?city=${encodeURIComponent(city)}&season=2026`} aria-current={seasonal ? 'page' : undefined}>Thanksgiving & holidays 2026</Link></nav>
       {seasonal && <div className="mb-5"><p className="text-sm text-slate-600 mb-2">Open each event for its source and recorded check details. Confirm current registration, eligibility, costs and schedule with the organizer before making plans.</p><nav aria-label="Seasonal month" className="flex flex-wrap gap-2">{[['','All season'],['11','November'],['12','December']].map(([value,label]) => <Link key={label} aria-current={(month ?? '') === value ? 'page' : undefined} className={`inline-flex items-center min-h-11 rounded-full px-4 border text-sm ${(month ?? '') === value ? 'bg-[#e9eee5] border-[#59715d] text-[#243d30]' : 'bg-white border-slate-200 text-slate-600'}`} href={`/events?${new URLSearchParams({city,season:'2026',...(value ? {month:value} : {})})}`}>{label}</Link>)}</nav></div>}
       {/* City Filter Tabs */}
-      <div className="flex gap-2 flex-wrap mb-6">
+      <div className={`${CHIP_ROW} mb-4 sm:mb-6`}>
         {CITIES.map((c) => (
           <Link
             key={c}
             href={cityHref(c)}
             className={`text-sm font-semibold px-4 py-3 min-h-11 rounded-full transition-all ${
               city === c
-                ? 'bg-blue-700 text-white shadow-sm'
+                ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white shadow-sm'
                 : 'bg-white border border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700'
             }`}
           >
@@ -175,7 +176,7 @@ export default async function EventsPage({ searchParams }: PageProps) {
         ))}
       </div>
 
-      {!unavailable && events.length > 0 && <div role="status" className="mb-6 rounded-xl border border-[#dce5d5] bg-[#f0f4ec] px-4 py-3 text-sm text-[#19352d]">
+      {!unavailable && events.length > 0 && <div role="status" className="mb-4 sm:mb-6 rounded-xl border border-[#dce5d5] bg-[#f0f4ec] px-4 py-3 text-sm text-[#19352d]">
         <p className="font-semibold">{upcoming.length} current or upcoming {upcoming.length === 1 ? 'event' : 'events'}{city === 'All Cities' ? ' across our cities' : ` in ${city}`}</p>
         <p className="mt-1 text-slate-600">Check the organizer for availability and changes.{past.length > 0 && ' Past events are tucked into the archive below.'}</p>
       </div>}

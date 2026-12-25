@@ -1,3 +1,5 @@
+import OrderNote from '@/app/components/OrderNote'
+import { localOrder } from '@/lib/listing-order'
 import { cache } from 'react'
 import Link from 'next/link'
 import BusinessCard from '@/app/components/BusinessCard'
@@ -16,7 +18,7 @@ export const getServiceProviders = cache(async (city: string, tag: string, categ
     .eq('status', 'approved').eq('verified', true).eq('category', category)
     .contains('listing_checks.service_areas', [city]).contains('listing_checks.service_tags', [tag])
     .order('name').order('id')
-  return error ? null : (data ?? []) as unknown as Business[]
+  return error ? null : localOrder((data ?? []) as unknown as Business[], city)
 })
 
 export default async function ServicePage({ city, service }: { city: CityConfig; service: ServiceChoice }) {
@@ -43,13 +45,14 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     <header className="rounded-3xl border border-[#e8e3d7] bg-[#f6f3eb] p-4 sm:p-10">
       <h1 className="text-2xl font-bold tracking-tight text-[#19352d] sm:text-4xl">{serviceHeading(service, city.name)}</h1>
       {providers && providers.length > 0 && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 sm:mt-4 sm:text-base">{providers.length === 1 ? 'One provider lists' : `${providers.length} providers list`} {city.name} in the area they serve{inCity.length > 0 ? `, including ${inCity.length} based in the city` : ''}. Each listing links to its official source and shows the date we checked it.</p>}
-      <p className="mt-2 max-w-2xl text-sm text-slate-600">This list is in A–Z order, not a ranking. Confirm price, availability and any license your job needs with the provider.</p>
+      <p className="mt-2 max-w-2xl text-sm text-slate-600">Confirm price, availability and any license your job needs with the provider.</p>
     </header>
 
     {!providers && <p role="status" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">These listings could not load. <Link href={path} className="font-semibold underline">Try again</Link> or <Link href={directory} className="font-semibold underline">open the directory</Link>.</p>}
     {providers?.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-slate-300 p-6 text-slate-700">We have not checked a provider for this service in {city.name} yet. <Link href={`/${city.slug}`} className="font-semibold underline">See other {city.name} services</Link> or <Link href="/submit-business" className="font-semibold underline">suggest a business</Link>.</p>}
 
-    <div className="mt-4 sm:mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
+    {providers && providers.length > 1 && <div className="mt-2"><OrderNote city={city.name} /></div>}
+    <div className="mt-2 sm:mt-6"><ChildcareGuidance serviceKey={service.key} city={city.name} /></div>
     {[{ title: `Based in ${city.name}`, list: inCity }, { title: `Also serving ${city.name}`, list: nearby }].map(group => group.list.length > 0 && <section key={group.title} className="mt-4 sm:mt-8">
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{group.title}</h2>
       <div className="mt-4 space-y-3">{group.list.map(biz => <BusinessCard key={biz.id} biz={biz} city={city.name} service={service.key} />)}</div>

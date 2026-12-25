@@ -11,17 +11,21 @@ import Link from 'next/link'
 import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
 import { serviceForCategory, serviceSearchTag } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
-import { directorySearchFilter, directoryTextSearch, normalizeSearchApostrophes, searchTagCandidates } from '@/lib/directory-search'
+import { directorySearchFilter, directoryTextSearch, searchTagCandidates } from '@/lib/directory-search'
 import { serviceAndCity, understandRequest, type LocalRequest } from '@/lib/local-request'
 import BusinessCard from '@/app/components/BusinessCard'
 import DirectoryServices from '@/app/components/DirectoryServices'
 import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import ShortlistShare from '@/app/components/ShortlistShare'
 import DirectoryEmptyState from '@/app/components/DirectoryEmptyState'
+import OrderNote from '@/app/components/OrderNote'
+import { ORDER_COLUMNS, localOrder, type OrderRow } from '@/lib/listing-order'
 import { outsideCoverage, regionalDirectoryFilter } from '@/lib/directory-scope'
 import SponsoredSpotlight from '@/app/components/SponsoredSpotlight'
 
 const PAGE_SIZE = 20
+const LISTING_COLUMNS = `${PUBLIC_BUSINESS_COLUMNS},listing_checks(${CHECK_COLUMNS})`
+type ListingPage = { data: Business[]; count: number; next: number; order?: string[]; error: false } | { data: null; count: null; error: true }
 
 const CATEGORIES = [
   { key: 'All',               emoji: '🗂️' },
@@ -41,33 +45,11 @@ const CITIES = ['All Cities', ...RELAUNCH_CITY_NAMES]
 
 // Sort options (only visible when no search query — relevance is automatic when searching)
 const SORT_OPTIONS = [
+  { value: 'local',  label: '📍 Local first' },
   { value: 'rating', label: '⭐ Top Rated' },
   { value: 'name',   label: '🔤 A–Z'       },
   { value: 'newest', label: '🆕 Newest approved' },
 ]
-
-// ── Client-side relevance sort ────────────────────────────────────────────────
-// Tier 0: name starts with query       (strongest signal)
-// Tier 1: name contains query          (name match)
-// Tier 2: category contains query      (category match)
-// Tier 3: everything else (description/city/address match)
-// Within each tier: secondary sort by rating DESC
-function sortByRelevance(bizs: Business[], q: string): Business[] {
-  const lower = normalizeSearchApostrophes(q).toLowerCase().replace(/\s+/g, ' ').trim()
-  return [...bizs].sort((a, b) => {
-    const tier = (biz: Business): number => {
-      const name = normalizeSearchApostrophes(biz.name).toLowerCase()
-      if (name.startsWith(lower))                    return 0
-      if (name.includes(lower))                      return 1
-      if (biz.category.toLowerCase().includes(lower)) return 2
-      if (normalizeSearchApostrophes(biz.description ?? '').toLowerCase().includes(lower)) return 3
-      return 4
-    }
-    const tDiff = tier(a) - tier(b)
-    if (tDiff !== 0) return tDiff
-    return (b.rating ?? 0) - (a.rating ?? 0)
-  })
-}
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function DirectoryBrowser({initialCity,initialCategory,initialService}: {initialCity?:string;initialCategory?:string;initialService?:string}) {
@@ -79,7 +61,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const category = initialCategory ?? searchParams.get('category') ?? 'All'
   const service = serviceForCategory(initialService ?? searchParams.get('service'), category)
   const query    = searchParams.get('q')        ?? ''
-  const sortBy   = searchParams.get('sort')     ?? 'name'
+  const sortBy   = searchParams.get('sort')     ?? 'local'
 
   const [businesses, setBusinesses] = useState<Business[]>([])
   const [loadError, setLoadError] = useState(false)
@@ -91,6 +73,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const [understood, setUnderstood] = useState<LocalRequest | null>(null)
   const [searchInput, setSearchInput] = useState(query)
   const fetchSequence = useRef(0)
+  const orderRef = useRef<string[] | undefined>(undefined)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Refetch whenever any filter/sort/query changes (URL-driven)
@@ -122,41 +105,43 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   }
 
   // Builds one page of results. Returns null when a newer search has replaced this one.
-  async function loadListings(from: number, requestId: number, shownCity: string, text: string, exactTag?: string, needCategory?: string) {
+  // Local first and searches are ordered across every match before paging; `order` carries
+  // that list of IDs, so later pages continue it without repeats or gaps.
+  async function loadListings(from: number, requestId: number, shownCity: string, text: string, exactTag?: string, needCategory?: string, order?: string[]): Promise<ListingPage | null> {
     const supabase = getSupabaseClient()
-    const failed = { data: null, count: null, error: true as const }
+    const failed: ListingPage = { data: null, count: null, error: true }
+    const stale = () => requestId !== fetchSequence.current
 
-    let req = supabase
-      .from('businesses')
-      .select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks(${CHECK_COLUMNS})`, { count: 'exact' })
-      .eq('status', 'approved')
-      .eq('verified', true)
-      .range(from, from + PAGE_SIZE - 1)
-
-    if (shownCity === 'All Cities') {
-      const {data: regionalChecks,error: regionalError}=await outsideCoverage(supabase,RELAUNCH_CITY_NAMES)
-      if (requestId !== fetchSequence.current) return null
-      if (regionalError) return failed
-      req=req.or(regionalDirectoryFilter((regionalChecks ?? []).map(row=>row.business_id)))
-    } else {
-      const { data: checks, error: checkError } = await outsideCoverage(supabase,[shownCity])
-      if (requestId !== fetchSequence.current) return null
-      if (checkError) return failed
-      const ids = (checks ?? []).map(row => row.business_id).filter(id => /^[0-9a-f-]{36}$/i.test(id))
-      req = ids.length ? req.or(`city.eq."${shownCity}",id.in.(${ids.join(',')})`) : req.eq('city', shownCity)
+    const pageOf = async (ids: string[]): Promise<ListingPage | null> => {
+      const wanted = ids.slice(from, from + PAGE_SIZE)
+      if (!wanted.length) return { data: [], count: ids.length, next: from, order: ids, error: false }
+      const { data, error } = await supabase.from('businesses').select(LISTING_COLUMNS).eq('status', 'approved').eq('verified', true).in('id', wanted)
+      if (stale()) return null
+      if (error) return failed
+      const found = new Map(((data ?? []) as unknown as Business[]).map(row => [row.id, row]))
+      return { data: wanted.flatMap(id => found.get(id) ?? []), count: ids.length, next: from + wanted.length, order: ids, error: false }
     }
-    // A category the resident chose wins over the one their words suggest.
-    const shownCategory = category !== 'All' ? category : needCategory
-    if (shownCategory) req = req.eq('category', shownCategory)
+    if (from > 0 && order) return pageOf(order)
+
+    const either: string[] = []
+    const within: string[][] = []
+    const regional = shownCity === 'All Cities'
+    const { data: outside, error: outsideError } = await outsideCoverage(supabase, regional ? RELAUNCH_CITY_NAMES : [shownCity])
+    if (stale()) return null
+    if (outsideError) return failed
+    const outsideIds = (outside ?? []).map(row => row.business_id as string).filter(id => /^[0-9a-f-]{36}$/i.test(id))
+    if (regional) either.push(regionalDirectoryFilter(outsideIds))
+    else either.push(`city.eq."${shownCity}"${outsideIds.length ? `,id.in.(${outsideIds.join(',')})` : ''}`)
+
     for (const requiredTag of [service?.tag, text ? undefined : exactTag]) {
       if (!requiredTag) continue
       let checked = supabase.from('listing_checks').select('business_id').contains('service_tags', [requiredTag])
-      if (shownCity !== 'All Cities') checked = checked.contains('service_areas', [shownCity])
-      const {data: matching, error: matchError} = await checked
-      if (requestId !== fetchSequence.current) return null
+      if (!regional) checked = checked.contains('service_areas', [shownCity])
+      const { data: matching, error: matchError } = await checked
+      if (stale()) return null
       if (matchError) return failed
-      const ids = (matching ?? []).map(row => row.business_id)
-      req = req.in('id',ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])
+      const ids = (matching ?? []).map(row => row.business_id as string)
+      within.push(ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])
     }
 
     const safeQuery = directoryTextSearch(text).term
@@ -164,30 +149,48 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       // Job terms and checked tags also match dated service evidence, retaining every existing filter.
       const tag = exactTag ?? serviceSearchTag(safeQuery)
       let evidence = supabase.from('listing_checks').select('business_id')
-        .overlaps('service_tags',[...new Set([...(tag ? [tag] : []),...searchTagCandidates(text)])])
-      if (shownCity !== 'All Cities') evidence=evidence.contains('service_areas',[shownCity])
-      const {data:matches,error:searchError}=await evidence
-      if (requestId !== fetchSequence.current) return null
+        .overlaps('service_tags', [...new Set([...(tag ? [tag] : []), ...searchTagCandidates(text)])])
+      if (!regional) evidence = evidence.contains('service_areas', [shownCity])
+      const { data: matches, error: searchError } = await evidence
+      if (stale()) return null
       if (searchError) return failed
-      const evidenceIds=(matches??[]).map(row=>row.business_id).filter(id=>/^[0-9a-f-]{36}$/i.test(id))
-      req=req.or(directorySearchFilter(text)+(evidenceIds.length?`,id.in.(${evidenceIds.join(',')})`:''))
-    }
-    if (query || sortBy === 'name') {
-      // Searches are fetched alphabetically; relevance re-sort happens client-side below
-      req = req.order('name', { ascending: true })
-    } else if (sortBy === 'newest') {
-      req = req.order('verified_at', { ascending: false, nullsFirst: false })
-               .order('created_at', { ascending: false, nullsFirst: false })
-    } else {
-      // Default — Top Rated: rating DESC (nulls last), then name ASC
-      req = req.order('rating', { ascending: false, nullsFirst: false })
-               .order('name',   { ascending: true })
+      const evidenceIds = (matches ?? []).map(row => row.business_id as string).filter(id => /^[0-9a-f-]{36}$/i.test(id))
+      either.push(directorySearchFilter(text) + (evidenceIds.length ? `,id.in.(${evidenceIds.join(',')})` : ''))
     }
 
+    // A category the resident chose wins over the one their words suggest.
+    const shownCategory = category !== 'All' ? category : needCategory
+    const matching = (columns: string) => {
+      let req = supabase.from('businesses').select(columns, { count: 'exact' }).eq('status', 'approved').eq('verified', true)
+      for (const filter of either) req = req.or(filter)
+      if (shownCategory) req = req.eq('category', shownCategory)
+      for (const ids of within) req = req.in('id', ids)
+      return req
+    }
+
+    if (query || !['name', 'newest', 'rating'].includes(sortBy)) {
+      const rows: OrderRow[] = []
+      for (;;) {
+        // The database returns at most 1,000 rows a request, so read until the count is reached.
+        const { data, count, error } = await matching(text ? `${ORDER_COLUMNS},description` : ORDER_COLUMNS)
+          .order('id', { ascending: true }).range(rows.length, rows.length + 999)
+        if (stale()) return null
+        if (error) return failed
+        rows.push(...((data ?? []) as unknown as OrderRow[]))
+        if (!data?.length || rows.length >= (count ?? 0)) break
+      }
+      return pageOf(localOrder(rows, shownCity, text).map(row => row.id))
+    }
+
+    let req = matching(LISTING_COLUMNS)
+    if (sortBy === 'name') req = req.order('name', { ascending: true })
+    else if (sortBy === 'newest') req = req.order('verified_at', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false, nullsFirst: false })
+    else req = req.order('rating', { ascending: false, nullsFirst: false }).order('name', { ascending: true })
     // Deterministic tie-breaker prevents tied rows crossing page boundaries.
-    const { data, count, error } = await req.order('id', { ascending: true })
-    if (requestId !== fetchSequence.current) return null
-    return error ? failed : { data: (data ?? []) as Business[], count: count ?? 0, error: false as const }
+    const { data, count, error } = await req.order('id', { ascending: true }).range(from, from + PAGE_SIZE - 1)
+    if (stale()) return null
+    if (error) return failed
+    return { data: (data ?? []) as unknown as Business[], count: count ?? 0, next: from + (data?.length ?? 0), error: false }
   }
 
   async function fetchPage(from: number, reset = false) {
@@ -198,9 +201,9 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     // "plumber tracy" names a service and a city outright. Later pages keep the first page's reading.
     const exact = serviceAndCity(query)
     let reading = reset ? exact : understood
-    const asRequest = (need: LocalRequest) => loadListings(from, requestId, need.city ?? city, need.search ?? '', need.tag, need.category)
+    const asRequest = (need: LocalRequest) => loadListings(from, requestId, need.city ?? city, need.search ?? '', need.tag, need.category, reset ? undefined : orderRef.current)
     let page = reading && !exact ? await asRequest(reading)
-      : await loadListings(from, requestId, exact?.city ?? city, query, exact?.tag)
+      : await loadListings(from, requestId, exact?.city ?? city, query, exact?.tag, undefined, reset ? undefined : orderRef.current)
     if (page && !page.error && reset && !exact && query && page.count === 0) {
       // Nothing has those words: read it the way a neighbor would mean it.
       const need = understandRequest(query)
@@ -220,14 +223,13 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     }
     setLoadError(false)
     setLoadMoreError(false)
-    // Rank by the words that were actually searched; a checked service list stays A–Z.
-    const ranked = exact || !reading ? query : reading.search
-    const listings = ranked ? sortByRelevance(page.data, ranked) : page.data
+    const listings = page.data
+    orderRef.current = page.order
 
     setUnderstood(reading)
-    setBusinesses(prev => reset ? listings : [...prev, ...listings])
+    setBusinesses(prev => reset ? listings : [...prev, ...listings.filter(row => !prev.some(shown => shown.id === row.id))])
     setTotal(page.count)
-    setOffset(from + listings.length)
+    setOffset(page.next)
     setLoading(false)
     setLoadingMore(false)
   }
@@ -265,7 +267,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   }
 
   const filters = { city, category, service: service?.key, query, sort: sortBy }
-  const hasMore = businesses.length < total
+  const hasMore = offset < total
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
@@ -323,7 +325,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
             </div>
             {query ? <p className="text-sm text-slate-600">Sorted by search relevance</p> : <div>
               <label htmlFor="mobile-directory-sort" className="mb-1 block text-sm font-semibold text-slate-700">Sort results</label>
-              <select id="mobile-directory-sort" value={SORT_OPTIONS.some(option=>option.value===sortBy) ? sortBy : 'rating'} onChange={event=>router.push(sortUrl(event.target.value))} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
+              <select id="mobile-directory-sort" value={SORT_OPTIONS.some(option=>option.value===sortBy) ? sortBy : 'local'} onChange={event=>router.push(sortUrl(event.target.value))} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus-visible:ring-2 focus-visible:ring-[#19352d]">
                 {SORT_OPTIONS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </div>}
@@ -503,9 +505,10 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           {query && !loading && businesses.length > 0 && (
             <p className="text-sm text-slate-600 mb-3">
               {understood && <>Showing <strong className="font-semibold text-slate-900">{understood.label}</strong>{(understood.city ?? city) === 'All Cities' ? ' across our four cities' : ` for ${understood.city ?? city}`}, based on what you typed. </>}
-              Matching listings — confirm your exact job and service address directly
+              Closest matches first, then businesses based in {(understood?.city ?? city) === 'All Cities' ? 'our four cities' : understood?.city ?? city}. Confirm your exact job and service address directly.
             </p>
           )}
+          {!query && !loading && sortBy === 'local' && businesses.length > 0 && <OrderNote city={city} />}
 
           {/* Business list */}
           {loading ? (
@@ -547,7 +550,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
                     className="text-sm font-bold px-8 py-3 rounded-xl transition hover:opacity-90 disabled:opacity-60"
                     style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
                   >
-                    {loadingMore ? 'Loading…' : `Load More (${total - businesses.length} remaining)`}
+                    {loadingMore ? 'Loading…' : `Load More (${total - offset} remaining)`}
                   </button>
                 </div>
               )}

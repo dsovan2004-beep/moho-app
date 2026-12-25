@@ -1,3 +1,5 @@
+import OrderNote from '@/app/components/OrderNote'
+import { localOrder } from '@/lib/listing-order'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
@@ -213,7 +215,7 @@ const getBusinesses = cache(async (city: string, category: string): Promise<Busi
     .eq('verified', true)
   const { data, error } = await (ids.length ? query.or(`city.eq."${city}",id.in.(${ids.join(',')})`) : query.eq('city', city)).order('name')
   if (error) throw new Error('Category listings unavailable')
-  return (data ?? []) as Business[]
+  return localOrder((data ?? []) as Business[], city)
 })
 
 /** Returns the first verified Google Places image for a business card */
@@ -331,6 +333,7 @@ export default async function CityLandingPage({ params }: PageProps) {
           </div>
         ) : (
           <>
+            <OrderNote city={city} />
             <div className="space-y-3 mb-10">
               {businesses.map((biz) => (
                 <BusinessCard key={biz.id} biz={biz} city={city} image={getCardImage(biz)} />
