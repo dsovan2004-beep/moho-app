@@ -10,6 +10,7 @@ Codex is out of usage, and the founder asked Claude to lead the project. Older l
 |---|---|
 | Site and launch | App code, launch checks, search, Activity reliability, releases |
 | Listing data | Listing research and corrections, and every production database write |
+| New businesses | Research on local businesses not listed yet; hands sourced batches to the listing data thread |
 | Owners and submissions | Owner photos and logos, the admin submission queue |
 | Project docs | This guide, backlog, roadmap, sprints, refresh log, playbook |
 
