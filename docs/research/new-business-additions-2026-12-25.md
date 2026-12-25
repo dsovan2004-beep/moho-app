@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-One hundred thirty-five businesses that were missing from the directory were added in five guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A sixth small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+One hundred seventy-nine businesses that were missing from the directory were added in six guarded, add-only transactions. No earlier listing was changed, hidden or deleted. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **1,532 public records** across all cities, **693 listings** in the four-city directory and **545 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **1,576 public records** across all cities, **737 listings** in the four-city directory and **589 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -145,11 +145,55 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 | Subway S Tracy Blvd | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/2600-south-tracy-boulevard) |
 | Subway N Tracy Blvd | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/3310-north-tracy-blvd) |
 | Subway 7503 W 11th St | Tracy | [Operator page](https://restaurants.subway.com/united-states/ca/tracy/7503-w-11th-street) |
+| California Advantage Real Estate | Tracy | [Operator page](https://www.californiaadvantagerealestate.com/) |
+| The Chinese Medicine Health Clinic | Tracy | [Operator page](https://tcmhctracy.com/) |
+| J. Johnson Property Management | Tracy | [Operator page](https://www.jjpm.net/) |
+| Muddy Paws Spa Tracy | Tracy | [Operator page](https://muddypawsspa.com/tracy/) |
+| The Yard Tracy | Tracy | [Operator page](https://theyardtracy.com/) |
+| Magellan's World Cuisine | Tracy | [Operator page](https://www.magellansworldcuisine.com/) |
+| Hella Pie Pizza Company | Tracy | [Operator page](https://hellapiepizza.com/) |
+| City Auto Care and Tire | Tracy | [Operator page](https://cityautocareandtire.com/) |
+| Happy Cars Auto Care | Tracy | [Operator page](https://www.happycarstracy.com/) |
+| Fix Auto Tracy | Tracy | [Operator page](https://fixauto.com/us/en/shop/tracy/) |
+| Doan & Lee DDS Pediatric Dentistry | Tracy | [Operator page](https://doanleedds.com/services/appointment/) |
+| Comfort Dental Care Tracy | Tracy | [Operator page](https://mytracydentist.com/) |
+| Trosien Orthodontics | Tracy | [Operator page](https://www.trosienorthodontics.com/site/home) |
+| Dante Gonzales Orthodontics Tracy | Tracy | [Operator page](https://www.drdantegonzales.com/contact-tracy.html) |
+| Brite Smiles Dentistry | Tracy | [Operator page](https://tracydentaloffice.com/services/) |
+| Versailles Salon | Tracy | [Operator page](https://www.versaillessalon.com/) |
+| QH Nails and Spa | Tracy | [Operator page](https://qhnailsandspatracy.com/contact) |
+| Mood on 10th | Tracy | [Operator page](https://moodon10thsalon.com/contact) |
+| Montessori School of Tracy | Tracy | [Operator page](https://www.montessorischooloftracy.com/) |
+| Tracy Learning Center Preschool | Tracy | [Operator page](https://tracylcpreschool.weebly.com/contact.html) |
+| West Valley Christian Academy | Tracy | [Operator page](https://westvalleychristianacademy.com/) |
+| Castro Martial Arts Tracy | Tracy | [Operator page](https://www.castromartialarts.com/tracylocation/) |
+| Main Street Music | Tracy | [Operator page](https://www.tracyrocks.com/) |
+| JEI Learning Center Tracy | Tracy | [Operator page](https://jeilearning.com/tracy/) |
+| Global Village Montessori Tracy | Tracy | [Operator page](https://www.gvmontessori.com/locations/tracy-carlton) |
+| Jorge's El Tapatio | Tracy | [Operator page](https://www.jorgeseltapatioca.com/) |
+| World Gym Tracy | Tracy | [Operator page](https://www.worldgym.com/tracy/) |
+| CFT Fitness | Tracy | [Operator page](https://www.cftfit.com/) |
+| Flow Yoga Studio | Tracy | [Operator page](https://www.flowyogastudios.com/contact) |
+| American Top Team Tracy | Tracy | [Operator page](https://traditional-dojo.com/) |
+| SQULPT Scene Pilates Tracy | Tracy | [Operator page](https://www.squlptpilates.com/contact) |
+| Orangetheory Fitness Tracy | Tracy | [Operator page](https://www.orangetheory.com/en-us/locations/tracy-california-0909) |
+| Aesthetic Avenue | Tracy | [Operator page](https://www.aestheticavebeauty.com/contact-us) |
+| Revive Me Medspa | Tracy | [Operator page](https://revivemeaesthetics.com/) |
+| Alyne Aesthetics | Tracy | [Operator page](https://alyneaesthetics.com/) |
+| Golden State Dermatology Tracy | Tracy | [Operator page](https://www.goldenstatedermatology.com/tracy/) |
+| Tracy Podiatry Group | Tracy | [Operator page](https://tracypodiatrist.com/) |
+| Little Flower Shop | Tracy | [Operator page](https://www.tracyflowershop.com/contact_us.php) |
+| Melissa's Flower Shop | Tracy | [Operator page](https://www.melissasflowertracy.com/about-us) |
+| Cherryland Flowers | Tracy | [Operator page](https://cherrylandflowers.com/) |
+| Araceli Floral | Tracy | [Operator page](https://www.aracelifloral.com/about-us) |
+| Tracy One Stop Auto Care | Tracy | [Operator page](https://www.tracyonestopautocare.com/) |
+| G&C Auto Body Tracy | Tracy | [Operator page](https://gandcautobody.com/locations/tracy/) |
+| J&M Transmission and Auto Care | Tracy | [Operator page](https://tracyautomotiverepair.com/) |
 
 ## Accuracy and scope decisions
 
 - Every row was compared with all existing records, including hidden and archived ones, by phone, name and street number before it was added.
-- Service businesses that publish no street address are listed by the cities their own pages name.
+- Service businesses that publish no street address are listed by the cities their own pages name. Muddy Paws Spa prints no street for its Tracy salon, so none is shown.
 - Four chain locations found in the same pass were already listed and were left alone, as was Splash Dental & Orthodontics.
 - The UPS Store on Mountain House Parkway and the Subway on South Harlan Road are new records. Older records with similar names but other addresses keep their own identity and were not reused.
 
@@ -157,4 +201,4 @@ Each row was read December 24, 2026 (Pacific) on the business's or chain's own p
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 135 detail pages, fetched without credentials, return the expected name, phone and operator link. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 179 detail pages, fetched without credentials, return the expected name, phone and operator link. Checks use measurement=test and contacted no business.
