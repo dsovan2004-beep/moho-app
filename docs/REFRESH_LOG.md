@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 25, late afternoon — 14 listings added, 723 in total, and nine corrected
+
+14 new listings bring the total to 723: ten individual sitters and nannies (three in Mountain House, two in Tracy, two in Lathrop, three in Manteca), two roofers, a garage door company and an electrician. The sitters show a first name and initial, with no price, rating or phone, and say "Not screened by us"; they are private people, so never name them in public documents. Nine earlier listings were corrected from their operators' own pages: six now show more of the four cities and three show more services. Listings with hours went from 501 to 503. Now 2,091 public records across all cities, 1,252 in the four-city directory and 1,166 dated checks. The homepage, read live, counts 72 listings based in Mountain House, 457 in Tracy, 119 in Lathrop and 381 in Manteca. Data only; run December 26 UTC, never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 25, early morning — 12 events added, hours on 501 listings
 
 One event was added: Prime Time Seniors Zumba Gold (ages 55 and up), Mountain House, December 28, 5 to 6 PM Pacific at the Town Hall lobby, from the [city calendar](https://www.mountainhouseca.gov/Calendar.aspx?EID=2480). The live events page then showed 27 upcoming events. Later the same morning 11 Tracy events dated December 26 to January 23 were added from the [City of Tracy calendar](https://www.cityoftracy.org/I-Want-To/View/City-Calendar); all 11 pages were reported checked live, and the events page then showed 38 upcoming events. These were extra additions, not a freshness check. Listings with opening hours went from 437 to 501; the directory stays at 1,238. Data only.
