@@ -42,7 +42,11 @@ test('short words do not match the middle of other words', () => {
   assert.deepEqual(ids('smart'), ['5'])
   assert.deepEqual(ids('piz'), ['6'])
   assert.deepEqual(ids('bank', ['1']), ['1'])
-  assert.equal(ids('airport shuttle').length, 6)
+  assert.deepEqual(ids('airport shuttle'), rows.map(item => item.id))
+  const homes = [row('a', 'Coldwell Banker'), row('b', 'Himalayan Kitchen', 'One of our restaurants'), row('c', 'Ant Control', 'Ants and kitchen pests')]
+  assert.deepEqual(withoutStrayLetters([row('d', '209 Handyman', 'Odd jobs')], 'jobs', new Set()), [])
+  assert.deepEqual(withoutStrayLetters(homes, 'bank', new Set()), [])
+  assert.deepEqual(withoutStrayLetters(homes, 'ants in my kitchen', new Set()).map(item => item.id), ['c'])
   assert.equal(matchesNeed(row('7', 'Spacious Storage'), ['spa'], new Set()), false)
   assert.equal(matchesNeed(row('8', 'Glow Day Spa'), ['spa'], new Set()), true)
 })

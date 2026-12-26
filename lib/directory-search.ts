@@ -68,6 +68,10 @@ function hasWord(text: string, term: string, whole: boolean) {
   return false
 }
 const SHORT_WORD = 5, WHOLE_WORD = 3
+// "Coldwell Banker" is not a bank.
+const NEVER_PARTIAL = new Set(['bank', 'banks'])
+// We list no jobs, so a handyman's "odd jobs" is not an answer.
+const NOT_LISTED = new Set(['job', 'jobs'])
 const isShort = (term: string) => term.length <= SHORT_WORD && !term.includes(' ')
 const rowText = (row: WordRow) => [row.name, row.description, row.category, row.city, row.address].filter(Boolean).join(' | ')
 
@@ -75,9 +79,19 @@ const rowText = (row: WordRow) => [row.name, row.description, row.category, row.
 export function withoutStrayLetters<T extends WordRow & { id: string }>(rows: T[], query: string, checked: ReadonlySet<string>): T[] {
   const { term } = directoryTextSearch(query)
   const words = searchWords(query)
-  const word = words.length === 1 ? words[0] : term
+  if (words.length > 1) {
+    // "ants in my kitchen" is not a kitchen in "restaurants".
+    const short = words.filter(isShort), phrase = term.toLowerCase()
+    return short.length ? rows.filter(row => {
+      const text = rowText(row)
+      return checked.has(row.id) || normalizeSearchApostrophes(text).toLowerCase().includes(phrase) || short.every(word => hasWord(text, word, false))
+    }) : rows
+  }
+  const word = words[0] ?? term
   if (!word || !isShort(word)) return rows
   const kept = (whole: boolean) => rows.filter(row => checked.has(row.id) || hasWord(rowText(row), word, whole))
+  if (NOT_LISTED.has(word.toLowerCase())) return []
+  if (NEVER_PARTIAL.has(word.toLowerCase())) return kept(true)
   const exact = word.length <= WHOLE_WORD ? kept(true) : []
   // Someone still typing "piz" keeps seeing pizza.
   return exact.length ? exact : kept(false)
