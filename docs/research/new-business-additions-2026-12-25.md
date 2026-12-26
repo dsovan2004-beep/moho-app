@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Seven hundred fifty-three businesses that were missing from the directory were added in twenty-seven guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Seven hundred sixty-four businesses that were missing from the directory were added in twenty-eight guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,121 public records** across all cities, **1,282 listings** in the four-city directory and **1,196 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,132 public records** across all cities, **1,293 listings** in the four-city directory and **1,207 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -753,6 +753,17 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 | Filo's Jumpers | Lathrop, Manteca, Tracy, Mountain House | [Operator page](https://www.filosjumpers.com/) |
 | JNB Jumps | Tracy | [Operator page](https://www.jnbjumps.com/) |
 | Zaria's Delights | Tracy | [Operator page](https://zariasdelightsllc.merlin.site/) |
+| Hospice of San Joaquin | Tracy, Manteca | [Operator page](https://www.hospicesj.org/about/history) |
+| Self-Help Federal Credit Union Manteca | Manteca | [Operator page](https://www.self-help.org/personal/services-support/branch-atm-locations/california-branches/manteca-branch) |
+| Golden Valley Federal Credit Union | Manteca | [Operator page](https://goldenvalleyfcu.org/) |
+| Valley First Credit Union Tracy | Tracy | [Operator page](https://www.valleyfirstcu.org/locations) |
+| UNCLE Credit Union Tracy | Tracy | [Operator page](https://www.unclecu.org/atm-branch-locator/) |
+| Enterprise Rent-A-Car Tracy | Tracy | [Operator page](https://www.enterprise.com/en/car-rental-locations/us/ca/tracy-303f.html) |
+| U-Haul Moving & Storage S Main St | Manteca | [Operator page](https://www.uhaul.com/Locations/Truck-Rentals-near-Manteca-CA-95337/710021/) |
+| U-Haul Moving & Storage Northgate Dr | Manteca | [Operator page](https://www.uhaul.com/Locations/Truck-Rentals-near-Manteca-CA-95336/710078/) |
+| FedEx Office Tracy | Tracy | [Operator page](https://local.fedex.com/en-us/ca/tracy/office-1469) |
+| Quest Diagnostics Tracy | Tracy | [Operator page](https://locations.questdiagnostics.com/ca/tracy/1832-w-11th-st) |
+| Quest Diagnostics Norman Dr | Manteca | [Operator page](https://locations.questdiagnostics.com/ca/manteca/1140-norman-dr) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -775,7 +786,7 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 753 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Fifty-nine listings show no phone because their pages print none: the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football). Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 764 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Sixty-two listings show no phone because their pages print none: the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy and the two Quest Diagnostics locations. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -843,6 +854,12 @@ Nine earlier listings were corrected from their operators' own pages, with recor
 
 ## Youth sports, smog checks and party rentals
 
-The newest thirty listings include eleven youth sports groups and clubs, two dance schools, three window tint shops and two smog check stations. All Pro Smog Tracy is a second branch of the Manteca station already listed, with its own street and phone. Groups whose pages show no usable street address are listed by city alone. JNB Jumps says it does not serve Mountain House and charges extra for Tracy Hills. Opening hours were added to nine of these listings from their own pages.
+Thirty listings from December 25 include eleven youth sports groups and clubs, two dance schools, three window tint shops and two smog check stations. All Pro Smog Tracy is a second branch of the Manteca station already listed, with its own street and phone. Groups whose pages show no usable street address are listed by city alone. JNB Jumps says it does not serve Mountain House and charges extra for Tracy Hills. Opening hours were added to nine of these listings from their own pages.
 
 Twenty-six earlier listings now show more of the four cities, each named on the operator's own page; record IDs, creation dates and service labels were kept. Premium Plumbing & Drain and Aquatic Pool & Spa had links to pages that no longer exist and now link to their own home pages, which show the same phone numbers.
+
+## Credit unions, hospice, rentals, lab tests and passport photos
+
+Eleven listings fill needs that residents' searches could not find before: four credit union branches, a hospice, a car rental branch, two U-Haul locations, a FedEx Office store and two Quest Diagnostics locations. The hospice's history page names patient care teams for Tracy and Manteca, so its listing names only those two cities. UNCLE Credit Union's page names a Tracy branch without a readable street, so its listing shows only the city and the link. Quest Diagnostics Norman Dr shares a building with San Joaquin Foot & Ankle; they are separate practices. Opening hours were added for three credit unions.
+
+Seven UPS Stores and Mailstreet Pack and Ship now say that they take passport photos, as their own pages do.
