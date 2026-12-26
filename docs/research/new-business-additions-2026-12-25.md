@@ -1,12 +1,12 @@
 # December 25 new business additions
 
-Eight hundred eighteen businesses that were missing from the directory were added in thirty-one guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Eight hundred eighty-three businesses that were missing from the directory were added in thirty-two guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,186 public records** across all cities, **1,347 listings** in the four-city directory and **1,262 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,251 public records** across all cities, **1,412 listings** in the four-city directory and **1,327 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
-Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 25 or 26, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
@@ -818,6 +818,71 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 | Benny's Custom Marine | Tracy | [Operator page](https://www.bennyscustommarine.com/) |
 | H2O Craft Rentals & Repair | Manteca | [Operator page](https://h2ocraft.com/service) |
 | GoSilver | Lathrop | [Operator page](https://letsgosilver.com/rv-service/) |
+| Elite Dental Care Mountain House | Mountain House | [Operator page](https://theelitedental.com/contact-us/) |
+| Elite Dental Care Tracy | Tracy | [Operator page](https://theelitedental.com/contact-us/) |
+| Call Taxes | Mountain House | [Operator page](https://calltaxes.com/) |
+| JPB Tax & Accounting Services | Mountain House | [Operator page](https://jpbtax.com/) |
+| Mountain House Stallions Youth Football & Cheer | Mountain House | [Operator page](https://www.mhstallions.com/) |
+| SarvaGuna School of Bharatanatyam | Mountain House | [Operator page](https://www.sarvaguna.com/contact) |
+| The Math Pal | Mountain House | [Operator page](https://www.themathpal.com/) |
+| Curio Robot Education Center | Mountain House | [Operator page](https://curiorobot.com/) |
+| Little Wonder Preschool and Extended Care | Mountain House | [Operator page](https://www.wonderschool.com/ca/mountain-house/little-wonder-preschool-and-extended-care-wonderschool-4937) |
+| Sais Creation | Mountain House | [Operator page](https://decorsbysai.com/) |
+| Sky Heights Real Estate | Mountain House | [Operator page](https://skyheights.com/) |
+| Loanguru Mortgage | Mountain House | [Operator page](https://www.loanguru.us/) |
+| Universal Mental Health Services | Tracy | [Operator page](https://umentalsvs.com/) |
+| Stockton Cardiology Tracy | Tracy | [Operator page](https://stocktoncardiology.com/locate-our-offices/tracy/) |
+| Stockton Cardiology Manteca | Manteca | [Operator page](https://stocktoncardiology.com/locate-our-offices/manteca/) |
+| San Joaquin Cardiology Tracy Clinic | Tracy | [Operator page](https://www.sanjoaquincardiology.org/tracy) |
+| Urology Offices of Dr. Salman Razi Tracy | Tracy | [Operator page](https://drrazi.com/) |
+| Urology Offices of Dr. Salman Razi Manteca | Manteca | [Operator page](https://drrazi.com/) |
+| Allergy Immunology and Asthma Medical Group Tracy | Tracy | [Operator page](https://www.allergyimm.com/locations/tracy) |
+| Allergy Immunology and Asthma Medical Group Manteca | Manteca | [Operator page](https://www.allergyimm.com/locations/manteca) |
+| SEVA Pain Institute | Tracy | [Operator page](https://www.sevapain.com/contact) |
+| California Center of Pain Medicine & Rehabilitation | Manteca | [Operator page](https://foadelahi.com/) |
+| Linda Bouchard, MD | Manteca | [Operator page](https://www.cvdoctorshealthsystem.com/provider/1275569352) |
+| Tracy Surgery Center | Tracy | [Operator page](https://surgerypartners.com/node/395) |
+| Reich's Medical Supply | Tracy | [Operator page](https://www.reichsmedicalsupply.net/) |
+| Ask For Cure | Tracy, Lathrop | [Operator page](https://askforcure.com/) |
+| Beauty Within Med Spa Manteca | Manteca | [Operator page](https://www.beautywithinmedspa.com/home-manteca) |
+| Placer Title Company Manteca | Manteca | [Operator page](https://www.placertitle.com/branch/manteca/) |
+| WFG National Title Tracy | Tracy | [Operator page](https://wfgtitle.com/tracy-office/) |
+| WIN Home Inspection Tracy | Tracy, Lathrop, Manteca | [Operator page](https://wini.com/tracy/) |
+| Safe Haven Inspections | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://safehaveninspects.com/service-areas/) |
+| 5 Star Home Inspections | Tracy, Lathrop, Manteca | [Operator page](https://www.5starinspectionsllc.com/) |
+| Express Appraisals | Tracy | [Operator page](https://www.getexpressappraisals.com/ContactUs) |
+| Valley Appraiser | Manteca | [Operator page](https://www.valleyappraiserservices.com/) |
+| Voress Appraisal | Tracy, Lathrop, Manteca | [Operator page](https://voressappraisal.com/) |
+| Torlai Appraisal Services | Tracy | [Operator page](https://torlaiappraisal.com/tracy) |
+| Edward Jones - Erin Trayner | Tracy | [Operator page](https://www.edwardjones.com/us-en/financial-advisor/erin-trayner) |
+| Edward Jones - Mike Phan | Tracy | [Operator page](https://www.edwardjones.com/us-en/financial-advisor/mike-phan) |
+| Falafel Flare Tracy | Tracy | [Operator page](https://falafelflare.com/) |
+| Poke Bowl Manteca | Manteca | [Operator page](https://www.getpokebowl.com/) |
+| Pokemoto Manteca | Manteca | [Operator page](https://www.pokemoto.com/locations) |
+| Akshar Tiffins | Tracy | [Operator page](https://www.akshartiffins.com/tiffin-delivery-services-in-tracy) |
+| Altitude Trampoline Park Manteca | Manteca | [Operator page](https://www.altitudetrampolinepark.com/locations/california/manteca/269-spreckels-avenue/) |
+| West Coast Soccer Club | Tracy | [Operator page](https://westcoastsoccerclub.sportngin.com/) |
+| Bright Stars Learning | Tracy | [Operator page](https://mybrightstarsacademy.com/) |
+| Adrian's Beauty College of Tracy | Tracy | [Operator page](https://www.adrians.edu/locations/tracy/) |
+| Dream Ride Trans | Manteca | [Operator page](https://dreamridetrans.net/) |
+| Patterson Limousine | Tracy, Lathrop, Manteca | [Operator page](https://pattersonlimousines.com/) |
+| Staffmark Lathrop | Lathrop | [Operator page](https://staffmark.com/locations/lathrop-ca/) |
+| CareTechPros | Tracy | [Operator page](https://caretechpros.com/) |
+| Valley Custom Powder Coating | Lathrop | [Operator page](https://www.valleycustompowdercoating.com/contact.html) |
+| Tracy Material Recovery Facility | Tracy | [Operator page](https://tracymaterialrecovery.com/) |
+| JS Refinishing | Tracy | [Operator page](https://js-refinishing.com/bathtub-refinishing-tracy/) |
+| Anthony Medina Design | Tracy | [Operator page](https://anthonymedinadesign.com/residential-designer-tracy) |
+| Fresh Coat Painters of Central Valley | Tracy, Lathrop, Manteca | [Operator page](https://freshcoatpainters.com/locations/central-valley/) |
+| Robert's Carpet Services | Tracy | [Operator page](https://www.robscarpets.com/) |
+| Erica Dias Photography | Tracy | [Operator page](https://www.ericadiasphotography.com/) |
+| T-Mobile Spreckels Park Manteca | Manteca | [Operator page](https://www.t-mobile.com/stores/bd/t-mobile-manteca-ca-95336-9063) |
+| T-Mobile Yosemite Ave Manteca | Manteca | [Operator page](https://www.t-mobile.com/stores/bd/t-mobile-manteca-ca-95337-2sch) |
+| AT&T Store Manteca Stadium Center | Manteca | [Operator page](https://www.att.com/stores/california/manteca/122973) |
+| Xfinity Store Tracy | Tracy | [Operator page](https://www.xfinity.com/local/ca/tracy/2990-west-grant-line-road.html) |
+| Holiday Inn Express & Suites Manteca City Center | Manteca | [Operator page](https://www.ihg.com/holidayinnexpress/hotels/us/en/manteca/myoca/hoteldetail) |
+| Staybridge Suites Manteca - Lathrop Area | Manteca | [Operator page](https://www.ihg.com/staybridge/hotels/us/en/manteca/sckmc/hoteldetail) |
+| Holiday Inn Express & Suites Tracy | Tracy | [Operator page](https://www.ihg.com/holidayinnexpress/hotels/us/en/tracy/tcyca/hoteldetail) |
+| Caspian Books | Tracy | [Operator page](https://bookshop.org/shop/Caspianbookstracy) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -840,7 +905,7 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 818 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Sixty-five listings show no phone because their pages print none or show a changing one: AMC Manteca 16, Dell'Osso Family Farm, The Commons at Union Ranch, the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy and the two Quest Diagnostics locations. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 883 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Seventy listings show no phone because their pages print none or show a changing one: AMC Manteca 16, Dell'Osso Family Farm, The Commons at Union Ranch, the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy and the two Quest Diagnostics locations. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -934,3 +999,14 @@ Fifty-two listings fill needs the directory had few or no listings for: speech a
 - HRT Mobile Welding states a four-hour minimum, and Central Valley Alarm gives advice rather than installation. Their listings say so.
 
 Opening hours were added to twenty-three of these listings and to four earlier ones: Tender Loving Care Traina, PowerHouse Dance Academy, Mango Crazy and Stanford Medicine Children's Health Pediatrics Tracy. The Stanford listing also has the phone, suite and link its own page shows now.
+
+## Doctors, home buying, hotels, money and food
+
+Sixty-five listings cover heart, urology, allergy, pain and women's health offices, a surgery center, a medical supply store, title offices, home inspectors, appraisers, hotels, phone and internet stores, financial advisors, staffing agencies, party buses, a trampoline park, a recycling facility and a bookstore. All were checked against every existing record, hidden ones included, before they were added.
+
+- Elite Dental's Mountain House and Tracy offices share one phone; its page shows two addresses.
+- Pokemoto Manteca and the Xfinity store in Tracy show a street but no local phone. The Mountain House Stallions, Little Wonder Preschool and Caspian Books show no phone, so visitors use their links.
+- Caspian Books' only page is its online shop, which describes a small bookstore in downtown Tracy. No street is shown, so none is recorded.
+- Businesses that name the cities they serve, but show no local address, are listed for those cities only.
+
+Opening hours were added to twenty of these listings from their own pages in a separate correction.
