@@ -1,0 +1,62 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { matchesNeed, withoutStrayLetters } from '../lib/directory-search'
+import { understandRequest, wholeNeed } from '../lib/local-request'
+import { searchHelp } from '../lib/search-help'
+import { correctedSearch } from '../lib/search-suggestion'
+import { SPANISH, SPANISH_LOOSE } from '../lib/spanish-words'
+import { cityHelpLink } from '../lib/navigation'
+
+const label = (text: string) => (wholeNeed(text) ?? understandRequest(text))?.label ?? null
+
+test('problems are read as the job that fixes them', () => {
+  for (const [text, want] of [['no hot water', 'Plumbing'], ['outlet not working', 'Electrical services'], ["washer won't drain", 'Appliance repair'],
+    ["car won't start", 'Car repair'], ['cracked windshield', 'Windshields & auto glass'], ['locked keys in car', 'Locksmiths'], ['toothache', 'Dentists'],
+    ['my dog is sick', 'Veterinary care'], ['get rid of old couch', 'Junk removal & cleanouts'], ['braces', 'Braces & orthodontists'], ['pressure washer', 'Pressure washing'],
+    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing']] as const) assert.equal(label(text), want, text)
+  for (const text of ['put together a team', 'church', 'passport photo', 'room for rent', 'garage sale', 'jobs']) assert.equal(label(text), null, text)
+})
+
+test('Spanish words mean the same as the English ones, with or without accents', () => {
+  for (const [text, want] of [['plomero', 'Plumbing'], ['Mecánico', 'Car repair'], ['uñas', 'Nail salons'], ['busco niñera', 'Babysitters'], ['necesito un plomero en Tracy', 'Plumbing'],
+    ['limpieza de casas en Manteca', 'House cleaning'], ['panadería', 'Bakeries'], ['dentista cerca de mi', 'Dentists']] as const) assert.equal(label(text), want, text)
+  assert.equal(wholeNeed('plomero en Tracy')?.city, 'Tracy')
+  // Every entry has to point at an English search that exists.
+  for (const [english, words] of [...Object.entries(SPANISH), ...Object.entries(SPANISH_LOOSE)]) for (const word of words) assert.ok(wholeNeed(word), `${word} (${english})`)
+})
+
+test('misspellings are corrected, and real words we do not know are left alone', () => {
+  for (const [typed, want] of [['plumer', 'plumber'], ['electrition', 'electrician'], ['restaraunt', 'restaurant'], ['vetrinarian', 'veterinarian'], ['piza', 'pizza'], ['nail saloon', 'nail salon'],
+    ['mecanic tracy', 'mechanic Tracy'], ['cheap laundrymat near me', 'laundromat'], ['plumer for my old toilet', 'plumber for my old toilet']] as const) assert.equal(correctedSearch(typed), want, typed)
+  for (const typed of ['church', 'bank', 'hotel', 'poke', 'mower', 'Brown', 'wigs', 'library', 'plumber', 'Masala', 'Garcia', 'hospice', ''])
+    assert.equal(correctedSearch(typed), null, typed)
+})
+
+test('short words do not match the middle of other words', () => {
+  const row = (id: string, name: string, description = '') => ({ id, name, description })
+  const rows = [row('1', 'Tracy Airport Shuttle', 'Rides to Sacramento'), row('2', 'Willbanks & Wood'), row('3', 'King Pho'), row('4', 'Phone Daddy'), row('5', 'PetSmart'), row('6', 'Pizza Guys')]
+  const ids = (query: string, checked: string[] = []) => withoutStrayLetters(rows, query, new Set(checked)).map(item => item.id)
+  assert.deepEqual(ids('ramen'), [])
+  assert.deepEqual(ids('bank'), [])
+  assert.deepEqual(ids('pho'), ['3'])
+  assert.deepEqual(ids('smart'), ['5'])
+  assert.deepEqual(ids('piz'), ['6'])
+  assert.deepEqual(ids('bank', ['1']), ['1'])
+  assert.equal(ids('airport shuttle').length, 6)
+  assert.equal(matchesNeed(row('7', 'Spacious Storage'), ['spa'], new Set()), false)
+  assert.equal(matchesNeed(row('8', 'Glow Day Spa'), ['spa'], new Set()), true)
+})
+
+test('searches that are not for a business go to the page that helps', () => {
+  for (const [text, href] of [['free food', '/free-help?city=Tracy#food'], ['CalFresh', '/free-help?city=Tracy#monthly'], ['enroll my child in school', '/school-kids?city=Tracy#sign-up'],
+    ['I lost my wallet', '/lost-items?city=Tracy'], ['found a dog', '/lost-and-found?city=Tracy'], ['pay my water bill', '/new-resident/tracy#city-help'], ['events this weekend', '/events?city=Tracy'],
+    ['comida gratis', '/free-help?city=Tracy#food'], ['new to town', '/new-resident/tracy']] as const) assert.equal(searchHelp(text, 'Tracy')?.href, href, text)
+  assert.equal(searchHelp('water bill manteca', 'Tracy')?.href, '/new-resident/manteca#city-help')
+  assert.equal(searchHelp('free food', 'All Cities')?.href, '/free-help#food')
+  // Lathrop has no list of city numbers, so nothing is promised.
+  assert.equal(cityHelpLink('Lathrop'), null)
+  assert.match(searchHelp('street light out', 'Lathrop')!.text, /do not list/)
+  assert.equal(searchHelp('after school program', 'Tracy')?.withListings, true)
+  for (const text of ['', 'plumber', 'dog groomer', 'lost car key', 'Library Cafe', 'trash can cleaning', 'jobs', 'police auction towing'])
+    assert.equal(searchHelp(text, 'Tracy'), null, text)
+})

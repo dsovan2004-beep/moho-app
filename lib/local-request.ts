@@ -1,5 +1,6 @@
 import { RELAUNCH_CITY_NAMES } from './cities'
 import { normalizeSearchApostrophes } from './directory-search'
+import { SPANISH, SPANISH_FILLER, SPANISH_LOOSE } from './spanish-words'
 import { SERVICE_PAGES, servicePagePath, serviceTags } from './service-pages'
 import { SERVICE_CHOICES, serviceSearchTag, serviceTerms } from './services'
 
@@ -12,21 +13,26 @@ type ServiceKey = typeof SERVICE_CHOICES[number]['key']
 // How residents describe a job that a checked service covers.
 const SERVICE_PHRASES: Partial<Record<ServiceKey, readonly string[]>> = {
   plumbing: ['clogged drain', 'clogged toilet', 'clogged sink', 'drain cleaning', 'leaky faucet', 'faucet', 'toilet', 'leaking pipe',
-    'burst pipe', 'water leak', 'water heater', 'garbage disposal'],
+    'burst pipe', 'water leak', 'water heater', 'garbage disposal', 'hot water', 'water pressure', 'clogged', 'kitchen sink', 'bathroom sink',
+    'sink is', 'drain is', 'drain backed up', 'sewer line', 'sewer', 'leaking sink', 'leaky pipe'],
   'heating-air-conditioning': ['ac', 'air conditioner', 'furnace', 'heater', 'thermostat'],
-  'electrical-services': ['ceiling fan', 'light switch', 'electrical outlet', 'electrical panel', 'breaker'],
-  handyman: ['handy man', 'handyperson', 'small repair', 'odd jobs', 'screen door', 'fix a door', 'fix my door'],
+  'electrical-services': ['ceiling fan', 'light switch', 'electrical outlet', 'electrical panel', 'breaker', 'outlet not working', 'outlets not working',
+    'power outlet', 'wall outlet', 'flickering', 'light fixture', 'chandelier', 'wiring', 'rewire'],
+  handyman: ['handy man', 'handyperson', 'small repair', 'odd jobs', 'screen door', 'fix a door', 'fix my door', 'hang pictures', 'hang shelves',
+    'hang a picture', 'hang curtains', 'honey do list'],
   'house-cleaning': ['cleaning lady', 'cleaning ladies', 'housekeeper', 'housekeeping', 'house keeper', 'clean my house', 'deep clean',
     'deep cleaning', 'move out cleaning', 'move out clean'],
   landscaping: ['lawn', 'grass', 'mowing', 'yard work', 'yard cleanup', 'gardening', 'weeds'],
-  'pest-control': ['exterminator', 'ants', 'roaches', 'cockroaches', 'rats', 'mice', 'termites', 'bed bugs', 'bugs'],
-  'junk-removal': ['junk pickup', 'junk hauler', 'trash hauling', 'haul away', 'hauling', 'dump run', 'old mattress'],
+  'pest-control': ['exterminator', 'ants', 'roaches', 'cockroaches', 'rats', 'mice', 'termites', 'bed bugs', 'bugs',
+    'spiders', 'wasps', 'wasp nest', 'bee removal', 'bees', 'gophers', 'gopher', 'moles', 'rodents', 'squirrels', 'mosquitoes', 'fleas', 'ticks'],
+  'junk-removal': ['junk pickup', 'junk hauler', 'trash hauling', 'haul away', 'hauling', 'dump run', 'old mattress', 'mattress removal',
+    'couch removal', 'old couch', 'old furniture', 'furniture removal', 'garage cleanout', 'cleanout', 'clean out my garage', 'clean out my house', 'clean out garage', 'appliance removal', 'hot tub removal'],
   'garage-door-repair': ['garage door'],
   'carpet-tile-cleaning': ['carpet cleaner', 'clean my carpet', 'grout cleaning'],
   'roof-repair': ['roofer', 'roof leak', 'leaking roof', 'roof'],
   moving: ['help moving', 'moving truck'],
   'tv-mounting': ['mount a tv', 'mount my tv', 'tv mounted', 'hang a tv', 'hang my tv'],
-  'furniture-assembly': ['assemble furniture', 'ikea'],
+  'furniture-assembly': ['assemble furniture', 'assemble a bed', 'put together a bed', 'put together furniture', 'put together a crib', 'ikea'],
   'ev-charger-installation': ['ev charger', 'tesla charger'],
   'gutter-cleaning': ['gutter'],
   'pressure-washing': ['power wash', 'power washing', 'pressure washer'],
@@ -36,26 +42,40 @@ const SERVICE_PHRASES: Partial<Record<ServiceKey, readonly string[]>> = {
   'mobile-auto-detailing': ['detailer', 'car detailing', 'auto detailing'],
   'pet-sitting': ['dog sitter', 'cat sitter', 'watch my dog', 'watch my cat'],
   'pet-boarding': ['dog boarding', 'kennel'],
-  babysitting: ['babysit', 'watch my kids'],
+  babysitting: ['babysit', 'watch my kids', 'date night sitter'],
+  daycare: ['infant care', 'toddler care'],
 }
 
 // Everyday needs outside the directory's service filter. `terms` are what listings write, `page` adds
 // that service page's checked tags, and `category` keeps a vet search away from "Taqueria Yvette".
-// `loose` words are read only when they are the whole search, not inside a sentence.
-type Need = { words: readonly string[]; search: string; label: string; category?: string; terms?: readonly string[]; page?: string; loose?: readonly string[] }
-const HEALTH = 'Health & Wellness', BEAUTY = 'Beauty & Spa'
+// `loose` words are read only when they are the whole search, not inside a sentence. `related` words
+// are tried after the literal search: a listing that names tamales beats other Mexican food.
+type Need = { words: readonly string[]; search: string; label: string; category?: string; terms?: readonly string[]; page?: string; loose?: readonly string[]; related?: readonly string[] }
+const FOOD = 'Restaurants', HEALTH = 'Health & Wellness', BEAUTY = 'Beauty & Spa'
 const SEARCH_NEEDS: readonly Need[] = [
   { words: ['haircut', 'hair cut', 'kids haircut'], search: 'haircut', label: 'Haircuts', category: BEAUTY, terms: ['haircut', 'hair cut', 'barber', 'hair salon'], page: 'haircuts' },
   { words: ['barber', 'barbershop', 'barber shop'], search: 'barber', label: 'Barbers', category: BEAUTY, page: 'barbers' },
-  { words: ['hair salon', 'hairdresser', 'hair stylist', 'hairstylist'], search: 'hair salon', label: 'Hair salons', category: BEAUTY, page: 'haircuts' },
+  { words: ['hair salon', 'hairdresser', 'hair stylist', 'hairstylist', 'beauty salon'], loose: ['hair color', 'hair coloring', 'highlights', 'balayage', 'hair'], search: 'hair salon', label: 'Hair salons', category: BEAUTY, page: 'haircuts' },
   { words: ['nail salon', 'manicure', 'pedicure'], loose: ['nails'], search: 'nail salon', label: 'Nail salons', category: BEAUTY, terms: ['nail', 'manicure', 'pedicure'], page: 'nail-salons' },
-  { words: ['day spa'], loose: ['spa', 'facial'], search: 'spa', label: 'Spas', category: BEAUTY, terms: ['spa', 'facial'] },
-  { words: ['dog groomer', 'dog grooming', 'pet groomer', 'pet grooming', 'groomer', 'dog nails', 'dog nail trim'], search: 'grooming', label: 'Pet grooming', category: 'Pet Services', terms: ['groom'], page: 'dog-grooming' },
-  { words: ['veterinarian', 'vet', 'animal hospital', 'vet clinic'], search: 'veterinar', label: 'Veterinary care', category: 'Pet Services', terms: ['veterinar', 'vet clinic', 'animal hospital'], page: 'veterinarians' },
+  { words: ['day spa'], loose: ['spa', 'spas'], search: 'spa', label: 'Spas', category: BEAUTY, terms: ['spa', 'medspa', 'facial'] },
+  { words: ['facial', 'esthetician', 'waxing', 'bikini wax', 'brazilian wax', 'leg wax'], search: 'facial', label: 'Facials & waxing', category: BEAUTY, terms: ['facial', 'waxing', 'esthetician'], page: 'facials-waxing' },
+  { words: ['eyebrow threading', 'eyebrow waxing', 'eyebrows'], loose: ['threading', 'eyebrow', 'brows'], search: 'threading', label: 'Eyebrows & threading', category: BEAUTY, terms: ['threading', 'eyebrow', 'brows'] },
+  { words: ['lash extension', 'eyelash extension', 'eyelashes'], loose: ['lash', 'lashes'], search: 'lash', label: 'Lashes', category: BEAUTY, terms: ['lash'] },
+  { words: ['dog groomer', 'dog grooming', 'pet groomer', 'pet grooming', 'groomer', 'dog nails', 'dog nail trim', 'dog bath', 'dog haircut'], search: 'grooming', label: 'Pet grooming', category: 'Pet Services', terms: ['groom'], page: 'dog-grooming' },
+  { words: ['veterinarian', 'vet', 'animal hospital', 'vet clinic', 'dog is sick', 'cat is sick', 'sick dog', 'sick cat', 'dog shots', 'cat shots', 'puppy shots', 'dog vaccine', 'pet vaccine', 'rabies shot',
+    'spay', 'neuter'], search: 'veterinar', label: 'Veterinary care', category: 'Pet Services', terms: ['veterinar', 'vet clinic', 'animal hospital'], page: 'veterinarians' },
   { words: ['pet store', 'pet food', 'dog food', 'pet supplies'], search: 'pet supplies', label: 'Pet supplies', terms: ['pet supplies', 'pet store', 'pet food', 'petsmart', 'petco'] },
-  { words: ['dentist', 'kids dentist', 'orthodontist'], loose: ['dental'], search: 'dentist', label: 'Dentists', category: HEALTH, terms: ['dentist', 'dental', 'orthodont'], page: 'dentists' },
+  { words: ['orthodontist', 'braces', 'invisalign', 'retainer'], search: 'orthodont', label: 'Braces & orthodontists', category: HEALTH, terms: ['orthodont', 'invisalign'], page: 'orthodontists' },
+  { words: ['dentist', 'kids dentist', 'toothache', 'tooth ache', 'tooth hurts', 'broken tooth', 'chipped tooth', 'tooth pain', 'root canal', 'wisdom teeth', 'wisdom tooth', 'teeth cleaning', 'tooth extraction', 'dentures', 'dental implant',
+    'teeth whitening', 'cavity'], loose: ['dental', 'tooth', 'teeth'], search: 'dentist', label: 'Dentists', category: HEALTH, terms: ['dentist', 'dental', 'orthodont'], page: 'dentists' },
   { words: ['pediatrician'], search: 'pediatric', label: 'Pediatric care', category: HEALTH },
   { words: ['family doctor', 'primary care', 'primary care doctor'], loose: ['doctor', 'physician', 'medical clinic'], search: 'primary care', label: 'Doctors & clinics', category: HEALTH, terms: ['doctor', 'physician', 'primary care', 'pediatric', 'urgent care', 'medical center', 'medical office', 'medical group', 'kaiser'] },
+  { words: ['sports physical', 'school physical', 'physical exam'], search: 'physicals', label: 'Clinics to ask about physicals', category: HEALTH, terms: ['physicals', 'primary care', 'pediatric', 'urgent care'] },
+  { words: ['pharmacy', 'pharmacies', 'drugstore', 'drug store', 'prescription', 'flu shot', 'covid shot', 'covid vaccine'], search: 'pharmac', label: 'Pharmacies', terms: ['pharmacy', 'pharmacies'], page: 'pharmacies' },
+  { words: ['blood test', 'blood work', 'lab test', 'drug test', 'dna test'], search: 'labs', label: 'Lab testing', category: HEALTH, terms: ['labs', 'laboratory'] },
+  { words: ['foot doctor', 'podiatrist'], search: 'podiatr', label: 'Foot doctors', category: HEALTH, terms: ['podiatr', 'foot'] },
+  { words: ['hearing aid', 'hearing test'], search: 'hearing', label: 'Hearing care', category: HEALTH },
+  { words: [], loose: ['back pain', 'neck pain', 'sciatica', 'my back hurts', 'back hurts'], search: 'chiropract', label: 'Back & joint care', category: HEALTH, terms: ['chiropract', 'physical therap', 'spine'], page: 'chiropractors' },
   { words: ['urgent care'], search: 'urgent care', label: 'Urgent care', category: HEALTH },
   { words: ['emergency room'], loose: ['hospital'], search: 'hospital', label: 'Hospitals & urgent care', category: HEALTH, terms: ['hospital', 'urgent care', 'emergency'] },
   { words: ['eye doctor', 'eye exam', 'optometrist'], loose: ['glasses', 'eyeglasses', 'eye care', 'contact lenses'], search: 'optometr', label: 'Eye doctors', category: HEALTH, terms: ['optometr', 'optical', 'eye exam'], page: 'eye-doctors' },
@@ -66,7 +86,7 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['child care', 'childcare'], search: 'child care', label: 'Child care', category: 'Education', terms: ['child care', 'childcare', 'daycare', 'day care'] },
   { words: ['preschool'], search: 'preschool', label: 'Preschools', category: 'Education', page: 'preschools' },
   { words: ['massage'], search: 'massage', label: 'Massage', page: 'massage' },
-  { words: ['birthday cake', 'custom cake', 'wedding cake', 'baker', 'bakery'], loose: ['cake', 'cakes'], search: 'bakery', label: 'Bakeries', terms: ['bakery', 'bakeries', 'home baker', 'cake'], page: 'bakeries' },
+  { words: ['birthday cake', 'custom cake', 'wedding cake', 'baker', 'bakery'], loose: ['cake', 'cakes'], search: 'bakery', label: 'Bakeries', terms: ['bakery', 'bakeries', 'home baker', 'cake', 'cupcake', 'panaderia', 'panadería', 'pasteleria', 'pastelería'], page: 'bakeries' },
   { words: ['cookies'], search: 'cookies', label: 'Cookies', terms: ['cookie'] },
   { words: ['donut', 'doughnut'], search: 'donut', label: 'Donuts', terms: ['donut', 'doughnut'] },
   { words: ['boba', 'bubble tea', 'milk tea'], search: 'boba', label: 'Boba & milk tea', terms: ['boba', 'bubble tea', 'milk tea'] },
@@ -78,9 +98,18 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['swim lesson', 'swimming lesson', 'swim class', 'swim school'], search: 'swim', label: 'Swim lessons', category: 'Education', terms: ['swim'] },
   { words: ['skating class', 'skate park', 'skating lesson'], loose: ['skating'], search: 'skate', label: 'Skating', terms: ['skate', 'skating'] },
   { words: ['kids activities', 'things to do with kids', 'activities for kids'], search: 'gymnastics', label: 'Kids activities', terms: ['gymnastics', 'swim school', 'dance', 'martial arts', 'jiu-jitsu', 'tae kwon do', 'bowling', 'skate park'] },
-  { words: ['locksmith', 'locked out'], search: 'locksmith', label: 'Locksmiths', page: 'locksmiths' },
+  { words: ['locksmith', 'locked out', 'locked keys', 'keys locked', 'locked my keys', 'keys in car', 'keys in the car', 'lost car key', 'key copy', 'copy a key', 'copy of a key', 'key made', 'keys made', 'car key', 'key fob', 'rekey', 'change locks',
+    'change my locks'], loose: ['keys'], search: 'locksmith', label: 'Locksmiths', page: 'locksmiths' },
   { words: ['tow truck', 'towing', 'roadside assistance'], search: 'towing', label: 'Towing', category: 'Automotive', page: 'towing' },
-  { words: ['mechanic', 'car repair', 'auto repair', 'fix my car', 'brake repair'], loose: ['brakes', 'auto shop', 'car mechanic', 'auto mechanic'], search: 'auto repair', label: 'Car repair', category: 'Automotive', terms: ['auto repair', 'car repair', 'mechanic', 'brakes'], page: 'auto-repair' },
+  { words: ['mechanic', 'car repair', 'auto repair', 'fix my car', 'brake repair', 'check engine', 'engine light', 'overheating', 'car won t start', 'car wont start', 'car not starting', 'car trouble'], loose: ['brakes', 'brake', 'auto shop', 'car mechanic', 'auto mechanic'], search: 'auto repair', label: 'Car repair', category: 'Automotive', terms: ['auto repair', 'car repair', 'mechanic', 'brakes'], page: 'auto-repair' },
+  { words: ['car battery', 'dead battery', 'jump start', 'battery died'], loose: ['battery'], search: 'battery', label: 'Car batteries & jump starts', category: 'Automotive', terms: ['battery', 'batteries', 'jump start', 'roadside'] },
+  { words: ['windshield', 'auto glass', 'car window'], search: 'auto glass', label: 'Windshields & auto glass', terms: ['auto glass', 'windshield'] },
+  { words: ['body shop', 'dent repair', 'auto body', 'collision repair', 'bumper repair', 'bumper', 'car accident repair', 'car paint'], loose: ['dent', 'dents'], search: 'collision', label: 'Body shops & collision repair', category: 'Automotive', terms: ['collision', 'auto body', 'body shop', 'dents'], page: 'collision-repair' },
+  { words: ['window tint', 'window tinting', 'tint my car', 'tint my windows', 'tinted windows'], loose: ['tint', 'tinting'], search: 'tint', label: 'Window tinting', terms: ['window tint', 'tinting', 'tints'], page: 'window-tinting' },
+  { words: ['car dealer', 'car dealership', 'buy a car'], loose: ['used car', 'used cars'], search: 'dealer', label: 'Car dealers', category: 'Automotive', terms: ['dealer', 'used cars'], page: 'car-dealers' },
+  { words: ['car rental', 'rental car', 'rent a car'], search: 'rent-a-car', label: 'Car rental', terms: ['rent-a-car', 'car rental'] },
+  { words: ['truck rental', 'rent a truck', 'u haul', 'uhaul', 'rent a moving truck'], search: 'truck rental', label: 'Truck rental', terms: ['truck rental', 'u-haul'] },
+  { words: ['gas station'], loose: ['gas', 'fuel', 'gasoline'], search: 'gas station', label: 'Gas stations', terms: ['gas station', 'gasoline', 'fuel station'] },
   { words: ['oil change'], search: 'oil change', label: 'Oil changes', category: 'Automotive', page: 'oil-change' },
   { words: ['car wash'], search: 'car wash', label: 'Car washes', category: 'Automotive', page: 'car-washes' },
   { words: ['smog', 'smog check', 'smog test'], search: 'smog', label: 'Smog checks', category: 'Automotive', page: 'smog-check' },
@@ -89,15 +118,24 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['airport ride', 'airport shuttle', 'ride to the airport'], search: 'airport shuttle', label: 'Airport rides', terms: ['airport shuttle', 'airporter'], page: 'airport-shuttles' },
   { words: ['fence', 'fencing'], search: 'fence', label: 'Fence work', category: 'Home Services', terms: ['fence', 'fencing'], page: 'fencing' },
   { words: ['painter', 'house painting', 'paint my house'], search: 'painting', label: 'Painting', category: 'Home Services', page: 'painting' },
-  { words: ['tree trimming', 'tree removal', 'tree service', 'tree trimmer', 'cut down a tree'], search: 'tree service', label: 'Tree service', category: 'Home Services', terms: ['tree service', 'tree trimming', 'tree removal', 'tree care'], page: 'tree-service' },
+  { words: ['tree trimming', 'tree removal', 'tree service', 'tree trimmer', 'cut down a tree', 'tree fell', 'fallen tree', 'dead tree', 'stump removal', 'stump grinding', 'stump'], search: 'tree service', label: 'Tree service', category: 'Home Services', terms: ['tree service', 'tree trimming', 'tree removal', 'tree care'], page: 'tree-service' },
   { words: ['general contractor', 'kitchen remodel', 'bathroom remodel', 'remodeling'], loose: ['contractor', 'remodel'], search: 'remodel', label: 'Remodeling', category: 'Home Services', terms: ['remodel', 'general contractor', 'renovation'], page: 'remodeling' },
+  { words: ['broken window', 'window replacement', 'window repair', 'window glass', 'cracked window', 'new windows', 'window installation', 'broken glass'], search: 'window replacement', label: 'Windows & glass', category: 'Home Services', terms: ['glass', 'window replacement', 'window installation', 'window repair', 'replacement windows'] },
+  { words: ['water damage', 'flood damage', 'fire damage', 'mold removal', 'black mold', 'flooded'], loose: ['mold'], search: 'water damage', label: 'Water, fire & mold cleanup', category: 'Home Services', terms: ['water damage', 'restoration', 'servpro', 'mold remediation', 'mold removal'] },
+  { words: ['storage unit', 'self storage', 'mini storage', 'storage space', 'rv storage', 'boat storage'], loose: ['storage'], search: 'self storage', label: 'Storage units', terms: ['self storage', 'self-storage', 'mini storage', 'storage unit'], page: 'self-storage' },
+  { words: ['solar cleaning', 'clean solar panels', 'clean my solar panels', 'solar panel cleaning'], search: 'solar panel cleaning', label: 'Solar panel cleaning', category: 'Home Services', page: 'solar-panel-cleaning' },
   { words: ['flooring'], search: 'flooring', label: 'Flooring' },
   { words: ['concrete'], search: 'concrete', label: 'Concrete', page: 'concrete' },
-  { words: ['appliance', 'appliance repair', 'refrigerator', 'fridge', 'dishwasher', 'washing machine', 'dryer repair', 'washer repair'], search: 'appliance', label: 'Appliance repair', category: 'Home Services', page: 'appliance-repair' },
+  { words: ['appliance', 'appliance repair', 'refrigerator', 'fridge', 'dishwasher', 'washing machine', 'dryer repair', 'washer repair', 'washer won t', 'washer wont', 'washer not', 'washer leaking', 'washer broke',
+    'dryer won t', 'dryer wont', 'dryer not', 'dryer broke', 'freezer', 'oven repair', 'oven not', 'stove repair', 'stove not', 'ice maker', 'microwave repair'], loose: ['washer', 'dryer', 'oven', 'stove'], search: 'appliance', label: 'Appliance repair', category: 'Home Services', page: 'appliance-repair' },
   { words: ['pool service', 'pool cleaning', 'pool cleaner'], search: 'pool service', label: 'Pool service', category: 'Home Services', terms: ['pool service', 'pool cleaning', 'pool maintenance'], page: 'pool-service' },
   { words: ['sprinkler', 'sprinkler repair', 'irrigation'], search: 'sprinkler', label: 'Sprinklers', terms: ['sprinkler', 'irrigation'], page: 'sprinkler-repair' },
-  { words: ['drywall'], search: 'drywall', label: 'Drywall' },
-  { words: ['notary'], search: 'notary', label: 'Notaries' },
+  { words: ['drywall', 'sheetrock', 'hole in the wall', 'hole in my wall', 'hole in the ceiling'], search: 'drywall', label: 'Drywall' },
+  { words: ['notary', 'notaries', 'notarize', 'notarized'], search: 'notary', label: 'Notaries' },
+  { words: ['ship a package', 'mail a package', 'send a package', 'ups store', 'fedex', 'print documents', 'print shop', 'print something', 'make copies', 'printing', 'send a fax'], loose: ['ups', 'shipping', 'print', 'copies', 'fax', 'mailbox'], search: 'shipping',
+    label: 'Shipping & printing', category: 'Retail', terms: ['shipping', 'printing', 'print shop', 'ups store', 'fedex', 'mailbox'], page: 'shipping-printing' },
+  { words: ['alterations', 'tailor', 'seamstress', 'hem pants', 'hem my pants', 'hem a dress', 'sewing'], loose: ['hem', 'alteration'], search: 'alteration', label: 'Alterations & tailors', terms: ['alteration', 'tailor', 'seamstress'] },
+  { words: ['dry cleaner', 'dry cleaning', 'dry cleaners'], search: 'dry clean', label: 'Dry cleaners' },
   { words: ['tax preparer', 'tax preparation', 'accountant', 'bookkeeper', 'tax help'], loose: ['tax', 'taxes', 'cpa'], search: 'tax', label: 'Tax & accounting', category: 'Retail', terms: ['tax', 'accounting', 'bookkeep'], page: 'tax-accounting' },
   { words: ['real estate agent', 'realtor'], search: 'realt', label: 'Real estate agents', category: 'Real Estate', terms: ['realtor', 'realty', 'real estate'], page: 'real-estate-agents' },
   { words: ['car insurance', 'home insurance', 'insurance agent', 'auto insurance'], search: 'insurance', label: 'Insurance', page: 'insurance' },
@@ -107,24 +145,43 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['driving school', 'driving lesson', 'drivers ed', 'driver education'], search: 'driving school', label: 'Driving schools', category: 'Education', terms: ['driving school', 'driving lesson', 'driver training'], page: 'driving-schools' },
   { words: ['counselor', 'counseling', 'marriage counselor', 'family therapist', 'child therapist'], loose: ['therapist', 'therapy'], search: 'counseling', label: 'Therapists & counseling', category: HEALTH, terms: ['counseling', 'therapist'], page: 'therapists' },
   { words: ['dermatologist', 'skin doctor'], search: 'dermatolog', label: 'Skin doctors', category: HEALTH, page: 'dermatologists' },
-  { words: ['phone repair', 'computer repair', 'laptop repair', 'iphone repair', 'cell phone repair'], search: 'phone repair', label: 'Phone & computer repair', terms: ['phone repair', 'computer repair', 'electronics repair', 'repairall'] },
+  { words: ['phone repair', 'computer repair', 'laptop repair', 'iphone repair', 'cell phone repair', 'cracked screen', 'phone screen', 'cracked phone', 'broken phone', 'fix my phone', 'fix my computer', 'computer is slow',
+    'slow computer', 'computer help', 'computer virus'], loose: ['computer', 'laptop'], search: 'phone repair', label: 'Phone & computer repair', terms: ['phone repair', 'computer', 'electronics repair', 'repairall'] },
   { words: ['bike shop', 'bike repair', 'bicycle repair'], loose: ['bike', 'bicycle'], search: 'bicycle', label: 'Bikes', category: 'Retail', terms: ['bicycle', 'bike'] },
   { words: ['bounce house'], search: 'bounce house', label: 'Bounce houses', terms: ['bounce house', 'jumper'] },
   { words: ['table rental', 'chair rental', 'party rental', 'tables and chairs', 'tent rental'], search: 'party rental', label: 'Party rentals', terms: ['party rental', 'table and chair', 'tables and chairs'], page: 'party-rentals' },
-  { words: ['party venue', 'event venue', 'banquet hall', 'party place'], search: 'banquet', label: 'Party & event spaces', terms: ['banquet', 'event space', 'private event', 'private parties'] },
+  { words: ['party venue', 'event venue', 'banquet hall', 'party place', 'wedding venue', 'event hall', 'party hall', 'birthday party place', 'birthday party venue', 'baby shower venue', 'quinceanera hall'], search: 'banquet', label: 'Party & event spaces',
+    terms: ['banquet', 'event space', 'event hall', 'private event', 'private parties', 'birthday parties'] },
+  { words: ['piano lesson', 'guitar lesson', 'music lesson', 'violin lesson', 'drum lesson', 'voice lesson', 'singing lesson', 'piano teacher', 'music school'], search: 'music lessons', label: 'Music lessons', terms: ['music lesson', 'piano lesson', 'guitar lesson', 'violin lesson', 'music school', 'music academy'], page: 'music-lessons' },
+  { words: ['grocery store', 'groceries', 'supermarket', 'grocery shopping'], loose: ['grocery'], search: 'grocery', label: 'Grocery stores', terms: ['grocery', 'groceries', 'supermarket', 'super market', 'safeway', 'walmart', 'sprouts', 'costco'] },
+  { words: ['butcher', 'butcher shop', 'meat market', 'halal meat'], loose: ['meat'], search: 'butcher', label: 'Butchers & meat markets', terms: ['butcher', 'meats', 'meat market', 'meat corner', 'carniceria', 'carnicería'] },
+  { words: ['clothing store', 'clothes store', 'kids clothes', 'baby clothes'], loose: ['clothes', 'clothing'], search: 'clothing', label: 'Clothing stores', category: 'Retail', page: 'clothing-stores' },
+  { words: ['furniture store', 'mattress store', 'buy a couch', 'buy a bed', 'buy a mattress'], loose: ['furniture', 'mattress'], search: 'furniture', label: 'Furniture stores', category: 'Retail', terms: ['furniture', 'mattress'], page: 'furniture-stores' },
+  { words: [], loose: ['pho', 'pho soup', 'vietnamese food', 'banh mi'], search: 'vietnamese', label: 'Pho & Vietnamese food', category: FOOD, terms: ['vietnamese', 'pho', 'banh mi'] },
+  { words: [], loose: ['ramen', 'ramen noodles', 'japanese food', 'japanese', 'hibachi', 'teriyaki'], search: 'ramen', label: 'Ramen, sushi & Japanese food', category: FOOD, terms: ['ramen', 'japanese', 'sushi', 'hibachi', 'teppanyaki', 'teriyaki'] },
+  { words: [], loose: ['thai', 'thai food', 'pad thai'], search: 'thai', label: 'Thai food', category: FOOD },
+  { words: [], loose: ['chinese', 'chinese food', 'dim sum', 'chow mein'], search: 'chinese', label: 'Chinese food', category: FOOD, terms: ['chinese', 'dim sum'] },
+  { words: [], loose: ['mexican', 'mexican food', 'burritos', 'burrito'], related: ['birria', 'tamales', 'menudo', 'pozole', 'carnitas', 'enchiladas', 'tortas', 'quesadilla'], search: 'mexican', label: 'Mexican food', category: FOOD, terms: ['mexican', 'taqueria', 'taquería', 'taco', 'burrito'] },
+  { words: [], loose: ['indian', 'indian food', 'punjabi food'], related: ['samosa', 'butter chicken', 'tandoori', 'naan'], search: 'indian', label: 'Indian food', category: FOOD, terms: ['indian', 'punjabi', 'biryani', 'curry'] },
+  { words: [], loose: ['wings', 'chicken wings', 'buffalo wings'], search: 'wings', label: 'Wings', category: FOOD, terms: ['wings', 'wingstop'] },
+  { words: [], loose: ['bbq', 'barbecue', 'barbeque', 'bar b q', 'ribs', 'brisket'], search: 'bbq', label: 'BBQ', category: FOOD, terms: ['bbq', 'barbecue', 'barbeque'] },
+  { words: [], loose: ['seafood', 'fish and chips', 'shrimp'], search: 'seafood', label: 'Seafood', category: FOOD, terms: ['seafood', 'shrimp', 'crab', 'fish'] },
+  { words: [], loose: ['date night', 'dinner', 'romantic dinner', 'nice dinner', 'dinner tonight'], search: 'dinner', label: 'Places for dinner', category: FOOD, terms: ['dinner', 'steak', 'seafood', 'italian', 'bistro', 'sushi', 'thai', 'grill'] },
+  { words: [], loose: ['restaurant', 'restaurants', 'places to eat', 'where to eat', 'food'], search: 'restaurant', label: 'Restaurants', category: FOOD, terms: [] },
   { words: ['fast food'], search: 'burger', label: 'Fast food', category: 'Restaurants', terms: ['fast food', 'burger', 'drive-thru'] },
 ]
 
 export type LocalRequest = { label: string; city: string | null; service?: ServiceKey; tag?: string; search?: string; category?: string
   terms?: readonly string[]; tags?: readonly string[]; words?: string }
 
-const clean = (value: string) => ` ${normalizeSearchApostrophes(value).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()} `
+// Accents go too, so "mecánico" and "mecanico" are one word.
+const clean = (value: string) => ` ${normalizeSearchApostrophes(value).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()} `
 
 const CITY_WORDS = [...RELAUNCH_CITY_NAMES.map(name => [name.toLowerCase(), name] as const),
   ['mtn house', 'Mountain House'] as const, ['river islands', 'Lathrop'] as const]
 
 // "house cleaning" must not be read out of "Mountain House cleaning", so cities go first.
-function splitCity(text: string) {
+export function splitCity(text: string) {
   let rest = clean(text)
   const found = new Set<string>()
   for (const [words, city] of CITY_WORDS) {
@@ -140,15 +197,25 @@ const TOO_VAGUE = new Set(['moving', 'electrical'])
 type Phrase = readonly [string, Omit<LocalRequest, 'city'>]
 const needOf = ({ words, search, label, category, terms, page }: Need): Omit<LocalRequest, 'city'> => {
   const service = SERVICE_PAGES.find(item => item.key === page)
-  return { label, search, category, words: words[0], terms: terms ?? [search], tags: service ? serviceTags(service) : [] }
+  return { label, search, category, words: words[0] ?? search, terms: terms ?? [search], tags: service ? serviceTags(service) : [] }
 }
-const PHRASES: readonly Phrase[] = [
+const ENGLISH: readonly Phrase[] = [
   ...SERVICE_CHOICES.flatMap(item => [...serviceTerms(item.key), ...(SERVICE_PHRASES[item.key] ?? [])]
     .map(term => clean(term).trim()).filter(term => !TOO_VAGUE.has(term))
     .map(term => [term, { label: item.label, service: item.key, tag: item.tag }] as const)),
   ...SEARCH_NEEDS.flatMap(need => need.words.map(term => [term, needOf(need)] as const)),
-].sort((a, b) => b[0].length - a[0].length)
-const WHOLE = new Map<string, Omit<LocalRequest, 'city'>>([...SEARCH_NEEDS.flatMap(need => (need.loose ?? []).map(term => [term, needOf(need)] as const)), ...PHRASES])
+]
+const LOOSE: readonly Phrase[] = SEARCH_NEEDS.flatMap(need => (need.loose ?? []).map(term => [term, needOf(need)] as const))
+const RELATED: readonly Phrase[] = SEARCH_NEEDS.flatMap(need => (need.related ?? []).map(term => [term, needOf(need)] as const))
+const MEANING = new Map([...LOOSE, ...ENGLISH])
+const inSpanish = (words: Record<string, readonly string[]>): Phrase[] => Object.entries(words).flatMap(([english, spanish]) => {
+  const need = MEANING.get(english)
+  return need ? spanish.map(term => [term, need] as const) : []
+})
+const PHRASES: readonly Phrase[] = [...ENGLISH, ...RELATED, ...inSpanish(SPANISH)].sort((a, b) => b[0].length - a[0].length)
+const WHOLE = new Map<string, Omit<LocalRequest, 'city'>>([...LOOSE, ...ENGLISH, ...inSpanish(SPANISH), ...inSpanish(SPANISH_LOOSE)])
+/** Searches that are known to mean something, for spelling help. */
+export const KNOWN_SEARCHES: readonly string[] = [...MEANING.keys()]
 
 // Posts that are not a request for a business, or that need an emergency line rather than a listing.
 const NOT_A_REQUEST = /\b(for sale|selling|(now|anyone|is) hiring|looking for (a job|work)|(lost|missing|found) (my |a |our )?(dog|cat|puppy|kitten|pet)|gas leak|smells? (of |like )?gas|smelling gas)\b/
@@ -172,15 +239,22 @@ export function serviceAndCity(query: string): LocalRequest | null {
 
 // Words around a need that do not change it: "best dentist near me", "cheap movers".
 const EXTRA = new Set(('a an the any anyone anybody know knows of for in on at near nearby me my i we need needs want looking find best good great cheap affordable '
-  + 'honest reliable trusted local emergency recommend recommendation recommendations someone who please open now today company companies service services shop shops place places').split(' '))
+  + 'honest reliable trusted local emergency recommend recommendation recommendations someone who please open now today company companies service services shop shops place places nearest closest around there').split(' ').concat(SPANISH_FILLER))
+
+/** A search as typed, then without filler words. Cities are left out of both. */
+export function wholeText(query: string): string[] {
+  const all = splitCity(query).rest.replaceAll('|', ' ').replace(/\s+/g, ' ').trim()
+  return [all, all.split(' ').filter(word => !EXTRA.has(word)).join(' ')]
+}
+// "limpieza de casas" is stored with its "de", which the filler step takes out of a longer search.
+const SHORT = new Map([...WHOLE].map(([term, need]) => [term.split(' ').filter(word => !EXTRA.has(word)).join(' '), need] as const).filter(([term]) => term.includes(' ')))
 
 // A search that is only one need, give or take filler and a city. Precise enough to use before the
 // literal words, which would answer "doctor" with "The Lock Doctors".
 export function wholeNeed(query: string): LocalRequest | null {
-  const { rest, city } = splitCity(query)
-  const all = rest.replaceAll('|', ' ').replace(/\s+/g, ' ').trim()
-  for (const text of [all, all.split(' ').filter(word => !EXTRA.has(word)).join(' ')]) {
-    const need = WHOLE.get(text) ?? WHOLE.get(text.replace(/s$/, ''))
+  const { city } = splitCity(query)
+  for (const text of wholeText(query)) {
+    const need = WHOLE.get(text) ?? WHOLE.get(text.replace(/s$/, '')) ?? SHORT.get(text)
     if (need) return { ...need, city }
   }
   return null
