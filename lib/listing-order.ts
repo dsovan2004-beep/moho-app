@@ -28,10 +28,11 @@ function turn(id: string, day: string) {
 
 // A need such as "eye doctor" arrives as the words listings use. A name with one of them, or a dated
 // check for that service, comes before a passing mention.
-export type NeedMatch = { terms: readonly string[]; checked: ReadonlySet<string> }
+export type NeedMatch = { terms: readonly string[]; checked: ReadonlySet<string>; lead?: readonly string[] }
 
 function searchTier(row: OrderRow, query: string, need?: NeedMatch) {
   const name = normalizeSearchApostrophes(row.name).toLowerCase()
+  if (need?.lead?.some(word => name.includes(word))) return -1
   if (need) return need.checked.has(row.id) || need.terms.some(term => name.includes(term)) ? 0 : 1
   if (!query) return 0
   if (name.startsWith(query)) return 0

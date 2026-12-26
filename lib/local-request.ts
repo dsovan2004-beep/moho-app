@@ -51,7 +51,8 @@ const SERVICE_PHRASES: Partial<Record<ServiceKey, readonly string[]>> = {
 // `loose` words are read only when they are the whole search, not inside a sentence. `related` words
 // are tried after the literal search: a listing that names tamales beats other Mexican food.
 // `instead` is the next best search in the same city: a haircut place nearby beats a barber a city away.
-type Need = { words: readonly string[]; search: string; label: string; category?: string; terms?: readonly string[]; page?: string; loose?: readonly string[]; related?: readonly string[]; instead?: string }
+// `lead` words in a name come first: a hospital before an urgent care when someone types "emergency room".
+type Need = { words: readonly string[]; search: string; label: string; category?: string; terms?: readonly string[]; page?: string; loose?: readonly string[]; related?: readonly string[]; instead?: string; lead?: readonly string[] }
 const FOOD = 'Restaurants', HEALTH = 'Health & Wellness', BEAUTY = 'Beauty & Spa'
 const SEARCH_NEEDS: readonly Need[] = [
   { words: ['haircut', 'hair cut', 'kids haircut'], related: ['supercuts', 'super cuts', 'great clips', 'sport clips', 'sports clips', 'fantastic sams', 'cost cutters'], search: 'haircut', label: 'Haircuts', category: BEAUTY, terms: ['haircut', 'hair cut', 'barber', 'hair salon'], page: 'haircuts' },
@@ -79,7 +80,7 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['hearing aid', 'hearing test'], search: 'hearing', label: 'Hearing care', category: HEALTH },
   { words: [], loose: ['back pain', 'neck pain', 'sciatica', 'my back hurts', 'back hurts'], search: 'chiropract', label: 'Back & joint care', category: HEALTH, terms: ['chiropract', 'physical therap', 'spine'], page: 'chiropractors' },
   { words: ['urgent care'], search: 'urgent care', label: 'Urgent care', category: HEALTH },
-  { words: ['emergency room'], loose: ['hospital'], search: 'hospital', label: 'Hospitals & urgent care', category: HEALTH, terms: ['hospital', 'urgent care', 'emergency'] },
+  { words: ['emergency room'], loose: ['hospital'], search: 'hospital', label: 'Hospitals & urgent care', category: HEALTH, terms: ['hospital', 'urgent care', 'emergency room'], lead: ['hospital'] },
   { words: ['eye doctor', 'eye exam', 'optometrist'], loose: ['glasses', 'eyeglasses', 'eye care', 'contact lenses'], search: 'optometr', label: 'Eye doctors', category: HEALTH, terms: ['optometr', 'optical', 'eye exam'], page: 'eye-doctors' },
   { words: ['chiropractor'], search: 'chiropract', label: 'Chiropractors', category: HEALTH },
   { words: ['physical therapist', 'physical therapy'], search: 'physical therap', label: 'Physical therapy', category: HEALTH, terms: ['physical therap', 'rehabilitation'] },
@@ -180,7 +181,13 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['sign shop', 'sign maker', 'yard signs', 'business signs', 'banner printing', 'vinyl banner'], loose: ['signs', 'banners'], search: 'sign shop', label: 'Sign shops', terms: ['sign shop', 'signs', 'signage', 'banners'] },
   { words: ['trophies', 'trophy', 'trophy shop', 'engraving'], loose: ['awards', 'plaques'], search: 'troph', label: 'Trophies & engraving', terms: ['trophies', 'trophy', 'engraving'] },
   { words: ['pawn shop', 'pawnshop'], loose: ['pawn', 'sell gold', 'sell my gold'], search: 'pawn', label: 'Pawn shops', terms: ['pawn'] },
-  { words: ['boat repair', 'boat mechanic', 'boat service', 'fix my boat', 'outboard repair'], search: 'boat repair', label: 'Boat repair', terms: ['boat repair', 'boat service', 'marine repair', 'marine service', 'outboard'] },
+  { words: ['dialysis', 'kidney dialysis'], search: 'dialysis', label: 'Dialysis' },
+  { words: ['adult day program', 'adult day care', 'adult daycare'], search: 'adult day', label: 'Adult day programs', terms: ['adult day'] },
+  { words: ['memory care', 'dementia care', 'alzheimers care', 'assisted living', 'nursing home', 'senior living'], search: 'memory care', label: 'Senior living & memory care', terms: ['memory care', 'assisted living', 'senior living', 'skilled nursing', 'nursing home'] },
+  { words: ['golf course', 'golf lesson', 'driving range'], loose: ['golf', 'golfing'], search: 'golf', label: 'Golf', terms: ['golf'] },
+  { words: ['rv repair', 'rv service', 'trailer repair', 'motorhome repair', 'camper repair'], search: 'rv repair', label: 'RV repair', terms: ['rv repair', 'rv service', 'trailer repair'] },
+  { words: ['water store', 'water refill', 'refill water', 'alkaline water', 'purified water'], search: 'water store', label: 'Water stores', terms: ['water store', 'purified water', 'alkaline water', 'drinking water'] },
+  { words: ['boat repair', 'boat mechanic', 'boat service', 'fix my boat', 'outboard repair', 'jet ski repair', 'jet ski'], search: 'boat repair', label: 'Boat & jet ski repair', terms: ['jet ski', 'boat repair', 'boat service', 'marine repair', 'marine service', 'outboard'] },
   { words: ['welder', 'welding', 'metal fabrication'], search: 'welding', label: 'Welding', terms: ['welding', 'welder', 'metal fabrication'] },
   { words: ['travel agent', 'travel agency', 'book a cruise'], search: 'travel agen', label: 'Travel agents' },
   { words: ['horse riding', 'horseback riding', 'horse lesson', 'riding lesson'], search: 'horse', label: 'Horse riding', terms: ['horseback', 'horse riding', 'riding lessons', 'equestrian'] },
@@ -191,7 +198,7 @@ const SEARCH_NEEDS: readonly Need[] = [
 ]
 
 export type LocalRequest = { label: string; city: string | null; service?: ServiceKey; tag?: string; search?: string; category?: string
-  terms?: readonly string[]; tags?: readonly string[]; words?: string; instead?: string }
+  terms?: readonly string[]; tags?: readonly string[]; words?: string; instead?: string; lead?: readonly string[] }
 
 // Accents go too, so "mecánico" and "mecanico" are one word.
 const clean = (value: string) => ` ${normalizeSearchApostrophes(value).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()} `
@@ -214,9 +221,11 @@ export function splitCity(text: string) {
 // "moving" alone is usually "we are moving here", not a request for movers.
 const TOO_VAGUE = new Set(['moving', 'electrical'])
 type Phrase = readonly [string, Omit<LocalRequest, 'city'>]
-const needOf = ({ words, search, label, category, terms, page, instead }: Need): Omit<LocalRequest, 'city'> => {
+const needOf = ({ words, search, label, category, terms, page, instead, lead }: Need): Omit<LocalRequest, 'city'> => {
   const service = SERVICE_PAGES.find(item => item.key === page)
-  return { label, search, category, instead, words: words[0] ?? search, terms: terms ?? [search], tags: service ? serviceTags(service) : [] }
+  return { label, search, category, instead, lead, words: words[0] ?? search, terms: terms ?? [search], 
+    // A checked label counts too when it is one of these words, such as "welding" on a shop that never says it.
+    tags: [...new Set([...(service ? serviceTags(service) : []), ...words, ...(terms ?? [search])])] }
 }
 const ENGLISH: readonly Phrase[] = [
   ...SERVICE_CHOICES.flatMap(item => [...serviceTerms(item.key), ...(SERVICE_PHRASES[item.key] ?? [])]
