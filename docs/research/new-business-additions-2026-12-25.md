@@ -742,15 +742,15 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 | Level Up Soccer Mountain House | Mountain House | [Operator page](https://www.levelupsoccermh.com/) |
 | Lathrop Little League | Lathrop | [Operator page](https://www.lathroplittleleague.org/) |
 | Cornerstone Studio | Manteca | [Operator page](https://www.cornerstonemanteca.com/studio) |
-| Tracy Lock & Safe | Tracy | [Operator page](https://tracylock.com/) |
-| Sandra's House Cleaning | Service area only | [Operator page](https://sandrashousecleaning.com/) |
-| Modern Refrigeration | Lathrop | [Operator page](https://modernrefrigerationca.com/) |
-| McLaughlin Air Conditioning Co. | Service area only | [Operator page](https://www.mclaughlin-air.com/lathrop-ca) |
-| DHA Mechanical, Inc. | Service area only | [Operator page](https://www.dhamechanical.com/contact/hvac-services-service-area/lathrop-ca) |
+| Tracy Lock & Safe | Tracy, Mountain House, Manteca | [Operator page](https://tracylock.com/) |
+| Sandra's House Cleaning | Tracy, Manteca, Lathrop | [Operator page](https://sandrashousecleaning.com/) |
+| Modern Refrigeration | Lathrop, Manteca, Tracy | [Operator page](https://modernrefrigerationca.com/) |
+| McLaughlin Air Conditioning Co. | Lathrop, Manteca, Tracy | [Operator page](https://www.mclaughlin-air.com/lathrop-ca) |
+| DHA Mechanical, Inc. | Lathrop | [Operator page](https://www.dhamechanical.com/contact/hvac-services-service-area/lathrop-ca) |
 | HH Builders Construction | Manteca | [Operator page](https://constructionservicesmanteca.com/) |
-| T1Detailing | Manteca | [Operator page](https://www.t1detailing.com/) |
+| T1Detailing | Manteca, Lathrop, Tracy | [Operator page](https://www.t1detailing.com/) |
 | 209 Window Tint | Tracy | [Operator page](https://www.209windowtint.com/) |
-| Filo's Jumpers | Service area only | [Operator page](https://www.filosjumpers.com/) |
+| Filo's Jumpers | Lathrop, Manteca, Tracy, Mountain House | [Operator page](https://www.filosjumpers.com/) |
 | JNB Jumps | Tracy | [Operator page](https://www.jnbjumps.com/) |
 | Zaria's Delights | Tracy | [Operator page](https://zariasdelightsllc.merlin.site/) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
@@ -843,6 +843,6 @@ Nine earlier listings were corrected from their operators' own pages, with recor
 
 ## Youth sports, smog checks and party rentals
 
-The newest thirty listings include eleven youth sports groups and clubs, two dance schools, three window tint shops and two smog check stations. All Pro Smog Tracy is a second branch of the Manteca station already listed, with its own street and phone. Several groups print only a mailing address, so their listings show the city alone. JNB Jumps says it does not serve Mountain House and charges extra for Tracy Hills. Opening hours were added to nine of these listings from their own pages.
+The newest thirty listings include eleven youth sports groups and clubs, two dance schools, three window tint shops and two smog check stations. All Pro Smog Tracy is a second branch of the Manteca station already listed, with its own street and phone. Groups whose pages show no usable street address are listed by city alone. JNB Jumps says it does not serve Mountain House and charges extra for Tracy Hills. Opening hours were added to nine of these listings from their own pages.
 
 Twenty-six earlier listings now show more of the four cities, each named on the operator's own page; record IDs, creation dates and service labels were kept. Premium Plumbing & Drain and Aquatic Pool & Spa had links to pages that no longer exist and now link to their own home pages, which show the same phone numbers.
