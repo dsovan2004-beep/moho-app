@@ -29,6 +29,8 @@ export async function generateMetadata({ searchParams }: PageProps) {
       : 'Ask MoHo — Search local businesses & events | MoHoLocal',
     description:
       'Search local businesses, upcoming events and community posts in Mountain House, Tracy, Lathrop and Manteca.',
+    // Typed questions make endless near-empty pages; only the plain page belongs in Google.
+    ...(q ? { robots: { index: false, follow: true } } : { alternates: { canonical: 'https://www.moholocal.com/ask' } }),
   }
 }
 

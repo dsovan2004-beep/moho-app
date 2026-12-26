@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {businessDescription,businessTitle} from '../lib/business-metadata'
-import {movedListing} from '../lib/moved-listings'
+import {MOVED_LISTINGS,movedListing} from '../lib/moved-listings'
 import {eventsMetadata} from '../lib/event-metadata'
 const base={name:'Marshalls Tracy',category:'Retail',city:'Tracy',description:'Clothing and home goods store.',address:'2886 W Grant Line Rd',phone:'(209) 555-0100',website:'https://example.com',hours:''}
 test('listing titles name only details the listing has and do not repeat the city',()=>{
@@ -32,4 +32,9 @@ test('only confirmed duplicates redirect, and never to another moved listing',()
   assert.equal(target,'/business/4b2abf36-68be-4b40-aac4-f7e463642782')
   assert.equal(movedListing(target!.split('/').pop()!),null)
   assert.equal(movedListing('constructor'),null)
+  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+  for(const [from,to] of Object.entries(MOVED_LISTINGS)) {
+    assert.match(from,uuid);assert.match(to,uuid)
+    assert.equal(movedListing(to),null,`${from} must reach its listing in one step`)
+  }
 })

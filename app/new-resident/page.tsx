@@ -5,6 +5,7 @@ export const metadata = {
   title: "New Resident Guides | MoHoLocal",
   description:
     "Move-in checklists and official utility and school resources for Mountain House, Tracy, Lathrop and Manteca.",
+  alternates: { canonical: "https://www.moholocal.com/new-resident" },
 };
 export default function NewResidentPage() {
   return (
