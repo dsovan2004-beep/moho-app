@@ -50,11 +50,12 @@ const SERVICE_PHRASES: Partial<Record<ServiceKey, readonly string[]>> = {
 // that service page's checked tags, and `category` keeps a vet search away from "Taqueria Yvette".
 // `loose` words are read only when they are the whole search, not inside a sentence. `related` words
 // are tried after the literal search: a listing that names tamales beats other Mexican food.
-type Need = { words: readonly string[]; search: string; label: string; category?: string; terms?: readonly string[]; page?: string; loose?: readonly string[]; related?: readonly string[] }
+// `instead` is the next best search in the same city: a haircut place nearby beats a barber a city away.
+type Need = { words: readonly string[]; search: string; label: string; category?: string; terms?: readonly string[]; page?: string; loose?: readonly string[]; related?: readonly string[]; instead?: string }
 const FOOD = 'Restaurants', HEALTH = 'Health & Wellness', BEAUTY = 'Beauty & Spa'
 const SEARCH_NEEDS: readonly Need[] = [
-  { words: ['haircut', 'hair cut', 'kids haircut'], search: 'haircut', label: 'Haircuts', category: BEAUTY, terms: ['haircut', 'hair cut', 'barber', 'hair salon'], page: 'haircuts' },
-  { words: ['barber', 'barbershop', 'barber shop'], search: 'barber', label: 'Barbers', category: BEAUTY, page: 'barbers' },
+  { words: ['haircut', 'hair cut', 'kids haircut'], related: ['supercuts', 'super cuts', 'great clips', 'sport clips', 'sports clips', 'fantastic sams', 'cost cutters'], search: 'haircut', label: 'Haircuts', category: BEAUTY, terms: ['haircut', 'hair cut', 'barber', 'hair salon'], page: 'haircuts' },
+  { words: ['barber', 'barbershop', 'barber shop'], search: 'barber', label: 'Barbers', category: BEAUTY, instead: 'haircut', page: 'barbers' },
   { words: ['hair salon', 'hairdresser', 'hair stylist', 'hairstylist', 'beauty salon'], loose: ['hair color', 'hair coloring', 'highlights', 'balayage', 'hair'], search: 'hair salon', label: 'Hair salons', category: BEAUTY, page: 'haircuts' },
   { words: ['nail salon', 'manicure', 'pedicure'], loose: ['nails'], search: 'nail salon', label: 'Nail salons', category: BEAUTY, terms: ['nail', 'manicure', 'pedicure'], page: 'nail-salons' },
   { words: ['day spa'], loose: ['spa', 'spas'], search: 'spa', label: 'Spas', category: BEAUTY, terms: ['spa', 'medspa', 'facial'] },
@@ -173,7 +174,7 @@ const SEARCH_NEEDS: readonly Need[] = [
 ]
 
 export type LocalRequest = { label: string; city: string | null; service?: ServiceKey; tag?: string; search?: string; category?: string
-  terms?: readonly string[]; tags?: readonly string[]; words?: string }
+  terms?: readonly string[]; tags?: readonly string[]; words?: string; instead?: string }
 
 // Accents go too, so "mecánico" and "mecanico" are one word.
 const clean = (value: string) => ` ${normalizeSearchApostrophes(value).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()} `
@@ -196,9 +197,9 @@ export function splitCity(text: string) {
 // "moving" alone is usually "we are moving here", not a request for movers.
 const TOO_VAGUE = new Set(['moving', 'electrical'])
 type Phrase = readonly [string, Omit<LocalRequest, 'city'>]
-const needOf = ({ words, search, label, category, terms, page }: Need): Omit<LocalRequest, 'city'> => {
+const needOf = ({ words, search, label, category, terms, page, instead }: Need): Omit<LocalRequest, 'city'> => {
   const service = SERVICE_PAGES.find(item => item.key === page)
-  return { label, search, category, words: words[0] ?? search, terms: terms ?? [search], tags: service ? serviceTags(service) : [] }
+  return { label, search, category, instead, words: words[0] ?? search, terms: terms ?? [search], tags: service ? serviceTags(service) : [] }
 }
 const ENGLISH: readonly Phrase[] = [
   ...SERVICE_CHOICES.flatMap(item => [...serviceTerms(item.key), ...(SERVICE_PHRASES[item.key] ?? [])]

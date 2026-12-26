@@ -58,6 +58,12 @@ test('a blood draw site counts as lab testing, and an estate office is not a ban
   assert.equal(fits('bank', 'Valley Credit Union', 'Accounts and loans.'), true)
 })
 
+test('barbers and haircut chains fall back to haircuts in the same city', () => {
+  for (const text of ['barber', 'barbershop', 'barberia']) assert.equal(wholeNeed(wholeNeed(text)!.instead!)?.label, 'Haircuts', text)
+  // A chain is looked up by name first, so it is not read by meaning alone.
+  for (const text of ['supercuts', 'Great Clips']) assert.deepEqual([wholeNeed(text), understandRequest(text)?.label], [null, 'Haircuts'], text)
+})
+
 test('searches that are not for a business go to the page that helps', () => {
   for (const [text, href] of [['free food', '/free-help?city=Tracy#food'], ['CalFresh', '/free-help?city=Tracy#monthly'], ['enroll my child in school', '/school-kids?city=Tracy#sign-up'],
     ['I lost my wallet', '/lost-items?city=Tracy'], ['found a dog', '/lost-and-found?city=Tracy'], ['pay my water bill', '/new-resident/tracy#city-help'], ['events this weekend', '/events?city=Tracy'],
