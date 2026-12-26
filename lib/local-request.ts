@@ -213,13 +213,17 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['trampoline park', 'trampoline', 'jump park'], search: 'trampoline', label: 'Trampoline parks' },
   { words: ['beauty school', 'cosmetology school', 'barber school', 'nail school'], search: 'beauty school', label: 'Beauty schools', terms: ['beauty school', 'beauty college', 'cosmetology', 'barber school', 'barber college'] },
   { words: ['party bus', 'limo', 'limousine', 'limo service'], search: 'party bus', label: 'Party buses & limos', terms: ['party bus', 'limousine', 'limo service'] },
-  { words: ['staffing agency', 'temp agency', 'employment agency', 'staffing', 'job agency'], search: 'staffing', label: 'Staffing agencies', terms: ['staffing', 'employment agency', 'temp agency'] },
+  { words: ['staffing agency', 'temp agency', 'employment agency', 'staffing', 'job agency'], loose: ['job', 'jobs', 'find a job', 'find work', 'hiring', 'now hiring', 'work'], search: 'staffing', label: 'Staffing agencies', terms: ['staffing', 'employment agency', 'temp agency'] },
   { words: ['powder coating', 'powder coat', 'sandblasting', 'sand blasting', 'media blasting'], search: 'powder coat', label: 'Powder coating & sandblasting', terms: ['powder coat', 'sandblast', 'media blast'] },
   { words: ['recycling center', 'scrap metal', 'recycle cans', 'can recycling', 'recycle bottles', 'landfill', 'transfer station', 'city dump', 'dump near me'], loose: ['dump', 'the dump', 'recycle'], search: 'recycling center', label: 'Recycling centers & dumps', terms: ['recycling center', 'scrap metal', 'landfill', 'transfer station', 'buyback'] },
   { words: ['bathtub refinishing', 'tub refinishing', 'bathtub reglazing', 'tub reglazing', 'resurface tub', 'bathtub resurfacing'], search: 'bathtub refinish', label: 'Bathtub refinishing', terms: ['tub refinish', 'tub resurfac', 'reglazing', 'tub and tile', 'tub & tile'] },
   { words: ['cell phone store', 'phone store', 'buy a phone', 'new phone', 'phone carrier'], loose: ['cell phone', 'cell phones'], search: 'cell phone store', label: 'Cell phone stores', terms: ['cell phone store', 'phone store', 'verizon', 't-mobile', 'metro by', 'cricket wireless', 'at&t', 'boost mobile'] },
   { words: ['internet provider', 'internet service', 'home internet', 'wifi provider', 'cable internet', 'internet company'], loose: ['internet', 'wifi'], search: 'internet provider', label: 'Internet providers', terms: ['internet provider', 'internet service', 'home internet', 'fiber internet', 'xfinity', 'comcast'] },
   { words: [], loose: ['hotel', 'hotels', 'motel', 'motels', 'place to stay', 'places to stay', 'lodging'], search: 'hotel', label: 'Hotels & motels', terms: ['motel', 'inn & suites', 'inn and suites', 'extended stay'] },
+  { words: ['bookstore', 'book store', 'comic books', 'used books'], loose: ['books'], search: 'bookstore', label: 'Bookstores', terms: ['bookstore', 'book store', 'comic books'] },
+  { words: ['adu', 'granny flat', 'in law unit', 'mother in law suite', 'house plans', 'home plans', 'home designer', 'drafting'], search: 'house plans', label: 'Home plans & ADUs', terms: ['adu', 'adus', 'house plans', 'home plans'] },
+  { words: ['surgery center', 'outpatient surgery'], loose: ['surgery', 'surgeon'], search: 'surgery center', label: 'Surgery centers', category: HEALTH, terms: ['surgery center', 'outpatient surgery'] },
+  { words: ['robotics', 'coding class', 'coding for kids', 'lego class', 'stem class'], search: 'robotics', label: 'Coding & robotics classes', category: 'Education', terms: ['robotics', 'coding', 'code ninjas'] },
   { words: ['fast food'], search: 'burger', label: 'Fast food', category: 'Restaurants', terms: ['fast food', 'burger', 'drive-thru'] },
 ]
 

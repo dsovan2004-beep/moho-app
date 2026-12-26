@@ -14,8 +14,8 @@ test('problems are read as the job that fixes them', () => {
   for (const [text, want] of [['no hot water', 'Plumbing'], ['outlet not working', 'Electrical services'], ["washer won't drain", 'Appliance repair'],
     ["car won't start", 'Car repair'], ['cracked windshield', 'Windshields & auto glass'], ['locked keys in car', 'Locksmiths'], ['toothache', 'Dentists'],
     ['my dog is sick', 'Veterinary care'], ['get rid of old couch', 'Junk removal & cleanouts'], ['braces', 'Braces & orthodontists'], ['pressure washer', 'Pressure washing'],
-    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['car upholstery', 'Upholstery'], ['embroidery', 'Embroidery & custom shirts'], ['speech therapist', 'Speech therapy'], ['therapist', 'Therapists & counseling'], ['botox', 'Botox & med spas'], ['title company', 'Title & escrow companies'], ['chimney sweep', 'Chimney & fireplace'], ['home inspector', 'Home inspectors'], ["women's doctor", 'OB-GYNs & women’s health'], ['ob-gyn', 'OB-GYNs & women’s health'], ['dump run', 'Junk removal & cleanouts'], ['trash can cleaning', 'Trash can cleaning'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
-  for (const text of ['put together a team', 'church', 'passport photo', 'room for rent', 'garage sale', 'jobs']) assert.equal(label(text), null, text)
+    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['car upholstery', 'Upholstery'], ['embroidery', 'Embroidery & custom shirts'], ['speech therapist', 'Speech therapy'], ['therapist', 'Therapists & counseling'], ['jobs', 'Staffing agencies'], ['granny flat', 'Home plans & ADUs'], ['botox', 'Botox & med spas'], ['title company', 'Title & escrow companies'], ['chimney sweep', 'Chimney & fireplace'], ['home inspector', 'Home inspectors'], ["women's doctor", 'OB-GYNs & women’s health'], ['ob-gyn', 'OB-GYNs & women’s health'], ['dump run', 'Junk removal & cleanouts'], ['trash can cleaning', 'Trash can cleaning'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
+  for (const text of ['put together a team', 'church', 'passport photo', 'room for rent', 'garage sale']) assert.equal(label(text), null, text)
 })
 
 test('Spanish words mean the same as the English ones, with or without accents', () => {
@@ -59,6 +59,7 @@ test('a need matches what a listing does, not a word it shares with another trad
   assert.equal(fits('car upholstery', 'Example Carpet Care', 'Carpet, tile and upholstery cleaning.'), false)
   assert.equal(understandRequest('upholstery cleaning')?.label, 'Carpet & tile cleaning')
   assert.equal(fits('home inspector', 'Example Plumbing', 'Drain cleaning and sewer inspections.'), false)
+  assert.equal(fits('jobs', '209 Handyman', 'Odd jobs and repairs.'), false)
   assert.equal(fits('hotel', 'Example Travel', 'Books flights and hotels.'), false)
   assert.ok(wholeNeed('hotel')!.tags!.includes('hotel'))
   assert.ok(wholeNeed('welder')!.tags!.includes('welding'))
