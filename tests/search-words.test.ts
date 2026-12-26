@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { matchesNeed, withoutStrayLetters } from '../lib/directory-search'
+import { localOrder } from '../lib/listing-order'
 import { understandRequest, wholeNeed } from '../lib/local-request'
 import { searchHelp } from '../lib/search-help'
 import { correctedSearch } from '../lib/search-suggestion'
@@ -57,6 +58,7 @@ test('a need matches what a listing does, not a word it shares with another trad
   assert.equal(fits('car upholstery', 'Tracy Trim', 'Vehicle upholstery shop.'), true)
   assert.equal(fits('car upholstery', 'Example Carpet Care', 'Carpet, tile and upholstery cleaning.'), false)
   assert.equal(understandRequest('upholstery cleaning')?.label, 'Carpet & tile cleaning')
+  assert.ok(wholeNeed('welder')!.tags!.includes('welding'))
   assert.equal(fits('bank', 'Coldwell Banker', 'Homes for sale.'), false)
   assert.equal(fits('bank', 'Valley Credit Union', 'Accounts and loans.'), true)
 })
@@ -65,6 +67,13 @@ test('barbers and haircut chains fall back to haircuts in the same city', () => 
   for (const text of ['barber', 'barbershop', 'barberia']) assert.equal(wholeNeed(wholeNeed(text)!.instead!)?.label, 'Haircuts', text)
   // A chain is looked up by name first, so it is not read by meaning alone.
   for (const text of ['supercuts', 'Great Clips']) assert.deepEqual([wholeNeed(text), understandRequest(text)?.label], [null, 'Haircuts'], text)
+})
+
+test('a hospital comes before urgent care for an emergency room search', () => {
+  const need = wholeNeed('emergency room')!
+  const row = (id: string, name: string, phone: string | null) => ({ id, name, category: 'Health & Wellness', city: 'Tracy', phone })
+  const order = localOrder([row('1', 'Tracy Urgent Care', '2095550100'), row('2', 'Valley Community Hospital', null)], 'Tracy', '', new Date(), { terms: need.terms!, checked: new Set(['1']), lead: need.lead })
+  assert.deepEqual(order.map(item => item.id), ['2', '1'])
 })
 
 test('searches that are not for a business go to the page that helps', () => {

@@ -212,7 +212,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
         if (!data?.length || rows.length >= (count ?? 0)) break
       }
       const matched = needTerms.length ? rows.filter(row => matchesNeed(row, needTerms, checkedForNeed)) : text ? withoutStrayLetters(rows, text, checkedForText) : rows
-      return pageOf(localOrder(matched, shownCity, text, new Date(), needTerms.length ? { terms: needTerms, checked: checkedForNeed } : undefined).map(row => row.id))
+      return pageOf(localOrder(matched, shownCity, text, new Date(), needTerms.length ? { terms: needTerms, checked: checkedForNeed, lead: need?.lead } : undefined).map(row => row.id))
     }
 
     let req = matching(LISTING_COLUMNS)
