@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 25, night — 53 more listings added, 818 in total
+
+53 new listings bring the total to 818. First came YourMechanic, a national booking service for mobile mechanics that covers all four cities and says so on its listing. Then 52 more filled thin needs: speech and autism therapy, psychiatry, dialysis, the Tracy hospital and two urgent care clinics, senior and adult day care, golf, horse riding, signs, pawn shops, movie theaters, welding, and boat and RV repair. One phone number was corrected, and listings with hours went from 515 to 542. Nothing was hidden or deleted. Now 2,186 public records across all cities, 1,347 in the four-city directory and 1,262 dated checks. Counting service areas, that is 269 listings for Mountain House, 773 for Tracy, 390 for Lathrop and 670 for Manteca; one business can count in several cities. The homepage, read live, counts 75 based in Mountain House, 508 in Tracy, 123 in Lathrop and 408 in Manteca. Data only; run December 26 UTC, never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 25, evening — both Tracy Supercuts salons listed, 765 in total
 
 Both Tracy Supercuts salons are now listed: Red Maple Village is new, and an older record that named only the brand and city now carries the Tracy Gateway Plaza salon's street, phone and link, with its record ID kept. That brings the total to 765. Now 2,133 public records across all cities, 1,294 in the four-city directory and 1,209 dated checks. Counting service areas, Tracy rises to 737; the other cities are unchanged. The homepage, read live, counts 477 based in Tracy. Data only; run December 26 UTC, never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
