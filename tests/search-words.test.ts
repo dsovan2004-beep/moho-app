@@ -13,7 +13,7 @@ test('problems are read as the job that fixes them', () => {
   for (const [text, want] of [['no hot water', 'Plumbing'], ['outlet not working', 'Electrical services'], ["washer won't drain", 'Appliance repair'],
     ["car won't start", 'Car repair'], ['cracked windshield', 'Windshields & auto glass'], ['locked keys in car', 'Locksmiths'], ['toothache', 'Dentists'],
     ['my dog is sick', 'Veterinary care'], ['get rid of old couch', 'Junk removal & cleanouts'], ['braces', 'Braces & orthodontists'], ['pressure washer', 'Pressure washing'],
-    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing']] as const) assert.equal(label(text), want, text)
+    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
   for (const text of ['put together a team', 'church', 'passport photo', 'room for rent', 'garage sale', 'jobs']) assert.equal(label(text), null, text)
 })
 
@@ -49,6 +49,13 @@ test('short words do not match the middle of other words', () => {
   assert.deepEqual(withoutStrayLetters(homes, 'ants in my kitchen', new Set()).map(item => item.id), ['c'])
   assert.equal(matchesNeed(row('7', 'Spacious Storage'), ['spa'], new Set()), false)
   assert.equal(matchesNeed(row('8', 'Glow Day Spa'), ['spa'], new Set()), true)
+})
+
+test('a blood draw site counts as lab testing, and an estate office is not a bank', () => {
+  const fits = (query: string, name: string, description: string) => matchesNeed({ id: 'x', name, description }, wholeNeed(query)!.terms!, new Set())
+  assert.equal(fits('lab test', 'Quest Diagnostics', 'Blood tests and other lab work.'), true)
+  assert.equal(fits('bank', 'Coldwell Banker', 'Homes for sale.'), false)
+  assert.equal(fits('bank', 'Valley Credit Union', 'Accounts and loans.'), true)
 })
 
 test('searches that are not for a business go to the page that helps', () => {
