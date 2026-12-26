@@ -13,7 +13,7 @@ test('problems are read as the job that fixes them', () => {
   for (const [text, want] of [['no hot water', 'Plumbing'], ['outlet not working', 'Electrical services'], ["washer won't drain", 'Appliance repair'],
     ["car won't start", 'Car repair'], ['cracked windshield', 'Windshields & auto glass'], ['locked keys in car', 'Locksmiths'], ['toothache', 'Dentists'],
     ['my dog is sick', 'Veterinary care'], ['get rid of old couch', 'Junk removal & cleanouts'], ['braces', 'Braces & orthodontists'], ['pressure washer', 'Pressure washing'],
-    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
+    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['car upholstery', 'Upholstery'], ['embroidery', 'Embroidery & custom shirts'], ['speech therapist', 'Speech therapy'], ['therapist', 'Therapists & counseling'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
   for (const text of ['put together a team', 'church', 'passport photo', 'room for rent', 'garage sale', 'jobs']) assert.equal(label(text), null, text)
 })
 
