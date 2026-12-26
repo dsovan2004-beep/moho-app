@@ -54,3 +54,38 @@ export function searchTagCandidates(query: string): string[] {
   if (!term) return []
   return [...new Set([term, singular(term), `${singular(term)}s`])]
 }
+
+type WordRow = { name: string; category?: string; city?: string; description?: string | null; address?: string | null }
+
+// The database matches letters anywhere, so "ramen" finds "Sacramento" and "bank" finds "Willbanks".
+// A short word has to start a word here; three letters or fewer have to be the whole word.
+function hasWord(text: string, term: string, whole: boolean) {
+  const lower = text.toLowerCase(), word = term.toLowerCase()
+  for (let i = lower.indexOf(word); i >= 0; i = lower.indexOf(word, i + 1)) {
+    const starts = i === 0 || !/[\p{L}\p{N}]/u.test(text[i - 1]) || (/\p{Ll}/u.test(text[i - 1]) && /\p{Lu}/u.test(text[i]))
+    if (starts && (!whole || /^(e?s)?($|[^\p{L}\p{N}])/u.test(lower.slice(i + word.length)))) return true
+  }
+  return false
+}
+const SHORT_WORD = 5, WHOLE_WORD = 3
+const isShort = (term: string) => term.length <= SHORT_WORD && !term.includes(' ')
+const rowText = (row: WordRow) => [row.name, row.description, row.category, row.city, row.address].filter(Boolean).join(' | ')
+
+/** Drops rows where the search only appears in the middle of another word. */
+export function withoutStrayLetters<T extends WordRow & { id: string }>(rows: T[], query: string, checked: ReadonlySet<string>): T[] {
+  const { term } = directoryTextSearch(query)
+  const words = searchWords(query)
+  const word = words.length === 1 ? words[0] : term
+  if (!word || !isShort(word)) return rows
+  const kept = (whole: boolean) => rows.filter(row => checked.has(row.id) || hasWord(rowText(row), word, whole))
+  const exact = word.length <= WHOLE_WORD ? kept(true) : []
+  // Someone still typing "piz" keeps seeing pizza.
+  return exact.length ? exact : kept(false)
+}
+
+/** The same rule for the words listings use for a need. */
+export function matchesNeed(row: WordRow & { id: string }, terms: readonly string[], checked: ReadonlySet<string>) {
+  if (checked.has(row.id)) return true
+  const text = `${row.name} | ${row.description ?? ''}`, lower = normalizeSearchApostrophes(text).toLowerCase()
+  return terms.some(term => isShort(term) ? hasWord(text, term, term.length <= WHOLE_WORD) : lower.includes(term.toLowerCase()))
+}

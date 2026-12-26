@@ -8,7 +8,7 @@ import ChildcareGuidance from '@/app/components/ChildcareGuidance'
 import { RELAUNCH_CITY_NAMES, type CityConfig } from '@/lib/cities'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { CHECK_COLUMNS } from '@/lib/listing-evidence'
-import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, serviceCategories, serviceDirectoryHref, serviceHeading, servicePagePath, serviceProviders, serviceTags, type ServiceChoice } from '@/lib/service-pages'
+import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, loadServiceCounts, serviceCategories, serviceDirectoryHref, serviceHeading, serviceJobs, servicePagePath, serviceProviders, serviceTags, type ServiceChoice } from '@/lib/service-pages'
 import { getSupabaseClient, PUBLIC_BUSINESS_COLUMNS, type Business } from '@/lib/supabase'
 
 // Listings whose dated check names this city and service. Null means the read failed.
@@ -39,6 +39,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
   const listed = new Set((providers ?? []).map(biz => biz.id))
   const others = providers && providers.length < MIN_INDEXED_PROVIDERS ? (await getElsewhere(city.name, service)).filter(biz => !listed.has(biz.id)).slice(0, 5) : []
   const label = serviceProviders(service)
+  const jobs = serviceJobs(service)
   const path = servicePagePath(city.name, service.key)!
   const directory = serviceDirectoryHref(service, city.name)
   const suggest = `/suggest-business?${new URLSearchParams({ city: city.name })}`
@@ -58,6 +59,7 @@ export default async function ServicePage({ city, service }: { city: CityConfig;
     <nav aria-label="Breadcrumb" className="mb-1 sm:mb-5 text-sm text-slate-600"><Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Home</Link><span className="mx-2" aria-hidden="true">/</span><Link href={`/${city.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{city.name}</Link><span className="mx-2" aria-hidden="true">/</span>{service.label}</nav>
     <header className="rounded-3xl border border-[#e8e3d7] bg-[#f6f3eb] p-4 sm:p-10">
       <h1 className="text-2xl font-bold tracking-tight text-[#19352d] sm:text-4xl">{serviceHeading(service, city.name)}</h1>
+      {jobs && <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-800 sm:mt-4">For things like {jobs}.</p>}
       {providers && providers.length > 0 && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700 sm:mt-4 sm:text-base">{providers.length === 1 ? 'One provider lists' : `${providers.length} providers list`} {city.name} in the area they serve{inCity.length > 0 ? `, including ${inCity.length} based in the city` : ''}. Each listing links to its official source and shows the date we checked it.</p>}
       <p className="mt-2 max-w-2xl text-sm text-slate-600">Confirm price, availability and any license your job needs with the provider.</p>
     </header>

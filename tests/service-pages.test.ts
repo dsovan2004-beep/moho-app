@@ -60,7 +60,7 @@ test('headings read naturally for services and for people',()=>{
   const heading=(key:string)=>serviceHeading(servicePageFromSlugs('lathrop',key)!.service,'Lathrop')
   assert.equal(heading('handyman'),'Handyman Services for Lathrop')
   assert.equal(heading('plumbing'),'Plumbers serving Lathrop')
-  assert.equal(heading('pet-boarding'),'Pet Boarding for Lathrop')
+  assert.equal(heading('pet-boarding'),'Dog & Pet Boarding for Lathrop')
 })
 test('everyday needs count each business once and keep older listings reachable',()=>{
   const row=(id:string,service_tags:string[],category='Beauty & Spa')=>({business_id:id,service_areas:['Tracy'],service_tags,businesses:{category}})

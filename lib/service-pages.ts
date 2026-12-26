@@ -90,10 +90,10 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'tv-mounting': 'TV Mounting Services',
   'furniture-assembly': 'Furniture Assembly Services',
   handyman: 'Handyman Services',
-  'roof-repair': 'Roof Repair Companies',
+  'roof-repair': 'Roofers & Roof Repair',
   'ev-charger-installation': 'EV Charger Installers',
   'garage-door-repair': 'Garage Door Repair Companies',
-  'heating-air-conditioning': 'Heating & Air Conditioning Companies',
+  'heating-air-conditioning': 'AC & Heating Repair Companies',
   'electrical-services': 'Electricians',
   plumbing: 'Plumbers',
   'carpet-tile-cleaning': 'Carpet & Tile Cleaners',
@@ -105,19 +105,19 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'junk-removal': 'Junk Removal Services',
   'pest-control': 'Pest Control Companies',
   'house-cleaning': 'House Cleaning Services',
-  landscaping: 'Landscapers & Yard Care',
-  'solar-bird-exclusion': 'Solar Bird Exclusion Services',
+  landscaping: 'Landscapers & Gardeners',
+  'solar-bird-exclusion': 'Solar Panel Bird Proofing Services',
   'holiday-light-installation': 'Holiday Light Installers',
   'mobile-mechanic': 'Mobile Mechanics',
   'mobile-auto-detailing': 'Mobile Auto Detailers',
   'mobile-dog-grooming': 'Mobile Dog Groomers',
-  'pet-sitting': 'Pet Sitters',
-  'pet-boarding': 'Pet Boarding',
+  'pet-sitting': 'Dog & Pet Sitters',
+  'pet-boarding': 'Dog & Pet Boarding',
   'dog-training': 'Dog Trainers',
   'dog-walking': 'Dog Walkers',
   babysitting: 'Babysitters',
   'nanny-care': 'Nanny Care',
-  daycare: 'Daycares',
+  daycare: 'Daycares & Child Care',
   painting: 'Painters',
   fencing: 'Fence Companies',
   locksmiths: 'Locksmiths',
@@ -125,13 +125,13 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'appliance-repair': 'Appliance Repair Companies',
   'pool-service': 'Pool Services',
   'solar-panel-cleaning': 'Solar Panel Cleaning Services',
-  'auto-repair': 'Auto Repair Shops',
+  'auto-repair': 'Mechanics & Auto Repair Shops',
   'oil-change': 'Oil Change Shops',
   'smog-check': 'Smog Check Stations',
   towing: 'Towing Companies',
   'airport-shuttles': 'Airport Shuttles & Rides',
   'dog-grooming': 'Dog Groomers',
-  veterinarians: 'Veterinarians',
+  veterinarians: 'Vets & Animal Hospitals',
   haircuts: 'Haircuts & Hair Salons',
   barbers: 'Barbers',
   'nail-salons': 'Nail Salons',
@@ -148,7 +148,7 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'collision-repair': 'Collision Repair & Body Shops',
   'facials-waxing': 'Facials & Waxing',
   'eye-doctors': 'Eye Doctors',
-  dermatologists: 'Dermatologists',
+  dermatologists: 'Dermatologists & Skin Doctors',
   therapists: 'Therapists & Counselors',
   gyms: 'Gyms & Fitness Studios',
   'driving-schools': 'Driving Schools',
@@ -157,7 +157,7 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'tax-accounting': 'Tax Preparers & Accountants',
   florists: 'Florists',
   massage: 'Massage Therapists',
-  orthodontists: 'Orthodontists',
+  orthodontists: 'Braces & Orthodontists',
   pharmacies: 'Pharmacies',
   'med-spas': 'Med Spas',
   'real-estate-agents': 'Real Estate Agents',
@@ -166,7 +166,7 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'window-tinting': 'Window Tinting Shops',
   concrete: 'Concrete Contractors',
   'sprinkler-repair': 'Sprinkler & Irrigation Companies',
-  'self-storage': 'Self Storage',
+  'self-storage': 'Storage Units & Self Storage',
   'shipping-printing': 'Shipping & Printing Stores',
   'clothing-stores': 'Clothing Stores',
   'furniture-stores': 'Furniture Stores',
@@ -175,6 +175,52 @@ const PROVIDERS: Record<ServiceKey, string> = {
   'martial-arts': 'Martial Arts Classes',
 }
 
+// The jobs behind each service, in the words neighbors type. A page says "for things like", because
+// not every provider listed does every one.
+const JOBS: Partial<Record<ServiceKey, string>> = {
+  plumbing: 'a clogged drain, a leaking toilet or no hot water',
+  'electrical-services': 'a dead outlet, flickering lights or a new ceiling fan',
+  'heating-air-conditioning': 'an AC that stopped cooling or a heater that won’t turn on',
+  handyman: 'hanging shelves, fixing a door or patching a wall',
+  'roof-repair': 'a roof leak or missing shingles',
+  'garage-door-repair': 'a garage door that is stuck or won’t open',
+  'appliance-repair': 'a fridge that isn’t cooling, a washer that won’t drain or a dryer with no heat',
+  'junk-removal': 'an old couch, a mattress or a full garage',
+  'pest-control': 'ants, spiders, roaches, rats or gophers',
+  landscaping: 'mowing the lawn, pulling weeds or a yard cleanup',
+  'tree-service': 'a fallen tree, trimming or stump removal',
+  'house-cleaning': 'a regular cleaning, a deep clean or a move-out',
+  'carpet-tile-cleaning': 'pet stains, dirty grout or a move-out',
+  fencing: 'a fence that fell down or a new gate',
+  'sprinkler-repair': 'a broken sprinkler head or a leaking line',
+  painting: 'one room, the whole house or a faded fence',
+  concrete: 'a new driveway, a patio or a cracked walkway',
+  'solar-bird-exclusion': 'pigeons nesting under solar panels',
+  'furniture-assembly': 'a bed frame, a crib or an IKEA box',
+  moving: 'a local move, a move out of town or help packing',
+  'moving-labor': 'loading a rental truck or carrying heavy furniture',
+  locksmiths: 'keys locked in the car, a lost house key or a new lock',
+  'auto-repair': 'a check engine light, bad brakes or a car that won’t start',
+  'mobile-mechanic': 'a car that won’t start in your driveway',
+  'collision-repair': 'a dent, a scraped bumper or damage after an accident',
+  tires: 'a flat tire or a new set',
+  towing: 'a breakdown, a dead battery or a car stuck in a parking spot',
+  'pet-sitting': 'someone to feed, walk or stay with your pet while you are away',
+  'dog-grooming': 'a bath, a haircut or a nail trim',
+  veterinarians: 'a sick pet, shots, or spay and neuter',
+  dentists: 'a toothache, a broken tooth or a cleaning',
+  orthodontists: 'braces, clear aligners or a retainer',
+  'eye-doctors': 'an eye exam, new glasses or contact lenses',
+  babysitting: 'a date night, after-school hours or a weekend',
+  daycare: 'full-time care, part-time care or toddlers',
+  tutors: 'math, reading or homework help',
+  'tax-accounting': 'your yearly tax return or bookkeeping',
+  'self-storage': 'extra furniture, a move or an RV',
+  'shipping-printing': 'mailing a package, printing documents or making copies',
+  'facials-waxing': 'a facial, waxing or eyebrows',
+}
+export const serviceJobs = (service: ServiceChoice): string | null => JOBS[service.key] ?? null
+
 export function serviceProviders(service: ServiceChoice): string {
   return PROVIDERS[service.key]
 }
@@ -182,7 +228,7 @@ export function serviceProviders(service: ServiceChoice): string {
 // "Handyman Services Serving Lathrop" repeats itself; people and companies serve, services are for a city.
 export function serviceHeading(service: ServiceChoice, cityName: string, titleCase = false): string {
   const providers = serviceProviders(service)
-  return `${providers} ${/(Services|Help|Care|Boarding|Classes|Rentals|Lessons|Storage)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
+  return `${providers} ${/(Services|Help|Care|Boarding|Classes|Rentals|Lessons|Storage|Roof Repair)$/.test(providers) ? 'for' : titleCase ? 'Serving' : 'serving'} ${cityName}`
 }
 
 export function servicePagePath(cityName: string, serviceKey: string): string | null {
@@ -200,9 +246,10 @@ export function servicePageFromSlugs(citySlug: string, serviceSlug: string): { c
 export function servicePageMetadata(city: CityConfig, service: ServiceChoice, count: number | null, names: string[] = []) {
   const many = count !== null && count >= MIN_INDEXED_PROVIDERS
   const title = `${serviceHeading(service, city.name, true)}, CA${many ? `: ${count} to Compare` : ''} | MoHoLocal`
+  const jobs = JOBS[service.key] ? ` for things like ${JOBS[service.key]}` : ''
   const description = many
-    ? `Compare ${count} options serving ${city.name}, including ${names.slice(0, 2).join(' and ')}. See phone numbers, websites, areas served and the date we checked each one.`
-    : `Find ${service.label.toLowerCase()} serving ${city.name}, CA. See phone numbers, websites, areas served and the date we checked each one.`
+    ? `Compare ${count} options serving ${city.name}${jobs}, including ${names.slice(0, 2).join(' and ')}. See phone numbers, websites, areas served and the date we checked each one.`
+    : `Find ${service.label.toLowerCase()} serving ${city.name}, CA${jobs}. See phone numbers, websites, areas served and the date we checked each one.`
   const url = `https://www.moholocal.com${servicePagePath(city.name, service.key)}`
   return {
     title, description,
