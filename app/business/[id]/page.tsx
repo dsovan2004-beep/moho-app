@@ -13,6 +13,7 @@ import { CHECK_COLUMNS } from '@/lib/listing-evidence'
 import { PUBLIC_BUSINESS_COLUMNS } from '@/lib/supabase'
 import { businessDescription, businessTitle } from '@/lib/business-metadata'
 import { movedListing } from '@/lib/moved-listings'
+import { readOne } from '@/lib/read-one'
 import { loadMealGuides, servesMeal } from '@/lib/meal-guides'
 import { MIN_INDEXED_PROVIDERS, SERVICE_PAGES, inServiceFilter, serviceCategories, servicePagePath, serviceTags } from '@/lib/service-pages'
 import BusinessLink from '@/app/components/BusinessLink'
@@ -20,6 +21,7 @@ import { isLocalDiscoveryBusiness } from '@/lib/local-discovery'
 export const runtime = 'nodejs'
 
 import { getSupabaseClient, type Business, type BusinessImage } from '@/lib/supabase'
+import { cache } from 'react'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import ReviewSection from '@/app/components/ReviewSection'
@@ -140,18 +142,16 @@ function getCategoryEmoji(category: string): string {
 }
 
 // ── Data fetching ─────────────────────────────────────────────────────────────
-async function getBusiness(id: string) {
+const getBusiness = cache((id: string) => {
   const supabase = getSupabaseClient()
-  const { data, error } = await supabase
+  return readOne<Business>('listing', () => supabase
     .from('businesses')
     .select(`${PUBLIC_BUSINESS_COLUMNS},listing_checks(${CHECK_COLUMNS})`)
     .eq('id', id)
     .eq('status', 'approved')
     .eq('verified', true)
-    .single()
-  if (error) return null
-  return data as Business
-}
+    .maybeSingle())
+})
 
 async function getRelated(city: string, category: string, excludeId: string, tags: string[]) {
   const supabase = getSupabaseClient()

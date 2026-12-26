@@ -9,21 +9,20 @@ import { buildEventJsonLd } from '@/lib/event-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
 import { eventDateParts, isUpcomingEvent } from '@/lib/event-dates'
 import { notFound } from 'next/navigation'
+import { readOne } from '@/lib/read-one'
 
 interface PageProps {
   params: Promise<{ id: string }>
 }
 
-const getEvent = cache(async (id: string): Promise<Event | null> => {
+const getEvent = cache((id: string) => {
   const supabase = getSupabaseClient()
-  const { data, error } = await supabase
+  return readOne<Event>('event', () => supabase
     .from('events')
     .select('*')
     .eq('id', id)
     .eq('status', 'approved')
-    .single()
-  if (error || !data) return null
-  return data as Event
+    .maybeSingle())
 })
 
 export async function generateMetadata({params}:PageProps) {

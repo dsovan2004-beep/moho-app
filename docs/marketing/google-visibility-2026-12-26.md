@@ -14,3 +14,8 @@ Search Console shows Google displaying the site far less from December 23. The c
 - `/ask` and `/new-resident` now name their preferred address, and typed `/ask` questions stay out of Google.
 
 These fixes keep what those pages had earned and tidy small gaps. They are not proven to reverse the drop, and no ranking result is claimed.
+
+## Fixed after the first release
+
+- A listing, event or community page used to answer "not found" whenever its database read failed, even for a moment. Google can take that as the page being gone. These pages now retry a brief failure once; if it lasts they answer with a temporary error, and "not found" is kept for records that really are missing (`lib/read-one.ts`).
+- How often this happened is not known, and it is not shown to be the cause of the drop.

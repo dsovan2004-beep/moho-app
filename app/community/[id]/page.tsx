@@ -1,5 +1,6 @@
 export const runtime = 'nodejs'
 
+import { readOne } from '@/lib/read-one'
 import { getSupabaseClient, type CommunityPost } from '@/lib/supabase'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -43,15 +44,13 @@ function timeAgo(dateStr: string) {
   return new Date(dateStr).toLocaleDateString()
 }
 
-async function getPost(id: string) {
+function getPost(id: string) {
   const supabase = getSupabaseClient()
-  const { data, error } = await supabase
+  return readOne<CommunityPost>('community-post', () => supabase
     .from('community_posts')
     .select('*')
     .eq('id', id)
-    .single()
-  if (error) return null
-  return data as CommunityPost
+    .maybeSingle())
 }
 
 export default async function CommunityPostPage({ params }: PageProps) {
