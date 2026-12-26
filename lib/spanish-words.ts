@@ -74,7 +74,7 @@ export const SPANISH: Record<string, readonly string[]> = {
 // Read only when they are the whole search, because they also mean something else in a sentence.
 export const SPANISH_LOOSE: Record<string, readonly string[]> = {
   'nail salon': ['unas'], mechanic: ['taller'], florist: ['flores'], 'birthday cake': ['pastel'], painter: ['pintura'],
-  roofer: ['techo', 'techos'], 'eye doctor': ['lentes'], doctor: ['doctora'],
+  roofer: ['techo', 'techos'], 'eye doctor': ['lentes'], doctor: ['doctora'], 'staffing agency': ['trabajo', 'trabajos', 'empleo', 'empleos'],
 }
 
 // Words around a need: "necesito un plomero cerca de mi", "busco niñera".

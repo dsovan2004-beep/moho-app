@@ -70,7 +70,7 @@ function hasWord(text: string, term: string, whole: boolean) {
 const SHORT_WORD = 5, WHOLE_WORD = 3
 // "Coldwell Banker" is not a bank.
 const NEVER_PARTIAL = new Set(['bank', 'banks'])
-// We list no jobs, so a handyman's "odd jobs" is not an answer.
+// We list staffing agencies, not jobs, so a handyman's "odd jobs" is not an answer.
 const NOT_LISTED = new Set(['job', 'jobs'])
 const isShort = (term: string) => term.length <= SHORT_WORD && !term.includes(' ')
 const rowText = (row: WordRow) => [row.name, row.description, row.category, row.city, row.address].filter(Boolean).join(' | ')
