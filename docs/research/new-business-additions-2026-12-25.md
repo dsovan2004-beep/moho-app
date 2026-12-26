@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Seven hundred twenty-three businesses that were missing from the directory were added in twenty-six guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Seven hundred fifty-three businesses that were missing from the directory were added in twenty-seven guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,091 public records** across all cities, **1,252 listings** in the four-city directory and **1,166 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,121 public records** across all cities, **1,282 listings** in the four-city directory and **1,196 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -723,6 +723,36 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 | Altamont Electric | Tracy | [Operator page](https://altamontelectrical.com/) |
 | PRI-Premiere Roofing Inc. | Mountain House, Tracy, Manteca | [Operator page](https://pripremiereroofing.com/roof-replacement-mountain-house) |
 | Roof Doctors | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://theroofdoctors.net/locations/ca/san-joaquin-county/) |
+| Tutu School Manteca | Manteca | [Operator page](https://tutuschool.com/manteca/) |
+| Taqueria El Mayita | Manteca | [Operator page](https://taqueriaelmayita.com/) |
+| Black Sky Tint & Glass | Tracy | [Operator page](https://blackskytint.com/) |
+| Tracy Test Only Smog | Tracy | [Operator page](https://www.tracystarsmog.com/) |
+| All Pro Smog Tracy | Tracy | [Operator page](https://www.tracysmog.com/) |
+| PowerHouse Dance Academy | Tracy | [Operator page](https://www.powerhouseda.com/) |
+| Royal Gymnastics & Sports Academy | Tracy | [Operator page](https://www.royalgymsports.com/) |
+| Boys & Girls Clubs of Tracy | Tracy | [Operator page](https://bgctracy.org/) |
+| Manteca Futbol Club | Manteca | [Operator page](https://www.mantecafc.org/) |
+| Manteca Little League | Manteca | [Operator page](https://www.mantecalittleleague.com/) |
+| Tracy Little League | Tracy | [Operator page](https://www.tracylittleleague.org/) |
+| Tracy Youth Soccer League | Tracy | [Operator page](https://tracyyouthsoccer.com/) |
+| Tracy Rampage Youth Football & Cheer | Tracy | [Operator page](https://tracyrampage.org/) |
+| Tracy Buccaneers Youth Football & Cheer | Tracy | [Operator page](https://www.tracybuccs.com/) |
+| Mountain House Little League | Mountain House | [Operator page](https://www.mountainhouselittleleague.com/) |
+| Mountain House Flag Football | Mountain House | [Operator page](https://mhflagfootball.com/) |
+| Level Up Soccer Mountain House | Mountain House | [Operator page](https://www.levelupsoccermh.com/) |
+| Lathrop Little League | Lathrop | [Operator page](https://www.lathroplittleleague.org/) |
+| Cornerstone Studio | Manteca | [Operator page](https://www.cornerstonemanteca.com/studio) |
+| Tracy Lock & Safe | Tracy, Mountain House, Manteca | [Operator page](https://tracylock.com/) |
+| Sandra's House Cleaning | Tracy, Manteca, Lathrop | [Operator page](https://sandrashousecleaning.com/) |
+| Modern Refrigeration | Lathrop, Manteca, Tracy | [Operator page](https://modernrefrigerationca.com/) |
+| McLaughlin Air Conditioning Co. | Lathrop, Manteca, Tracy | [Operator page](https://www.mclaughlin-air.com/lathrop-ca) |
+| DHA Mechanical, Inc. | Lathrop | [Operator page](https://www.dhamechanical.com/contact/hvac-services-service-area/lathrop-ca) |
+| HH Builders Construction | Manteca | [Operator page](https://constructionservicesmanteca.com/) |
+| T1Detailing | Manteca, Lathrop, Tracy | [Operator page](https://www.t1detailing.com/) |
+| 209 Window Tint | Tracy | [Operator page](https://www.209windowtint.com/) |
+| Filo's Jumpers | Lathrop, Manteca, Tracy, Mountain House | [Operator page](https://www.filosjumpers.com/) |
+| JNB Jumps | Tracy | [Operator page](https://www.jnbjumps.com/) |
+| Zaria's Delights | Tracy | [Operator page](https://zariasdelightsllc.merlin.site/) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -745,7 +775,7 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 723 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Fifty-one listings show no phone because their pages print none: the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT and The Vintage Barber Co. Tracy. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 753 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Fifty-nine listings show no phone because their pages print none: the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football). Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -810,3 +840,9 @@ Valley Drywall prints a street address with a mailbox-style suite number at a bu
 The ten sitter and nanny listings show a first name and initial, with no price, rating or phone number, and say "Not screened by us". Their names are left out of this page because they are private individuals. Altamont Electric prints a street address with a mailbox-style suite number, so its listing shows only the city.
 
 Nine earlier listings were corrected from their operators' own pages, with record IDs and creation dates kept. Barth Roofing, BMS Moving & Storage, Valley Mobile Oil, Art Pet Mobile Grooming, AdvantaClean and Dryer Vent Wizard now show more of the four cities. Mr. Handyman, Valley Pro Handyman and TDI USA now show more of the services they name. Opening hours were added to KARLO Garage Doors & Gates and Altamont Electric.
+
+## Youth sports, smog checks and party rentals
+
+The newest thirty listings include eleven youth sports groups and clubs, two dance schools, three window tint shops and two smog check stations. All Pro Smog Tracy is a second branch of the Manteca station already listed, with its own street and phone. Groups whose pages show no usable street address are listed by city alone. JNB Jumps says it does not serve Mountain House and charges extra for Tracy Hills. Opening hours were added to nine of these listings from their own pages.
+
+Twenty-six earlier listings now show more of the four cities, each named on the operator's own page; record IDs, creation dates and service labels were kept. Premium Plumbing & Drain and Aquatic Pool & Spa had links to pages that no longer exist and now link to their own home pages, which show the same phone numbers.
