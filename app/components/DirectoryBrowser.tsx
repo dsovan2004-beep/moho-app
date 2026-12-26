@@ -246,7 +246,14 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       page = await load(where, whole)
       if (!page) return null
       if (hasListings(page)) reading = whole
-      else if (where !== 'All Cities') {
+      else if (whole.instead && where !== 'All Cities') {
+        // No barber in this city: its haircut places come before a barber in the next one.
+        const other = wholeNeed(whole.instead)
+        const local = await load(where, other)
+        if (!local) return null
+        if (other && !local.error && local.count > 0) { page = local; reading = { ...other, city: whole.city } }
+      }
+      if (!hasListings(page) && where !== 'All Cities') {
         // The right business in the next city beats a stray word match in this one.
         page = await load('All Cities', whole)
         if (!page) return null
