@@ -51,9 +51,12 @@ test('short words do not match the middle of other words', () => {
   assert.equal(matchesNeed(row('8', 'Glow Day Spa'), ['spa'], new Set()), true)
 })
 
-test('a blood draw site counts as lab testing, and an estate office is not a bank', () => {
+test('a need matches what a listing does, not a word it shares with another trade', () => {
   const fits = (query: string, name: string, description: string) => matchesNeed({ id: 'x', name, description }, wholeNeed(query)!.terms!, new Set())
   assert.equal(fits('lab test', 'Quest Diagnostics', 'Blood tests and other lab work.'), true)
+  assert.equal(fits('car upholstery', 'Tracy Trim', 'Vehicle upholstery shop.'), true)
+  assert.equal(fits('car upholstery', 'Example Carpet Care', 'Carpet, tile and upholstery cleaning.'), false)
+  assert.equal(understandRequest('upholstery cleaning')?.label, 'Carpet & tile cleaning')
   assert.equal(fits('bank', 'Coldwell Banker', 'Homes for sale.'), false)
   assert.equal(fits('bank', 'Valley Credit Union', 'Accounts and loans.'), true)
 })
