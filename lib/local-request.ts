@@ -194,19 +194,19 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['movie theater', 'movie theatre'], loose: ['movies', 'movie', 'cinema', 'theater', 'movies near me'], search: 'movie theater', label: 'Movie theaters', terms: ['movie theater', 'movie theatre', 'cinema'] },
   { words: ['pumpkin patch', 'corn maze'], loose: ['pumpkins'], search: 'pumpkin', label: 'Pumpkin patches', terms: ['pumpkin patch', 'corn maze', 'pumpkins'] },
   { words: ['video production', 'videographer', 'wedding video'], search: 'video production', label: 'Video production', terms: ['video production', 'videograph'] },
-  { words: ['botox', 'lip filler', 'dermal filler', 'fillers', 'med spa', 'medspa', 'medical spa', 'laser hair removal', 'microneedling'], search: 'med spa', label: 'Botox & med spas', terms: ['botox', 'med spa', 'medspa', 'medical spa', 'aesthetics', 'aesthetic avenue'], page: 'med-spas' },
+  { words: ['botox', 'lip filler', 'dermal filler', 'fillers', 'med spa', 'medspa', 'medical spa', 'laser hair removal', 'microneedling'], search: 'med spa', label: 'Botox & med spas', terms: ['botox', 'med spa', 'medspa', 'medical spa'], page: 'med-spas' },
   { words: ['title company', 'title insurance', 'escrow', 'escrow company', 'escrow officer'], search: 'title company', label: 'Title & escrow companies', terms: ['title company', 'title insurance', 'escrow', 'american title'] },
   { words: ['appraiser', 'home appraisal', 'house appraisal', 'appraisal'], search: 'apprais', label: 'Appraisers' },
-  { words: ['home inspector', 'home inspection', 'house inspector', 'house inspection'], search: 'home inspection', label: 'Home inspectors', terms: ['home inspect', 'inspections'] },
+  { words: ['home inspector', 'home inspection', 'house inspector', 'house inspection'], search: 'home inspection', label: 'Home inspectors', terms: ['home inspect', 'home and roof inspect', 'house inspect', 'property inspect', 'inspections &'] },
   { words: ['chimney sweep', 'chimney cleaning', 'chimney', 'fireplace cleaning', 'clean my fireplace', 'fireplace repair'], search: 'chimney', label: 'Chimney & fireplace', terms: ['chimney', 'fireplace'] },
-  { words: ['orthopedic', 'orthopedist', 'bone doctor', 'knee doctor', 'sports medicine'], search: 'orthopedic', label: 'Bone & joint doctors', category: HEALTH, terms: ['orthopedic', 'orthopaedic', 'sports medicine'] },
+  { words: ['orthopedic', 'orthopedist', 'bone doctor', 'knee doctor', 'sports medicine'], search: 'orthopedic', label: 'Bone & joint doctors', category: HEALTH, terms: ['orthopedic', 'orthopaedic'] },
   { words: ['cardiologist', 'heart doctor', 'cardiology'], search: 'cardiolog', label: 'Heart doctors', category: HEALTH },
   { words: ['urologist', 'urology', 'kidney doctor', 'bladder doctor'], search: 'urolog', label: 'Urologists', category: HEALTH },
   { words: ['allergist', 'allergy doctor', 'allergy test', 'allergy shot'], loose: ['allergies', 'allergy'], search: 'allerg', label: 'Allergy doctors', category: HEALTH, terms: ['allergist', 'allergy', 'allergies'] },
   { words: ['pain management', 'pain doctor', 'pain clinic'], search: 'pain management', label: 'Pain management', category: HEALTH, terms: ['pain management', 'pain clinic', 'pain & spine', 'pain and spine'] },
   { words: ['obgyn', 'ob gyn', 'gynecologist', 'gynecology', 'obstetrician', 'women s doctor', 'womens doctor', 'women s health', 'pregnancy doctor', 'prenatal care', 'pap smear'], search: 'obgyn', label: 'OB-GYNs & women’s health', category: HEALTH,
     terms: ['obgyn', 'ob-gyn', 'ob/gyn', 'gynecolog', 'obstetric', "women's health"] },
-  { words: ['medical supplies', 'medical supply', 'medical equipment', 'wheelchair', 'walker for seniors', 'crutches', 'hospital bed'], search: 'medical suppl', label: 'Medical supplies', terms: ['medical suppl', 'medical equipment', 'wheelchair'] },
+  { words: ['medical supplies', 'medical supply', 'medical equipment', 'wheelchair', 'walker for seniors', 'crutches', 'hospital bed'], search: 'medical suppl', label: 'Medical supplies', terms: ['medical suppl', 'medical equipment'] },
   { words: ['immigration medical exam', 'immigration exam', 'immigration physical', 'civil surgeon', 'green card medical exam', 'green card exam'], search: 'immigration medical', label: 'Immigration medical exams', terms: ['immigration medical', 'immigration exam', 'immigration physical', 'civil surgeon'] },
   { words: ['financial advisor', 'financial adviser', 'financial planner', 'retirement planning', 'investment advisor'], search: 'financial advis', label: 'Financial advisors', terms: ['financial advis', 'financial plan', 'retirement planning', 'wealth management'] },
   { words: ['poke bowl'], loose: ['poke'], search: 'poke', label: 'Poke', category: FOOD, terms: ['poke bowl', 'poke', 'poké'] },
@@ -219,7 +219,7 @@ const SEARCH_NEEDS: readonly Need[] = [
   { words: ['bathtub refinishing', 'tub refinishing', 'bathtub reglazing', 'tub reglazing', 'resurface tub', 'bathtub resurfacing'], search: 'bathtub refinish', label: 'Bathtub refinishing', terms: ['tub refinish', 'tub resurfac', 'reglazing', 'tub and tile', 'tub & tile'] },
   { words: ['cell phone store', 'phone store', 'buy a phone', 'new phone', 'phone carrier'], loose: ['cell phone', 'cell phones'], search: 'cell phone store', label: 'Cell phone stores', terms: ['cell phone store', 'phone store', 'verizon', 't-mobile', 'metro by', 'cricket wireless', 'at&t', 'boost mobile'] },
   { words: ['internet provider', 'internet service', 'home internet', 'wifi provider', 'cable internet', 'internet company'], loose: ['internet', 'wifi'], search: 'internet provider', label: 'Internet providers', terms: ['internet provider', 'internet service', 'home internet', 'fiber internet', 'xfinity', 'comcast'] },
-  { words: [], loose: ['hotel', 'hotels', 'motel', 'motels', 'place to stay', 'places to stay', 'lodging'], search: 'hotel', label: 'Hotels & motels', terms: ['hotel', 'motel', 'inn & suites', 'inn and suites'] },
+  { words: [], loose: ['hotel', 'hotels', 'motel', 'motels', 'place to stay', 'places to stay', 'lodging'], search: 'hotel', label: 'Hotels & motels', terms: ['motel', 'inn & suites', 'inn and suites', 'extended stay'] },
   { words: ['fast food'], search: 'burger', label: 'Fast food', category: 'Restaurants', terms: ['fast food', 'burger', 'drive-thru'] },
 ]
 
@@ -247,11 +247,11 @@ export function splitCity(text: string) {
 // "moving" alone is usually "we are moving here", not a request for movers.
 const TOO_VAGUE = new Set(['moving', 'electrical'])
 type Phrase = readonly [string, Omit<LocalRequest, 'city'>]
-const needOf = ({ words, search, label, category, terms, page, instead, lead }: Need): Omit<LocalRequest, 'city'> => {
+const needOf = ({ words, search, label, category, terms, page, instead, lead, loose }: Need): Omit<LocalRequest, 'city'> => {
   const service = SERVICE_PAGES.find(item => item.key === page)
   return { label, search, category, instead, lead, words: words[0] ?? search, terms: terms ?? [search], 
     // A checked label counts too when it is one of these words, such as "welding" on a shop that never says it.
-    tags: [...new Set([...(service ? serviceTags(service) : []), ...words, ...(terms ?? [search])])] }
+    tags: [...new Set([...(service ? serviceTags(service) : []), ...words, ...(loose ?? []), ...(terms ?? [search])])] }
 }
 const ENGLISH: readonly Phrase[] = [
   ...SERVICE_CHOICES.flatMap(item => [...serviceTerms(item.key), ...(SERVICE_PHRASES[item.key] ?? [])]
