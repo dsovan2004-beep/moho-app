@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {cityDestination,communityLinks,navSection,phoneMoreLinks} from '../lib/navigation'
+import {CITY_HELP} from '../lib/city-help'
+import {CITY_HELP_SLUGS,cityDestination,cityHelpLink,communityLinks,navSection,phoneMoreLinks} from '../lib/navigation'
 
 test('each page highlights its own menu item, and account pages highlight none',()=>{
   const id='52ae5f42-2b20-4e58-897a-a2a3861fa3bb'
@@ -19,5 +20,7 @@ test('the city picker always leads somewhere that shows the chosen city',()=>{
 })
 test('Community and More links keep the chosen city',()=>{
   assert.deepEqual(communityLinks('Mountain House').map(link=>link.href),['/community?city=Mountain+House','/activity?city=Mountain+House','/lost-and-found?city=Mountain+House','/new-resident/mountain-house','/free-help?city=Mountain+House','/school-kids?city=Mountain+House','/lost-items?city=Mountain+House'])
-  assert.deepEqual(phoneMoreLinks('Tracy').map(link=>link.label),['Ask MoHo','Activity Feed','New Residents','Free Help','School & Kids','Lost & Found Items','Classes','For Business'])
+  assert.deepEqual(phoneMoreLinks('Tracy').map(link=>link.label),['Ask MoHo','City Services','Free Help','School & Kids','Lost & Found Items','New Resident Guide','Community Board','Activity Feed','Classes','For Business'])
+  assert.deepEqual([...CITY_HELP_SLUGS].sort(),Object.keys(CITY_HELP).sort())
+  assert.equal(cityHelpLink('Lathrop'),null)
 })

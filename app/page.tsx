@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import LocalOpenings from '@/app/components/LocalOpenings'
+import UpcomingEvents from '@/app/components/UpcomingEvents'
 import CityPhoto from '@/app/components/CityPhoto'
 import type { PhotoCity } from '@/lib/city-photos'
+import EverydayLinks from '@/app/components/EverydayLinks'
 import HolidayGreeting from '@/app/components/HolidayGreeting'
 import { showHolidayGreeting } from '@/lib/holiday-greeting'
 import { servicePagePath } from '@/lib/service-pages'
@@ -74,7 +76,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-10">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div><Link href={`${cityPath(city)}#services`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e3a5f] underline underline-offset-4">See all services →</Link></div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 justify-between items-end mb-4"><div><p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Start with a task</p><h2 className="text-2xl sm:text-3xl font-bold text-[#18324f]">What needs doing?</h2></div></div>
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">{TASKS.map(task => <Link key={task.name} href={task.service ? servicePagePath(city, task.service)! : `/directory?${new URLSearchParams({ city, category: task.category!, q: task.search! })}`}
         className="min-w-0 bg-white rounded-2xl border border-slate-200 p-3 sm:p-5 hover:border-[#1e3a5f] hover:shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
         <span aria-hidden="true" className="text-2xl">{task.icon}</span><h3 className="font-bold text-[#18324f] mt-2">{task.name}</h3><p className="text-sm text-slate-600 mt-1 leading-snug">{task.note}</p>
@@ -85,27 +87,26 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       </div>
       <p className="text-xs text-slate-500 mt-4">Listings are not endorsements. Ask each business to confirm your exact job, price and address.</p>
     </section>
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-10"><EverydayLinks city={city} /></div>
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-10"><LocalOpenings city={city} /></div>
-    <section className="bg-[#e9eee5] border-y border-[#dce3d6]" aria-labelledby="seasonal-heading">
+    {!seasonalError && !seasonal.length ? <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-4"><UpcomingEvents city={city} /></div> : <section className="bg-[#e9eee5] border-y border-[#dce3d6]" aria-labelledby="seasonal-heading">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
         <div className="flex flex-wrap justify-between items-end gap-4 mb-6">
           <div><p className="text-xs font-bold tracking-widest uppercase text-[#52654d] mb-2">Make a little time for local</p><h2 id="seasonal-heading" className="text-2xl sm:text-3xl font-bold text-[#18324f]">Gather here. Celebrate together.</h2></div>
           <Link href="/events?season=2026" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 text-[#18324f]">Explore seasonal events →</Link>
         </div>
-        {seasonalError ? <p className="text-slate-700">Seasonal events couldn’t load. <Link className="underline" href="/events">Try the events calendar →</Link></p> : seasonal.length ? <div className="grid md:grid-cols-2 gap-5">{seasonal.map(event => {
+        {seasonalError ? <p className="text-slate-700">Seasonal events couldn’t load. <Link className="underline" href="/events">Try the events calendar →</Link></p> : <div className="grid md:grid-cols-2 gap-5">{seasonal.map(event => {
           const date = eventDateParts(event.start_date)
           return <article key={event.id} className="rounded-2xl bg-white border border-[#d7dfd1] p-5 sm:p-6 flex gap-4">
             <div className="shrink-0 text-center w-14"><div className="bg-[#8a492d] rounded-t-lg text-white text-xs font-bold py-1">{date.month}</div><div className="bg-[#f5f0e7] rounded-b-lg py-2 text-2xl font-bold text-[#18324f]">{date.day}</div></div>
             <div className="min-w-0"><p className="text-xs font-semibold text-[#59715d]">{event.city} · Holiday season 2026</p><h3 className="text-lg font-bold text-[#18324f] mt-1"><Link className="hover:underline focus-visible:outline focus-visible:outline-2" href={`/events/${event.id}`}>{event.title}</Link></h3><p className="text-sm text-slate-600 mt-2">{date.date} · {date.time} Pacific</p><p className="text-sm text-slate-600 mt-1">{event.location}</p><p className="text-xs text-slate-500 mt-3">Organizer details checked November 6. Recheck the organizer before you go.</p><Link className="inline-flex min-h-11 items-center text-sm font-bold text-[#1e3a5f] underline underline-offset-4 mt-1" href={`/events/${event.id}`}>See details & organizer →</Link></div>
           </article>
-        })}</div> : <p className="text-slate-700">We’re checking the next local celebrations. <Link className="underline" href="/events">Browse the events calendar →</Link></p>}
+        })}</div>}
         <p className="text-xs text-[#52654d] mt-4">Details can change. Check the organizer’s page for registration, costs and the latest schedule.</p>
       </div>
-    </section>
-    <aside className="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-3"><div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><h2 className="font-bold text-lg text-[#18324f]">Lost or found a pet in {city}?</h2><p className="text-sm text-slate-600 mt-1">Check local reports and reunited updates. Check the report date and source before sharing.</p></div><Link href={`/lost-and-found?city=${encodeURIComponent(city)}`} className="shrink-0 text-sm font-bold text-[#1e3a5f] underline underline-offset-4">View pet reports →</Link></div>
-      <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><h2 className="font-bold text-lg text-[#18324f]">Lost a wallet, phone or keys?</h2><p className="text-sm text-slate-600 mt-1">Or got a neighbor’s package? See lost and found items, or post one for free.</p></div><Link href={`/lost-items?${new URLSearchParams({city})}`} className="shrink-0 text-sm font-bold text-[#1e3a5f] underline underline-offset-4">View lost and found items →</Link></div></aside>
+    </section>}
     <section className="max-w-6xl mx-auto px-5 sm:px-8 py-10 grid md:grid-cols-2 gap-8">
-      <div><h2 className="text-2xl font-bold text-[#18324f]">Nearby cities. One place to look.</h2><div className="mt-5 space-y-3">{counts.map(item => <Link key={item.name} href={`/directory?city=${encodeURIComponent(item.name)}`} className="flex justify-between items-center gap-3 bg-white p-5 border border-slate-200 rounded-xl"><span className="font-semibold text-[#18324f]">{item.name}</span><span className="text-sm text-slate-500">{item.count === null ? 'Browse listings' : `${item.count} published listings based here`} →</span></Link>)}</div><p className="text-xs text-slate-500 mt-3">Inventory across all categories, based in each city. Search also includes providers with checked service areas; these counts do not represent independently checked providers.</p></div>
+      <div><h2 className="text-2xl font-bold text-[#18324f]">Nearby cities. One place to look.</h2><div className="mt-5 space-y-3">{counts.map(item => <Link key={item.name} href={`/directory?city=${encodeURIComponent(item.name)}`} className="flex justify-between items-center gap-3 bg-white p-5 border border-slate-200 rounded-xl"><span className="font-semibold text-[#18324f]">{item.name}</span><span className="text-sm text-slate-500">{item.count === null ? 'Browse listings' : `${item.count} businesses`} →</span></Link>)}</div><p className="text-xs text-slate-500 mt-3">Businesses based in each city. Others nearby may serve it too, and search includes them.</p></div>
       <div className="rounded-2xl bg-white border border-slate-200 p-7"><h2 className="text-xl font-bold text-[#18324f]">Clear information. Clear expectations.</h2><p className="text-slate-600 leading-relaxed mt-4">An approved listing or owner claim is not a recommendation or a guarantee. Confirm pricing, availability and any credentials needed for your job directly with the provider.</p><p className="text-slate-600 leading-relaxed mt-4">Own a business? Submit a listing or request a claim. Every request goes through review before publication or ownership changes.</p><Link href="/my-requests" className="inline-block text-sm font-bold text-[#1e3a5f] underline underline-offset-4 mt-5">Track your submissions and claims →</Link></div>
     </section>
     <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 pb-14 grid md:grid-cols-2 gap-6">

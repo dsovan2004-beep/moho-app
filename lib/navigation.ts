@@ -37,6 +37,13 @@ export function cityDestination(name: string, pathname: string, search = '') {
   return `/${slug}`
 }
 
+// City services sit inside the new resident guide. A test keeps this in step with lib/city-help.ts, which is too big for the menu.
+export const CITY_HELP_SLUGS = ['mountain-house', 'tracy', 'manteca']
+export function cityHelpLink(name: string) {
+  const slug = cityOf(name)?.slug
+  return slug && CITY_HELP_SLUGS.includes(slug) ? { href: `/new-resident/${slug}#city-help`, label: 'City Services', emoji: '🏛️' } : null
+}
+
 export function communityLinks(name: string) {
   const query = new URLSearchParams({ city: name })
   const guide = RELAUNCH_CITY_NAMES.some(city => city === name) ? `/new-resident/${cityOf(name)!.slug}` : '/new-resident'
@@ -44,7 +51,7 @@ export function communityLinks(name: string) {
     { href: `/community?${query}`, label: 'Community Board', emoji: '💬' },
     { href: `/activity?${query}`, label: 'Activity Feed', emoji: '📋' },
     { href: `/lost-and-found?${query}`, label: 'Lost & Found Pets', emoji: '🐾' },
-    { href: guide, label: 'New Residents', emoji: '🏡' },
+    { href: guide, label: 'New Resident Guide', emoji: '🏡' },
     { href: `/free-help?${query}`, label: 'Free Help', emoji: '🤝' },
     { href: `/school-kids?${query}`, label: 'School & Kids', emoji: '🎒' },
     { href: `/lost-items?${query}`, label: 'Lost & Found Items', emoji: '🔑' },
@@ -55,13 +62,16 @@ export function communityLinks(name: string) {
 export function phoneMoreLinks(name: string) {
   const query = new URLSearchParams({ city: name })
   const links = communityLinks(name)
+  const cityHelp = cityHelpLink(name)
   return [
     { href: `/ask?${query}`, label: 'Ask MoHo', emoji: '✨' },
-    links[1],
-    links[3],
+    ...(cityHelp ? [cityHelp] : []),
     links[4],
     links[5],
     links[6],
+    links[3],
+    links[0],
+    links[1],
     { href: `/classes?${query}`, label: 'Classes', emoji: '📚' },
     { href: '/for-business', label: 'For Business', emoji: '🏪' },
   ]

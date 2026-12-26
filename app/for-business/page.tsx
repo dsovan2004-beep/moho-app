@@ -20,7 +20,7 @@ export default function ForBusinessPage() {
       <h1 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-[#18324f] sm:text-5xl">Help neighbors find what you do.</h1>
       <p className="mt-5 max-w-2xl leading-relaxed text-slate-700">Connect your business with residents looking for local help in Mountain House, Tracy, Lathrop and Manteca. Start with clear services, accurate contacts and the cities you actually serve.</p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Link href="/submit-business" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#19352d] px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Submit a free listing</Link>
+        <Link href="/submit-business" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#19352d] px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">List your business free</Link>
         <Link href="/directory" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-400 px-5 py-3 font-semibold text-[#18324f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Find and claim your listing</Link>
       </div>
     </header>
@@ -49,7 +49,7 @@ export default function ForBusinessPage() {
 
     <section aria-labelledby="business-badge" className="mt-9 rounded-2xl border border-slate-200 bg-white p-6">
       <h2 id="business-badge" className="text-2xl font-bold text-[#18324f]">Already listed? Show it on your website</h2>
-      <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">Add a free “Listed on MoHoLocal” badge that links to your page here. Open your listing and choose Get a badge for your website. No account is needed, and the badge does not track your visitors.</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">Add a free “Listed on MoHoLocal” badge that links to your page here. Open your listing and choose Website badge. No account is needed, and the badge does not track your visitors.</p>
       <Link href="/directory" className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">Find your listing →</Link>
     </section>
 

@@ -118,10 +118,10 @@ export default function SubmitBusinessPage() {
           <Link href="/directory" className="text-sm text-gray-400 hover:text-gray-600 transition">
             ← Back to Directory
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900 mt-3 mb-1">Add Your Business</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mt-3 mb-1">List your business</h1>
           <p className="text-sm text-gray-500">
-            Suggest a business in Mountain House, Tracy, Lathrop or Manteca. Basic listings are free.
-            Listings are reviewed before going live.
+            For owners in Mountain House, Tracy, Lathrop and Manteca. Basic listings are free, and we review each one before it goes live.{' '}
+            <Link href="/suggest-business" className="underline">Not the owner? Suggest a business</Link>
           </p>
         </div>
 

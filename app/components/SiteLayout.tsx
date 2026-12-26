@@ -11,7 +11,7 @@ import ContactFollowUp from '@/app/components/ContactFollowUp'
 import { getSupabaseClient, signOut } from '@/lib/supabase'
 import { CITIES as CITY_CONFIG, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { exploreLinks } from '@/lib/explore-links'
-import { cityDestination, communityLinks, navSection } from '@/lib/navigation'
+import { cityDestination, cityHelpLink, communityLinks, navSection } from '@/lib/navigation'
 import FacebookShare from './FacebookShare'
 import { shortlistShare } from '@/lib/shortlist-share'
 import { OPERATOR_CONTACT } from '@/lib/site-policy'
@@ -410,7 +410,7 @@ function NavContent() {
                       onClick={() => setExploreOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 font-semibold hover:bg-gray-50 transition border-b border-gray-100"
                     >
-                      <span>🗺️</span> Discover
+                      <span>🗺️</span> Explore nearby cities
                     </Link>
 
                     {/* Current city discovery */}
@@ -464,7 +464,7 @@ function NavContent() {
 
                 {communityOpen && (
                   <div className="absolute top-full left-0 mt-1 w-72 max-h-[75vh] overflow-y-auto bg-white rounded-xl shadow-lg border border-gray-100 z-50 animate-dropdown">
-                    {communityLinks(city).map(({ href, label, emoji }) => (
+                    {[cityHelpLink(city), ...communityLinks(city)].flatMap(link => link ?? []).map(({ href, label, emoji }) => (
                       <Link
                         key={href}
                         href={href}
@@ -567,7 +567,7 @@ function NavContent() {
                     href="/login"
                     className="text-sm text-white/80 hover:text-white px-3 py-1.5 rounded-md transition hidden sm:block"
                   >
-                    Login
+                    Sign in
                   </Link>
                   <Link
                     href="/register"
@@ -664,10 +664,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <ul className="space-y-2.5">
                   {[
                     { label: '✨ Ask MoHo',        href: '/ask' },
-                    { label: '🗺️ Discover',        href: '/discover' },
+                    { label: '🗺️ Explore',         href: '/discover' },
                     { label: 'Community Board',   href: '/community' },
                     { label: 'Events Calendar',   href: '/events' },
-                    { label: 'Lost & Found',      href: '/lost-and-found' },
+                    { label: 'Lost & Found Pets', href: '/lost-and-found' },
+                    { label: 'Lost & Found Items', href: '/lost-items' },
+                    { label: 'Free Help',         href: '/free-help' },
+                    { label: 'School & Kids',     href: '/school-kids' },
                     { label: 'New Resident Guide', href: '/new-resident' },
                     { label: 'Activity Feed',     href: '/activity' },
                   ].map(({ label, href }) => (
@@ -686,7 +689,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <ul className="space-y-2.5">
                   {[
                     { label: 'Business & Sponsorship Enquiries', href: '/for-business' },
-                    { label: 'List Your Business', href: '/submit-business' },
+                    { label: 'Suggest a Business', href: '/suggest-business' },
                     { label: 'Find Your Listing to Claim', href: '/directory' },
                     { label: 'Contact Us',         href: `mailto:${OPERATOR_CONTACT}?subject=MoHoLocal` },
                   ].map(({ label, href }) => (

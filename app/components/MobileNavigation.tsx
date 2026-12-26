@@ -13,14 +13,13 @@ export function MobileNavigation({city,signedIn,messageBadge}:{city:string;signe
     {href:`/discover?${query}`,label:'Explore'},
     {href:`/events?${query}`,label:'Events'},
     {href:`/lost-and-found?${query}`,label:'Pets'},
-    {href:`/community?${query}`,label:'Community'},
     {href:signedIn?'/messages':'/login',label:signedIn?'Inbox':'Sign in'},
   ]
   const close=()=>setMoreOpen(false)
   // Always one row: with very large text it slides sideways instead of wrapping over the page. "More" stays in view.
   return <nav className="xl:hidden border-t border-white/15" aria-label="Mobile navigation" onKeyDown={event=>{if(event.key==='Escape')close()}}>
     <div className="flex px-1 sm:px-6">
-      <div className="flex min-w-0 flex-1 justify-between overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex min-w-0 flex-1 justify-between pr-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map(item=><Link key={item.label} href={item.href} onClick={close} className={ITEM}><span>{item.label}</span>{item.href==='/messages'&&<span className="absolute right-0 top-0 leading-none">{messageBadge}</span>}</Link>)}
       </div>
       <button type="button" aria-expanded={moreOpen} aria-controls="mobile-more" onClick={()=>setMoreOpen(open=>!open)} className={ITEM}>More</button>
