@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 25, evening — both Tracy Supercuts salons listed, 765 in total
+
+Both Tracy Supercuts salons are now listed: Red Maple Village is new, and an older record that named only the brand and city now carries the Tracy Gateway Plaza salon's street, phone and link, with its record ID kept. That brings the total to 765. Now 2,133 public records across all cities, 1,294 in the four-city directory and 1,209 dated checks. Counting service areas, Tracy rises to 737; the other cities are unchanged. The homepage, read live, counts 477 based in Tracy. Data only; run December 26 UTC, never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 25, evening — 11 more listings added, 764 in total
 
 11 new listings bring the total to 764 and fill needs that searches could not find before: four credit union branches, a hospice, a car rental branch, two U-Haul locations, a FedEx Office store and two Quest Diagnostics locations. Eight shipping stores now say they take passport photos, as their own pages do. Listings with hours went from 512 to 515. Now 2,132 public records across all cities, 1,293 in the four-city directory and 1,207 dated checks. Counting service areas, that is 267 listings for Mountain House, 736 for Tracy, 384 for Lathrop and 652 for Manteca; one business can count in several cities. The homepage, read live, counts 75 based in Mountain House, 476 in Tracy, 121 in Lathrop and 393 in Manteca. Data only; run December 26 UTC, never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
