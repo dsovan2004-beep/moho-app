@@ -138,7 +138,7 @@ function getUserAvatar(user: User): string | null {
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
-      className="w-3 h-3 opacity-70 transition-transform"
+      className="w-3 h-3 shrink-0 opacity-70 transition-transform"
       style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}
       fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
     >
@@ -282,17 +282,17 @@ function NavContent() {
             </Link>
 
             {/* ── City Selector ── */}
-            <div className="relative shrink-0" ref={cityPickerRef}>
+            <div className="relative min-w-0" ref={cityPickerRef}>
               <button
                 onClick={() => setCityPickerOpen((o) => !o)}
-                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all"
+                className="flex max-w-full items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all"
                 style={{ backgroundColor: 'rgba(255,255,255,0.15)', color: 'white' }}
                 aria-label="Select city"
                 aria-expanded={cityPickerOpen}
               >
                 <span className="hidden sm:inline">📍</span>
                 <span className="hidden sm:inline">{city}</span>
-                <span className="sm:hidden max-w-[64px] truncate">{city.replace('Mountain House', 'MH')}</span>
+                <span className="sm:hidden min-w-0 truncate">{city}</span>
                 <Chevron open={cityPickerOpen} />
               </button>
 

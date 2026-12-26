@@ -25,7 +25,7 @@ export function MobileNavigation({city,signedIn,messageBadge}:{city:string;signe
       <button type="button" aria-expanded={moreOpen} aria-controls="mobile-more" onClick={()=>setMoreOpen(open=>!open)} className={ITEM}>More</button>
     </div>
     {moreOpen&&<div id="mobile-more" className="grid grid-cols-2 gap-1 border-t border-white/15 px-2 py-2 sm:px-6">
-      {phoneMoreLinks(city).map(item=><Link key={item.label} href={item.href} onClick={close} className="flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"><span aria-hidden="true">{item.emoji}</span>{item.label}</Link>)}
+      {phoneMoreLinks(city).map(item=><Link key={item.label} href={item.href} onClick={close} className="flex min-h-11 items-center gap-1.5 rounded-md px-1.5 text-[0.8125rem] leading-tight font-semibold sm:gap-2 sm:px-3 sm:text-sm text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"><span aria-hidden="true">{item.emoji}</span>{item.label}</Link>)}
     </div>}
   </nav>
 }

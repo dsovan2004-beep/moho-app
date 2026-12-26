@@ -1,4 +1,3 @@
-import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
 import { CITIES, RELAUNCH_CITY_NAMES } from '@/lib/cities'
@@ -48,11 +47,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
     .eq('status', 'approved').eq('source', 'editorial_seasonal_2026').or(`start_date.gte.${new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()},end_date.gte.${new Date().toISOString()}`).order('start_date', { ascending: true }).limit(40)
   const seasonal = (seasonalData ?? []).filter(event => isUpcomingEvent(event)).slice(0, 6)
   return <div className="bg-[#faf9f6]">
-    <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-3 sm:pt-12 pb-6 sm:pb-12">
-      <div className={`${CHIP_ROW} items-center mb-4 sm:mb-8`} aria-label="Choose your city">
-        <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-slate-500 mr-2">Your neighborhood</span>
+    <section className="flex flex-col max-w-6xl mx-auto px-5 sm:px-8 pt-5 sm:pt-12 pb-6 sm:pb-12">
+      {/* Phones choose the city in the top bar, so the search box comes first there. */}
+      <div className="hidden sm:flex flex-wrap items-center gap-2 mb-8" aria-label="Choose your city">
+        <span className="text-xs font-bold uppercase tracking-widest text-slate-500 mr-2">Your neighborhood</span>
         {FOCUS.map(name => <Link key={name} href={`/?city=${encodeURIComponent(name)}`} aria-current={city === name ? 'page' : undefined}
-          className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? CHOSEN_CHIP + ' bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
+          className={`rounded-full min-h-11 inline-flex items-center px-4 py-2 text-sm font-semibold border transition ${city === name ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:border-slate-500'}`}>{name}</Link>)}
       </div>
       {showHolidayGreeting() && <HolidayGreeting city={city} />}
       <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">

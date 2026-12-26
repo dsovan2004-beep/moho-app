@@ -80,23 +80,12 @@ export default function LoginPage() {
   const anyLoading = loading || googleLoading || facebookLoading
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50 flex flex-col py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full mx-auto">
 
-        {/* Logo */}
+        {/* Heading */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span
-              className="text-sm font-bold px-2 py-1 rounded"
-              style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
-            >
-              MH
-            </span>
-            <span className="text-2xl font-extrabold tracking-tight" style={{ color: '#1e3a5f' }}>
-              MoHo<span style={{ color: '#f59e0b' }}>Local</span>
-            </span>
-          </Link>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900">Welcome back</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
           <p className="mt-1 text-sm text-gray-500">Sign in to your MoHoLocal account</p>
         </div>
 

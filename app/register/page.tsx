@@ -147,41 +147,15 @@ export default function RegisterPage() {
 
   // ── Main signup page ─────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gray-50 py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full mx-auto">
 
-        {/* ── Logo ── */}
+        {/* ── Heading ── */}
         <div className="text-center mb-6">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span
-              className="text-sm font-bold px-2 py-1 rounded"
-              style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
-            >
-              MH
-            </span>
-            <span className="text-2xl font-extrabold tracking-tight" style={{ color: '#1e3a5f' }}>
-              MoHo<span style={{ color: '#f59e0b' }}>Local</span>
-            </span>
-          </Link>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900">Join MoHoLocal — it&apos;s free</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Join MoHoLocal — it&apos;s free</h1>
           <p className="mt-1 text-sm text-gray-500">
             Your community hub for Mountain House, Tracy, Lathrop &amp; Manteca
           </p>
-        </div>
-
-        {/* ── Benefits block ── */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4 mb-5">
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
-            Why join MoHoLocal?
-          </p>
-          <ul className="space-y-2.5">
-            {BENEFITS.map(({ icon, text }) => (
-              <li key={text} className="flex items-start gap-2.5">
-                <span className="text-base shrink-0 mt-0.5">{icon}</span>
-                <span className="text-sm text-gray-700 leading-snug">{text}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* ── Auth card ── */}
@@ -319,6 +293,21 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
+
+        {/* ── Benefits block ── */}
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4 mt-5">
+          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
+            Why join MoHoLocal?
+          </p>
+          <ul className="space-y-2.5">
+            {BENEFITS.map(({ icon, text }) => (
+              <li key={text} className="flex items-start gap-2.5">
+                <span className="text-base shrink-0 mt-0.5">{icon}</span>
+                <span className="text-sm text-gray-700 leading-snug">{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
       </div>
     </div>
