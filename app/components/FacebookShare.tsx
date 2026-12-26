@@ -3,7 +3,7 @@ import { facebookShareUrl } from '@/lib/share-links'
 const TONES = {
   blue: 'bg-[#0866ff] px-4 text-white hover:bg-[#0757d9] focus-visible:outline-blue-700',
   outline: 'border border-slate-300 bg-white px-3 text-[#19352d] hover:border-[#19352d] focus-visible:outline-blue-700',
-  dark: 'border border-white/30 bg-white/15 px-5 text-white hover:bg-white/25 focus-visible:outline-amber-300',
+  dark: 'border border-white/30 bg-white/15 px-2 text-white hover:bg-white/25 focus-visible:outline-amber-300',
 }
 
 export default function FacebookShare({ url, what, label = 'Share on Facebook', tone = 'blue', className = '' }: { url: string; what: string; label?: string; tone?: keyof typeof TONES; className?: string }) {

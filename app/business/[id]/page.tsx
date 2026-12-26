@@ -89,19 +89,6 @@ const CAT_TO_SLUG: Record<string, string> = {
   'Pet Services':     'pet-services',
 }
 
-// Maps DB category name → best-of page slug  (/best/[category]/[city])
-const CAT_TO_BEST_SLUG: Record<string, string> = {
-  'Restaurants':      'restaurants',
-  'Health & Wellness':'health-and-wellness',
-  'Beauty & Spa':     'beauty-and-spa',
-  'Retail':           'retail',
-  'Education':        'education',
-  'Automotive':       'automotive',
-  'Real Estate':      'real-estate',
-  'Home Services':    'home-services',
-  'Pet Services':     'pet-services',
-}
-
 // ── City config ───────────────────────────────────────────────────────────────
 const CITY_CFG: Record<string, { gradient: string; chip: string; emoji: string; accent: string }> = {
   'Mountain House': {
@@ -282,13 +269,17 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const returnCity = new URL(returnHref, 'https://www.moholocal.com').searchParams.get('city')
   const returnLabel = returnCity === 'All Cities' ? 'all cities' : context.city
   const city = CITY_CFG[context.city] ?? CITY_CFG['Mountain House']
-  const officeEmoji = CITY_CFG[biz.city]?.emoji ?? '📍'
   const catEmoji = getCategoryEmoji(biz.category)
   const phoneHref = businessPhoneHref(biz.phone)
   const websiteHref = businessWebsiteHref(biz.website)
   const textChannel = phoneHref ? textContact(websiteHref ?? undefined,biz.phone) : null
-  const hasContact = !!(phoneHref || websiteHref || biz.contact_email)
+  const hasContact = !!(phoneHref || websiteHref)
   const hoursList = listingHours(biz.hours)
+
+  const ownerLinks = <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold text-gray-700">
+    <Link href="/my-businesses" className="inline-flex min-h-11 items-center underline underline-offset-4">Your numbers and photos</Link>
+    <Link rel="nofollow" href={`/listing-badge/${biz.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Website badge</Link>
+  </div>
 
   const jsonLd = buildBusinessJsonLd(biz)
   // Gallery images are now filtered at query level:
@@ -347,38 +338,25 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
             {/* Core info */}
             <div className="flex-1 min-w-0">
               {/* Badges */}
-              <div className="flex flex-wrap gap-2 mb-2">
-                {biz.verified && (
-                  <span className="inline-flex items-center gap-1 bg-green-400/20 border border-green-300/40 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                    Listing approved
-                  </span>
-                )}
-                {biz.claimed && (
+              {biz.claimed && <div className="flex flex-wrap gap-2 mb-2">
+                {(
                   <span className="inline-flex items-center gap-1 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                     Owner claim approved
                   </span>
                 )}
-              </div>
+              </div>}
 
               <h1 className="text-xl sm:text-3xl font-extrabold text-white mb-1 leading-tight break-words">
                 {biz.name}
               </h1>
 
-              {biz.description && <p className="mb-3 line-clamp-2 break-words text-sm leading-relaxed text-white/90">{biz.description}</p>}
-
               <div className="flex flex-wrap gap-2 mb-3">
-                <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                <Link href={`/directory?${returnQuery}`} className="inline-flex items-center bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
                   {catEmoji} {biz.category}
-                </span>
+                </Link>
                 <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">
                   📍 {biz.city === 'Service area only' ? 'Office location not listed' : `${biz.city}, CA`}
                 </span>
-                {(biz.rating ?? 0) > 0 && (biz.review_count ?? 0) > 0 && (
-                  <span className="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    ⭐ {biz.rating?.toFixed(1)}
-                    {biz.review_count ? ` · ${biz.review_count} ${biz.review_count === 1 ? 'review' : 'reviews'}` : ''}
-                  </span>
-                )}
               </div>
 
               <StarRating rating={biz.rating} reviewCount={biz.review_count} />
@@ -412,35 +390,16 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
         </div>
       </div>
 
-      {hoursList.length > 0 && <section aria-labelledby="hours-heading" className="mb-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800">
-        <h2 id="hours-heading" className="font-bold"><span aria-hidden="true">🕐 </span>Hours</h2>
-        <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words"><HoursText lines={[line]} /></li>)}</ul>
-        <p className="mt-2 text-xs text-slate-600">Hours can change, so check with the business before you go.</p>
-      </section>}
-      <div className="mb-4"><ListingEvidence check={biz.listing_checks} /></div>
-      <ListingFeedback key={biz.id} businessId={biz.id} businessName={biz.name} reportHref={`/report-listing/${biz.id}?${new URLSearchParams({city:context.city})}`} />
-
-      {/* ── Photo Gallery ── only verified Google Places / owner / admin images */}
-      {verifiedImages.length > 0 && (
-        <div className="mb-8">
-          <ImageGallery
-            images={verifiedImages}
-            businessName={biz.name}
-            accentColor={city.accent}
-          />
-        </div>
-      )}
-
-      <div className="flex flex-col lg:flex-row gap-8">
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
 
         {/* ── Main content ── */}
         <div className="flex-1 min-w-0 space-y-6">
 
           {/* About */}
-          <div className="bg-white rounded-2xl border border-gray-200 p-6">
-            <h2 className="text-base font-bold text-gray-900 mb-3">About {biz.name}</h2>
+          <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6">
+            <h2 className="text-base font-bold text-gray-900 mb-2">About {biz.name}</h2>
             {biz.description ? (
-              <p className="text-gray-600 leading-relaxed text-sm">{biz.description}</p>
+              <p className="text-slate-700 leading-relaxed text-base sm:text-sm break-words">{biz.description}</p>
             ) : (
               <p className="text-gray-400 text-sm italic">
                 No description yet.{' '}
@@ -449,26 +408,23 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 </Link>
               </p>
             )}
-            <div className="flex flex-wrap gap-2 mt-4">
-              <Link
-                href={`/directory?${returnQuery}`}
-                className={`text-xs font-semibold px-3 py-1 rounded-full hover:opacity-80 transition ${city.chip}`}
-              >
-                {catEmoji} {biz.category}
-              </Link>
-              <Link
-                href={`/directory?${returnQuery}`}
-                className={`text-xs font-semibold px-3 py-1 rounded-full hover:opacity-80 transition ${city.chip}`}
-              >
-                {CITY_CFG[context.city]?.emoji ?? '📍'} {context.city}
-              </Link>
-            </div>
+            {hoursList.length > 0 && <section aria-labelledby="hours-heading" className="mt-4 border-t border-slate-200 pt-4 text-sm text-slate-800">
+              <h3 id="hours-heading" className="font-bold"><span aria-hidden="true">🕐 </span>Hours</h3>
+              <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words"><HoursText lines={[line]} /></li>)}</ul>
+              <p className="mt-2 text-xs text-slate-600">Hours can change, so check with the business before you go.</p>
+            </section>}
+            <div className="mt-4 border-t border-slate-200 pt-4"><ListingEvidence check={biz.listing_checks} /></div>
             {checkedServices.length > 0 && <p className="mt-4 text-sm text-slate-600">Compare other providers in {context.city}: {checkedServices.map((item, index) => {
               const href = servicePagePath(context.city, item.key)
               return href && <span key={item.key}>{index > 0 && ' · '}<Link href={href} className="inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">{item.label}</Link></span>
             })}</p>}
             {foods.length > 0 && <p className="mt-4 text-sm text-slate-600">More places in {biz.city}: {foods.map((guide, index) => <span key={guide.path}>{index > 0 && ' · '}<Link href={guide.path} className="inline-flex min-h-11 items-center font-semibold text-[#19352d] underline underline-offset-4">{guide.label}</Link></span>)}</p>}
           </div>
+
+          {/* Only verified owner or admin images */}
+          {verifiedImages.length > 0 && <ImageGallery images={verifiedImages} businessName={biz.name} accentColor={city.accent} />}
+
+          <ListingFeedback key={biz.id} businessId={biz.id} businessName={biz.name} reportHref={`/report-listing/${biz.id}?${new URLSearchParams({city:context.city})}`} />
 
           {/* Reviews */}
           <ReviewSection
@@ -507,26 +463,6 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 href={websiteHref}
               />
             )}
-            {biz.contact_email && !biz.phone && (
-              <InfoRow
-                icon="✉️"
-                label="Email"
-                value={biz.contact_email}
-                href={`mailto:${biz.contact_email}`}
-              />
-            )}
-            <InfoRow
-              icon="🏙️"
-              label="City / base"
-              value={`${officeEmoji} ${biz.city === 'Service area only' ? 'Office location not listed' : `${biz.city}, CA`}`}
-            />
-            <InfoRow
-              icon="📂"
-              label="Category"
-              value={`${catEmoji} ${biz.category}`}
-              internalHref={`/directory?${returnQuery}`}
-            />
-
             {/* No contact info fallback */}
             {!hasContact && (
               <div className="mt-3 p-3 bg-amber-50 rounded-xl text-xs text-amber-700 leading-relaxed">
@@ -538,15 +474,6 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
               </div>
             )}
 
-            <BusinessContactActions businessId={biz.id} city={context.city} businessName={biz.name} phone={biz.phone} website={biz.website} />
-            {biz.contact_email && !biz.phone && (
-              <a
-                href={`mailto:${biz.contact_email}`}
-                className="mt-2 block w-full text-center text-sm font-semibold py-3 rounded-xl border border-gray-200 text-gray-700 hover:border-blue-400 hover:text-blue-700 transition"
-              >
-                ✉️ Send Email
-              </a>
-            )}
           </div>
 
           {/* Map & Directions */}
@@ -561,17 +488,6 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 style={{ border: 0 }}
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(businessMapQuery(biz.address,biz.city))}&output=embed`}
               />
-              <div className="p-3">
-                <MeasuredContactLink businessId={biz.id} city={context.city} event="directions_click"
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(businessMapQuery(biz.address,biz.city))}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-11 flex items-center justify-center w-full text-center text-sm font-bold py-2.5 rounded-xl transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"
-                  style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
-                >
-                  📍 Get Directions
-                </MeasuredContactLink>
-              </div>
             </div>
           )}
 
@@ -597,20 +513,10 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 Claim This Business →
               </Link>
               <p className="text-[10px] text-gray-400 text-center mt-2">Free · Ownership is assigned after review</p>
+              {ownerLinks}
             </div>
           )}
-
-          {/* Best Of link */}
-          <Link href="/my-businesses" className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? See your numbers, manage photos →</Link>
-          <Link rel="nofollow" href={`/listing-badge/${biz.id}`} className="min-h-11 flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700">Owner? Get a badge for your website →</Link>
-          {CAT_TO_BEST_SLUG[biz.category] && (
-            <Link
-              href={`/directory?${returnQuery}`}
-              className="min-h-11 flex items-center justify-center w-full text-center text-xs font-semibold py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:border-blue-400 hover:text-blue-700 transition"
-            >
-              Browse {biz.category}
-            </Link>
-          )}
+          {biz.claimed && <div className="bg-white rounded-2xl border border-gray-200 px-5 py-3 shadow-sm"><p className="text-sm font-bold text-gray-900">Is this your business?</p>{ownerLinks}</div>}
 
           {/* Report listing */}
           <Link
@@ -620,20 +526,12 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
             🚩 Report this listing
           </Link>
 
-          {/* Back to city link */}
-          <Link
-            href={returnHref}
-            className="min-h-11 flex items-center justify-center text-center text-sm text-slate-600 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 transition py-2"
-          >
-            ← Back to {returnLabel} results
-          </Link>
         </aside>
       </div>
 
-      <Link href={returnHref} className="mt-8 inline-flex min-h-11 items-center font-semibold text-[#19352d] underline">← Back to {returnLabel} results</Link>
       {/* ── Related Businesses ── */}
       {related.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-8">
           <h2 className="text-lg font-bold text-gray-900 mb-4">
             More options serving {context.city}
           </h2>
@@ -649,12 +547,13 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
               </article>
             ))}
           </div>
+          <Link href={returnHref} className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#19352d] underline">← Back to {returnLabel} results</Link>
         </section>
       )}
 
       {/* ── No related: suggest browsing category ── */}
       {related.length === 0 && (
-        <section className="mt-12 text-center py-8 bg-gray-50 rounded-2xl border border-gray-100">
+        <section className="mt-8 text-center px-4 py-8 bg-gray-50 rounded-2xl border border-gray-100">
           <p className="text-gray-500 text-sm mb-3">
             {relatedResult.failed ? 'Related providers could not be loaded. Please try again.' : `No other website-checked options with matching services for ${context.city} in this shortlist yet.`}
           </p>

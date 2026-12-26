@@ -11,7 +11,7 @@ import ContactFollowUp from '@/app/components/ContactFollowUp'
 import { getSupabaseClient, signOut } from '@/lib/supabase'
 import { CITIES as CITY_CONFIG, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { exploreLinks } from '@/lib/explore-links'
-import { cityDestination, communityLinks, navSection } from '@/lib/navigation'
+import { cityDestination, cityHelpLink, communityLinks, navSection } from '@/lib/navigation'
 import FacebookShare from './FacebookShare'
 import { shortlistShare } from '@/lib/shortlist-share'
 import { OPERATOR_CONTACT } from '@/lib/site-policy'
@@ -138,7 +138,7 @@ function getUserAvatar(user: User): string | null {
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
-      className="w-3 h-3 opacity-70 transition-transform"
+      className="w-3 h-3 shrink-0 opacity-70 transition-transform"
       style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}
       fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
     >
@@ -282,17 +282,17 @@ function NavContent() {
             </Link>
 
             {/* ── City Selector ── */}
-            <div className="relative shrink-0" ref={cityPickerRef}>
+            <div className="relative min-w-0" ref={cityPickerRef}>
               <button
                 onClick={() => setCityPickerOpen((o) => !o)}
-                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all"
+                className="flex max-w-full items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all"
                 style={{ backgroundColor: 'rgba(255,255,255,0.15)', color: 'white' }}
                 aria-label="Select city"
                 aria-expanded={cityPickerOpen}
               >
                 <span className="hidden sm:inline">📍</span>
                 <span className="hidden sm:inline">{city}</span>
-                <span className="sm:hidden max-w-[64px] truncate">{city.replace('Mountain House', 'MH')}</span>
+                <span className="sm:hidden min-w-0 truncate">{city}</span>
                 <Chevron open={cityPickerOpen} />
               </button>
 
@@ -410,7 +410,7 @@ function NavContent() {
                       onClick={() => setExploreOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-sm text-gray-800 font-semibold hover:bg-gray-50 transition border-b border-gray-100"
                     >
-                      <span>🗺️</span> Discover
+                      <span>🗺️</span> Explore nearby cities
                     </Link>
 
                     {/* Current city discovery */}
@@ -464,7 +464,7 @@ function NavContent() {
 
                 {communityOpen && (
                   <div className="absolute top-full left-0 mt-1 w-72 max-h-[75vh] overflow-y-auto bg-white rounded-xl shadow-lg border border-gray-100 z-50 animate-dropdown">
-                    {communityLinks(city).map(({ href, label, emoji }) => (
+                    {[cityHelpLink(city), ...communityLinks(city)].flatMap(link => link ?? []).map(({ href, label, emoji }) => (
                       <Link
                         key={href}
                         href={href}
@@ -567,7 +567,7 @@ function NavContent() {
                     href="/login"
                     className="text-sm text-white/80 hover:text-white px-3 py-1.5 rounded-md transition hidden sm:block"
                   >
-                    Login
+                    Sign in
                   </Link>
                   <Link
                     href="/register"
@@ -664,10 +664,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <ul className="space-y-2.5">
                   {[
                     { label: '✨ Ask MoHo',        href: '/ask' },
-                    { label: '🗺️ Discover',        href: '/discover' },
+                    { label: '🗺️ Explore',         href: '/discover' },
                     { label: 'Community Board',   href: '/community' },
                     { label: 'Events Calendar',   href: '/events' },
-                    { label: 'Lost & Found',      href: '/lost-and-found' },
+                    { label: 'Lost & Found Pets', href: '/lost-and-found' },
+                    { label: 'Lost & Found Items', href: '/lost-items' },
+                    { label: 'Free Help',         href: '/free-help' },
+                    { label: 'School & Kids',     href: '/school-kids' },
                     { label: 'New Resident Guide', href: '/new-resident' },
                     { label: 'Activity Feed',     href: '/activity' },
                   ].map(({ label, href }) => (
@@ -686,7 +689,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <ul className="space-y-2.5">
                   {[
                     { label: 'Business & Sponsorship Enquiries', href: '/for-business' },
-                    { label: 'List Your Business', href: '/submit-business' },
+                    { label: 'Suggest a Business', href: '/suggest-business' },
                     { label: 'Find Your Listing to Claim', href: '/directory' },
                     { label: 'Contact Us',         href: `mailto:${OPERATOR_CONTACT}?subject=MoHoLocal` },
                   ].map(({ label, href }) => (

@@ -4,7 +4,6 @@ import { CHIP_ROW, CHOSEN_CHIP } from '@/lib/chip-row'
 import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
 import FacebookShare from '@/app/components/FacebookShare'
-import CardCityPhoto from '@/app/components/CardCityPhoto'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { eventsMetadata } from '@/lib/event-metadata'
 import { eventDateParts, eventBucket, isUpcomingEvent, eventTimeRange } from '@/lib/event-dates'
@@ -58,7 +57,6 @@ function EventCard({ event, archived = false }: { event: Event; archived?: boole
 
   return (
     <article id={`event-${event.id}`} tabIndex={-1} className="scroll-mt-56 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700 bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all">
-      {!event.image_url && <CardCityPhoto city={event.city} />}
       <Link href={`/events/${event.id}`} className="block group focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
       {/* Flyer / screenshot image — shown when present */}
       {event.image_url && (
@@ -183,10 +181,9 @@ export default async function EventsPage({ searchParams }: PageProps) {
         <p className="mt-1 text-slate-600">Check the organizer for availability and changes.{past.length > 0 && ' Past events are tucked into the archive below.'}</p>
       </div>}
       {!unavailable && upcoming.length > 0 && (
-        <nav aria-label="Upcoming event quick list" className="mb-6 rounded-2xl border border-slate-200 bg-white p-4">
-          <h2 className="font-bold text-[#18324f]">Find a date quickly</h2>
-          <p className="mt-1 text-sm text-slate-600">Jump to an event for its time, location and details.</p>
-          <ul className="mt-3 divide-y divide-slate-100">
+        <nav aria-label="Upcoming event quick list" className="mb-6 rounded-2xl border border-slate-200 bg-white px-4 py-1">
+          <details><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md font-bold text-[#18324f] [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700"><h2>Jump to a date</h2><span aria-hidden="true">＋</span></summary>
+          <ul className="mt-1 divide-y divide-slate-100">
             {upcoming.map(event => {
               const date = eventDateParts(event.start_date)
               return <li key={event.id}>
@@ -196,7 +193,7 @@ export default async function EventsPage({ searchParams }: PageProps) {
                 </a>
               </li>
             })}
-          </ul>
+          </ul></details>
         </nav>
       )}
       {unavailable ? <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-slate-700"><h2 className="font-bold">Events are temporarily unavailable</h2><p className="mt-2">We couldn’t load the calendar. Please try again shortly.</p><Link href={`/events?city=${encodeURIComponent(city)}`} className="inline-flex min-h-11 items-center underline mt-2">Try again →</Link></div> : events.length === 0 ? (

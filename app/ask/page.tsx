@@ -34,14 +34,10 @@ export async function generateMetadata({ searchParams }: PageProps) {
 
 // ── Example queries ───────────────────────────────────────────────────────────
 
-const EXAMPLES = [
-  'Plumber in Lathrop',
-  'Dentist in Tracy',
-  'Pizza in Manteca',
-  'Things to do in Manteca with kids',
-  'Upcoming events in Tracy',
-  'Daycare in Mountain House',
-]
+// Examples follow the city chosen in the menu, so nobody lands in a town they did not pick.
+function examples(city = 'Tracy') {
+  return [`Plumber in ${city}`, `Dentist in ${city}`, `Pizza in ${city}`, `Things to do in ${city} with kids`, `Upcoming events in ${city}`, `Daycare in ${city}`]
+}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -206,7 +202,7 @@ function Results({ result }: { result: AskResult }) {
           Try a different query — be more specific about a city or category.
         </p>
         <div className="flex flex-wrap gap-2 justify-center">
-          {EXAMPLES.slice(0, 3).map((ex) => (
+          {examples(parsed.city ?? undefined).slice(0, 3).map((ex) => (
             <a
               key={ex}
               href={`/ask?q=${encodeURIComponent(ex)}`}
@@ -316,7 +312,7 @@ export default async function AskPage({ searchParams }: PageProps) {
             name="q"
             type="text"
             defaultValue={query}
-            placeholder="Try: dentist in Tracy"
+            placeholder={`Try: dentist in ${chosenCity ?? 'Tracy'}`}
             aria-label="What are you looking for?"
             autoFocus={!query}
             autoComplete="off"
@@ -339,7 +335,7 @@ export default async function AskPage({ searchParams }: PageProps) {
             Try asking…
           </p>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLES.map((ex) => (
+            {examples(chosenCity).map((ex) => (
               <a
                 key={ex}
                 href={`/ask?q=${encodeURIComponent(ex)}`}

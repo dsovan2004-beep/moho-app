@@ -325,7 +325,7 @@ export default async function CityLandingPage({ params }: PageProps) {
                 className="inline-block px-6 py-2.5 rounded-xl text-sm font-bold transition hover:opacity-90 bg-white"
                 style={{ color: '#1e3a5f' }}
               >
-                + Add Your Business
+                + List your business
               </Link>
             </div>
           </>

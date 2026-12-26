@@ -558,13 +558,13 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
                 href={`/suggest-business${city === 'All Cities' ? '' : `?${new URLSearchParams({city})}`}`}
                 className="hidden sm:flex min-h-11 items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-xl border border-gray-200 text-gray-600 hover:border-gray-300 hover:text-gray-800 transition-all"
               >
-                💡 Suggest
+                💡 Suggest a business
               </Link>
               <Link
                 href="/submit-business"
-                className="flex min-h-11 items-center gap-1.5 text-sm font-semibold px-1 sm:px-4 py-2 rounded-xl sm:border border-slate-300 sm:bg-white text-[#1e3a5f] hover:border-[#1e3a5f] transition whitespace-nowrap"
+                className="hidden sm:flex min-h-11 items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-xl border border-slate-300 bg-white text-[#1e3a5f] hover:border-[#1e3a5f] transition whitespace-nowrap"
               >
-                + <span className="hidden sm:inline">Submit a Business</span><span className="sm:hidden">Add Listing</span>
+                <span aria-hidden="true">+</span> List your business
               </Link>
             </div>
           </div>
@@ -641,7 +641,6 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       </div>
       <p className="mt-6 text-sm text-slate-600 sm:hidden">Confirm your exact job and service address directly with each business.</p>
       <div className="mt-6"><ShortlistShare city={city} service={service?.key} /></div>
-      <a href="#resident-outcome" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-[#19352d] underline">Already used the directory? Share an optional outcome</a>
       <ResidentOutcome city={city} />
     </div>
   )

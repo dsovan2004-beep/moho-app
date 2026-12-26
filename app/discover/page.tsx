@@ -78,7 +78,7 @@ export default async function DiscoverPage({searchParams}:{searchParams:Promise<
   const schema={'@context':'https://schema.org','@type':'ItemList',name:'MoHoLocal relaunch cities',itemListElement:LOCAL_CITIES.map((city,index)=>({'@type':'ListItem',position:index+1,name:`${city.name}, CA`,url:`https://www.moholocal.com/${city.slug}`}))}
   return <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(schema)}} />
-    <nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-5"><Link className="inline-flex min-h-11 items-center underline" href="/">Home</Link><span aria-hidden="true" className="mx-2">/</span>Discover</nav>
+    <nav aria-label="Breadcrumb" className="text-sm text-slate-600 mb-5"><Link className="inline-flex min-h-11 items-center underline" href="/">Home</Link><span aria-hidden="true" className="mx-2">/</span>Explore</nav>
     <header className="rounded-3xl border border-[#e8e3d7] bg-[#f6f3eb] p-6 sm:p-10">
       <p className="text-xs font-bold uppercase tracking-widest text-[#59715d]">Mountain House · Tracy · Lathrop · Manteca</p>
       <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#18324f]">Nearby cities.<br />Everyday connections.</h1>
@@ -104,7 +104,7 @@ export default async function DiscoverPage({searchParams}:{searchParams:Promise<
       {content.checkError?<p role="status" className="mt-4 text-slate-700">Recent checks couldn’t load. <Link className="underline" href={discoverHref(city)}>Try again</Link></p>:content.fresh.length?<div className="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-4">{content.fresh.map(row=><article key={row.businesses.id} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5">
         <p className="text-xs font-semibold text-[#59715d]">Website checked · {checkDate(row.checked_at)}</p>
         <h3 className="mt-2 text-lg font-bold text-[#18324f] break-words"><Link className="hover:underline" href={`/business/${row.businesses.id}?${new URLSearchParams({city:city==='All Cities'?row.service_areas[0]??row.businesses.city:city})}`}>{row.businesses.name}</Link></h3>
-        <p className="mt-1 text-xs text-slate-600">{row.businesses.category} · {row.businesses.city==='Service area only'?'Office location not established':`Based in ${row.businesses.city}`}</p>
+        <p className="mt-1 text-xs text-slate-600">{row.businesses.category} · {row.businesses.city==='Service area only'?'Office location not listed':`Based in ${row.businesses.city}`}</p>
         <p className="mt-3 text-sm text-slate-700 line-clamp-3">{row.businesses.description}</p>
         <Link className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline text-[#1e3a5f]" href={`/business/${row.businesses.id}?${new URLSearchParams({city:city==='All Cities'?row.service_areas[0]??row.businesses.city:city})}`}>Details & contact →</Link>
       </article>)}</div>:<p className="mt-4 text-slate-600">No dated checks for this selection yet. Browse nearby cities or suggest a business for review.</p>}
@@ -116,14 +116,15 @@ export default async function DiscoverPage({searchParams}:{searchParams:Promise<
     {city!=='All Cities'&&<div className="mt-10"><LocalOpenings city={city}/></div>}
     {!counts && <p role="status" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">Listing counts could not load. You can still choose a city or service. <Link href={discoverHref(city)} className="inline-flex min-h-11 items-center font-semibold underline">Try again</Link></p>}
     <section className="mt-10" aria-labelledby="choose-city-heading">
-      <h2 id="choose-city-heading" className="text-2xl font-bold text-[#18324f]">Start in your city</h2>
+      <h2 id="choose-city-heading" className="text-2xl font-bold text-[#18324f]">{city==='All Cities'?'Start in your city':`Start in ${city}`}</h2>
       <p className="mt-2 text-sm text-slate-600">Service shortcuts show dated website checks. A check confirms the stated information, not quality or availability.</p>
-      <div className="mt-5 grid md:grid-cols-2 gap-5">{LOCAL_CITIES.map(city => <article key={city.slug} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 min-w-0">
+      <div className={`mt-5 grid gap-5 ${city==='All Cities'?'md:grid-cols-2':''}`}>{LOCAL_CITIES.filter(item => city === 'All Cities' || item.name === city).map(city => <article key={city.slug} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 min-w-0">
         <h3 className="text-xl font-bold text-[#19352d]"><Link href={`/${city.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{city.name} →</Link></h3>
         <p className="text-sm text-slate-600 mt-1">{counts ? `${counts.totals[city.name]??0} approved listings based here` : 'Listing count unavailable'}</p>
-        <div className="mt-4 grid sm:grid-cols-2 gap-2" aria-label={`Checked services serving ${city.name}`}>{cityServices(city.name).map(service => <Link key={service.key} href={`/${city.slug}/${service.key}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#dce5d5] bg-[#f0f4ec] px-3 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d]">{service.label} →</Link>)}</div>
+        <details className="mt-3"><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-300 px-3 text-sm font-semibold text-[#19352d] [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-[#19352d]">Services in {city.name}<span aria-hidden="true">＋</span></summary>
+        <div className="mt-3 grid sm:grid-cols-2 gap-2" aria-label={`Checked services serving ${city.name}`}>{cityServices(city.name).map(service => <Link key={service.key} href={`/${city.slug}/${service.key}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#dce5d5] bg-[#f0f4ec] px-3 py-2 text-sm font-semibold text-[#19352d] hover:border-[#19352d]">{service.label} →</Link>)}</div></details>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#1e3a5f]">
-          <Link className="inline-flex min-h-11 items-center underline" href={`/${city.slug}`}>Places & city guide</Link>
+          <Link className="inline-flex min-h-11 items-center underline" href={`/${city.slug}`}>All of {city.name}</Link>
           <Link className="inline-flex min-h-11 items-center underline" href={`/events?${new URLSearchParams({city:city.name})}`}>Local events</Link>
           <Link className="inline-flex min-h-11 items-center underline" href={`/lost-and-found?${new URLSearchParams({city:city.name})}`}>Pet reports</Link>
         </div>
@@ -131,17 +132,17 @@ export default async function DiscoverPage({searchParams}:{searchParams:Promise<
     </section>
     <section className="mt-10" aria-labelledby="browse-categories-heading">
       <h2 id="browse-categories-heading" className="text-2xl font-bold text-[#18324f]">Browse the wider directory</h2>
-      <p className="mt-2 text-sm text-slate-600 max-w-3xl">Counts below show approved business locations, across listings with different information-check dates. Results can also include providers based elsewhere with checked service areas. Counts are not recommendations or independently checked-provider totals.</p>
-      <div className="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-4">{CATEGORIES.map(category => <article key={category.name} className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h3 className="font-bold text-slate-900">{category.emoji} {category.name}</h3>
-        <div className="mt-3 grid grid-cols-2 gap-2">{LOCAL_CITIES.map(city => <Link key={city.slug} href={categoryPagePath(city.name,category.name)!} className="inline-flex min-h-11 flex-wrap items-center gap-x-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:border-[#19352d]">{city.name}<span className="text-xs text-slate-600">{counts ? `(${counts.matrix[city.name]?.[category.name]??0} based here)` : '(count unavailable)'}</span></Link>)}</div>
-      </article>)}</div>
+      <p className="mt-2 text-sm text-slate-600 max-w-3xl">Open a category, then pick a city. Numbers are businesses based in each city. Others nearby may serve it too.</p>
+      <div className="mt-5 grid md:grid-cols-2 lg:grid-cols-3 items-start gap-3 sm:gap-4">{CATEGORIES.map(category => <details key={category.name} className="rounded-2xl border border-slate-200 bg-white px-5 py-2">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 [&::-webkit-details-marker]:hidden focus-visible:ring-2 focus-visible:ring-[#19352d]"><h3 className="font-bold text-slate-900">{category.emoji} {category.name}</h3><span aria-hidden="true">＋</span></summary>
+        <div className="my-3 grid grid-cols-2 gap-2">{LOCAL_CITIES.map(city => <Link key={city.slug} href={categoryPagePath(city.name,category.name)!} className="inline-flex min-h-11 flex-wrap items-center gap-x-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:border-[#19352d]">{city.name}<span className="text-xs text-slate-600">{counts ? `(${counts.matrix[city.name]?.[category.name]??0} based here)` : '(count unavailable)'}</span></Link>)}</div>
+      </details>)}</div>
     </section>
     <p className="mt-6"><Link href="/local-numbers" className="inline-flex min-h-11 items-center font-semibold text-[#1e3a5f] underline underline-offset-4">What’s open on weekends? See the local numbers →</Link></p>
     <aside className="mt-10 rounded-2xl bg-[#19352d] p-6 text-white">
       <h2 className="text-xl font-bold">Help your neighbors find you.</h2>
-      <p className="mt-2 text-sm text-white/90">Suggest a business or submit your own listing for review.</p>
-      <Link href="/submit-business" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-[#18324f]">Add a business →</Link>
+      <p className="mt-2 text-sm text-white/90">Free for local businesses. Know one we are missing? <Link href="/suggest-business" className="font-semibold underline underline-offset-4">Suggest a business</Link></p>
+      <Link href="/submit-business" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-[#18324f]">List your business →</Link>
     </aside>
   </div>
 }
