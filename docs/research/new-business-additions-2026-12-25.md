@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-Seven hundred sixty-five businesses that were missing from the directory were added in twenty-nine guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Seven hundred sixty-six businesses that were missing from the directory were added in thirty guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,133 public records** across all cities, **1,294 listings** in the four-city directory and **1,209 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,134 public records** across all cities, **1,295 listings** in the four-city directory and **1,210 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -765,6 +765,7 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 | Quest Diagnostics Tracy | Tracy | [Operator page](https://locations.questdiagnostics.com/ca/tracy/1832-w-11th-st) |
 | Quest Diagnostics Norman Dr | Manteca | [Operator page](https://locations.questdiagnostics.com/ca/manteca/1140-norman-dr) |
 | Supercuts Red Maple Village | Tracy | [Operator page](https://www.supercuts.com/locations/nearme/haircut/ca/tracy/2600-s-tracy-blvd-ste-140/80896) |
+| YourMechanic | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://www.yourmechanic.com/city/mountain-house-ca) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -787,7 +788,7 @@ Each row was read December 24 or 25, 2026 (Pacific) on the business's or chain's
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 765 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Sixty-two listings show no phone because their pages print none: the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy and the two Quest Diagnostics locations. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 766 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Sixty-two listings show no phone because their pages print none: the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy and the two Quest Diagnostics locations. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -868,3 +869,5 @@ Seven UPS Stores and Mailstreet Pack and Ship now say that they take passport ph
 ## Supercuts in Tracy
 
 An earlier Tracy record named only the brand and the city. It now carries the street, phone and link of the [Tracy Gateway Plaza salon](https://www.supercuts.com/locations/nearme/haircut/ca/tracy/1980-w-11th-st/8903), with its record ID and creation date kept, and has its first dated check. The second Tracy salon, Red Maple Village, was added as a new listing. The chain's own salon finder shows no Mountain House salon, so none is listed. Hours were left out because the pages show a holiday week.
+
+YourMechanic is a national booking service for mobile mechanics, and its listing says so. It has its own page for each of the four cities.
