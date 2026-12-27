@@ -9,7 +9,7 @@ import { getSupabaseClient, type Business } from '@/lib/supabase'
 import { CITIES as CITY_LIST, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import Link from 'next/link'
 import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
-import { SERVICE_CHOICES, serviceForCategory, serviceSearchTag } from '@/lib/services'
+import { SERVICE_CHOICES, serviceForCategory, serviceSearchTag, serviceTerms } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
 import { anyTermFilter, directorySearchFilter, directoryTextSearch, matchesNeed, searchTagCandidates, withoutStrayLetters } from '@/lib/directory-search'
 import { serviceAndCity, understandRequest, wholeNeed, type LocalRequest } from '@/lib/local-request'
@@ -212,7 +212,11 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
         if (!data?.length || rows.length >= (count ?? 0)) break
       }
       const matched = needTerms.length ? rows.filter(row => matchesNeed(row, needTerms, checkedForNeed)) : text ? withoutStrayLetters(rows, text, checkedForText) : rows
-      return pageOf(localOrder(matched, shownCity, text, new Date(), needTerms.length ? { terms: needTerms, checked: checkedForNeed, lead: need?.lead } : undefined).map(row => row.id))
+      // "plumber" is a whole need too: every checked plumber fits it equally, so the city decides who comes first.
+      const named = SERVICE_CHOICES.find(item => item.tag === serviceSearchTag(text))
+      const fit = needTerms.length ? { terms: needTerms, checked: checkedForNeed, lead: need?.lead }
+        : named ? { terms: serviceTerms(named.key), checked: checkedForText } : undefined
+      return pageOf(localOrder(matched, shownCity, text, new Date(), fit).map(row => row.id))
     }
 
     let req = matching(LISTING_COLUMNS)

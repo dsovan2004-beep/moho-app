@@ -318,7 +318,7 @@ export default async function AskPage({ searchParams }: PageProps) {
             aria-label="What are you looking for?"
             autoFocus={!query}
             autoComplete="off"
-            className="flex-1 text-sm border border-gray-300 rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
+            className="min-w-0 flex-1 text-sm border border-gray-300 rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
           />
           <button
             type="submit"

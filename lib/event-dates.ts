@@ -12,6 +12,12 @@ export function eventDateParts(value: string) {
     time: dateOnly.test(value) ? null : d.toLocaleTimeString('en-US', { ...options, hour: 'numeric', minute: '2-digit' }),
   }
 }
+// Beside its own date, "Book Buddies — December 28" only needs to say "Book Buddies".
+export function eventCardTitle(event: {title: string; start_date: string}) {
+  const [monthDay] = eventDateParts(event.start_date).date.split(',')
+  const ending = ` — ${monthDay}`
+  return event.title.endsWith(ending) ? event.title.slice(0, -ending.length).trim() || event.title : event.title
+}
 function localDay(value: string | Date) {
   if (typeof value === 'string' && dateOnly.test(value)) return value
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: EVENT_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(value))

@@ -6,13 +6,14 @@ import Link from 'next/link'
 import {MobileNavigation} from './MobileNavigation'
 import {MessageBadge,MessageAlertSummary} from './MessageAlerts'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
-import { useState, useEffect, useRef, Suspense } from 'react'
+import { useState, useEffect, useRef, useSyncExternalStore, Suspense } from 'react'
 import ContactFollowUp from '@/app/components/ContactFollowUp'
 import { getSupabaseClient, signOut } from '@/lib/supabase'
 import { CITIES as CITY_CONFIG, RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { exploreLinks } from '@/lib/explore-links'
 import { cityDestination, cityHelpLink, communityLinks, navSection } from '@/lib/navigation'
 import FacebookShare from './FacebookShare'
+import { getPageCity, subscribePageCity } from '@/lib/page-city'
 import { shortlistShare } from '@/lib/shortlist-share'
 import { OPERATOR_CONTACT } from '@/lib/site-policy'
 import type { User } from '@supabase/supabase-js'
@@ -166,20 +167,31 @@ function NavContent() {
   const requestedCity = getCityFromPath(pathname) ?? searchParams.get('city')
   const explicitCity = requestedCity && CITIES.includes(requestedCity) ? requestedCity : null
 
+  // A business or event link opened from outside names no city, so the page says which one it is about.
+  const pageCity = useSyncExternalStore(subscribePageCity, getPageCity, () => null)
+  const cityKnown = useRef(Boolean(explicitCity))
+
   // Sync city state whenever the route changes
   useEffect(() => {
     const pathCity = getCityFromPath(pathname)
     if (pathCity) {
+      cityKnown.current = true
       // Path wins — /san-jose always → San Jose
       if (pathCity !== city) setCity(pathCity)
       return
     }
     // Non-city path — fall back to ?city= param
     const urlCity = searchParams.get('city')
-    if (urlCity && CITIES.includes(urlCity) && urlCity !== city) {
-      setCity(urlCity)
+    if (urlCity && CITIES.includes(urlCity)) {
+      cityKnown.current = true
+      if (urlCity !== city) setCity(urlCity)
+      return
     }
-  }, [pathname, searchParams])
+    if (pageCity && CITIES.includes(pageCity) && !cityKnown.current) {
+      cityKnown.current = true
+      setCity(pageCity)
+    }
+  }, [pathname, searchParams, pageCity])
 
   // Auth state
   const [user, setUser] = useState<User | null>(null)
@@ -236,6 +248,7 @@ function NavContent() {
   }, [])
 
   function handleCitySelect(c: string) {
+    cityKnown.current = true
     setCity(c)
     setCityPickerOpen(false)
     // Shortlists and city pages move to the same city's version; other pages keep ?city= when they use it.
@@ -276,7 +289,7 @@ function NavContent() {
               <span className="hidden sm:inline text-xs font-bold px-2 py-1 rounded" style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}>
                 MH
               </span>
-              <span className="text-white font-extrabold text-sm sm:text-lg tracking-tight">
+              <span className="text-white font-extrabold text-[min(0.875rem,14px)] sm:text-lg tracking-tight">
                 MoHo<span style={{ color: '#f59e0b' }}>Local</span>
               </span>
             </Link>
@@ -285,7 +298,7 @@ function NavContent() {
             <div className="relative min-w-0" ref={cityPickerRef}>
               <button
                 onClick={() => setCityPickerOpen((o) => !o)}
-                className="flex max-w-full items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all"
+                className="flex max-w-full items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-[min(0.875rem,15px)] sm:text-sm font-semibold whitespace-nowrap transition-all"
                 style={{ backgroundColor: 'rgba(255,255,255,0.15)', color: 'white' }}
                 aria-label="Select city"
                 aria-expanded={cityPickerOpen}
@@ -571,7 +584,7 @@ function NavContent() {
                   </Link>
                   <Link
                     href="/register"
-                    className="text-sm font-semibold px-3 sm:px-4 py-1.5 rounded-full transition whitespace-nowrap"
+                    className="text-[min(0.875rem,15px)] sm:text-sm font-semibold px-2.5 sm:px-4 py-1.5 rounded-full transition whitespace-nowrap"
                     style={{ backgroundColor: '#f59e0b', color: '#1e3a5f' }}
                   >
                     Join Free
