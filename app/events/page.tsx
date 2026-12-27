@@ -6,7 +6,7 @@ import Link from 'next/link'
 import FacebookShare from '@/app/components/FacebookShare'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
 import { eventsMetadata } from '@/lib/event-metadata'
-import { eventDateParts, eventBucket, isUpcomingEvent, eventTimeRange } from '@/lib/event-dates'
+import { eventCardTitle, eventDateParts, eventBucket, isUpcomingEvent, eventTimeRange } from '@/lib/event-dates'
 
 const CITIES = ['All Cities', ...RELAUNCH_CITY_NAMES]
 
@@ -85,7 +85,7 @@ function EventCard({ event, archived = false }: { event: Event; archived?: boole
         <div className="flex-1 min-w-0">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
             <h3 className="font-bold text-gray-900 group-hover:text-blue-700 transition min-w-0 sm:flex-1">
-              {event.title}
+              {eventCardTitle(event)}
             </h3>
             <span className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${cityColor}`}>
               {event.city}
@@ -189,7 +189,7 @@ export default async function EventsPage({ searchParams }: PageProps) {
               return <li key={event.id}>
                 <a href={`#event-${event.id}`} className="flex min-h-11 items-start gap-3 rounded-md py-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700">
                   <span className="w-14 shrink-0 font-bold text-blue-700">{date.month} {date.day}</span>
-                  <span className="min-w-0"><span className="font-semibold text-slate-800">{event.title}</span>{city === 'All Cities' && <span className="mt-0.5 block text-xs text-slate-500">{event.city}</span>}</span>
+                  <span className="min-w-0"><span className="font-semibold text-slate-800">{eventCardTitle(event)}</span>{city === 'All Cities' && <span className="mt-0.5 block text-xs text-slate-500">{event.city}</span>}</span>
                 </a>
               </li>
             })}

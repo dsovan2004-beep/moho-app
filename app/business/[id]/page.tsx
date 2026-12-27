@@ -1,6 +1,7 @@
 import { shareImage } from '@/lib/share-image'
 import { listingHours } from '@/lib/listing-hours'
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
+import PageCity from '@/app/components/PageCity'
 import {businessMapQuery, googleReviewsHref} from '@/lib/business-map'
 import {buildBusinessJsonLd} from '@/lib/business-json-ld'
 import { serializeJsonLd } from '@/lib/json-ld'
@@ -288,6 +289,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-8">
+      <PageCity city={context.city} />
       <DirectoryMeasurement businessId={biz.id} city={context.city} />
 
       {/* JSON-LD structured data for Google rich results */}

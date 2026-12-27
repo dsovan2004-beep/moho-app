@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { getSupabaseClient, type Event } from '@/lib/supabase'
 import Link from 'next/link'
 import FacebookShare from '@/app/components/FacebookShare'
+import PageCity from '@/app/components/PageCity'
 import {cache} from 'react'
 import {eventDetailMetadata} from '@/lib/event-metadata'
 import { buildEventJsonLd } from '@/lib/event-json-ld'
@@ -51,6 +52,7 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <PageCity city={event.city} />
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />}
 
       {/* Back link */}
