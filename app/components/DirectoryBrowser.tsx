@@ -12,7 +12,8 @@ import { CHECK_COLUMNS, checkDate } from '@/lib/listing-evidence'
 import { SERVICE_CHOICES, serviceForCategory, serviceSearchTag, serviceTerms } from '@/lib/services'
 import { directoryHref } from '@/lib/directory-filters'
 import { anyTermFilter, directorySearchFilter, directoryTextSearch, matchesNeed, searchTagCandidates, withoutStrayLetters } from '@/lib/directory-search'
-import { serviceAndCity, understandRequest, wholeNeed, type LocalRequest } from '@/lib/local-request'
+import { serviceAndCity, splitCity, understandRequest, wholeNeed, type LocalRequest } from '@/lib/local-request'
+import { languageOnly, spokenRequest, type SpokenRequest } from '@/lib/spoken-language'
 import { searchHelp } from '@/lib/search-help'
 import { correctedSearch } from '@/lib/search-suggestion'
 import SearchHelp from '@/app/components/SearchHelp'
@@ -79,6 +80,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const [understood, setUnderstood] = useState<LocalRequest | null>(null)
   const [nearby, setNearby] = useState(false)
   const [corrected, setCorrected] = useState<string | null>(null)
+  const [unspoken, setUnspoken] = useState<string | null>(null)
   const [searchInput, setSearchInput] = useState(query)
   const fetchSequence = useRef(0)
   const orderRef = useRef<string[] | undefined>(undefined)
@@ -130,7 +132,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     return { data: wanted.flatMap(id => found.get(id) ?? []), count: ids.length, next: from + wanted.length, order: ids, error: false }
   }
 
-  async function loadListings(from: number, requestId: number, shownCity: string, text: string, exactTag?: string, needCategory?: string, need?: LocalRequest): Promise<ListingPage | null> {
+  async function loadListings(from: number, requestId: number, shownCity: string, text: string, exactTag?: string, needCategory?: string, need?: LocalRequest, spoken?: SpokenRequest): Promise<ListingPage | null> {
     const supabase = getSupabaseClient()
     const failed: ListingPage = { data: null, count: null, error: true }
     const stale = () => requestId !== fetchSequence.current
@@ -158,6 +160,18 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       if (stale()) return null
       if (matchError) return failed
       const ids = (matching ?? []).map(row => row.business_id as string)
+      within.push(ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])
+    }
+
+    if (spoken) {
+      // Only businesses whose own page or listing says it: the checked label, or the words themselves.
+      const [labels, texts] = await Promise.all([
+        supabase.from('listing_checks').select('business_id').contains('service_tags', [spoken.tag]),
+        supabase.from('businesses').select('id').eq('status', 'approved').eq('verified', true).or(anyTermFilter(spoken.terms)),
+      ])
+      if (stale()) return null
+      if (labels.error || texts.error) return failed
+      const ids = [...new Set([...(labels.data ?? []).map(row => row.business_id as string), ...(texts.data ?? []).map(row => row.id as string)])]
       within.push(ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])
     }
 
@@ -234,10 +248,10 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
   const hasListings = (page: ListingPage) => page.error || page.count > 0
 
   // Returns null when a newer search has replaced this one.
-  async function runSearch(text: string, from: number, requestId: number): Promise<Found | null> {
-    const load = (where: string, need: LocalRequest | null) => need?.terms ? loadListings(from, requestId, where, '', undefined, need.category, need)
-      : need ? loadListings(from, requestId, where, '', need.tag, need.category)
-        : loadListings(from, requestId, where, text)
+  async function runSearch(text: string, from: number, requestId: number, spoken?: SpokenRequest): Promise<Found | null> {
+    const load = (where: string, need: LocalRequest | null) => need?.terms ? loadListings(from, requestId, where, '', undefined, need.category, need, spoken)
+      : need ? loadListings(from, requestId, where, '', need.tag, need.category, undefined, spoken)
+        : loadListings(from, requestId, where, text, undefined, undefined, undefined, spoken)
     let reading: LocalRequest | null = null
     let elsewhere = false
     let page: ListingPage | null
@@ -266,7 +280,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
       if (!hasListings(page)) page = await load(city, null)
     } else {
       const category = whole ? SERVICE_CHOICES.find(item => item.key === whole.service)?.category : undefined
-      page = await loadListings(from, requestId, where, text, exact?.tag, category)
+      page = await loadListings(from, requestId, where, text, exact?.tag, category, undefined, spoken)
       if (exact) reading = exact
       // Few listings use the word itself ("roofer"), so checked ones for the same job follow them.
       if (page && !page.error && whole && !exact && page.count < FEW_RESULTS) {
@@ -297,22 +311,47 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     return page && { page, reading, elsewhere }
   }
 
+  // "se habla español" or "plumber who speaks Spanish". Null `found` means no listing says so.
+  async function runSpoken(spoken: SpokenRequest, from: number, requestId: number): Promise<{ found: Found | null } | null> {
+    const named = (reading: LocalRequest | null, label: string): LocalRequest => ({ ...(reading ?? { city: null }), label })
+    if (!languageOnly(spoken)) {
+      const result = await runSearch(spoken.rest, from, requestId, spoken)
+      if (!result) return null
+      const label = `${result.reading?.label ?? spoken.rest} (speaks ${spoken.language})`
+      return { found: hasListings(result.page) ? { ...result, reading: named(result.reading, label) } : null }
+    }
+    const asked = splitCity(spoken.rest).city
+    for (const where of [...new Set([asked ?? city, 'All Cities'])]) {
+      const page = await loadListings(from, requestId, where, '', undefined, undefined, undefined, spoken)
+      if (!page) return null
+      if (hasListings(page)) return { found: { page, reading: { label: `businesses that say they speak ${spoken.language}`, city: asked }, elsewhere: where !== (asked ?? city) } }
+    }
+    return { found: null }
+  }
+
   async function fetchPage(from: number, reset = false) {
     const requestId = ++fetchSequence.current
-    if (reset) { setLoading(true); setLoadError(false); setLoadMoreError(false); setUnderstood(null); setNearby(false); setCorrected(null) }
+    if (reset) { setLoading(true); setLoadError(false); setLoadMoreError(false); setUnderstood(null); setNearby(false); setCorrected(null); setUnspoken(null) }
     else { setLoadingMore(true) }
 
     let reading = reset ? null : understood
     let elsewhere = reset ? false : nearby
     let spelling = reset ? null : corrected
+    let notSpoken = reset ? null : unspoken
     let page: ListingPage | null
     if (!reset && orderRef.current) page = await loadIds(orderRef.current, from, requestId)
     else if (help && !help.withListings) page = { data: [], count: 0, next: 0, error: false }
     else if (!query) page = await loadListings(from, requestId, city, '')
     else {
-      let result = await runSearch(query, from, requestId)
+      const spoken = spokenRequest(query)
+      const speaking = spoken && await runSpoken(spoken, from, requestId)
+      if (spoken && !speaking) return
+      // No listing for the job says it speaks the language, so show the job and say so.
+      const text = spoken && !languageOnly(spoken) ? spoken.rest : query
+      let result = speaking?.found ?? await runSearch(text, from, requestId)
       if (!result) return
-      const better = hasListings(result.page) ? null : correctedSearch(query)
+      if (spoken && !speaking?.found && hasListings(result.page)) notSpoken = spoken.language
+      const better = hasListings(result.page) ? null : correctedSearch(text)
       if (better) {
         const retry = await runSearch(better, from, requestId)
         if (!retry) return
@@ -336,6 +375,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
     setUnderstood(reading)
     setNearby(elsewhere)
     setCorrected(spelling)
+    setUnspoken(notSpoken)
     setBusinesses(prev => reset ? listings : [...prev, ...listings.filter(row => !prev.some(shown => shown.id === row.id))])
     setTotal(page.count)
     setOffset(page.next)
@@ -620,6 +660,7 @@ export default function DirectoryBrowser({initialCity,initialCategory,initialSer
           {query && !loading && businesses.length > 0 && (
             <p className="text-sm text-slate-600 mb-3">
               {corrected && <>We found nothing for &ldquo;{query}&rdquo;, so these are results for <strong className="font-semibold text-slate-900">{corrected}</strong>. </>}
+              {unspoken && <>None of these listings says it speaks {unspoken}, so ask when you call. </>}
               {nearby ? <>Nothing listed for this in {understood?.city ?? city} yet. <strong className="font-semibold text-slate-900">These are in or serve nearby cities</strong>, so ask if they can help at your address.</> : <>{understood && <>Showing <strong className="font-semibold text-slate-900">{understood.label}</strong>{(understood.city ?? city) === 'All Cities' ? ' across our four cities' : ` for ${understood.city ?? city}`}, based on what you typed. </>}
               Closest matches first, then businesses based in {(understood?.city ?? city) === 'All Cities' ? 'our four cities' : understood?.city ?? city}. Confirm your exact job and service address directly.</>}
             </p>
