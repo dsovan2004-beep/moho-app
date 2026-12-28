@@ -1,6 +1,7 @@
 import { CITY_BY_NAME, RELAUNCH_CITY_NAMES } from './cities'
 import { SERVICE_CHOICES, serviceForCategory } from './services'
 import { directoryHref } from './directory-filters'
+import { servicesOnly } from './good-to-know'
 import type { Business } from './supabase'
 import type { ListingCheck } from './listing-evidence'
 
@@ -14,7 +15,7 @@ export function discoveryContext(biz: Business, city?: string, service?: string)
     : CITY_BY_NAME[biz.city] ? biz.city
     : check?.service_areas.find(area => RELAUNCH_CITY_NAMES.some(name => name === area)) ?? 'Mountain House'
   const selected = SERVICE_CHOICES.find(item => item.key === service && check?.service_tags.includes(item.tag))
-  return { city: targetCity, service: selected, tags: selected ? [selected.tag] : check?.service_tags ?? [] }
+  return { city: targetCity, service: selected, tags: selected ? [selected.tag] : servicesOnly(check?.service_tags ?? []) }
 }
 // A directory return destination is data, never a general redirect URL.
 export function directoryReturn(value: unknown): string | null {
