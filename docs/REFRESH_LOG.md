@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28, afternoon — "Good to know" facts on 16 class, child care, driving and real estate listings
+
+20 "Good to know" facts were added to 16 class, child care, driving school and real estate listings, each read again on the business's own page. That makes 569 facts added in five batches. All 16 public pages were reported checked. No listings were added, hidden or removed; the directory stays at 1,506. Correction batch 44 is executed; never rerun it. This is not completion of a scheduled freshness period.
+
 ## December 28, afternoon — "Good to know" facts on 17 health listings
 
 37 "Good to know" facts were added to 17 health listings (doctors, chiropractors, mental health, hearing and medical rides), each read again on the business's own page. That makes 549 facts added in four batches. All 17 public pages were reported checked. No listings were added, hidden or removed; the directory stays at 1,506. Correction batch 43 is executed; never rerun it. This is not completion of a scheduled freshness period.
