@@ -1,12 +1,12 @@
 # December 25 new business additions
 
-Eight hundred eighty-three businesses that were missing from the directory were added in thirty-two guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+Nine hundred seventy-seven businesses that were missing from the directory were added in thirty-three guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,251 public records** across all cities, **1,412 listings** in the four-city directory and **1,327 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,345 public records** across all cities, **1,506 listings** in the four-city directory and **1,421 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
-Each row was read December 24, 25 or 26, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 25, 26 or 28, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
@@ -883,6 +883,100 @@ Each row was read December 24, 25 or 26, 2026 (Pacific) on the business's or cha
 | Staybridge Suites Manteca - Lathrop Area | Manteca | [Operator page](https://www.ihg.com/staybridge/hotels/us/en/manteca/sckmc/hoteldetail) |
 | Holiday Inn Express & Suites Tracy | Tracy | [Operator page](https://www.ihg.com/holidayinnexpress/hotels/us/en/tracy/tcyca/hoteldetail) |
 | Caspian Books | Tracy | [Operator page](https://bookshop.org/shop/Caspianbookstracy) |
+| Velly Pizza Manteca | Manteca | [Operator page](https://vellypizza.com/locations/) |
+| Teriyaki Madness Manteca | Manteca | [Operator page](https://teriyakimadness.com/locations/ca-manteca/) |
+| 88 Bao Bao Manteca | Manteca | [Operator page](https://88baobao.menu11.com/manteca/order) |
+| House of Mokha | Manteca | [Operator page](https://www.houseofmokhaycc.com/contact) |
+| Con Azucar Cafe Manteca | Manteca | [Operator page](https://order.toasttab.com/online/con-azucar-manteca-1460-w-yosemite-ave) |
+| Papa T's Marketplace | Manteca | [Operator page](https://www.papatsmarketplace.net/) |
+| All About The Blend | Manteca | [Operator page](https://www.allabouttheblend.com/) |
+| Kumon Math & Reading Manteca South | Manteca | [Operator page](https://www.kumon.com/manteca-south) |
+| Give Every Child A Chance | Manteca | [Operator page](https://gecac.net/) |
+| Beyond Behavior California | Manteca | [Operator page](https://beyondbehaviorcalifornia.com/) |
+| Ascend Pediatric Clinic Manteca | Manteca | [Operator page](https://www.ascendrehabinc.com/locations/) |
+| Watson Chiropractic | Manteca | [Operator page](https://www.watsonchiropracticcare.com/contact-us/) |
+| The Joint Chiropractic Tracy | Tracy | [Operator page](https://www.thejoint.com/california/tracy/tracy-31268) |
+| Kids Care Dental & Orthodontics Manteca | Manteca | [Operator page](https://www.kidscaredental.com/central-california-pediatric-dentistry/kids-care-dental-manteca/) |
+| Kids Care Dental & Orthodontics Tracy | Tracy | [Operator page](https://www.kidscaredental.com/central-california-pediatric-dentistry/kids-care-dental-tracy/) |
+| Golden Valley Health Centers Manteca Urgent Care | Manteca | [Operator page](https://www.gvhc.org/locations/) |
+| Golden Valley Health Centers Northgate | Manteca | [Operator page](https://www.gvhc.org/locations/) |
+| Co Occupational Medical Partners Manteca | Manteca | [Operator page](https://yourcomppartners.com/contact.php) |
+| Co Occupational Medical Partners Tracy | Tracy | [Operator page](https://yourcomppartners.com/contact.php) |
+| Prime Drug Testing Lathrop | Lathrop | [Operator page](https://drugtestingsites.com/locations) |
+| Aegis Treatment Center Manteca | Manteca | [Operator page](https://pinnacletreatment.com/location/california/manteca/aegis-treatment-centers-manteca/) |
+| Aegis Treatment Center Tracy | Tracy | [Operator page](https://pinnacletreatment.com/location/california/tracy/aegis-tracy/) |
+| Ripudaman Beniwal, MD | Manteca | [Operator page](https://www.cvdoctorshealthsystem.com/provider/1528039799) |
+| Tan D. Tran, MD Gastroenterology | Tracy | [Operator page](https://www.sutterhealth.org/find-provider/dr-tan-d-tran-1046242824) |
+| McNemar Cosmetic Surgery | Tracy | [Operator page](https://www.mcnemarcosmeticsurgery.com/) |
+| Sutter Tracy Imaging Center | Tracy | [Operator page](https://www.sutterhealth.org/find-location/facility/sutter-tracy-imaging-center-1043247130) |
+| South Manteca Care Center Imaging | Manteca | [Operator page](https://www.sutterhealth.org/find-location/facility/south-manteca-care-center-imaging-2025432586) |
+| Guardian Care & Rehab Center | Manteca | [Operator page](https://www.guardiancarerehab.com/) |
+| Harvest Crossing Post Acute | Manteca | [Operator page](https://harvestcrossingpostacute.com/contact-us/) |
+| Cogir of Manteca | Manteca | [Operator page](https://cogirusa.com/communities/cogir-of-manteca/) |
+| ANSH Care Home | Manteca | [Operator page](https://www.anshcarehome.com/) |
+| AGILE Cares | Tracy | [Operator page](https://agilecares.com/) |
+| Tracy Kick Club | Tracy | [Operator page](https://tracykickclub.com/) |
+| Club Pilates Tracy | Tracy | [Operator page](https://www.clubpilates.com/location/tracy) |
+| The Parlor | Tracy | [Operator page](https://www.theparlorexperience.com/) |
+| Quick Quack Car Wash Phoenix Dr | Manteca | [Operator page](https://www.quickquack.com/locations/ca/manteca/95336-manteca-phoenix) |
+| Quick Quack Car Wash W Atherton Dr | Manteca | [Operator page](https://www.quickquack.com/locations/ca/manteca/95337-manteca) |
+| Certified Collision Center Manteca | Manteca | [Operator page](https://certifiedcollisiongroup.com/contact/) |
+| Certified Collision Center Tracy | Tracy | [Operator page](https://certifiedcollisiongroup.com/contact/) |
+| Morgan Automotive Repair Manteca | Manteca | [Operator page](https://morganautorepair.com/) |
+| Travln Toys | Tracy | [Operator page](https://www.travlntoys.com/) |
+| RV's of Tracy | Tracy | [Operator page](https://rvsoftracy.com/) |
+| RECO Roofing | Tracy, Manteca, Mountain House | [Operator page](https://recoroofinginc.com/) |
+| AG7 Tile Natural Stone | Tracy | [Operator page](https://ag7tilenaturalstone.com/) |
+| 3 Phaze Electric | Manteca | [Operator page](https://www.3phazeelectric.us/) |
+| Cajigas Construction | Manteca | [Operator page](https://www.cajigasconstruction.com/) |
+| Essentra Heating & Air | Manteca, Tracy, Lathrop | [Operator page](https://www.essentrahvac.com/) |
+| Arvin Home Systems | Manteca | [Operator page](https://arvinhomesystems.com/) |
+| Faudoa Steel | Manteca | [Operator page](https://buyfaudoasteel.com/) |
+| US Storage Centers Manteca | Manteca | [Operator page](https://www.usstoragecenters.com/storage-units/ca/manteca/183-s-austin-rd) |
+| StoragePRO Self Storage of Lathrop | Lathrop | [Operator page](https://www.storagepro.com/storage-units/california/lathrop/storagepro-self-storage-of-lathrop-81323/) |
+| Tracy Self Storage | Tracy | [Operator page](https://www.storagepro.com/storage-units/california/tracy/tracy-self-storage-356006/) |
+| North Main Storage | Manteca | [Operator page](https://www.storagepro.com/storage-units/california/manteca/north-main-storage-435002/) |
+| Stuff N Storage Manteca | Manteca | [Operator page](https://www.storagepro.com/storage-units/california/manteca/stuff-n-storage-81422/) |
+| California Self Storage | Manteca | [Operator page](https://www.storagepro.com/storage-units/california/manteca/california-self-storage-3501732/) |
+| Caring Transitions of Manteca | Manteca | [Operator page](https://www.caringtransitionsofmanteca.com/) |
+| Living Spaces | Manteca | [Operator page](https://www.livingspaces.com/stores/manteca) |
+| Break Room 209 | Manteca | [Operator page](https://breakroom209.com/) |
+| Drift Zone Tracy | Tracy | [Operator page](https://driftzoneint.com/tracy-california/) |
+| GamePlex Tracy | Tracy | [Operator page](https://gameplexusa.com/) |
+| Little Cookie Playground | Tracy | [Operator page](https://littlecookieplayground.com/contact) |
+| Great Wolf Lodge | Manteca | [Operator page](https://www.greatwolf.com/northern-california) |
+| La Quinta Inn & Suites Tracy | Tracy | [Operator page](https://www.wyndhamhotels.com/laquinta/tracy-california/la-quinta-inn-and-suites-tracy) |
+| French Camp RV Park | Manteca | [Operator page](https://frenchcamp.com/) |
+| Two Rivers RV Park & Campground | Manteca | [Operator page](https://tworiversrvparkandcampground.com/contact-us) |
+| Turtle Beach RV Campground | Manteca | [Operator page](https://thousandtrails.com/california/turtle-beach-rv-resort) |
+| Dos Reis Regional Park Campground | Lathrop | [Operator page](https://sjparks.com/parks/dos-reis-regional-park) |
+| Elegant Lavs | Tracy, Manteca, Mountain House, Lathrop | [Operator page](https://www.elegantlavs.com/) |
+| San Joaquin Ballet | Tracy | [Operator page](https://www.sanjoaquinballet.com/) |
+| Tracy Theater Arts Collaborative | Tracy | [Operator page](https://www.ttheaterarts.org/) |
+| Employnet Manteca | Manteca | [Operator page](https://employnet.com/manteca-branch/) |
+| AS Designs | Manteca | [Operator page](https://www.209asdesigns.com/) |
+| Web Age Design | Manteca | [Operator page](https://www.webagedesign.com/) |
+| Cyncere Studios | Tracy | [Operator page](https://www.cyncerestudios.com/) |
+| RealWorld Solutions | Tracy | [Operator page](https://realworldsolutions.co/) |
+| Alliance Business Solutions | Manteca | [Operator page](https://absinconline.com/) |
+| Resilient Protective Services | Tracy | [Operator page](https://resilientprotectiveservices.com/) |
+| Shield Protection Group | Manteca | [Operator page](https://shieldprivatesecurity.com/) |
+| Silveira Bookkeeping | Manteca | [Operator page](https://www.silveirabookkeeping.com/) |
+| Peter Holtz CPA | Manteca | [Operator page](https://www.peterholtzcpa.com/contact/) |
+| Ardass Corporation | Manteca | [Operator page](https://ardass.org/) |
+| Chet's Tax & Energy Services | Tracy | [Operator page](https://www.advisorshop.net/) |
+| His Will Insurance Agency | Manteca | [Operator page](https://hwiagency.com/) |
+| S.J. Frerichs & Son Insurance | Tracy | [Operator page](https://www.frerichsins.com/) |
+| Eddie Torres Law | Manteca | [Operator page](https://eddietorreslaw.com/) |
+| Oak Valley Community Bank Manteca | Manteca | [Operator page](https://www.ovcb.com/about/branches/manteca/) |
+| Oak Valley Community Bank Tracy | Tracy | [Operator page](https://www.ovcb.com/about/branches/tracy/) |
+| Bank of Stockton Manteca | Manteca | [Operator page](https://www.bankofstockton.com/locations) |
+| Bank of Stockton Tracy | Tracy | [Operator page](https://www.bankofstockton.com/locations) |
+| Joe Villegas - CrossCountry Mortgage | Manteca | [Operator page](https://crosscountrymortgage.com/manteca-ca-8090/joe-villegas/) |
+| TLC Real Estate | Manteca | [Operator page](https://tlcrealtors.com/) |
+| Raymus Homes | Manteca | [Operator page](https://raymushomes.com/index.php) |
+| Tidewater Landing Apartments | Manteca | [Operator page](https://www.tidewaterlandingapts.com/) |
+| Waterstone Apartments | Tracy | [Operator page](https://waterstone.mgproperties.com/) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -905,7 +999,7 @@ Each row was read December 24, 25 or 26, 2026 (Pacific) on the business's or cha
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 883 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Seventy listings show no phone because their pages print none or show a changing one: AMC Manteca 16, Dell'Osso Family Farm, The Commons at Union Ranch, the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy, the two Quest Diagnostics locations, the Mountain House Stallions, Little Wonder Preschool, Pokemoto Manteca, Xfinity Store Tracy and Caspian Books. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 977 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Seventy-two listings show no phone because their pages print none or show a changing one: AMC Manteca 16, Dell'Osso Family Farm, The Commons at Union Ranch, Cogir of Manteca, Cyncere Studios, the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy, the two Quest Diagnostics locations, the Mountain House Stallions, Little Wonder Preschool, Pokemoto Manteca, Xfinity Store Tracy and Caspian Books. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -1010,3 +1104,14 @@ Sixty-five listings cover heart, urology, allergy, pain and women's health offic
 - Businesses that name the cities they serve, but show no local address, are listed for those cities only.
 
 Opening hours were added to twenty of these listings from their own pages in a separate correction.
+
+## Chamber members, storage, camping, play places and money
+
+Ninety-four listings came mostly from comparing the Manteca and Tracy chamber lists with the directory: storage, RV parks and campgrounds, indoor play places, car washes, collision and repair shops, clinics, imaging centers, nursing and care homes, banks, tax and insurance offices, security, web and office services, apartments, and restaurants. All were checked against every existing record, hidden ones included, before they were added.
+
+- Cogir of Manteca shows a different phone number on different visits, so its listing gives the link and street only. Cyncere Studios is reached by email on its website.
+- Alliance Business Solutions' home and contact pages give 1660 W Yosemite Ave; some older pages on its site still show another address.
+- All About The Blend's city comes from its site's own business data, not its visible text. Papa T's Marketplace uses a mailbox address, so no street is recorded.
+- The two Quick Quack car washes share one national number, and the two Golden Valley Health Centers offices share one phone.
+
+Opening hours were added to thirty-eight of these listings from their own pages in a separate correction.
