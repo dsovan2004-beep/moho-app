@@ -1124,3 +1124,11 @@ On December 28, 2026, 354 facts were added to 210 home service listings: free es
 - Weekend opening hours alone do not count as weekend appointments, and "24/7" without emergency service does not count as emergency help.
 - Limited promotions, offers tied to another city, customer reviews and a menu link with no text were left out.
 - A listing without a fact only means its page did not say so when it was read.
+
+## Good to know facts on cars, pets, beauty, dental and urgent care
+
+Later on December 28, 2026, 158 more facts were added to 98 listings in two groups: 82 facts on 56 listings, almost all car and pet businesses, and 76 facts on 42 beauty shops, dental offices and urgent care clinics. New kinds of fact are walk-ins welcome, accepting new patients and accepts Medi-Cal. Every page was read a second time before publishing, and all 98 public pages were checked afterwards.
+
+- Same-day help that a page offers only for emergencies is shown as emergency service, not as same-day service.
+- Financing offered for only one kind of treatment, and a "new patients" menu link with no text, were left out.
+- A language is shown only when the page names it. "Bilingual" alone does not count.
