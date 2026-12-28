@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28, morning — "Good to know" facts on 56 more listings
+
+82 more "Good to know" facts, such as walk-ins welcome, free estimates and Spanish spoken, were added to 56 listings, nearly all car and pet businesses, each read on the business's own page. That makes 436 facts added in two batches. All 56 public pages were reported checked. No listings were added, hidden or removed; the directory stays at 1,506. Correction batch 41 is executed; never rerun it. This is not completion of a scheduled freshness period.
+
 ## December 28, morning — "Good to know" facts on 210 home service listings
 
 354 "Good to know" facts, such as free estimates, same-day service and Spanish spoken, were added to 210 home service listings, each read on the business's own page; four prepared rows were dropped because the page did not say it. All 210 public pages were reported checked, and the facts were read live on Tracy plumbers. They are what a business says about itself, not something we verified. No listings were added, hidden or removed; the directory stays at 1,506. Other kinds of business come next. Correction batch 40 is executed; never rerun it. This is not completion of a scheduled freshness period.
