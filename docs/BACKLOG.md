@@ -29,12 +29,19 @@ This section is the current status. Dated entries below are retained history; ol
 | FEEDBACK-01 what locals tell us | LIVE, PR 105 (source 1a7c542): one-tap listing feedback and business suggestions without an account. Each is a reason to check an official source, never proof, and never changes a listing by itself. No real answer saved yet; next acceptance is the first genuine answer or suggestion, checked and cleared by an admin |
 | OWNER-NUMBERS-01 owners see their listing's numbers | LIVE, PR 112 (source 0355aa5). No listing has an approved owner yet, so nobody can see numbers today. Next acceptance: the first real owner with an approved claim reads their own totals |
 | LOST-ITEM-01 / 02 lost and found items | LOST-ITEM-01 LIVE, PR 111 (source 9c39cc2); no reports yet. LOST-ITEM-02 OPEN: the weekly cleanup must use each report's expiry date, not its creation date, so a renewed pet or item report is not archived early |
+| GOOD-TO-KNOW-01 facts neighbors ask about | IN PROGRESS. PR 150 (source bbd55c1) LIVE; 354 facts on 210 home service listings, each from the business's own page. Next: other kinds of business. Leave a fact out when the page does not say it |
 | MONEY-01 how the site earns money (includes sponsorship activation) | LATER, waits for steady visitors. Founder agreed the direction on December 25; nothing is approved to build and no prices are decided. Joining and basic listings stay free; businesses pay, not residents. In order: (1) sponsored featured spots at the top of a service and city, clearly marked, the simplest start because an inactive Sponsored slot already exists; (2) upgraded listings with extras such as more photos, special offers and a report of views and calls; (3) job requests, where a neighbor posts a need and businesses pay to reply, which needs steady traffic first. Before charging: steady visitors and numbers to show, then a free featured month for a few local businesses. Rule: paying buys visibility, never a "checked" label. Taking money also still needs a merchant and refund path, final terms and a real buyer. [Sales kit](marketing/sponsorship-sales-kit-2026-12-11.md) |
 | Photos / physical-device QA | OPEN; exact location/date/reuse evidence. City photos REPLACED at the founder's request on December 25 (PRs 89 and 94): all four cities show a real, credited, reusable photo with an honest caption. Three are from 2014 to 2023, and Mountain House shows the nearby hills. A real 2026 photo taken in each city would still be welcome but blocks nothing |
 
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 28, morning — "Good to know" facts on 210 home service listings LIVE
+
+354 "Good to know" facts, such as free estimates, same-day service and Spanish spoken, were added to 210 home service listings, each read on the business's own page; four prepared rows were dropped because the page did not say it. All 210 public pages were reported checked, and the facts were read live on Tracy plumbers. They are what a business says about itself, not something we verified. No listings were added, hidden or removed; the directory stays at 1,506. Other kinds of business come next. Correction batch 40 is executed; never rerun it.
+
+PR 150 (bbd55c1), confirmed by build-info, shows these facts on listing cards and business pages. PR 149 narrows car wrap, golf simulator and Medicare searches. No schema change.
 
 ## December 28 — 94 more listings, 977 in total, and shorter city pages LIVE
 

@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28, morning — "Good to know" facts on 210 home service listings
+
+354 "Good to know" facts, such as free estimates, same-day service and Spanish spoken, were added to 210 home service listings, each read on the business's own page; four prepared rows were dropped because the page did not say it. All 210 public pages were reported checked, and the facts were read live on Tracy plumbers. They are what a business says about itself, not something we verified. No listings were added, hidden or removed; the directory stays at 1,506. Other kinds of business come next. Correction batch 40 is executed; never rerun it. This is not completion of a scheduled freshness period.
+
 ## December 28 — 94 more listings added, 977 in total
 
 94 new listings bring the total to 977. Most came from comparing the Manteca and Tracy chamber lists with the directory: storage, campgrounds, indoor play places, car washes, repair shops, clinics, imaging centers, care homes, banks, tax and insurance offices, apartments and restaurants. Listings with hours went from 562 to 600. The 4 reviews and all images are unchanged. Now 2,345 public records across all cities, 1,506 in the four-city directory and 1,421 dated checks. Counting service areas, that is 283 listings for Mountain House, 841 for Tracy, 405 for Lathrop and 754 for Manteca; one business can count in several cities. The homepage, read live, counts 85 based in Mountain House, 562 in Tracy, 128 in Lathrop and 482 in Manteca. Data only; never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
