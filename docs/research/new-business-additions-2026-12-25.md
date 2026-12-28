@@ -1115,3 +1115,12 @@ Ninety-four listings came mostly from comparing the Manteca and Tracy chamber li
 - The two Quick Quack car washes share one national number, and the two Golden Valley Health Centers offices share one phone.
 
 Opening hours were added to thirty-eight of these listings from their own pages in a separate correction.
+
+## Good to know facts on home services
+
+On December 28, 2026, 354 facts were added to 210 home service listings: free estimates (144), 24-hour or other emergency service (62), same-day service (33), financing (30), small jobs (26), Spanish spoken (17), weekend appointments (15), senior and military discounts (19) and help with insurance claims (8). Each fact is stated on the business's own page, and the listing's check note keeps that page's address and the date.
+
+- "Free quote" counts as a free estimate. A free consultation, design or inspection does not.
+- Weekend opening hours alone do not count as weekend appointments, and "24/7" without emergency service does not count as emergency help.
+- Limited promotions, offers tied to another city, customer reviews and a menu link with no text were left out.
+- A listing without a fact only means its page did not say so when it was read.
