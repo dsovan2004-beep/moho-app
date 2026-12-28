@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28, midday — "Good to know" facts on 42 beauty, dental and urgent care listings
+
+76 "Good to know" facts were added to 42 beauty, dental and urgent care listings, each read again on the business's own page. That makes 512 facts added in three batches. All 42 public pages were reported checked, and the facts were read live on Tracy dentists. No listings were added, hidden or removed; the directory stays at 1,506. Correction batch 42 is executed; never rerun it. This is not completion of a scheduled freshness period.
+
 ## December 28, morning — "Good to know" facts on 56 more listings
 
 82 more "Good to know" facts, such as walk-ins welcome, free estimates and Spanish spoken, were added to 56 listings, nearly all car and pet businesses, each read on the business's own page. That makes 436 facts added in two batches. All 56 public pages were reported checked. No listings were added, hidden or removed; the directory stays at 1,506. Correction batch 41 is executed; never rerun it. This is not completion of a scheduled freshness period.
