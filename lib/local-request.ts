@@ -274,6 +274,8 @@ const CITY_WORDS = [...RELAUNCH_CITY_NAMES.map(name => [name.toLowerCase(), name
   ['mtn house', 'Mountain House'] as const, ['river islands', 'Lathrop'] as const]
 
 // "house cleaning" must not be read out of "Mountain House cleaning", so cities go first.
+export const cleanWords = clean
+
 export function splitCity(text: string) {
   let rest = clean(text)
   const found = new Set<string>()
