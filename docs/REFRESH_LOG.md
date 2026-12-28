@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28, afternoon — "Good to know" facts on 29 more listings, 370 in total
+
+49 "Good to know" facts were added to 29 insurance, law, tax, notary, repair, florist, furniture, sign and party rental listings, each read again on the business's own page. Batches 40 to 45 have now added 618 facts to 370 of the 1,506 listings. All 29 public pages were reported checked. No listings were added, hidden or removed. Correction batch 45 is executed; never rerun it. This is not completion of a scheduled freshness period.
+
 ## December 28, afternoon — "Good to know" facts on 16 class, child care, driving and real estate listings
 
 20 "Good to know" facts were added to 16 class, child care, driving school and real estate listings, each read again on the business's own page. That makes 569 facts added in five batches. All 16 public pages were reported checked. No listings were added, hidden or removed; the directory stays at 1,506. Correction batch 44 is executed; never rerun it. This is not completion of a scheduled freshness period.
