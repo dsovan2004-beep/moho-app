@@ -21,6 +21,7 @@ This section is the current status. Dated entries below are retained history; ol
 | Mobile repair / MH roof exact evidence | CLOSED editorial batch;2newproviders/1EHSservicecorrection, exact coverage/privatehistory/publicreadback accepted |
 | Mobile mechanic / roof / EV shortcuts and base label | CLOSED LIVE;243tests/TypeScript/OpenNext/local+production390px accepted; source49dc22901553ab8d8d85c0ab7b108f3ca2c3adaf, buildd6750f6e success |
 | Activity reliability root cause | MONITORING, cause unknown; not closed as fixed. The recorded failure is from November 24, and logs are kept 7 days, so it can no longer be traced. December 18-24 logs show no failed or retried Activity reads, using a path filter proven with a control on /events, and 60 of 60 live loads passed December 24. PR 19 retries dropped connections and Cloudflare 520-524 responses once, and failure logs now name the city, stream and error. If it happens again, read those logs within 7 days |
+| RELIABILITY-01 brief database failures | FIX LIVE, PR 161 (source 1f71214): page reads get up to three real tries, about 24 seconds at most plus short pauses. MONITORING: the cause of the gateway's 522 answers is unknown, and no real one has been seen handled on the live site yet. Look for "Database read retry" in the logs, which are kept 7 days |
 | Legacy listing accuracy / provider depth | Latest batch CLOSED: CR Painting garage-floor coating and Care Cura nonmedical care, each explicitly all4cities.2checks/private audits/exact anonymous readback/production4cityNewest+Activity/details accepted. Continue underserved supply and legacy audits |
 | Lathrop / Manteca FB needs | Selected follow-up CLOSED; pet-laundry4w replies and walking/check-in promotions, exact postdates unresolved. High-school-student offer held age/consent unresolved. Expand current dated request sample; no demand ranking |
 | Directory UI hierarchy | CLOSED LIVE: compact mobile filters/cards;243tests/TypeScript/OpenNext/local+production accepted. Source969af022/native03ecf3f0 success; Lathropfirstcard600px. [Evidence](ux/compact-directory-release-2026-12-16.md); photo/physicalphone gaps remain separate |
@@ -36,6 +37,10 @@ This section is the current status. Dated entries below are retained history; ol
 FB remains UNPUBLISHED. No outreach or imports without permission. Pet reporting is LIVE; historical pilot gate superseded. No stack change or marketplace drift.
 
 ## Historical delivery entries
+
+## December 28, afternoon — pages now survive brief database failures LIVE
+
+PR 161 (1f71214), confirmed by build-info. Business pages and the sitemap failed now and then because Supabase's gateway sometimes answered 522 after about 19 seconds: 6 of about 3,100 reads between 20:30 and 21:48 UTC on December 28. The retry added earlier (PR 136) did not help, because Next.js returned the first failed answer again for a repeated identical read. Reads made while the server builds a page now get up to three real tries, limited to 6, 6 and 12 seconds. Writes are never repeated, and retries are logged with the table name only. On a copy of the site, one 522 gave an error page before and a normal page now. 413 tests, typecheck and the OpenNext build reported passing; no database change. NOT PROVEN: why the gateway could not connect, and a real 522 on the live site since the fix. A longer outage still shows the error page.
 
 ## December 28, afternoon — "Good to know" facts on 16 class, child care, driving and real estate listings LIVE
 
