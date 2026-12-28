@@ -14,6 +14,7 @@ test('facts show in one fixed order with languages on one line', () => {
   assert.deepEqual(goodToKnow(tags), ['Free estimates', 'Same-day service', 'Emergency service', 'Speaks Punjabi, Spanish'])
   assert.deepEqual(goodToKnow(['emergency service', '24-hour emergency service']), ['24-hour emergency service'])
   assert.deepEqual(goodToKnow(['weekend appointments', 'accepts medi-cal', 'walk-ins welcome', 'accepting new patients']), ['Walk-ins welcome', 'Accepting new patients', 'Accepts Medi-Cal', 'Weekend appointments'])
+  assert.deepEqual(goodToKnow(['sibling discount', 'accepts child care subsidies', 'free trial class']), ['Free trial class', 'Accepts child care subsidies', 'Sibling discount'])
 })
 
 test('a listing without stated facts shows none', () => {

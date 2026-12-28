@@ -3,9 +3,11 @@
 // Order is the order residents see: price, then getting in, then timing, then the rest.
 const FACTS: Record<string, string> = {
   'free estimates': 'Free estimates',
+  'free trial class': 'Free trial class',
   'walk-ins welcome': 'Walk-ins welcome',
   'accepting new patients': 'Accepting new patients',
   'accepts medi-cal': 'Accepts Medi-Cal',
+  'accepts child care subsidies': 'Accepts child care subsidies',
   'small jobs': 'Takes small jobs',
   'same-day service': 'Same-day service',
   '24-hour emergency service': '24-hour emergency service',
@@ -15,6 +17,7 @@ const FACTS: Record<string, string> = {
   'financing': 'Financing offered',
   'senior discount': 'Senior discount',
   'military discount': 'Military discount',
+  'sibling discount': 'Sibling discount',
 }
 const LANGUAGE = /^speaks ([A-Z][A-Za-z]+)$/
 
