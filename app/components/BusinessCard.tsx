@@ -1,9 +1,12 @@
+import React from 'react'
 import Link from 'next/link'
 import BusinessContactActions from '@/app/components/BusinessContactActions'
 import BusinessLink from '@/app/components/BusinessLink'
 import HoursText from '@/app/components/HoursText'
 import ListingEvidence from '@/app/components/ListingEvidence'
 import { categoryLook } from '@/lib/category-look'
+import { latestCheck } from '@/lib/business-discovery'
+import { goodToKnow } from '@/lib/good-to-know'
 import { listingHours } from '@/lib/listing-hours'
 import { listingPlace } from '@/lib/listing-place'
 import type { Business } from '@/lib/supabase'
@@ -15,6 +18,7 @@ export default function BusinessCard({ biz, city, service, returnTo, image, note
 }) {
   const look = categoryLook(biz.category)
   const hours = listingHours(biz.hours)
+  const facts = goodToKnow(latestCheck(biz.listing_checks)?.service_tags)
   const footerLink = 'inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#19352d] focus-visible:ring-2 focus-visible:ring-[#19352d]'
   return <article className="group min-w-0 rounded-2xl border border-slate-200 bg-white px-4 pb-2 pt-4 transition hover:border-slate-300 hover:shadow-md sm:p-5">
     <div className="sm:flex sm:items-start sm:gap-6">
@@ -31,6 +35,7 @@ export default function BusinessCard({ biz, city, service, returnTo, image, note
         </BusinessLink>
         {biz.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{biz.description}</p>}
         {hours.length > 0 && <p className="mt-2 line-clamp-2 text-sm text-slate-700"><span aria-hidden="true">🕐 </span><span className="font-semibold">Hours:</span> <HoursText lines={hours} /></p>}
+        {facts.length > 0 && <p className="mt-2 text-sm text-slate-700"><span className="font-semibold">Business says:</span> {facts.slice(0, 3).map((fact, i) => <React.Fragment key={fact}>{i > 0 && ' · '}<span className="whitespace-nowrap">{fact}</span></React.Fragment>)}{facts.length > 3 && ` · ${facts.length - 3} more`}</p>}
         {(biz.review_count ?? 0) > 0 && (biz.rating ?? 0) > 0 && <p className="mt-1 text-sm font-semibold text-slate-700"><span aria-hidden="true" className="text-amber-500">★</span> {biz.rating!.toFixed(1)} · {biz.review_count} {biz.review_count === 1 ? 'review' : 'reviews'}</p>}
         {note && <p className="mt-2 text-xs text-slate-600">{note}</p>}
       </div>

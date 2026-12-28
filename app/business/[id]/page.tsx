@@ -1,4 +1,5 @@
 import { shareImage } from '@/lib/share-image'
+import { goodToKnow } from '@/lib/good-to-know'
 import { listingHours } from '@/lib/listing-hours'
 import DirectoryMeasurement, {MeasuredContactLink} from '@/app/components/DirectoryMeasurement'
 import PageCity from '@/app/components/PageCity'
@@ -276,6 +277,7 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
   const textChannel = phoneHref ? textContact(websiteHref ?? undefined,biz.phone) : null
   const hasContact = !!(phoneHref || websiteHref)
   const hoursList = listingHours(biz.hours)
+  const facts = goodToKnow(check?.service_tags)
 
   const ownerLinks = <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold text-gray-700">
     <Link href="/my-businesses" className="inline-flex min-h-11 items-center underline underline-offset-4">Your numbers and photos</Link>
@@ -410,6 +412,11 @@ export default async function BusinessDetailPage({ params, searchParams }: PageP
                 </Link>
               </p>
             )}
+            {facts.length > 0 && <section aria-labelledby="good-to-know-heading" className="mt-4 border-t border-slate-200 pt-4 text-sm text-slate-800">
+              <h3 id="good-to-know-heading" className="font-bold"><span aria-hidden="true">💡 </span>Good to know</h3>
+              <ul className="mt-2 flex flex-wrap gap-2">{facts.map(fact => <li key={fact} className="rounded-full bg-[#f0f4ec] px-3 py-1 font-medium text-[#19352d]">{fact}</li>)}</ul>
+              <p className="mt-2 text-xs text-slate-600">From the business’s own website. Ask about terms when you call.</p>
+            </section>}
             {hoursList.length > 0 && <section aria-labelledby="hours-heading" className="mt-4 border-t border-slate-200 pt-4 text-sm text-slate-800">
               <h3 id="hours-heading" className="font-bold"><span aria-hidden="true">🕐 </span>Hours</h3>
               <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">{hoursList.map((line, i) => <li key={i} className="break-words"><HoursText lines={[line]} /></li>)}</ul>
