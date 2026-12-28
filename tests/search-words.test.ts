@@ -14,8 +14,8 @@ test('problems are read as the job that fixes them', () => {
   for (const [text, want] of [['no hot water', 'Plumbing'], ['outlet not working', 'Electrical services'], ["washer won't drain", 'Appliance repair'],
     ["car won't start", 'Car repair'], ['cracked windshield', 'Windshields & auto glass'], ['locked keys in car', 'Locksmiths'], ['toothache', 'Dentists'],
     ['my dog is sick', 'Veterinary care'], ['get rid of old couch', 'Junk removal & cleanouts'], ['braces', 'Braces & orthodontists'], ['pressure washer', 'Pressure washing'],
-    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['car upholstery', 'Upholstery'], ['embroidery', 'Embroidery & custom shirts'], ['speech therapist', 'Speech therapy'], ['therapist', 'Therapists & counseling'], ['jobs', 'Staffing agencies'], ['musical instruments', 'Music stores'], ['magician', 'Party entertainers'], ['cheerleading', 'Cheer teams & classes'],
-    ['porta potty', 'Portable restrooms'], ['nursing home', 'Senior living & memory care'], ['toilet repair', 'Plumbing'], ['rv storage', 'Storage units'], ['junk trailer', null], ['face painting', null], ['mri', 'MRI scans'], ['mammogram', 'X-ray & imaging centers'], ['movie theater', 'Movie theaters'], ['granny flat', 'Home plans & ADUs'], ['botox', 'Botox & med spas'], ['title company', 'Title & escrow companies'], ['chimney sweep', 'Chimney & fireplace'], ['home inspector', 'Home inspectors'], ["women's doctor", 'OB-GYNs & women’s health'], ['ob-gyn', 'OB-GYNs & women’s health'], ['dump run', 'Junk removal & cleanouts'], ['trash can cleaning', 'Trash can cleaning'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
+    ['birria', 'Mexican food'], ['ship a package', 'Shipping & printing'], ['car upholstery', 'Upholstery'], ['embroidery', 'Embroidery & custom shirts'], ['speech therapist', 'Speech therapy'], ['therapist', 'Therapists & counseling'], ['jobs', 'Staffing agencies'], ['musical instruments', 'Music stores'], ['magician', 'Magicians & balloon artists'], ['party entertainment', 'Party entertainers'], ['cheerleading', 'Cheer teams & classes'],
+    ['porta potty', 'Portable restrooms'], ['nursing home', 'Senior living & memory care'], ['toilet repair', 'Plumbing'], ['rv storage', 'Storage units'], ['junk trailer', null], ['face painter', 'Face painting'], ['mri', 'MRI scans'], ['mammogram', 'X-ray & imaging centers'], ['movie theater', 'Movie theaters'], ['granny flat', 'Home plans & ADUs'], ['botox', 'Botox & med spas'], ['title company', 'Title & escrow companies'], ['chimney sweep', 'Chimney & fireplace'], ['home inspector', 'Home inspectors'], ["women's doctor", 'OB-GYNs & women’s health'], ['ob-gyn', 'OB-GYNs & women’s health'], ['dump run', 'Junk removal & cleanouts'], ['trash can cleaning', 'Trash can cleaning'], ['bank', 'Banks & credit unions'], ['blood test', 'Lab testing']] as const) assert.equal(label(text), want, text)
   for (const text of ['put together a team', 'church', 'passport photo', 'room for rent', 'garage sale']) assert.equal(label(text), null, text)
 })
 
@@ -62,6 +62,9 @@ test('a need matches what a listing does, not a word it shares with another trad
   assert.equal(fits('home inspector', 'Example Plumbing', 'Drain cleaning and sewer inspections.'), false)
   assert.equal(fits('jobs', '209 Handyman', 'Odd jobs and repairs.'), false)
   // The listed entertainer does magic, clowns and balloons, not face painting.
+  assert.equal(fits('face painting', 'Example Shows', 'Magic shows, clown entertainment and balloon twisting.'), false)
+  assert.equal(fits('magician', 'Example Face Painting', 'Face painting and henna for parties.'), false)
+  assert.ok(!wholeNeed('magician')!.tags!.includes('party entertainment'))
   assert.equal(fits('balloon artist', 'Example Shows', 'Magic shows, clown entertainment and balloon twisting.'), true)
   assert.equal(fits('magician', 'Magic Wand Cleaning', 'Carpet cleaning.'), false)
   assert.equal(fits('rehab', 'Example Physical Therapy', 'Sports rehab.'), false)
