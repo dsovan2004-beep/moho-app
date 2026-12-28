@@ -13,6 +13,7 @@ const check = { checked_at: '2026-12-28T20:00:00Z', source_url: 'https://example
 test('facts show in one fixed order with languages on one line', () => {
   assert.deepEqual(goodToKnow(tags), ['Free estimates', 'Same-day service', 'Emergency service', 'Speaks Punjabi, Spanish'])
   assert.deepEqual(goodToKnow(['emergency service', '24-hour emergency service']), ['24-hour emergency service'])
+  assert.deepEqual(goodToKnow(['weekend appointments', 'accepts medi-cal', 'walk-ins welcome', 'accepting new patients']), ['Walk-ins welcome', 'Accepting new patients', 'Accepts Medi-Cal', 'Weekend appointments'])
 })
 
 test('a listing without stated facts shows none', () => {

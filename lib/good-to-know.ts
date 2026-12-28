@@ -1,8 +1,11 @@
 // What a business says about itself on its own website, stored beside the checked services as exact
 // labels. Only add a label here when a page can state it outright; never infer one.
-// Order is the order residents see: price, then timing, then the rest.
+// Order is the order residents see: price, then getting in, then timing, then the rest.
 const FACTS: Record<string, string> = {
   'free estimates': 'Free estimates',
+  'walk-ins welcome': 'Walk-ins welcome',
+  'accepting new patients': 'Accepting new patients',
+  'accepts medi-cal': 'Accepts Medi-Cal',
   'small jobs': 'Takes small jobs',
   'same-day service': 'Same-day service',
   '24-hour emergency service': '24-hour emergency service',
