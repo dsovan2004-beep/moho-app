@@ -1,5 +1,6 @@
 import type { ListingCheck } from './listing-evidence'
 import { safeReturnTo } from './auth-return'
+import { createServerFetch } from './server-fetch'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 // ─── Browser singleton ────────────────────────────────────────────────────────
@@ -15,7 +16,12 @@ export function getSupabaseClient(): SupabaseClient {
     return createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      { auth: { flowType: 'pkce', persistSession: false, autoRefreshToken: false } },
+      {
+        auth: { flowType: 'pkce', persistSession: false, autoRefreshToken: false },
+        // createServerFetch does the retrying, so the library must not multiply it.
+        db: { retry: false },
+        global: { fetch: createServerFetch() },
+      },
     )
   }
   // Browser: reuse singleton

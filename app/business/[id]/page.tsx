@@ -180,7 +180,7 @@ async function getBusinessImages(businessId: string) {
 
 // A missing or unavailable logo falls back to the category icon.
 async function getBusinessLogo(businessId: string): Promise<string | null> {
-  const { data, error } = await getSupabaseClient().rpc('business_logo', { bid: businessId })
+  const { data, error } = await getSupabaseClient().rpc('business_logo', { bid: businessId }, { get: true })
   return !error && typeof data === 'string' ? data : null
 }
 
