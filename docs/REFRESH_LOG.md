@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28 — 94 more listings added, 977 in total
+
+94 new listings bring the total to 977. Most came from comparing the Manteca and Tracy chamber lists with the directory: storage, campgrounds, indoor play places, car washes, repair shops, clinics, imaging centers, care homes, banks, tax and insurance offices, apartments and restaurants. Listings with hours went from 562 to 600. The 4 reviews and all images are unchanged. Now 2,345 public records across all cities, 1,506 in the four-city directory and 1,421 dated checks. Counting service areas, that is 283 listings for Mountain House, 841 for Tracy, 405 for Lathrop and 754 for Manteca; one business can count in several cities. The homepage, read live, counts 85 based in Mountain House, 562 in Tracy, 128 in Lathrop and 482 in Manteca. Data only; never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 26 — 65 more listings added, 883 in total
 
 65 new listings bring the total to 883: doctors' offices and a surgery center, title offices, home inspectors and appraisers, hotels, phone and internet stores, financial advisors, staffing agencies, food, party buses, a trampoline park and a bookstore. Listings with hours went from 542 to 562. Nothing was hidden or deleted. Now 2,251 public records across all cities, 1,412 in the four-city directory and 1,327 dated checks. Counting service areas, that is 281 listings for Mountain House, 808 for Tracy, 399 for Lathrop and 693 for Manteca; one business can count in several cities. The homepage, read live, counts 85 based in Mountain House, 532 in Tracy, 125 in Lathrop and 425 in Manteca. Data only; never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
