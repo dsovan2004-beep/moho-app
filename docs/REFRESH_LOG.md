@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 28, afternoon — first "Good to know" round finished, 372 listings
+
+"Speaks Spanish" was added to two State Farm offices, in Tracy and Manteca, from their own pages; both public pages were reported checked. This finishes the first "Good to know" round: 620 facts on 372 of 1,506 listings. Sixteen restaurant pages were read and stated none of these facts, so nothing was added for them. No listings were added, hidden or removed. Correction batch 46 is executed; never rerun it. [Sources and scope](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 28, afternoon — "Good to know" facts on 29 more listings, 370 in total
 
 49 "Good to know" facts were added to 29 insurance, law, tax, notary, repair, florist, furniture, sign and party rental listings, each read again on the business's own page. Batches 40 to 45 have now added 618 facts to 370 of the 1,506 listings. All 29 public pages were reported checked. No listings were added, hidden or removed. Correction batch 45 is executed; never rerun it. This is not completion of a scheduled freshness period.
