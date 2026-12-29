@@ -1,12 +1,12 @@
 # December 25 new business additions
 
-Nine hundred seventy-seven businesses that were missing from the directory were added in thirty-three guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+One thousand sixty-four businesses that were missing from the directory were added in thirty-four guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,345 public records** across all cities, **1,506 listings** in the four-city directory and **1,421 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,432 public records** across all cities, **1,593 listings** in the four-city directory and **1,508 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
-Each row was read December 24, 25, 26 or 28, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 25, 26, 28 or 29, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
@@ -977,6 +977,93 @@ Each row was read December 24, 25, 26 or 28, 2026 (Pacific) on the business's or
 | Raymus Homes | Manteca | [Operator page](https://raymushomes.com/index.php) |
 | Tidewater Landing Apartments | Manteca | [Operator page](https://www.tidewaterlandingapts.com/) |
 | Waterstone Apartments | Tracy | [Operator page](https://waterstone.mgproperties.com/) |
+| 10 Summers Heating & Cooling | Tracy | [Operator page](https://www.10summersheatingandcooling.com/heat-pump-services-mountain-house-ca) |
+| Dell's Heating & Air | Tracy | [Operator page](https://dellsheatingandair.com/areas/mountain-house-hvac) |
+| Signature Landscaping | Tracy | [Operator page](https://signaturelandscaping.llc/) |
+| Dragon Glass Windows and Doors | Tracy | [Operator page](https://dragonglassdoors.com/mountain-house-ca/) |
+| Valley Wide Hauling & Junk Removal | Tracy | [Operator page](https://www.valleywidehauling-and-junkremoval.com/) |
+| Electricore Services | Mountain House | [Operator page](https://electricoreservices.com/mountain-house-ca) |
+| In Demand Plumbing, Heating & Air | Mountain House, Tracy (service area) | [Operator page](https://www.indemandplumbing.com/service-areas/mountain-house-ca/plumbing) |
+| Airstars | Mountain House (service area) | [Operator page](https://trustairstars.com/mountain-house-ca/) |
+| AZ Elevated Builders | Mountain House (service area) | [Operator page](https://azelevatedbuilders.com/service-areas/mountain-house/pergolas-outdoor-living/) |
+| Easy Lift Garage Doors | Mountain House (service area) | [Operator page](https://www.easyliftdoor.com/mountain-house) |
+| Aqua Solar Cleaners | Mountain House, Tracy, Lathrop (service area) | [Operator page](https://www.aquasolarcleaners.com/solar-panel-cleaning-moutain-house/) |
+| System Pavers | Mountain House (service area) | [Operator page](https://systempavers.com/locations/california/mountain-house) |
+| Custom Painting Livermore | Mountain House, Tracy (service area) | [Operator page](https://custompaintinglivermore.com/custom-painting-livermore-mountain-house-commercial-painting/) |
+| Peace of Mind Pest Control | Mountain House (service area) | [Operator page](https://pomteam.com/pest-control-in-mountain-house-ca) |
+| Aantex Pest Control | Mountain House (service area) | [Operator page](https://aantex.com/locations/mountain-house/) |
+| Capitol Door & Window | Mountain House (service area) | [Operator page](https://www.capitoldoor.com/mountain-house) |
+| HomeLife Senior Care | Mountain House (service area) | [Operator page](https://homelifeseniorcare.com/service-areas/mountain-house-senior-home-care.html) |
+| J&M Homecare Services | Mountain House (service area) | [Operator page](https://jmhomecare.com/areas-we-serve/mountain-house/) |
+| Marvelous Bounce House Rentals | Mountain House (service area) | [Operator page](https://www.marvelousbouncehouse.com/pages/bounce-house-in-mountain-house) |
+| All Valley Septic Service | Mountain House, Tracy, Lathrop, Manteca (service area) | [Operator page](https://www.allvalleysepticservice.com/septic-tank-pumping-mountain-house-ca) |
+| Applegate Septic & Sewer | Mountain House, Tracy, Lathrop, Manteca (service area) | [Operator page](https://www.applegatesepticsewer.com/mountain-house-ca) |
+| Frontier Pacific Door | Mountain House (service area) | [Operator page](https://www.frontierpacificde.com/mountain-house/) |
+| Vera's RV Mobile Detail | Mountain House (service area) | [Operator page](https://verasrvmobiledetail.com/mountain-house-detailing-ceramic-coating/) |
+| North Valley Solar Power | Tracy | [Operator page](https://northvalleysolarpower.com/location/tracy-ca/) |
+| Your Energy Solutions | Tracy, Mountain House, Lathrop, Manteca (service area) | [Operator page](https://www.yourenergysolutions.com/solar-installation/tracy/) |
+| Nabu Energy | Mountain House, Tracy, Lathrop, Manteca (service area) | [Operator page](https://nabuenergy.com/locations/) |
+| SSG Construction | Mountain House, Tracy, Lathrop, Manteca (service area) | [Operator page](https://www.ssgconstruction.build/) |
+| Butterfly Effects | Mountain House (service area) | [Operator page](https://butterflyeffects.com/locations/california/mountain-house/aba-therapy-services/) |
+| Grace and Glory Hospice | Mountain House (service area) | [Operator page](https://graceandgloryhospice.com/service-areas/san-joaquin-county/mountain-house/) |
+| Vida at Mountain House | Mountain House | [Operator page](https://live-vida.com/contact/) |
+| Debbie at Klemm Real Estate | Tracy | [Operator page](https://debbierealestate.com/) |
+| Shelley Puentes Real Estate | Tracy | [Operator page](https://shelleypuentes.com/) |
+| Manpreet Nagi, Keller Williams | Tracy | [Operator page](https://www.sellwithnagi.com/) |
+| Jack Klemm, Klemm Real Estate | Tracy | [Operator page](https://mountainhousere.com/) |
+| Heavenly Greens | Tracy, Manteca (service area) | [Operator page](https://www.heavenlygreens.com/) |
+| SPS Plumbing | Manteca (service area) | [Operator page](https://spsplumbing.biz/) |
+| Hyderabad Sultans Restaurant | Tracy | [Operator page](https://hyderabadsultansrestaurant.com/) |
+| Brundavan Tracy | Tracy | [Operator page](https://brundavantracy.com/) |
+| Rise2Reach Speech Therapy and Feeding Works | Tracy, Mountain House, Lathrop (service area) | [Operator page](https://rise2reachtherapy.com/) |
+| Applause Limousine Service | Tracy (service area) | [Operator page](https://www.applauselimousine.com/services/tracy-limo-rental-service/) |
+| Junk Busters Junk Solutions | Tracy | [Operator page](https://junkbustersjunksolutions.com/) |
+| The Heir House | Tracy | [Operator page](https://www.theheirhouse.com/) |
+| Mabee Ink | Tracy | [Operator page](https://www.mabeeink.com/) |
+| Tracy Strands & Serums | Tracy | [Operator page](https://strandsandserums.glossgenius.com/services) |
+| Hula Ikaika Ohana O Kaawai-E Honu Iti E | Tracy | [Operator page](https://www.hiookehonuitie.com/) |
+| Hoss Home Painting & Design | Manteca | [Operator page](https://hosspainter.com/) |
+| Double R Heating & Air Conditioning | Tracy | [Operator page](https://www.doublerhvac.com/service-areas/) |
+| All HVAC Systems | Tracy | [Operator page](https://allhvacsystems.com/) |
+| Belief Homeopathy Clinic | Tracy | [Operator page](https://beliefhomoeopathy.com/) |
+| Expert Homeopathy | Tracy | [Operator page](https://www.experthomeopathy.com/contact) |
+| 209 Trailer Rental | Tracy | [Operator page](https://209trailerrental.com/) |
+| Heart Medical Transportation | Tracy | [Operator page](https://heartmedtransport.com/) |
+| Hungry For Success Athletics (H4S) | Tracy | [Operator page](https://h4sathletics.com/location-%26-hours) |
+| Dan's Machine Shop & Engine Building | Tracy | [Operator page](https://www.dansenginebuilding.com/contact-us) |
+| Radiance Unraveled | Tracy | [Operator page](https://radianceunraveled.com/) |
+| Aura Home Health | Tracy | [Operator page](https://www.aurahomehealth.com/) |
+| Esthetically Beautiful | Tracy | [Operator page](https://estheticallybeautifulme.glossgenius.com/services) |
+| Tracy Catering Company | Tracy (service area) | [Operator page](https://tracycateringcompany.com/contact) |
+| Form to Finish Concrete | Tracy (service area) | [Operator page](https://formtofinishconcrete.com/) |
+| Tracy Furniture Outlet | Tracy | [Operator page](https://tracyfurnitureoutlet.com/) |
+| Community Medical Centers Tracy Grant Line | Tracy | [Operator page](https://www.communitymedicalcenters.org/locations/cmc-tracy-dental/) |
+| Community Medical Centers Tracy Central | Tracy | [Operator page](https://www.communitymedicalcenters.org/locations/cmc-tracy/) |
+| Community Medical Centers Tracy Dental | Tracy | [Operator page](https://www.communitymedicalcenters.org/locations/tracy-dental/) |
+| Community Medical Centers Manteca | Manteca | [Operator page](https://www.communitymedicalcenters.org/locations/cmc-manteca/) |
+| Colors On Parade Tracy | Tracy (service area) | [Operator page](https://colorsonparade.com/locations/tracy-mobile-auto-body-repair/) |
+| The Lamp College | Tracy | [Operator page](https://thelampcollege.com/) |
+| Animal Rescue of Tracy | Tracy | [Operator page](https://www.animalrescuetracy.org/contact-us) |
+| Mobile Live Scan | Tracy | [Operator page](https://mobilelivescan.net/) |
+| Tracy Live Scan & Notary | Tracy | [Operator page](https://tracylivescannotary.com/contact-us/) |
+| Open Mat Academy | Tracy | [Operator page](https://openmatacademy.com/) |
+| Nanaberries Creative Studio | Tracy | [Operator page](https://nanaberries.com/pages/enrichment) |
+| Toss Out Junk Removal | Tracy, Manteca, Lathrop (service area) | [Operator page](https://tossoutjunkremoval.com/) |
+| Golden Top Roofing | Tracy, Manteca (service area) | [Operator page](https://goldentoproofing.com/) |
+| Athletic Perfection Cheer | Tracy | [Operator page](https://athleticperfectioncheer.com/) |
+| The Photographic Art Studio | Tracy | [Operator page](https://www.thephotographicartstudio.com/contact-us) |
+| Yummys California Soul | Tracy | [Operator page](https://yummyscaliforniasoul.com/) |
+| Easy Paint Inc | Tracy (service area) | [Operator page](https://www.easypaintincca.com/) |
+| All American Sports Academy | Tracy | [Operator page](https://allamericansportsacademy.net/) |
+| Darcio Lira Jiu Jitsu Tracy | Tracy | [Operator page](https://darciolirajiujitsutracy.com/contact-us) |
+| Knight Life Entertainment | Tracy | [Operator page](https://www.knightlifeacademy.com/) |
+| Tracy Wrestling Club | Tracy | [Operator page](https://tracywrestling.net/) |
+| ICE HUB Jewelers | Tracy | [Mall store page](https://www.westvalleymall.com/store/ice-hub-jewelers) |
+| The Braid Bar & Spa | Tracy | [Mall store page](https://www.westvalleymall.com/store/the-braid-bar-spa) |
+| Bella's Beauty Boutique | Tracy | [Mall store page](https://www.westvalleymall.com/store/bellas-beauty-boutique) |
+| Global Sports | Tracy | [Mall store page](https://www.westvalleymall.com/store/global-sports) |
+| Unique Gems Creations | Tracy | [Mall store page](https://www.westvalleymall.com/store/unique-gems-creations) |
+| Monique Fashion Accessories | Tracy | [Mall store page](https://www.westvalleymall.com/store/monique-fashion-accessories) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -999,7 +1086,7 @@ Each row was read December 24, 25, 26 or 28, 2026 (Pacific) on the business's or
 
 Disposable PostgreSQL tests passed before each production run: a phone already on any record, a name already in the same city and a rerun each abort without partial changes, and the valid path passes.
 
-A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 977 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Seventy-two listings show no phone because their pages print none or show a changing one: AMC Manteca 16, Dell'Osso Family Farm, The Commons at Union Ranch, Cogir of Manteca, Cyncere Studios, the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy, the two Quest Diagnostics locations, the Mountain House Stallions, Little Wonder Preschool, Pokemoto Manteca, Xfinity Store Tracy and Caspian Books. Checks use measurement=test and contacted no business.
+A read-only database read-back confirmed the record, check and correction counts, with 4 reviews and all images unchanged. All 1,064 detail pages, fetched without credentials as each batch went live, returned the expected name, phone and operator link. Seventy-nine listings show no phone because their pages print none or show a changing one: AMC Manteca 16, Dell'Osso Family Farm, The Commons at Union Ranch, Cogir of Manteca, Cyncere Studios, Marvelous Bounce House Rentals, Rise2Reach Speech Therapy and Feeding Works, Mabee Ink, Tracy Strands & Serums, Radiance Unraveled, Esthetically Beautiful, Nanaberries Creative Studio, the ten individual sitters and nannies, the five pet sitters with Rover profiles, Lindsey's Cookie Jar, The Spoolie Club, Hair Magic by Val, Mandie Does My Hair, La Plaza Taqueria #1, Tiny Blossom Child Care Center, Migliore Motorwerks, two Dutch Bros stands, Häagen-Dazs Mountain House, Nekter Juice Bar Mountain House, LoadUp Moving Labor, Little Harvard Child Care Center, Simple Moving Labor, Bronco Painting, Chioma Afigbo Photography, Grecia Lorien Photography, Rain or Shine Rentals, Toddler Party Rental, Twisted Revolution Photo Booths, FadeCo. Barber Shop, Fadezbyj, K Amour Lash & Hair, Hair By Mila, Beautify Me By De, Art Classes for Kids by Rajni Sehgal, Nrityabhakti Dance Academy, AutoNation Mobile Service Manteca, Leslie's Cookies & Treats, Marti Party and Event Rentals, SweetE's Microbakery, J. Dhillon Photography, The Meat Corner, Melt By Lacee, Sarah Rose LMFT, The Vintage Barber Co. Tracy, Manteca Futbol Club and seven youth sports groups (the Manteca, Tracy and Mountain House little leagues, Tracy Youth Soccer League, Tracy Rampage, Tracy Buccaneers and Mountain House Flag Football), UNCLE Credit Union Tracy, the two Quest Diagnostics locations, the Mountain House Stallions, Little Wonder Preschool, Pokemoto Manteca, Xfinity Store Tracy and Caspian Books. Checks use measurement=test and contacted no business.
 
 ## Older public listings confirmed the same day
 
@@ -1140,3 +1227,14 @@ The last four groups, published December 28, 2026 Pacific time, added 108 facts 
 - A language counts when the office's own page lists it in its language section. A link to another site in Spanish does not count by itself.
 - A free quote offered for only one product, such as car insurance, was left out.
 - Sixteen restaurant pages were also read. None stated any of these facts, so no restaurant facts were added.
+
+## Mountain House home services, Tracy shops and classes, and community clinics
+
+Eighty-seven listings were added on December 29, 2026: home service companies whose own pages name Mountain House, home care and hospice, solar and septic companies, real estate agents, new rental townhomes, community clinics, classes and sports, salons, live scan offices, an animal rescue and stores at West Valley Mall. All were checked against every existing record, hidden ones included, and each page was read again before publishing.
+
+- Six mall stores have no website of their own that we found. Their listings rest on West Valley Mall's own page for each store, and their check notes say so. The mall shows one set of hours for every store, so no hours were recorded for them.
+- Seven listings show no phone because the business's page shows none. A few businesses show a different number to browsers that run scripts; the number in the plain page was used.
+- Where a page gives what looks like a home address, only the city is shown.
+- Thirty-three of the listings state facts such as free estimates or same-day service on their own pages, and show them under "Good to know".
+
+Opening hours were added to thirty-three of these listings from their own pages in a separate correction. Another correction added Mountain House to the service areas of KARLO Garage Doors & Gates, Exterior Prime, and Elite Shutters, Shadings & Flooring, because each has its own Mountain House page.
