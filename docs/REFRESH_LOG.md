@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 29 — 87 more listings added, 1,064 in total
+
+87 new listings bring the total to 1,064: home service companies whose own pages name Mountain House, home care and hospice, solar and septic companies, community clinics, classes and sports, salons, live scan offices, real estate agents, new rental townhomes, an animal rescue and stores at West Valley Mall. Six mall stores rest on the mall's own page for each store, and their check notes say so. Opening hours were added to 33 of the new listings, and Mountain House to the service areas of three earlier ones. Now 2,432 public records across all cities, 1,593 in the four-city directory and 1,508 dated checks. Counting service areas, that is 321 listings for Mountain House, 910 for Tracy, 421 for Lathrop and 772 for Manteca; one business can count in several cities. The homepage, read live, counts 87 based in Mountain House, 613 in Tracy, 128 in Lathrop and 484 in Manteca. "Good to know" facts are now on 405 listings, 665 facts in all. Nothing was hidden or removed. Data only; never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 28, afternoon — first "Good to know" round finished, 372 listings
 
 "Speaks Spanish" was added to two State Farm offices, in Tracy and Manteca, from their own pages; both public pages were reported checked. This finishes the first "Good to know" round: 620 facts on 372 of 1,506 listings. Sixteen restaurant pages were read and stated none of these facts, so nothing was added for them. No listings were added, hidden or removed. Correction batch 46 is executed; never rerun it. [Sources and scope](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
