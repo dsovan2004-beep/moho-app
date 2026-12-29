@@ -1132,3 +1132,11 @@ Later on December 28, 2026, 158 more facts were added to 98 listings in two grou
 - Same-day help that a page offers only for emergencies is shown as emergency service, not as same-day service.
 - Financing offered for only one kind of treatment, and a "new patients" menu link with no text, were left out.
 - A language is shown only when the page names it. "Bilingual" alone does not count.
+
+## Good to know facts on health, classes, child care and local services
+
+The last four groups, published December 28, 2026 Pacific time, added 108 facts to 64 listings: 17 health offices, 16 classes, child care, driving and real estate listings, and 31 insurance, law, tax, notary, repair, florist, furniture, sign and party rental listings. New kinds of fact are free trial class, accepts child care subsidies and sibling discount. In all, 620 facts are on 372 of the 1,506 listings. Every page was read a second time before publishing, and all 64 public pages were checked afterwards.
+
+- A language counts when the office's own page lists it in its language section. A link to another site in Spanish does not count by itself.
+- A free quote offered for only one product, such as car insurance, was left out.
+- Sixteen restaurant pages were also read. None stated any of these facts, so no restaurant facts were added.
