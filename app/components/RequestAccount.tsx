@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { getSupabaseClient } from '@/lib/supabase'
 import type { User } from '@supabase/supabase-js'
@@ -21,10 +21,15 @@ export function useRequestAccount() {
   return { user: user?.email_confirmed_at && !user.is_anonymous ? user : null, checking }
 }
 
-export function RequestAccount({ returnTo }: { returnTo: string }) {
+export function RequestAccount({ returnTo, children }: { returnTo: string; children?: React.ReactNode }) {
+  const next = `next=${encodeURIComponent(returnTo)}`
   return <div className="rounded-xl border border-blue-100 bg-blue-50 p-5 mb-6 text-sm text-gray-700">
-    <p>Sign in with a confirmed email before submitting a report, adding a business or requesting ownership. Your request stays pending until reviewed.</p>
-    <Link className="inline-block mt-3 font-semibold underline" href={`/login?next=${encodeURIComponent(returnTo)}`}>Sign in to continue →</Link>
+    <p>You need a free account with a confirmed email for this step. We bring you back here afterwards.</p>
+    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+      <Link className="inline-flex min-h-11 items-center rounded-xl bg-[#1e3a5f] px-5 font-semibold text-white" href={`/register?${next}`}>Create a free account</Link>
+      <Link className="inline-flex min-h-11 items-center font-semibold underline" href={`/login?${next}`}>I have one, sign in</Link>
+    </div>
+    {children}
     <p className="mt-2 text-xs">You can browse listings and contact businesses without an account.</p>
   </div>
 }

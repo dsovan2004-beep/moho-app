@@ -52,3 +52,17 @@ export function eventTimeRange(event: {start_date: string; end_date?: string | n
     ? `${start.time} – ${end.time} Pacific Time`
     : `${start.time} – ${end.date}, ${end.time} Pacific Time`
 }
+
+// Today, and a typed day and time, in the community's timezone rather than UTC or the device's.
+export function pacificToday(now = new Date()) { return localDay(now) }
+export function pacificInstant(date: string, time: string): string | null {
+  if (!dateOnly.test(date) || !/^\d{2}:\d{2}$/.test(time)) return null
+  const wall = Date.parse(`${date}T${time}:00Z`)
+  if (Number.isNaN(wall)) return null
+  for (const hours of [8, 7]) {
+    const instant = new Date(wall + hours * 3600000)
+    const clock = instant.toLocaleTimeString('en-GB', { timeZone: EVENT_TIME_ZONE, hour: '2-digit', minute: '2-digit' })
+    if (localDay(instant) === date && clock === time) return instant.toISOString()
+  }
+  return null
+}

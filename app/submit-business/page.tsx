@@ -2,10 +2,11 @@
 
 export const runtime = 'nodejs'
 
-import { useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { RequestAccount, useRequestAccount, sendBusinessRequest } from '@/app/components/RequestAccount'
 import { RELAUNCH_CITY_NAMES } from '@/lib/cities'
+import { webAddress } from '@/lib/web-address'
 import { BUSINESS_CATEGORIES } from '@/lib/directory-requests'
 
 const CATEGORIES = BUSINESS_CATEGORIES
@@ -43,6 +44,9 @@ export default function SubmitBusinessPage() {
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
+  // The button sits far down on a phone; without this the new screen opens below its own heading.
+  useEffect(() => { if (submitted) window.scrollTo(0, 0) }, [submitted])
+
   function set(field: string, value: string) {
     setForm((f) => ({ ...f, [field]: value }))
   }
@@ -50,12 +54,15 @@ export default function SubmitBusinessPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!user || submitting) return
+    const website = webAddress(form.website)
+    if (website === null) { setError('That website does not look right. Check it, or leave it empty and add a phone number.'); return }
+    if (!website && !form.phone.trim()) { setError('Add a public phone number or a website, so neighbors can reach the business.'); return }
     setSubmitting(true)
     setError(null)
     try {
       requestKey.current ||= crypto.randomUUID()
       const { contact_email: _privateEmail, ...payload } = form
-      const id = await sendBusinessRequest({ kind: 'submission', payload, requestKey: requestKey.current })
+      const id = await sendBusinessRequest({ kind: 'submission', payload: { ...payload, website }, requestKey: requestKey.current })
       setReceipt(id)
       setSubmitted(true)
     } catch (err) {
@@ -126,12 +133,6 @@ export default function SubmitBusinessPage() {
         </div>
 
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
-
-          {error && (
-            <div className="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-              {error}
-            </div>
-          )}
 
           {!user && !checking && <RequestAccount returnTo="/submit-business" />}
           {checking && <p role="status">Checking your account…</p>}
@@ -262,9 +263,9 @@ export default function SubmitBusinessPage() {
                       Website
                     </label>
                     <input
-                      id="website" type="url"
+                      id="website" type="text" inputMode="url" autoCapitalize="none"
                       value={form.website} onChange={(e) => set('website', e.target.value)}
-                      placeholder="https://yourbusiness.com"
+                      placeholder="yourbusiness.com"
                       className={FIELD_STYLE.base}
                       onFocus={focusRing} onBlur={blurRing}
                     />
@@ -290,6 +291,13 @@ export default function SubmitBusinessPage() {
 
             {/* Divider */}
             <div className="border-t border-gray-100" />
+
+            {/* Beside the button, so it is seen without scrolling back up */}
+            {error && (
+              <div role="alert" className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                {error}
+              </div>
+            )}
 
             {/* Submit */}
             <div className="flex items-center justify-between">

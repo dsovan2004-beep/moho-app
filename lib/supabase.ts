@@ -1,5 +1,5 @@
 import type { ListingCheck } from './listing-evidence'
-import { safeReturnTo } from './auth-return'
+import { rememberReturn, safeReturnTo } from './auth-return'
 import { createServerFetch } from './server-fetch'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
@@ -39,7 +39,7 @@ export function getSupabaseClient(): SupabaseClient {
 // path locally rather than requiring new query-specific Auth redirect entries.
 function authCallbackUrl() {
   const next = safeReturnTo(new URLSearchParams(window.location.search).get('next'))
-  window.sessionStorage.setItem('moho-auth-return', next)
+  rememberReturn(next, window.sessionStorage, window.localStorage)
   return `${window.location.origin}/auth/callback`
 }
 

@@ -6,7 +6,7 @@
 
 export const runtime = 'nodejs'
 
-import { safeReturnTo } from '@/lib/auth-return'
+import { forgetReturn, recallReturn, safeReturnTo } from '@/lib/auth-return'
 import { useEffect, useState, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { getSupabaseClient } from '@/lib/supabase'
@@ -15,12 +15,12 @@ import { Suspense } from 'react'
 function CallbackHandler() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [status, setStatus] = useState<'loading' | 'error'>('loading')
+  const [status, setStatus] = useState<'loading' | 'error' | 'confirmed'>('loading')
   const [errorMsg, setErrorMsg] = useState('')
   const exchangedCode = useRef<string | null>(null)
 
   useEffect(() => {
-    const returnTo = safeReturnTo(searchParams.get('next') || window.sessionStorage.getItem('moho-auth-return'))
+    const returnTo = safeReturnTo(searchParams.get('next') || recallReturn(window.sessionStorage, window.localStorage))
     const code = searchParams.get('code')
     const error = searchParams.get('error')
     const errorDescription = searchParams.get('error_description')
@@ -40,11 +40,15 @@ function CallbackHandler() {
       supabase.auth
         .exchangeCodeForSession(code)
         .then(({ data, error }) => {
-          if (error) {
+          if (error?.name === 'AuthPKCECodeVerifierMissingError') {
+            // Only an emailed link can open in a different browser than the one that asked for it.
+            // Its address was already accepted by the time it lands here.
+            setStatus('confirmed')
+          } else if (error) {
             setErrorMsg('If you were confirming your email, it is confirmed: sign in with your email and password. For a password reset, ask for a new link and open it in the same browser. For Google or Facebook, start again.')
             setStatus('error')
           } else {
-            window.sessionStorage.removeItem('moho-auth-return')
+            forgetReturn(window.sessionStorage, window.localStorage)
             // The emailed reset link often opens in a new tab, so rely on the
             // recovery marker saved with the code, not on this tab's storage.
             const recovery = (data as { redirectType?: string | null }).redirectType === 'recovery'
@@ -56,6 +60,20 @@ function CallbackHandler() {
       router.replace(returnTo)
     }
   }, [searchParams, router])
+
+  if (status === 'confirmed') {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+        <div className="text-center max-w-sm">
+          <div className="text-4xl mb-4" aria-hidden="true">✅</div>
+          <h1 className="text-xl font-bold text-gray-900 mb-2">Your email is confirmed</h1>
+          <p className="text-sm text-gray-600 mb-6">One last step: sign in with the email and password you chose.</p>
+          <a href="/login" className="inline-flex min-h-11 items-center px-6 rounded-xl text-sm font-semibold text-white" style={{ backgroundColor: '#1e3a5f' }}>Sign in</a>
+          <p className="mt-6 text-sm text-gray-600">Resetting your password instead? <a href="/forgot-password" className="font-semibold underline">Ask for a new link</a> and open it in this browser.</p>
+        </div>
+      </div>
+    )
+  }
 
   if (status === 'error') {
     return (

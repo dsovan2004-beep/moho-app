@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { signInWithGoogle, signInWithFacebook, signInWithEmail, resendConfirmation } from '@/lib/supabase'
 import { needsConfirmation, resetErrorMessage, signInErrorMessage } from '@/lib/auth-messages'
 import { useAuthPage } from '@/app/components/useAuthPage'
+import GoogleSignInNote, { useInAppBrowser } from '@/app/components/GoogleSignInNote'
 
 // ── Facebook F SVG icon ───────────────────────────────────────────────────────
 function FacebookIcon() {
@@ -21,6 +22,7 @@ function FacebookIcon() {
 
 export default function LoginPage() {
   const router = useRouter()
+  const inApp = useInAppBrowser()
   const [returnTo, setReturnTo] = useState('/')
   useEffect(() => { setReturnTo(safeReturnTo(new URLSearchParams(window.location.search).get('next'))) }, [])
   const [email, setEmail]       = useState('')
@@ -92,7 +94,7 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-8">
 
           {/* Google */}
-          <button
+          {inApp ? <GoogleSignInNote /> : <button
             onClick={handleGoogleLogin}
             disabled={anyLoading}
             className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-semibold text-sm hover:border-gray-300 hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed mb-3"
@@ -111,7 +113,7 @@ export default function LoginPage() {
               </svg>
             )}
             {googleLoading ? 'Redirecting…' : 'Continue with Google'}
-          </button>
+          </button>}
 
           {/* Facebook */}
           <button
