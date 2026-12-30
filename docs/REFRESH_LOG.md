@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 29, night — 30 chain locations added and 28 waiting listings settled
+
+30 chain locations were added, 1,094 new businesses in total: Starbucks, Dollar Tree, Panda Express and ARCO Mountain House, each from the chain's own page. The 28 older listings still waiting were each checked again: three are public again on their original records, 16 were archived with nothing deleted, and nine stay held because no page of their own could be opened. Two public Starbucks listings were corrected. Now 2,466 public records across all cities, 1,627 in the four-city directory and 1,542 dated checks. The homepage, read live, counts 91 based in Mountain House, 626 in Tracy, 132 in Lathrop and 497 in Manteca. ARCO is back in the openings section and is due for a recheck by January 29, 2027. These data changes are executed; never rerun them. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 29, night — one Manteca event added
 
 One community event was published: Helping One Woman Manteca: January community dinner, January 12, 2027, 6 PM Pacific at Chez Shari, from the [organizer's event page](https://mysosevent.com/events/how-manteca-recipient-jan-2027). Meals must be reserved online by January 8. The events page, read live, then showed 33 current or upcoming events. No other event or listing changed and there was no app release. This was a single addition, not a freshness check.
