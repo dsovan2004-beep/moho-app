@@ -2,6 +2,8 @@ import {DIRECTORY_EVENTS} from './directory-metrics'
 export type ListingNumbers={start_day_7:string;start_day_30:string;end_day:string;totals:{event:typeof DIRECTORY_EVENTS[number];last7:number;last30:number}[]}
 // Saved daily totals began on this Pacific day; earlier visits were never kept.
 export const COUNTING_SINCE='2026-12-23'
+// First full Pacific day on which a view needed a sign of a person. Earlier views mostly came from crawlers.
+export const PERSON_VIEWS_SINCE='2026-12-31'
 export const LISTING_NUMBER_LABELS=[
   ['listing_view','Page views'],['call_click','Taps to call'],['sms_click','Taps to text'],
   ['website_click','Taps to your website'],['directions_click','Taps for directions'],
