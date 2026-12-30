@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 29, night — one Manteca event added
+
+One community event was published: Helping One Woman Manteca: January community dinner, January 12, 2027, 6 PM Pacific at Chez Shari, from the [organizer's event page](https://mysosevent.com/events/how-manteca-recipient-jan-2027). Meals must be reserved online by January 8. The events page, read live, then showed 33 current or upcoming events. No other event or listing changed and there was no app release. This was a single addition, not a freshness check.
+
 ## December 29 — 87 more listings added, 1,064 in total
 
 87 new listings bring the total to 1,064: home service companies whose own pages name Mountain House, home care and hospice, solar and septic companies, community clinics, classes and sports, salons, live scan offices, real estate agents, new rental townhomes, an animal rescue and stores at West Valley Mall. Six mall stores rest on the mall's own page for each store, and their check notes say so. Opening hours were added to 33 of the new listings, and Mountain House to the service areas of three earlier ones. Now 2,432 public records across all cities, 1,593 in the four-city directory and 1,508 dated checks. Counting service areas, that is 321 listings for Mountain House, 910 for Tracy, 421 for Lathrop and 772 for Manteca; one business can count in several cities. The homepage, read live, counts 87 based in Mountain House, 613 in Tracy, 128 in Lathrop and 484 in Manteca. "Good to know" facts are now on 405 listings, 665 facts in all. Nothing was hidden or removed. Data only; never rerun. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
