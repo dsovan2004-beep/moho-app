@@ -21,7 +21,7 @@ Only one thread writes production data at a time. Read live state again before e
 - Merge and release tested, reversible fixes to the MoHoLocal site, and docs-only changes.
 - Research listings from public sources and record results.
 
-The founder still decides on: spending, permanent deletion, outreach or email to anyone, new accounts, credentials, and anything that weakens security. Facebook drafts stay unpublished. Applied migrations and executed recovery batches are never rerun.
+The founder still decides on: spending, permanent deletion, outreach or email to anyone, new accounts, credentials, and anything that weakens security. The MoHo Local Facebook page is public since December 28; every new post or reply needs the founder's OK on its wording. Applied migrations and executed recovery batches are never rerun.
 
 ## Which document to trust
 
@@ -67,9 +67,9 @@ Pages such as `/tracy/plumbing` list approved providers whose dated check names 
 
 ## Accounts and launch
 
-The site is ready for browsing. Password reset is live at `/forgot-password` and `/reset-password`. Sign-up emails arrive and get confirmed. Not yet proven with a real person: a reset email end to end, a fresh Facebook sign-in, and a claim or photo from a real owner. Do not describe these as tested until someone completes them.
+The site is ready for browsing. Password reset is live at `/forgot-password` and `/reset-password`. Sign-up emails arrive and get confirmed. Not yet proven with a real person: a confirmation or reset link used end to end, a fresh Facebook sign-in, and a claim or photo from a real owner. Do not describe these as tested until someone completes them.
 
-Known limit: account emails use Supabase's default sender, which allows very few an hour for the whole site. Set up a proper sender before announcing the site widely. That changes credentials, so it needs the founder.
+Since December 29, account emails go out through Cloudflare from moholocal.com: up to 30 an hour for the whole site and one a minute to one address. Their links open `/auth/confirm`, which uses a link only when the person presses the button. Keep the links on moholocal.com: with the default wording and links, a test email went to spam.
 
 ## November 19 — priority reset and continuous improvement
 
