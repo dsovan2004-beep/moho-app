@@ -9,6 +9,10 @@ test('the hourly email limit offers a way forward', () => {
   assert.match(resetErrorMessage(limit), /about an hour/)
   assert.match(signUpErrorMessage({ message: 'Email rate limit exceeded' }), /about an hour/)
 })
+test('asking twice within a minute is not called an hourly limit', () => {
+  const soon = { message: 'For security purposes, you can only request this after 21 seconds.', status: 429, code: 'over_email_send_rate_limit' }
+  for (const say of [signUpErrorMessage, resetErrorMessage]) { assert.match(say(soon), /wait a minute/); assert.doesNotMatch(say(soon), /hour/) }
+})
 test('other failures keep their own message', () => {
   assert.equal(signUpErrorMessage({ message: 'Password is too weak', status: 422 }), 'Password is too weak')
   assert.match(resetErrorMessage({ message: 'slow down', status: 429, code: 'over_request_rate_limit' }), /few minutes/)
