@@ -59,7 +59,7 @@ The "Listed on MoHoLocal" badge says only that a business is listed. Never add "
 
 ## Local openings
 
-Places live in `lib/local-openings.ts`. Each one hides 31 days after its own `checkedAt` date, and Administration lists it a week before. Change that date only after a real recheck of the source. The six public places were checked December 24, so they are due by January 24, 2027.
+Places live in `lib/local-openings.ts`. Each one hides 31 days after its own `checkedAt` date, and Administration lists it a week before. Change that date only after a real recheck of the source. Six of the seven public places were checked December 24, so they are due by January 24, 2027. ARCO Mountain House was checked December 29 and is due by January 29.
 
 ## City service pages
 
