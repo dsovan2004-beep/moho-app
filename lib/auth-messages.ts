@@ -1,11 +1,19 @@
 type AuthFailure = { message: string; status?: number; code?: string }
 
-// Confirmation and reset emails share a small hourly limit across the whole site.
+// Each address has to wait a minute between emails. It arrives under the same code as the hourly limit.
+export function isTooSoon(error: AuthFailure) {
+  return /only request this after/i.test(error.message)
+}
+const TOO_SOON = 'We just sent you an email. Check your inbox and spam folder, or wait a minute and ask again.'
+
+// Confirmation and reset emails share an hourly limit across the whole site.
 export function isEmailLimit(error: AuthFailure) {
+  if (isTooSoon(error)) return false
   return error.code === 'over_email_send_rate_limit' || /email rate limit/i.test(error.message)
 }
 
 export function signUpErrorMessage(error: AuthFailure) {
+  if (isTooSoon(error)) return TOO_SOON
   if (isEmailLimit(error)) return 'We can’t send another confirmation email right now. Use Continue with Google above, or try again in about an hour.'
   return error.message
 }
@@ -23,6 +31,7 @@ export function signInErrorMessage(error: AuthFailure) {
 }
 
 export function resetErrorMessage(error: AuthFailure) {
+  if (isTooSoon(error)) return TOO_SOON
   if (isEmailLimit(error)) return 'We can’t send another email right now. Please try again in about an hour. If you joined with Google, use Continue with Google on the sign-in page.'
   if (error.status === 429) return 'Too many requests. Please wait a few minutes and try again.'
   return 'We could not send the email. Please try again.'
