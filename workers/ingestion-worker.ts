@@ -1,5 +1,6 @@
 import {consumeEmailEvents,type EmailEventBatch} from './lib/email-events'
 import {NOTIFICATION_CRON,runNotificationDelivery} from './lib/notifications'
+import {runSignupAlerts} from './lib/signup-alerts'
 // ── MoHoLocal Ingestion Worker ────────────────────────────────────────────────
 // Cloudflare Worker with cron triggers + manual run/validate HTTP routes.
 //
@@ -479,7 +480,12 @@ async function handlePromoteSubmission(req: Request, env: Env): Promise<Response
 //   Hour 5  → Lost & Found          (Tue 05:00 UTC)
 
 async function handleScheduled(event: ScheduledEvent, env: Env): Promise<void> {
-  if(event.cron===NOTIFICATION_CRON){await runNotificationDelivery(env);return}
+  if(event.cron===NOTIFICATION_CRON){
+    // Side by side, so slow or failed message delivery never holds back the alert.
+    const [delivery]=await Promise.allSettled([runNotificationDelivery(env),runSignupAlerts(env,event.scheduledTime)])
+    if(delivery.status==='rejected')throw delivery.reason
+    return
+  }
 
   const cron         = event.cron
   const firedAt      = new Date(event.scheduledTime)
