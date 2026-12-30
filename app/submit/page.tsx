@@ -1,7 +1,7 @@
 'use client'
 export const runtime = 'nodejs'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { UUID } from '@/lib/directory-requests'
@@ -9,6 +9,11 @@ import { savedSubmissionReference, receiptListingHref } from '@/lib/submission-r
 import SubmissionReceipt from '@/app/components/SubmissionReceipt'
 import { RequestAccount, useRequestAccount } from '@/app/components/RequestAccount'
 import { getSupabaseClient } from '@/lib/supabase'
+import { pacificInstant, pacificToday } from '@/lib/event-dates'
+import { webAddress } from '@/lib/web-address'
+import { OPERATOR_CONTACT } from '@/lib/site-policy'
+
+const EMAIL_INSTEAD = `mailto:${OPERATOR_CONTACT}?subject=${encodeURIComponent('Something to share on MoHoLocal')}&body=${encodeURIComponent('What is it?\n\nCity:\n\nDate and start time:\n\nPlace:\n\nDetails:\n\nPublic link, if there is one:\n')}`
 
 const WORKER_URL = 'https://moho-ingestion.dsovan2004.workers.dev'
 
@@ -40,7 +45,11 @@ export default function SubmitPage() {
   const [title,          setTitle]          = useState((params.get('title') ?? '').slice(0,200))
   const [description,    setDescription]    = useState('')
   const [eventDate,      setEventDate]      = useState('')
+  const [eventTime,      setEventTime]      = useState('')
   const [contactUrl,     setContactUrl]     = useState(UUID.test(businessId) ? `https://www.moholocal.com/business/${businessId}` : '')
+
+  // The button sits far down on a phone; without this the new screen opens below its own heading.
+  useEffect(() => { if (savedReference) window.scrollTo(0, 0) }, [savedReference])
 
   const isListingCorrection = submissionType === 'business_update' && !!listingUrl
   const selectedType = SUBMISSION_TYPES.find((t) => t.value === submissionType)
@@ -49,6 +58,11 @@ export default function SubmitPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!user || formState === 'submitting' || formState === 'uncertain') return
+    const link = isListingCorrection ? listingUrl : webAddress(contactUrl)
+    if (link === null) { setErrorMsg('That link does not look right. Check it, or leave it empty.'); setFormState('error'); return }
+    // A garage sale may leave the time out; noon keeps it on the right day.
+    const when = showEventDate && eventDate ? pacificInstant(eventDate, eventTime || (submissionType === 'event' ? '' : '12:00')) : ''
+    if (when === null) { setErrorMsg('Check the date and start time.'); setFormState('error'); return }
     setFormState('submitting')
     setErrorMsg('')
     let requestStarted = false
@@ -61,9 +75,8 @@ export default function SubmitPage() {
         submission_type: submissionType,
       }
       if (submissionType === 'lost_pet') body.pet_status=petStatus
-      if (eventDate)  body.event_date  = new Date(eventDate).toISOString()
-      if (isListingCorrection) body.contact_url = listingUrl
-      else if (contactUrl) body.contact_url = contactUrl.trim()
+      if (when) body.event_date = when
+      if (link) body.contact_url = link
 
       const { data: { session } } = await getSupabaseClient().auth.getSession()
       if (!session?.access_token) throw new Error('Sign in before submitting.')
@@ -94,7 +107,7 @@ export default function SubmitPage() {
   // ── Success state ──────────────────────────────────────────────────────────
   if (formState === 'success' && savedReference) {
     return <div className="px-4 py-5"><SubmissionReceipt reference={savedReference} listingId={isListingCorrection ? businessId : undefined} city={city} onAnother={() => {
-      setFormState('idle'); setSavedReference(null); setDescription(''); setEventDate('')
+      setFormState('idle'); setSavedReference(null); setDescription(''); setEventDate(''); setEventTime('')
       if (isListingCorrection) setTitle((params.get('title') ?? 'Listing correction').slice(0,200))
       else { setCity(''); setSubmissionType(''); setTitle(''); setContactUrl('') }
     }} /></div>
@@ -128,7 +141,9 @@ export default function SubmitPage() {
 
         {isListingCorrection && <div className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700"><p className="font-bold">{title.startsWith('Listing correction: ') ? title.slice(20) : 'Listing being corrected'}</p><Link className="mt-2 inline-flex min-h-11 items-center font-semibold underline" href={`/business/${businessId}${city ? `?${new URLSearchParams({city})}` : ''}`}>View the listing →</Link><p className="mt-1">Report outdated hours, contact details, service areas or a closure. Include a public source or the date you noticed the change. Keep private personal information out of the report.</p></div>}
         {!isListingCorrection && <p className="mb-6 text-sm text-slate-700">Lost or found a wallet, phone, keys or a package? <Link href={`/lost-items/post${city ? `?${new URLSearchParams({city})}` : ''}`} className="inline-flex min-h-11 items-center font-semibold underline">Use the item form →</Link></p>}
-        {!user && !checking && <RequestAccount returnTo={`/submit${params.size ? `?${params.toString()}` : ''}`} />}
+        {!user && !checking && <RequestAccount returnTo={`/submit${params.size ? `?${params.toString()}` : ''}`}>
+          {!isListingCorrection && <p className="mt-3">Rather not make an account? <a className="font-semibold underline" href={EMAIL_INSTEAD}>Email us the details</a> at <span className="break-all">{OPERATOR_CONTACT}</span> and we will review it the same way.</p>}
+        </RequestAccount>}
           <form onSubmit={handleSubmit} className="space-y-5">
             <fieldset disabled={!user || checking || formState === 'submitting'} className="space-y-5">
 
@@ -227,18 +242,36 @@ export default function SubmitPage() {
 
           {/* Event date — shown for events and garage sales */}
           {showEventDate && (
-            <div>
-              <label className="block text-sm font-bold text-gray-700 mb-1.5">
-                {submissionType === 'garage_sale' ? 'Sale date' : 'Event date'}
-                <span className="text-gray-400 font-normal ml-1">(optional)</span>
+            <div className="flex flex-wrap gap-4">
+              <div>
+              <label htmlFor="submission-date" className="block text-sm font-bold text-gray-700 mb-1.5">
+                {submissionType === 'garage_sale' ? 'Sale date' : 'Event date *'}
+                {submissionType === 'garage_sale' && <span className="text-gray-500 font-normal ml-1">(optional)</span>}
               </label>
               <input
                 type="date"
+                id="submission-date"
+                required={submissionType === 'event'}
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                min={new Date().toISOString().split('T')[0]}
+                min={pacificToday()}
                 className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-900"
               />
+              </div>
+              <div>
+                <label htmlFor="submission-time" className="block text-sm font-bold text-gray-700 mb-1.5">
+                  {submissionType === 'garage_sale' ? 'Start time' : 'Start time *'}
+                  {submissionType === 'garage_sale' && <span className="text-gray-500 font-normal ml-1">(optional)</span>}
+                </label>
+                <input
+                  type="time"
+                  id="submission-time"
+                  required={submissionType === 'event'}
+                  value={eventTime}
+                  onChange={(e) => setEventTime(e.target.value)}
+                  className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-900"
+                />
+              </div>
             </div>
           )}
 
@@ -249,12 +282,14 @@ export default function SubmitPage() {
               {!isListingCorrection && <span className="text-gray-400 font-normal ml-1">(optional — Facebook event, Nextdoor post, etc.)</span>}
             </label>
             <input
-              type="url"
+              type="text"
+              inputMode="url"
+              autoCapitalize="none"
               id="submission-link"
               readOnly={isListingCorrection}
               value={isListingCorrection ? listingUrl : contactUrl}
               onChange={(e) => setContactUrl(e.target.value)}
-              placeholder="https://..."
+              placeholder="facebook.com/events/..."
               className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-900 placeholder-gray-400"
             />
           </div>
@@ -262,7 +297,7 @@ export default function SubmitPage() {
           {formState === 'uncertain' && <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"><p className="font-bold">We couldn't confirm your request reference</p><p className="mt-2">Your request may have been saved. Your details remain in this form. Avoid sending it again right away to prevent duplicates.</p>{isListingCorrection && <Link className="mt-2 inline-flex min-h-11 items-center font-bold underline" href={receiptListingHref(businessId,city)!}>Return to listing</Link>}</div>}
           {/* Error */}
           {formState === 'error' && (
-            <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-700 font-medium">
+            <div role="alert" className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-700 font-medium">
               ⚠️ {errorMsg}
             </div>
           )}

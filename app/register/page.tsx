@@ -6,9 +6,10 @@ import { safeReturnTo } from '@/lib/auth-return'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { signInWithGoogle, signInWithFacebook, signUpWithEmail } from '@/lib/supabase'
-import { signUpErrorMessage } from '@/lib/auth-messages'
+import { signInWithGoogle, signInWithFacebook, signUpWithEmail, resendConfirmation } from '@/lib/supabase'
+import { resetErrorMessage, signUpErrorMessage } from '@/lib/auth-messages'
 import { useAuthPage } from '@/app/components/useAuthPage'
+import GoogleSignInNote, { useInAppBrowser } from '@/app/components/GoogleSignInNote'
 
 // ── Facebook F SVG icon ───────────────────────────────────────────────────────
 function FacebookIcon() {
@@ -59,6 +60,7 @@ const BENEFITS = [
 
 export default function RegisterPage() {
   const router = useRouter()
+  const inApp = useInAppBrowser()
   const [returnTo, setReturnTo] = useState('/')
   useEffect(() => { setReturnTo(safeReturnTo(new URLSearchParams(window.location.search).get('next'))) }, [])
   const [fullName, setFullName]   = useState('')
@@ -69,6 +71,9 @@ export default function RegisterPage() {
   const [facebookLoading, setFacebookLoading] = useState(false)
   const [error, setError]   = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  const [resend, setResend] = useState<'idle' | 'sending' | 'sent'>('idle')
+  // The button sits far down on a phone; without this the new screen opens below its own heading.
+  useEffect(() => { if (success) window.scrollTo(0, 0) }, [success])
   useAuthPage(() => { setGoogleLoading(false); setFacebookLoading(false) })
 
   async function handleGoogleSignUp() {
@@ -91,6 +96,14 @@ export default function RegisterPage() {
       setFacebookLoading(false)
     }
     // On success, browser is redirected by Supabase → /auth/callback → /
+  }
+
+  async function handleResend() {
+    setResend('sending')
+    setError(null)
+    const { error } = await resendConfirmation(email)
+    if (error) setError(resetErrorMessage(error))
+    setResend(error ? 'idle' : 'sent')
   }
 
   async function handleEmailSignUp(e: React.FormEvent) {
@@ -126,13 +139,18 @@ export default function RegisterPage() {
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Check your email</h2>
           <p className="text-gray-500 mb-6">
-            We sent a confirmation link to <strong>{email}</strong>. Click it to activate your account.
+            We sent a confirmation link to <strong>{email}</strong>. Open it to finish joining. It can take a few minutes.
           </p>
           <p className="text-sm text-gray-500 mb-6">
             Nothing after a few minutes? Check your spam folder. If you already have an account with this email, no new link is sent:{' '}
             <Link href={`/login?next=${encodeURIComponent(returnTo)}`} className="font-semibold underline">sign in</Link> or{' '}
             <Link href="/forgot-password" className="font-semibold underline">reset your password</Link>.
           </p>
+          {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+          {resend === 'sent'
+            ? <p role="status" className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">We sent it again. Use the newest link.</p>
+            : <button type="button" onClick={handleResend} disabled={resend === 'sending'} className="mb-3 min-h-11 w-full rounded-xl border border-gray-300 bg-white px-4 text-sm font-semibold text-[#1e3a5f] disabled:opacity-60">{resend === 'sending' ? 'Sending…' : 'Send the link again'}</button>}
+          <button type="button" onClick={() => { setSuccess(false); setResend('idle'); setError(null) }} className="mb-4 min-h-11 text-sm font-semibold text-[#1e3a5f] underline">Wrong email? Change it</button><br />
           <Link
             href="/"
             className="inline-block px-6 py-2.5 rounded-xl text-sm font-semibold text-white transition"
@@ -162,14 +180,14 @@ export default function RegisterPage() {
         <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-7">
 
           {/* Google */}
-          <button
+          {inApp ? <GoogleSignInNote /> : <button
             onClick={handleGoogleSignUp}
             disabled={googleLoading || facebookLoading || loading}
             className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-semibold text-sm hover:border-gray-300 hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed mb-3"
           >
             <GoogleIcon loading={googleLoading} />
             {googleLoading ? 'Redirecting…' : 'Continue with Google'}
-          </button>
+          </button>}
 
           {/* Facebook */}
           <button

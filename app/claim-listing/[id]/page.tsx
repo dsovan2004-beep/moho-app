@@ -59,6 +59,9 @@ export default function ClaimListingPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [claimed, setClaimed] = useState(false)
 
+  // The button sits far down on a phone; without this the new screen opens below its own heading.
+  useEffect(() => { if (claimed) window.scrollTo(0, 0) }, [claimed])
+
   // Fetch business
   useEffect(() => {
     if (!id) return
@@ -222,12 +225,6 @@ export default function ClaimListingPage() {
             </p>
           </div>
 
-          {submitError && (
-            <div className="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-              {submitError}
-            </div>
-          )}
-
           {!user && !checking && <RequestAccount returnTo={`/claim-listing/${id}`} />}
           {checking && <p role="status">Checking your account…</p>}
           <form onSubmit={handleClaim} className="space-y-5">
@@ -303,6 +300,12 @@ export default function ClaimListingPage() {
                 the business’s published contact details. You can track the decision in My business requests.
               </p>
             </div>
+
+            {submitError && (
+              <div role="alert" className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                {submitError}
+              </div>
+            )}
 
             {/* Submit */}
             <div className="flex items-center justify-between pt-1">
