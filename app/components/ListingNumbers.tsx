@@ -1,7 +1,7 @@
 'use client'
 import React,{useCallback,useEffect,useState} from 'react'
 import {getSupabaseClient} from '@/lib/supabase'
-import {COUNTING_SINCE,LISTING_NUMBER_LABELS,numberDay,parseListingNumbers,type ListingNumbers as Numbers} from '@/lib/listing-numbers'
+import {COUNTING_SINCE,PERSON_VIEWS_SINCE,LISTING_NUMBER_LABELS,numberDay,parseListingNumbers,type ListingNumbers as Numbers} from '@/lib/listing-numbers'
 
 export function ListingNumbersTable({numbers,name}:{numbers:Numbers;name:string}) {
   const quiet=numbers.totals.every(t=>t.last30===0)
@@ -13,11 +13,13 @@ export function ListingNumbersTable({numbers,name}:{numbers:Numbers;name:string}
     </table>
     {quiet&&<p className="mt-3 text-sm text-slate-600">Nothing counted yet. MoHoLocal is new, so small numbers are normal.</p>}
     <p className="mt-3 text-sm text-slate-600">Through {numberDay(numbers.end_day)}, Pacific time.{numbers.start_day_30<COUNTING_SINCE&&<> Counting began {numberDay(COUNTING_SINCE)}, so the 30 days are not complete yet.</>}</p>
+    {numbers.start_day_30<PERSON_VIEWS_SINCE&&<p className="mt-2 text-sm text-slate-600">Page views from before {numberDay(PERSON_VIEWS_SINCE)} include many automated visits, so they look higher than the number of real visits.</p>}
     <details className="mt-1 text-sm text-slate-600">
       <summary className="flex min-h-11 cursor-pointer items-center underline underline-offset-4">What these numbers mean</summary>
       <ul className="list-disc space-y-1 pl-5 pb-2">
         <li>A tap means someone pressed the button. It does not mean the call, text or visit happened.</li>
-        <li>One person can be counted more than once, and some visits may be automated.</li>
+        <li>One person can be counted more than once, and a few visits may still be automated.</li>
+        <li>A page view counts once someone scrolls, taps, types or moves the mouse. Just loading the page does not count.</li>
         <li>Page views count your listing’s own page. Call, text and website taps also count from search results and city pages, so taps can be higher than views.</li>
         <li>Your own visits are left out while you are signed in here. People who ask not to be tracked are not counted.</li>
         <li>Directions taps were added in late December 2026, a little after the others.</li>

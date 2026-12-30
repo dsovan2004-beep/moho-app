@@ -227,6 +227,8 @@ Known limit: the web Worker holds only the public key, so anonymous callers can 
 
 ## Directory interaction measurement — December 23
 
+**From December 30:** a listing view counts only after a real scroll, tap, key or mouse movement, and browsers that identify themselves as automated are left out. Saved views before December 31 were nearly all crawlers; do not compare them with later ones or quote them as visitors. [Evidence](research/view-counts-2026-12-30.md).
+
 Use minimal private Worker events only as best-effort interactions, not unique residents, inquiries, bookings or revenue. Validated Cloudflare query: `kind = "directory_interaction" AND test = false`; event/version/businessId/city are root fields. Test=true positive control returned4 and test=false excluded all4 on December23. Recheck controls if logging format changes. All QA detail URLs must include measurement=test; founder signed-in sessions skip. DNT/GPC honored. Logs have bounded retention up to7days and possible ingestion/sampling gaps; no historical backfill or persistent dashboard claim. Keep actual voluntary outcomes and attributable inquiries separately evidenced; no fabricated conversions. [Implementation and acceptance](research/directory-measurement-2026-12-23.md).
 
 During existing twice-weekly refreshes, review the available non-test interaction window and optional resident outcome totals separately; record the exact time window, ingestion/quota limits and any actual counts in the private measurement ledger. Never turn an empty or unvalidated query into a zero-resident conclusion. Persistent daily totals have been live since December 23 (see above); this does not create a new automation or outreach permission.

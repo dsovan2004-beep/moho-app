@@ -1,6 +1,7 @@
 'use client'
 import React,{useEffect,useState} from 'react'
 import {getSupabaseClient} from '@/lib/supabase'
+import {PERSON_VIEWS_SINCE,numberDay} from '@/lib/listing-numbers'
 import {INTERACTION_CITIES,interactionTotal,parseInteractionSummary,type InteractionSummary} from '@/lib/interaction-summary'
 
 const LABELS=[['listing_view','Views'],['call_click','Call taps'],['website_click','Website taps'],['sms_click','Text taps']] as const
@@ -30,12 +31,13 @@ export default function DirectoryInteractionSummary() {
         <button onClick={load} disabled={loading} className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-semibold disabled:opacity-50">Refresh interactions</button>
       </div>
     </div>
-    <p className="mt-2 text-sm text-slate-600">Private operator view · Pacific calendar days. These are page views and contact-link taps, not unique residents, inquiries, completed calls or bookings. Repeat visits and bots can inflate them. Tests, your signed-in browsing, owners’ signed-in visits to their own listing and visitors who send a do-not-track signal are not counted.</p>
+    <p className="mt-2 text-sm text-slate-600">Private operator view · Pacific calendar days. These are page views and contact-link taps, not unique residents, inquiries, completed calls or bookings. A view counts once someone scrolls, taps, types or moves the mouse, so crawlers that only load a page are left out. Repeat visits still add up. Tests, browsers that identify themselves as automated, your signed-in browsing, owners’ signed-in visits to their own listing and visitors who send a do-not-track signal are not counted.</p>
     {loading&&<p role="status" className="mt-4 text-sm">Loading interaction totals…</p>}
     {error&&<p role="alert" className="mt-4 text-sm text-amber-800">Interaction totals are unavailable. Check admin access and try Refresh interactions. No zero totals have been assumed.</p>}
     {report&&<>
       <p className="mt-3 text-sm font-semibold">{week?report.start_day_7:report.start_day_30} through {report.end_day} · {interactionTotal(report,span)} interactions</p>
       <p className="mt-1 text-sm text-slate-600">{report.first_recorded_day?`Saved counts begin ${report.first_recorded_day}. Earlier days have no saved data.`:'No interactions have been saved yet.'}</p>
+      {(week?report.start_day_7:report.start_day_30)<PERSON_VIEWS_SINCE&&<p className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"><strong>These view totals include crawlers.</strong> Before {numberDay(PERSON_VIEWS_SINCE)}, every page load counted, and nearly all of them were automated. Taps are not affected.</p>}
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{INTERACTION_CITIES.map(city=><article key={city} className="rounded-xl border border-slate-200 p-4">
         <h3 className="font-semibold text-[#19352d]">{city}</h3>
         <dl className="mt-3 space-y-2 text-sm">{LABELS.map(([event,label])=><div key={event} className="flex items-start justify-between gap-3"><dt>{label}</dt><dd className="font-bold tabular-nums">{report.cities.find(r=>r.city===city&&r.event===event)![span]}</dd></div>)}</dl>
