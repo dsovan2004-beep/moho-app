@@ -1,8 +1,8 @@
 # December 25 new business additions
 
-One thousand sixty-four businesses that were missing from the directory were added in thirty-four guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+One thousand ninety-four businesses that were missing from the directory were added in thirty-five guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,432 public records** across all cities, **1,593 listings** in the four-city directory and **1,508 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,466 public records** across all cities, **1,627 listings** in the four-city directory and **1,542 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
@@ -1064,6 +1064,36 @@ Each row was read December 24, 25, 26, 28 or 29, 2026 (Pacific) on the business'
 | Global Sports | Tracy | [Mall store page](https://www.westvalleymall.com/store/global-sports) |
 | Unique Gems Creations | Tracy | [Mall store page](https://www.westvalleymall.com/store/unique-gems-creations) |
 | Monique Fashion Accessories | Tracy | [Mall store page](https://www.westvalleymall.com/store/monique-fashion-accessories) |
+| Panda Express Hulsey Way | Manteca | [Operator page](https://www.pandaexpress.com/locations/ca/manteca/1023) |
+| Panda Express Daniels St | Manteca | [Operator page](https://www.pandaexpress.com/locations/ca/manteca/1434) |
+| Panda Express Naglee Rd | Tracy | [Operator page](https://www.pandaexpress.com/locations/ca/tracy/807) |
+| Dollar Tree W Yosemite Ave | Manteca | [Operator page](https://locations.dollartree.com/ca/manteca/1259-west-yosemite-ave) |
+| Dollar Tree E Yosemite Ave | Manteca | [Operator page](https://locations.dollartree.com/ca/manteca/1389-e-yosemite-ave) |
+| Dollar Tree N Tracy Blvd | Tracy | [Operator page](https://locations.dollartree.com/ca/tracy/2691-n-tracy-blvd) |
+| Dollar Tree W 11th St | Tracy | [Operator page](https://locations.dollartree.com/ca/tracy/1320-w-11th-st) |
+| Dollar Tree W Grant Line Rd | Tracy | [Operator page](https://locations.dollartree.com/ca/tracy/2888-w-grant-line-rd) |
+| Starbucks Golden Valley Pkwy | Lathrop | [Operator page](https://www.starbucks.com/stores/58278-292119/ca/lathrop/16538-golden-valley-parkway-lathrop) |
+| Starbucks Target Lathrop | Lathrop | [Operator page](https://www.starbucks.com/stores/76930-127284/ca/lathrop/16858-golden-valley-pkwy-lathrop) |
+| Starbucks Harlan Rd | Lathrop | [Operator page](https://www.starbucks.com/stores/10220-99622/ca/lathrop/15010-harlan-road-lathrop) |
+| Starbucks Daniels St | Manteca | [Operator page](https://www.starbucks.com/stores/13398-97069/ca/manteca/2168-daniels-st-manteca) |
+| Starbucks W Lathrop Rd | Manteca | [Operator page](https://www.starbucks.com/stores/10774-100942/ca/manteca/1220-w-lathrop-rd-manteca) |
+| Starbucks S Union Rd | Manteca | [Operator page](https://www.starbucks.com/stores/11830-105519/ca/manteca/129-s-union-road-union-square-manteca) |
+| Starbucks Crestwood Ave | Manteca | [Operator page](https://www.starbucks.com/stores/67353-300574/ca/manteca/2088-crestwood-ave-manteca) |
+| Starbucks W Atherton Dr | Manteca | [Operator page](https://www.starbucks.com/stores/82706-304876/ca/manteca/258-w-atherton-manteca) |
+| Starbucks Target Manteca | Manteca | [Operator page](https://www.starbucks.com/stores/25007-237478/ca/manteca/280-spreckels-avenue-manteca) |
+| Starbucks Hulsey Way | Manteca | [Operator page](https://www.starbucks.com/stores/8642-94061/ca/manteca/1451-hulsey-way-manteca) |
+| Starbucks N Tracy Blvd | Tracy | [Operator page](https://www.starbucks.com/stores/85141-310347/ca/tracy/3780-n-tracy-blvd-ste-101-tracy) |
+| Starbucks Clover Rd | Tracy | [Operator page](https://www.starbucks.com/stores/8981-95207/ca/tracy/569-clover-road-tracy) |
+| Starbucks E 11th St | Tracy | [Operator page](https://www.starbucks.com/stores/68276-294178/ca/tracy/630-e-11th-st-tracy) |
+| Starbucks Target Tracy | Tracy | [Operator page](https://www.starbucks.com/stores/76367-97088/ca/tracy/2800-naglee-road-tracy) |
+| Starbucks Safeway Tracy | Tracy | [Operator page](https://www.starbucks.com/stores/74327-79060/ca/tracy/1801-west-11th-st-tracy) |
+| Starbucks W 11th St | Tracy | [Operator page](https://www.starbucks.com/stores/5875-30419/ca/tracy/1857-w-11th-street-corral-hollow-shopping-center-tracy) |
+| Starbucks Naglee Rd | Tracy | [Operator page](https://www.starbucks.com/stores/6730-77182/ca/tracy/2459-north-naglee-road-home-depot-center-tracy-tracy) |
+| Starbucks S Tracy Blvd | Tracy | [Operator page](https://www.starbucks.com/stores/15641-151226/ca/tracy/2610-s-tracy-blvd-suite-150-tracy) |
+| Starbucks International Pkwy | Tracy | [Operator page](https://www.starbucks.com/stores/86069-310348/ca/tracy/1102-n-international-pkwy-tracy) |
+| Starbucks Safeway Mountain House | Mountain House | [Operator page](https://www.starbucks.com/stores/64948-298438/ca/mountain-house/19555-mountain-house-parkway-mountain-house) |
+| Starbucks W Grant Line Rd | Mountain House | [Operator page](https://www.starbucks.com/stores/86146-310349/ca/mountain-house/18163-w-grant-line-road-mountain-house) |
+| ARCO Mountain House | Mountain House | [Operator page](https://www.arco.com/en-us/southwest/find-a-station/) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -1238,3 +1268,13 @@ Eighty-seven listings were added on December 29, 2026: home service companies wh
 - Thirty-three of the listings state facts such as free estimates or same-day service on their own pages, and show them under "Good to know".
 
 Opening hours were added to thirty-three of these listings from their own pages in a separate correction. Another correction added Mountain House to the service areas of KARLO Garage Doors & Gates, Exterior Prime, and Elite Shutters, Shadings & Flooring, because each has its own Mountain House page.
+
+## Chain locations and older held records
+
+Thirty chain locations were added on December 29, 2026 Pacific time from each chain's own page for that location: Starbucks, Dollar Tree, Panda Express and ARCO Mountain House. Before that, twenty-eight older records that were still waiting were each checked again.
+
+- Three went back on the site on their original records, with contact details corrected from the operator's own page: Panda Express Lathrop, PMZ Real Estate Manteca and Kumon Math & Reading Manteca. Two public Starbucks listings were corrected the same way.
+- Sixteen were archived because they duplicated a listing, were replaced by a location the chain itself lists, or could not be found with the operator. Nothing was deleted.
+- Nine stay held because no page of the business's own could be opened to support them.
+- Five Starbucks inside a Target or Safeway share that store's main phone number on both companies' pages. They are separate listings.
+- ARCO's station finder shows no phone for the Mountain House station, so none is listed. Holiday-week hours on the chain pages were not recorded.
