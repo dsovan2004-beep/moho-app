@@ -1,5 +1,9 @@
 # MoHoLocal living-directory refresh ledger
 
+## December 31 — 116 listings added
+
+116 listings were added, 1,210 new businesses in total: fast food, groceries, hotels, gas stations, phone stores, tax offices, self storage, and local shops, nonprofits and services. Each rests on the business's or chain's own page, except three on their shopping center's page and one on the downtown association's page. Opening hours were added to 11. One prepared row was held because another public listing gives the same unit. Now 2,582 public records across all cities, 1,743 in the four-city directory and 1,658 dated checks. The homepage, read live, counts 91 based in Mountain House, 677 in Tracy, 148 in Lathrop and 544 in Manteca, so Mountain House gained none. These data changes are executed; never rerun them. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
+
 ## December 29, night — 30 chain locations added and 28 waiting listings settled
 
 30 chain locations were added, 1,094 new businesses in total: Starbucks, Dollar Tree, Panda Express and ARCO Mountain House, each from the chain's own page. The 28 older listings still waiting were each checked again: three are public again on their original records, 16 were archived with nothing deleted, and nine stay held because no page of their own could be opened. Two public Starbucks listings were corrected. Now 2,466 public records across all cities, 1,627 in the four-city directory and 1,542 dated checks. The homepage, read live, counts 91 based in Mountain House, 626 in Tracy, 132 in Lathrop and 497 in Manteca. ARCO is back in the openings section and is due for a recheck by January 29, 2027. These data changes are executed; never rerun them. [Sources, scope and limits](research/new-business-additions-2026-12-25.md). This is not completion of a scheduled freshness period.
