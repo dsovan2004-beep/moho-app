@@ -1,12 +1,12 @@
 # December 25 new business additions
 
-One thousand ninety-four businesses that were missing from the directory were added in thirty-five guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
+One thousand two hundred ten businesses that were missing from the directory were added in thirty-six guarded, add-only transactions. These transactions changed no earlier listing; the separate hides of thirty closed-looking listings are recorded below. A separate small transaction corrected the ZIP code on three of the new listings. No application, schema, hosting, authentication or access changes were made. Dates are UTC.
 
-After these batches there are **2,466 public records** across all cities, **1,627 listings** in the four-city directory and **1,542 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
+After these batches there are **2,582 public records** across all cities, **1,743 listings** in the four-city directory and **1,658 dated listing checks**. These are database visibility and check counts, not a claim of owner verification, quality or availability.
 
 ## Sources
 
-Each row was read December 24, 25, 26, 28 or 29, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
+Each row was read December 24, 25, 26, 28, 29 or 31, 2026 (Pacific) on the business's or chain's own page for that location. The Manteca Chamber member list was used to find names. ZIP codes that a business does not print are left out, and Mi Cuca's Yoga Studio uses the 95337 on its own site; three ZIP codes first taken from the chamber list were corrected the same evening. Subway phone numbers come from each branch page and the addresses from Subway's city pages. Two pages, Loma Brewing and High Quality Fence, were read from copies stored earlier the same day. No ratings, reviews, hours or photos were imported.
 
 | Listing | Recorded area | Primary source |
 |---|---|---|
@@ -1094,6 +1094,122 @@ Each row was read December 24, 25, 26, 28 or 29, 2026 (Pacific) on the business'
 | Starbucks Safeway Mountain House | Mountain House | [Operator page](https://www.starbucks.com/stores/64948-298438/ca/mountain-house/19555-mountain-house-parkway-mountain-house) |
 | Starbucks W Grant Line Rd | Mountain House | [Operator page](https://www.starbucks.com/stores/86146-310349/ca/mountain-house/18163-w-grant-line-road-mountain-house) |
 | ARCO Mountain House | Mountain House | [Operator page](https://www.arco.com/en-us/southwest/find-a-station/) |
+| McDonald's (3430 Tracy Blvd) | Tracy | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/tracy/3430-tracy-blvd/4147.html) |
+| McDonald's (1820 W 11th St) | Tracy | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/tracy/1820-w-11th-st/12264.html) |
+| McDonald's (236 E 11th St) | Tracy | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/tracy/236-e-11th-street/36229.html) |
+| McDonald's (2820 S Tracy Blvd) | Tracy | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/tracy/2820-south-tracy-blvd/32054.html) |
+| McDonald's (1360 E Yosemite Ave) | Manteca | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/manteca/1360-e-yosemite-ave/35025.html) |
+| McDonald's (1137 W Lathrop Rd) | Manteca | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/manteca/1137-west-lathrop-road/32765.html) |
+| McDonald's (2050 Daniels St) | Manteca | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/manteca/2050-daniels-street/32116.html) |
+| McDonald's (1236 W Yosemite Ave) | Manteca | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/manteca/1236-w-yosemite-ave/23653.html) |
+| McDonald's (108 Atherton Dr) | Manteca | [Operator page](https://www.mcdonalds.com/us/en-us/location/ca/manteca/108-atherton-dr/40570.html) |
+| Carl's Jr. (1963 Tracy Blvd) | Tracy | [Operator page](https://locations.carlsjr.com/ca/tracy/1963-tracy-blvd) |
+| Carl's Jr. (1465 W Yosemite Ave) | Manteca | [Operator page](https://locations.carlsjr.com/ca/manteca/1465-w-yosemite-ave) |
+| Popeyes (2271 W Grant Line Rd) | Tracy | [Operator page](https://www.popeyes.com/restaurants/restaurant_84175) |
+| Popeyes (640 E 11th St) | Tracy | [Operator page](https://www.popeyes.com/restaurants/restaurant_883356) |
+| Crumbl Tracy | Tracy | [Operator page](https://crumblcookies.com/stores/ca/catracy) |
+| Crumbl Manteca | Manteca | [Operator page](https://crumblcookies.com/stores/ca/camanteca) |
+| Baskin-Robbins Manteca | Manteca | [Operator page](https://locations.baskinrobbins.com/ca/manteca/1111-s-main-st-unit-b2-361210-br) |
+| Mountain Mike's Pizza (W Schulte Rd) | Tracy | [Operator page](https://www.mountainmikespizza.com/locations/tracy-schulte/) |
+| Mountain Mike's Pizza (N Main St) | Manteca | [Operator page](https://www.mountainmikespizza.com/locations/manteca-n-main/) |
+| 88 Bao Bao Lathrop | Lathrop | [Operator page](https://88baobao.menu11.com/lathrop/order) |
+| Lee's Chinese Restaurant | Manteca | [Operator page](https://www.leeschinese102.com/) |
+| Eliyanna Cafe | Manteca | [Operator page](https://www.eliyannacafe.com/) |
+| Jay's Gourmet | Tracy | [Operator page](https://jaysgourmetllc.com/) |
+| Nation's Giant Hamburgers | Manteca | [Shopping center page](https://mantecacrossing.com/directory/nations) |
+| WaBa Grill | Manteca | [Operator page](https://locations.wabagrill.com/ll/us/ca/manteca/2235-w-atherton-rd/) |
+| Menchie's Frozen Yogurt | Manteca | [Operator page](https://www.menchies.com/location/manteca-crossing/) |
+| Food 4 Less | Manteca | [Shopping center page](https://mantecacrossing.com/directory/food-4-less) |
+| Maverik | Manteca | [Shopping center page](https://mantecacrossing.com/directory/maverik) |
+| WinCo Foods | Tracy | [Operator page](https://www.wincofoods.com/store-locator/2850-pavillion-parkway-103) |
+| Save Mart (W Yosemite Ave) | Manteca | [Operator page](https://savemart.com/stores/12) |
+| Save Mart (N Main St) | Manteca | [Operator page](https://savemart.com/stores/386) |
+| Save Mart Lathrop | Lathrop | [Operator page](https://savemart.com/stores/94) |
+| Save Mart (S Tracy Blvd) | Tracy | [Operator page](https://savemart.com/stores/781) |
+| FoodMaxx | Tracy | [Operator page](https://foodmaxx.com/stores/490) |
+| Safeway (S Main St) | Manteca | [Operator page](https://local.safeway.com/safeway/ca/manteca/1187-s-main-st.html) |
+| Safeway (W 11th St) | Tracy | [Operator page](https://local.safeway.com/safeway/ca/tracy/1801-w-11th-st.html) |
+| Costco Wholesale Tracy | Tracy | [Operator page](https://www.costco.com/w/-/ca/tracy/658) |
+| Costco Wholesale Manteca | Manteca | [Operator page](https://www.costco.com/w/-/ca/manteca/1031) |
+| La Plaza Market | Tracy | [Operator page](https://www.laplazasupermarket.com/) |
+| Dollar General (E Yosemite Ave) | Manteca | [Operator page](https://www.dollargeneral.com/store-directory/ca/manteca) |
+| Dollar General (N Main St) | Manteca | [Operator page](https://www.dollargeneral.com/store-directory/ca/manteca) |
+| Tru by Hilton Lathrop | Lathrop | [Operator page](https://www.hilton.com/en/hotels/oaklaru-tru-lathrop/) |
+| Hampton Inn & Suites Manteca | Manteca | [Operator page](https://www.hilton.com/en/hotels/sckmthx-hampton-suites-manteca/) |
+| Hampton Inn Tracy | Tracy | [Operator page](https://www.hilton.com/en/hotels/tracyhx-hampton-tracy/) |
+| Super 8 by Wyndham Tracy | Tracy | [Operator page](https://www.wyndhamhotels.com/super-8/tracy-california/super-8-tracy/overview) |
+| Microtel Inn & Suites by Wyndham Tracy | Tracy | [Operator page](https://www.wyndhamhotels.com/microtel/tracy-california/microtel-inn-and-suites-tracy/overview) |
+| Days Inn by Wyndham Lathrop | Lathrop | [Operator page](https://www.wyndhamhotels.com/days-inn/lathrop-california/days-inn-lathrop/overview) |
+| Holiday Inn Express & Suites Lathrop | Lathrop | [Operator page](https://www.ihg.com/holidayinnexpress/hotels/us/en/lathrop/lthhr/hoteldetail) |
+| WoodSpring Suites Manteca | Manteca | [Operator page](https://www.choicehotels.com/california/manteca/woodspring-hotels/cak18) |
+| Quality Inn Tracy I-205 | Tracy | [Operator page](https://www.choicehotels.com/california/tracy/quality-inn-hotels/ca537) |
+| Comfort Inn Lathrop | Lathrop | [Operator page](https://www.choicehotels.com/california/lathrop/comfort-inn-hotels/ca593) |
+| Quality Inn & Suites Lathrop | Lathrop | [Operator page](https://www.choicehotels.com/california/lathrop/quality-inn-hotels/cac05) |
+| Public Storage (W 11th St) | Tracy | [Operator page](https://www.publicstorage.com/self-storage-ca-tracy/347.html) |
+| Public Storage (W Larch Rd) | Tracy | [Operator page](https://www.publicstorage.com/self-storage-ca-tracy/1703.html) |
+| Public Storage (E Larch Rd) | Tracy | [Operator page](https://www.publicstorage.com/self-storage-ca-tracy/1711.html) |
+| Shell (W Grant Line Rd) | Tracy | [Operator page](https://find.shell.com/us/fuel/10008402-2375-west-grant-line-road) |
+| Shell (N Tracy Blvd) | Tracy | [Operator page](https://find.shell.com/us/fuel/10008401-3725-n-tracy-blvd) |
+| Shell (E Yosemite Ave) | Manteca | [Operator page](https://find.shell.com/us/fuel/10082712-1399-e-yosemite-ave) |
+| Shell (S Harlan Rd) | Lathrop | [Operator page](https://find.shell.com/us/fuel/10051631-16500-s-harlan-rd) |
+| Mobil and Circle K | Manteca | [Operator page](https://www.exxonmobilfuels.com/en/find-gas-station/mobil-and-circle-k-manteca-ca-200331373) |
+| Mobil - ARP Mini Mart | Tracy | [Operator page](https://www.exxonmobilfuels.com/en/find-gas-station/arp-mini-mart-tracy-ca-200322643) |
+| Metro by T-Mobile (N Tracy Blvd) | Tracy | [Operator page](https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-tracy-ca-10192172/) |
+| Metro by T-Mobile (S Harlan Rd) | Lathrop | [Operator page](https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-lathrop-ca-10230722/) |
+| Metro by T-Mobile (N Main St) | Manteca | [Operator page](https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-1166-n-main-st-manteca-ca-10334686/) |
+| Metro by T-Mobile (E Yosemite Ave) | Manteca | [Operator page](https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-1178-e-yosemite-avenue-manteca-ca-10333739/) |
+| T-Mobile Tracy | Tracy | [Operator page](https://www.t-mobile.com/stores/bd/t-mobile-tracy-ca-95377-8989) |
+| AT&T Store Tracy | Tracy | [Operator page](https://www.att.com/stores/california/tracy/1817) |
+| AT&T Store Lathrop | Lathrop | [Operator page](https://www.att.com/stores/california/lathrop/112605) |
+| Verizon Authorized Retailer (Naglee Rd) | Tracy | [Operator page](https://www.verizon.com/stores/city/california/tracy/) |
+| Verizon Authorized Retailer (W 11th St) | Tracy | [Operator page](https://www.verizon.com/stores/city/california/tracy/) |
+| Verizon Authorized Retailer (Commerce Ave) | Manteca | [Operator page](https://www.verizon.com/stores/city/california/manteca/) |
+| Verizon Authorized Retailer (Daniels St) | Manteca | [Operator page](https://www.verizon.com/stores/city/california/manteca/) |
+| Verizon Authorized Retailer (W Lathrop Rd) | Manteca | [Operator page](https://www.verizon.com/stores/city/california/manteca/) |
+| H&R Block (Tracy Blvd) | Tracy | [Operator page](https://www.hrblock.com/tax-offices/local/california-tax-preparation/tracy-tax-professionals/) |
+| H&R Block (S Tracy Blvd) | Tracy | [Operator page](https://www.hrblock.com/tax-offices/local/california-tax-preparation/tracy-tax-professionals/) |
+| H&R Block (W 11th St) | Tracy | [Operator page](https://www.hrblock.com/tax-offices/local/california-tax-preparation/tracy-tax-professionals/) |
+| H&R Block (S Main St) | Manteca | [Operator page](https://www.hrblock.com/tax-offices/local/california-tax-preparation/manteca-tax-professionals/) |
+| H&R Block (W Lathrop Rd) | Manteca | [Operator page](https://www.hrblock.com/tax-offices/local/california-tax-preparation/manteca-tax-professionals/) |
+| H&R Block (E Yosemite Ave) | Manteca | [Operator page](https://www.hrblock.com/tax-offices/local/california-tax-preparation/manteca-tax-professionals/) |
+| AAA Tracy | Tracy | [Operator page](https://mwg.aaa.com/agent-office-locations/ca/tracy/aaa-tracy-branch) |
+| AAA Manteca | Manteca | [Operator page](https://mwg.aaa.com/agent-office-locations/ca/manteca/aaa-manteca-branch) |
+| Famous Footwear Tracy | Tracy | [Operator page](https://www.famousfootwear.com/stores/ca/tracy/95304/tracy-pavilion-03618) |
+| Famous Footwear Manteca | Manteca | [Operator page](https://www.famousfootwear.com/stores/ca/manteca/95337/stadium-center-02579) |
+| Big 5 Sporting Goods Manteca | Manteca | [Operator page](https://www.big5sportinggoods.com/locations/ca/manteca/1011-s-main-st-155.html) |
+| Big 5 Sporting Goods Tracy | Tracy | [Operator page](https://www.big5sportinggoods.com/locations/ca/tracy/2886-w.-grant-line-road-519.html) |
+| Hibbett Sports Manteca | Manteca | [Operator page](https://www.hibbett.com/storedetails/CA/Manteca/1437) |
+| Burlington Tracy | Tracy | [Operator page](https://www.burlington.com/stores/ca/tracy/1471) |
+| Burlington Manteca | Manteca | [Operator page](https://www.burlington.com/stores/ca/manteca/1773) |
+| GameStop Tracy | Tracy | [Operator page](https://www.gamestop.com/store/us/ca/tracy/2721/tracy-pavillion-gamestop) |
+| Sport Clips Haircuts Tracy | Tracy | [Operator page](https://sportclips.com/states/california/tracy) |
+| Sherwin-Williams Paint Store Tracy | Tracy | [Operator page](https://www.sherwin-williams.com/store-locator/paint-store/tracy/ca/708245) |
+| Leslie's Pool Supplies Manteca | Manteca | [Operator page](https://lesliespool.com/location/manteca-california-manteca-ca-403.html) |
+| Leslie's Pool Supplies Tracy | Tracy | [Operator page](https://lesliespool.com/location/tracy-california-tracy-458.html) |
+| IKEA Plan & Order Point Manteca | Manteca | [Operator page](https://www.ikea.com/us/en/stores/plan-and-order-point-manteca/) |
+| O'Reilly Auto Parts (N Tracy Blvd) | Tracy | [Operator page](https://locations.oreillyauto.com/en-us/ca/tracy/autoparts-3460.html) |
+| Big O Tires Tracy | Tracy | [Operator page](https://www.bigotires.com/location/ca/tracy/1129-w-11th-st-95376/005311) |
+| Les Schwab Tire Center Tracy | Tracy | [Operator page](https://www.lesschwab.com/stores/ca/tracy/3260-w-grant-line-rd) |
+| Sunbelt Rentals Tracy | Tracy | [Operator page](https://www.sunbeltrentals.com/location/ca/tracy/equipment-tool-rentals/1637/) |
+| Anytime Fitness Tracy | Tracy | [Operator page](https://www.anytimefitness.com/locations/tracy-california-3375) |
+| Western Dental (W Yosemite Ave) | Manteca | [Operator page](https://www.westerndental.com/en-us/find-a-location/california/manteca/1160-west-yosemite-avenue/) |
+| Western Dental (E Yosemite Ave) | Manteca | [Operator page](https://www.westerndental.com/en-us/find-a-location/california/manteca/1332-east-yosemite-avenue/) |
+| Quest Diagnostics Manteca | Manteca | [Operator page](https://locations.questdiagnostics.com/ca/manteca/293-east-commerce-ave) |
+| Law Office of Jas Dhillon | Tracy | [Operator page](https://www.jasesq.com/) |
+| McHenry House Tracy Family Shelter | Tracy | [Operator page](https://mchenryhousetracy.org/) |
+| White Willow Wellness Center | Tracy | [Operator page](https://www.whitewillowwellnesscenter.com/) |
+| Pets and Pals Animal Shelter | Lathrop | [Operator page](https://petsnpals.org/contact/) |
+| The Nested Owl | Manteca | [Operator page](https://the-nested-owl.amp.pr/) |
+| Vintage Soul Boutique | Manteca | [Operator page](https://vintagesoulboutiquee.com/) |
+| Clearwave Audio | Lathrop | [Operator page](https://www.clearwaveaudio209.com/) |
+| Markivia Digital | Lathrop | [Operator page](https://www.markiviadigital.com/) |
+| Restoration Security | Lathrop | [Operator page](https://www.restorationsecurityinc.com/) |
+| Second Harvest of the Greater Valley | Manteca | [Operator page](https://localfoodbank.org/contact-us/) |
+| Stockton Mobile Notary | Tracy, Lathrop, Manteca | [Operator page](https://stocktonmobilenotary.com/) |
+| Escala at Stanford Crossing | Lathrop | [Operator page](https://escalarentalhomes.com/contact/) |
+| Fence Solutions | Mountain House, Tracy, Lathrop, Manteca | [Operator page](https://www.fence-solution.com/areas-served) |
+| Flying J Travel Center | Lathrop | [Operator page](https://pilotcompany.com/locations/us/ca/lathrop/345-roth-rd) |
+| The Loft Boutique Upstairs | Tracy | [Downtown association page](https://tracycitycenter.com/directory/the-loft-boutique-upstair) |
 | Ten individual sitters and nannies (three Mountain House, two Tracy, two Lathrop, three Manteca) | As listed | Their own public Nanny Lane or Sitter.com profiles, linked from each listing |
 
 ## Accuracy and scope decisions
@@ -1278,3 +1394,13 @@ Thirty chain locations were added on December 29, 2026 Pacific time from each ch
 - Nine stay held because no page of the business's own could be opened to support them.
 - Five Starbucks inside a Target or Safeway share that store's main phone number on both companies' pages. They are separate listings.
 - ARCO's station finder shows no phone for the Mountain House station, so none is listed. Holiday-week hours on the chain pages were not recorded.
+
+## Everyday chains, hotels, groceries and local services
+
+One hundred sixteen listings were added on December 31, 2026: fast food, grocery stores, hotels, gas stations, phone stores, tax offices, self storage and other chain locations, plus local shops, nonprofits and services. All were checked against every existing record, hidden ones included, and each page was read again before publishing.
+
+- Safeway shares its main phone with the Starbucks inside it, and in Tracy also with its fuel station. Costco Tracy shares its phone with Costco Gasoline. They are separate listings.
+- Three businesses at Manteca Crossing rest on the shopping center's own page for each one, and one downtown Tracy shop on the downtown association's page. Their check notes say so.
+- Seven listings show no phone because the page shows none for that location.
+- One prepared row was held because another public listing gives the same unit as its address.
+- Opening hours were added to eleven of these listings in a separate correction. Other chain hours were not recorded because the pages show holiday-week hours.
