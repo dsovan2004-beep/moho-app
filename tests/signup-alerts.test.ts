@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {LAUNCH_CHECK_AT,accountsInWindow,alertMessage,alertWindow,runSignupAlerts} from '../workers/lib/signup-alerts'
+import {accountsInWindow,alertMessage,alertWindow,runSignupAlerts} from '../workers/lib/signup-alerts'
 import {OPERATOR_CONTACT} from '../lib/site-policy'
 import type {Env} from '../workers/lib/types'
 const base:Env={SUPABASE_URL:'https://fixture.supabase.test',SUPABASE_SERVICE_ROLE_KEY:'sb_secret_fixture',APP_ENV:'test'}
@@ -12,14 +12,9 @@ async function run(reply:()=>Response|Promise<Response>,send:(m:any)=>Promise<{m
 }
 test('five-minute windows meet exactly, so each account is alerted once',()=>{
  const a=alertWindow(at),b=alertWindow(at+300_000+417)
- assert.equal(a.to,b.from);assert.equal(a.to-a.from,300_000);assert.equal(a.launchCheck,false)
+ assert.equal(a.to,b.from);assert.equal(a.to-a.from,300_000)
  const edge=[user(new Date(a.to).toISOString())]
  assert.equal(accountsInWindow(edge,a.from,a.to).length+accountsInWindow(edge,b.from,b.to).length,1)
-})
-test('the launch check looks back seven days in one run only',()=>{
- const t=Date.parse(LAUNCH_CHECK_AT),w=alertWindow(t)
- assert.equal(t%300_000,0);assert.equal(w.launchCheck,true);assert.equal(w.to-w.from,7*86400_000)
- assert.equal(alertWindow(t+300_000).launchCheck,false);assert.equal(alertWindow(t-300_000).launchCheck,false)
 })
 test('one email goes to the operator only, and quiet windows send nothing',async()=>{
  const sent:any[]=[],send=async(m:any)=>{sent.push(m);return {messageId:'x'}}
