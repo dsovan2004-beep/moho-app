@@ -11,15 +11,12 @@ const MINUTE=60_000,WINDOW=5*MINUTE
 // Wait a minute so an account still being saved at the boundary is not missed.
 const LAG=MINUTE
 const PAGE_SIZE=1000,MAX_PAGES=20,MAX_LISTED=50
-// One launch check: this run looks back seven days, to prove the alert arrives.
-export const LAUNCH_CHECK_AT='2026-12-30T18:05:00Z'
 
 export type NewAccount={created_at:string;email?:string|null;email_confirmed_at?:string|null;app_metadata?:{provider?:string}|null}
 
-export function alertWindow(scheduledTime:number):{from:number;to:number;launchCheck:boolean}{
- const slot=Math.floor(scheduledTime/WINDOW)*WINDOW,to=slot-LAG
- const launchCheck=slot===Date.parse(LAUNCH_CHECK_AT)
- return {from:launchCheck?to-7*24*60*MINUTE:to-WINDOW,to,launchCheck}
+export function alertWindow(scheduledTime:number):{from:number;to:number}{
+ const to=Math.floor(scheduledTime/WINDOW)*WINDOW-LAG
+ return {from:to-WINDOW,to}
 }
 
 export function accountsInWindow(users:NewAccount[],from:number,to:number):NewAccount[]{
@@ -29,16 +26,15 @@ export function accountsInWindow(users:NewAccount[],from:number,to:number):NewAc
 const METHODS:Record<string,string>={email:'email and password',google:'Google',facebook:'Facebook'}
 const pacific=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
 
-export function alertMessage(accounts:NewAccount[],launchCheck=false):{subject:string;text:string}{
+export function alertMessage(accounts:NewAccount[]):{subject:string;text:string}{
  const count=accounts.length
  const lines=accounts.slice(0,MAX_LISTED).map(a=>{
   const provider=a.app_metadata?.provider??''
   return `${(a.email||'No email given').replace(/\s+/g,' ').slice(0,320)}\nSigned up ${pacific.format(new Date(a.created_at))} Pacific with ${METHODS[provider]??'another method'}. ${a.email_confirmed_at?'Email confirmed.':'Email not confirmed yet.'}`
  })
  if(count>MAX_LISTED)lines.push(`And ${count-MAX_LISTED} more.`)
- const people=`${count} new MoHoLocal sign-up${count===1?'':'s'}`
- const subject=launchCheck?'MoHoLocal sign-up alerts are on':count===1?'New MoHoLocal sign-up':people
- const intro=launchCheck?`Sign-up alerts are now on. ${people} in the past 7 days${count?':':'.'}`:count===1?'Someone just created a MoHoLocal account:':`${count} people just created MoHoLocal accounts:`
+ const subject=count===1?'New MoHoLocal sign-up':`${count} new MoHoLocal sign-ups`
+ const intro=count===1?'Someone just created a MoHoLocal account:':`${count} people just created MoHoLocal accounts:`
  return {subject,text:[intro,...lines,'You get this email because you run MoHoLocal.'].join('\n\n')}
 }
 
@@ -67,10 +63,10 @@ async function listAccounts(env:Env):Promise<NewAccount[]>{
 export async function runSignupAlerts(env:Env,scheduledTime:number,waits=[5_000,20_000]):Promise<void>{
  try{
   if(!env.EMAIL||env.EMAIL_SENDER_ENABLED!=='true')return
-  const mail=env.EMAIL,{from,to,launchCheck}=alertWindow(scheduledTime)
+  const mail=env.EMAIL,{from,to}=alertWindow(scheduledTime)
   const accounts=accountsInWindow(await withRetry(()=>listAccounts(env),waits),from,to)
-  if(!accounts.length&&!launchCheck)return
-  const message=alertMessage(accounts,launchCheck)
+  if(!accounts.length)return
+  const message=alertMessage(accounts)
   await withRetry(()=>mail.send({from:{email:'hello@moholocal.com',name:'MoHoLocal'},to:OPERATOR_CONTACT,...message}),waits)
   console.info('[signup-alerts] sent',{accounts:accounts.length})
  }catch(error){
